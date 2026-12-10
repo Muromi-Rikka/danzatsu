@@ -1,6 +1,6 @@
 {
   "name": "@danzatsu/agent-ui-blocks-solid",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Solid 2 composite components for AI products: 81 agent-UI blocks, one subpath each.",
   "keywords": [
     "agent",
