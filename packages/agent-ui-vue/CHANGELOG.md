@@ -1,5 +1,12 @@
 # @danzatsu/agent-ui-vue
 
+## 0.1.3
+
+### Patch Changes
+
+- Updated dependencies [fe9f6fd]
+  - @danzatsu/agent-ui-core@0.1.3
+
 ## 0.1.2
 
 ### Patch Changes
