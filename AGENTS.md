@@ -20,6 +20,10 @@ bun run verify
 
 Changes that touch no shipped file (`readme.md`, `scripts/`, `AGENTS.md`, `.reference/` captures) do not need a deploy — say so explicitly when skipping.
 
+## Changeset rule (mandatory)
+
+Every change that lands on master ships with a changeset entry — no exceptions: dependency upgrades, fixes, refactors, tests, scripts, docs and this file included. Create one with `bun run changeset`, or add `.changeset/<slug>.md` directly. The nine `@danzatsu/*` packages are a changeset `fixed` group, so one bump moves all of them together: `patch` for fixes, dependency refreshes, docs and internal refactors; `minor` for new components or exports; `major` for breaking changes. The entry body says what changed in user terms. A branch without a pending changeset is not finished.
+
 ## Naming
 
 The vocabulary tables live in `scripts/naming-map.mjs`; `scripts/naming-guard.mjs` fails on any stale identifier. Component identity (slug, directory, `exportName`, `<ExportName>Props`), `ui-*` class names, `data-*`/`aria-*` attributes and `--ui-*` properties are capture contract and never change. The palette is `--dz-*`; components keep their own fallbacks.
