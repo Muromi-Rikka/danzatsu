@@ -598,10 +598,10 @@ class GatecInput {
                 <span>
                   {{
                     "Holds " +
-                      gate.holds!.length +
-                      " " +
-                      (gate.holds!.length === 1 ? "step" : "steps") +
-                      ": "
+                    gate.holds!.length +
+                    " " +
+                    (gate.holds!.length === 1 ? "step" : "steps") +
+                    ": "
                   }}
                   <span class="ui-gatec__held">{{ gate.holds!.join(", ") }}</span>
                 </span>

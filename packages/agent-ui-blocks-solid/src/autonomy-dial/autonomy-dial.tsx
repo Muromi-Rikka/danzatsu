@@ -73,7 +73,7 @@ function slideRow(node: HTMLLIElement, offset: number, delay: number, timers: Se
   node.style.transition = "none";
   node.style.transform = `translateY(${offset}px)`;
   node.style.zIndex = "2";
-  void node.offsetHeight;
+  void node.getBoundingClientRect();
   node.style.transition = `transform 420ms ${ROW_EASE} ${delay}ms`;
   node.style.transform = "none";
   let timer = 0;

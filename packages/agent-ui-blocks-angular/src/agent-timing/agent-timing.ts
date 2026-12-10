@@ -903,7 +903,7 @@ export class AgentTiming {
           top,
         }),
       );
-      void nowValue;
+      nowValue;
     });
   }
 

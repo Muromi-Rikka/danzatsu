@@ -241,9 +241,8 @@ describe("DecisionTree", () => {
   });
 
   it("shows the all-decided state when there is nothing to decide", () => {
-    const view = render(() => <DecisionTree decisions={[]} />);
+    render(() => <DecisionTree decisions={[]} />);
     flush();
-    void view;
 
     expect(screen.getByText("All decided")).toBeInTheDocument();
     expect(screen.getByText("0 of 0 decided")).toBeInTheDocument();

@@ -679,9 +679,9 @@ export const AgentSteering = defineComponent({
                       {
                         class: "ui-stc__field",
                         onClick: (event: MouseEvent) => {
-                          if (
-                            !(event.target instanceof Element && event.target.closest("button"))
-                          ) {
+                          if (!(
+                            event.target instanceof Element && event.target.closest("button")
+                          )) {
                             field.value?.focus({ preventScroll: true });
                           }
                         },

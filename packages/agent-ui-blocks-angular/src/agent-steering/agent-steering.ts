@@ -367,10 +367,7 @@ const HOST = ":where(:host) { display: contents; }";
               @if (open()) {
                 <span><kbd>↵</kbd> next step</span>
                 @if (onInterrupt()) {
-                  <span
-                    ><kbd>{{ shortcut }}</kbd
-                    ><kbd>↵</kbd> interrupt now</span
-                  >
+                  <span><kbd>{{ shortcut }}</kbd><kbd>↵</kbd> interrupt now</span>
                 }
               } @else {
                 <span>Notes still in the queue were not used</span>

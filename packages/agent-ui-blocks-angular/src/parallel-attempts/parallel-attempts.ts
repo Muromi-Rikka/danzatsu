@@ -100,9 +100,7 @@ let nextId = 0;
           ><span
             ><b>{{ formatCount(done().length) }}</b
             >{{ " of " + formatCount(attempts().length) + " done" }}</span
-          ><span
-            ><b>{{ renderCost()(totalCost()) }}</b></span
-          ></span
+          ><span><b>{{ renderCost()(totalCost()) }}</b></span></span
         >
       </header>
       <div class="ui-pac__panel" role="radiogroup" [attr.aria-labelledby]="titleId">

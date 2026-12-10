@@ -314,7 +314,7 @@ export const ApprovalCard = defineComponent({
         if (from === to) return;
         animating = true;
         element.style.height = `${from}px`;
-        void element.offsetHeight;
+        void element.getBoundingClientRect();
         element.style.height = `${to}px`;
         heightTimer = window.setTimeout(() => {
           element.style.height = "";

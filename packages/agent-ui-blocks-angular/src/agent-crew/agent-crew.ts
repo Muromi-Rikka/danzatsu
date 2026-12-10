@@ -805,9 +805,7 @@ interface PanelAction {
         @if (agent().last; as last) {
           <p class="ui-acrc__panel-last" dir="auto">
             <dz-acrc-icon name="arrow" [size]="11" />
-            <span
-              ><b>{{ last.from }}</b> {{ last.text }}</span
-            >
+            <span><b>{{ last.from }}</b> {{ last.text }}</span>
           </p>
         }
         @if (compose()) {

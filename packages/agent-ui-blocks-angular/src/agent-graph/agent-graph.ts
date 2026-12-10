@@ -503,9 +503,7 @@ const LEGEND: Array<{ kind: string; label: string }> = [
             <b>{{ toolCount() }}</b>
             {{ toolCount() === 1 ? " tool" : " tools" }}
           </span>
-          <span
-            ><b>{{ perMinute().toLocaleString("en-US") }}</b> calls/min</span
-          >
+          <span><b>{{ perMinute().toLocaleString("en-US") }}</b> calls/min</span>
           <span class="ui-aggc__sum-cost">{{ costText(totalCost()) }}</span>
         </span>
       </header>

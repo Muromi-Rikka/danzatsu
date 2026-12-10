@@ -146,12 +146,8 @@ let nextId = 0;
           <span class="ui-fogc__job" dir="auto" [attr.title]="job()">{{ job() }}</span>
         }
         <span class="ui-fogc__sum">
-          <span
-            ><b>{{ count(counts().done) }}</b> / {{ count(total()) }}</span
-          >
-          <span
-            ><b>{{ renderCost()(cost()) }}</b></span
-          >
+          <span><b>{{ count(counts().done) }}</b> / {{ count(total()) }}</span>
+          <span><b>{{ renderCost()(cost()) }}</b></span>
           <span class="ui-fogc__time" [attr.data-done]="finished() ? '' : null">{{
             timeText()
           }}</span>

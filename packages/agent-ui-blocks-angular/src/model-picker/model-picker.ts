@@ -450,17 +450,13 @@ class MdpcSwap {
                 {{ plainCaption() }}
               } @else {
                 @if (hasLatency()) {
-                  <span
-                    >~<b>{{ latencyText() }}</b> first token</span
-                  >
+                  <span>~<b>{{ latencyText() }}</b> first token</span>
                 }
                 @if (hasLatency() && hasPrice()) {
                   <span class="ui-mdpc__dot"> · </span>
                 }
                 @if (hasPrice()) {
-                  <span
-                    ><b>{{ priceText() }}</b> / M tokens</span
-                  >
+                  <span><b>{{ priceText() }}</b> / M tokens</span>
                 }
               }
             </dz-mdpc-swap>

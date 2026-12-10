@@ -100,7 +100,7 @@ const CALLS: GraphCall[] = [
           Log for {{ current.name }}: {{ current.status ?? "idle" }} ·
           {{ current.doing ?? "no activity" }}
           @if (current.cost !== undefined) {
-            · \${{ current.cost.toFixed(3) }}
+            · {{ "$" + current.cost.toFixed(3) }}
           }
         </p>
       } @else {

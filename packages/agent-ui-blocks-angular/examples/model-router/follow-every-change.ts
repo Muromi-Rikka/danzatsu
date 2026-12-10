@@ -111,13 +111,13 @@ const LIVE: RouterPolicy = {
       <p style="margin: 0; padding: 0 4px">
         {{
           "Draft: " +
-            draft().strategy +
-            " · fallback " +
-            (draft().fallback.enabled ? "on" : "off") +
-            " " +
-            draft().fallback.from +
-            "→" +
-            draft().fallback.to
+          draft().strategy +
+          " · fallback " +
+          (draft().fallback.enabled ? "on" : "off") +
+          " " +
+          draft().fallback.from +
+          "→" +
+          draft().fallback.to
         }}
       </p>
     </div>

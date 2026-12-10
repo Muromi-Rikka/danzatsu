@@ -826,7 +826,7 @@ export function AgentTree(props: AgentTreeProps): JSX.Element {
         parent.style.transition = "none";
         parent.style.height = `${previous}px`;
         parent.style.overflow = "hidden";
-        void parent.offsetHeight;
+        void parent.getBoundingClientRect();
         parent.style.transition = `height ${MOVE_MS}ms ${EASE}`;
         parent.style.height = `${height}px`;
         kick(460);

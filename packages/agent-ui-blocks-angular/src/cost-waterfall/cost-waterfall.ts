@@ -600,7 +600,7 @@ function autosize(node: HTMLParagraphElement | null): void {
                           >
                             {{
                               item.output ??
-                                (item.status === "running" ? runningHint[item.kind] : "–")
+                              (item.status === "running" ? runningHint[item.kind] : "–")
                             }}
                           </p>
                         </div>

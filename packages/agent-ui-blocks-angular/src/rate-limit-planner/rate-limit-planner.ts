@@ -518,12 +518,12 @@ const escapeId = (value: string) =>
               >
                 {{
                   clockOf(hover()! + startMin()) +
-                    " · " +
-                    tokens(hovered()) +
-                    " / min" +
-                    (actualValues() && nowOffset() !== null && hover()! < nowOffset()!
-                      ? " measured"
-                      : "")
+                  " · " +
+                  tokens(hovered()) +
+                  " / min" +
+                  (actualValues() && nowOffset() !== null && hover()! < nowOffset()!
+                    ? " measured"
+                    : "")
                 }}
               </span>
             }

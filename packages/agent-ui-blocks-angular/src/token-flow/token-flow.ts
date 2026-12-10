@@ -1097,9 +1097,7 @@ interface DetailView {
                     } @else if (view.compact) {
                       <span class="ui-tflc__text">
                         <span class="ui-tflc__name" dir="auto">{{ view.card.label }}</span>
-                        <span class="ui-tflc__meta"
-                          ><span>{{ view.primary }}</span></span
-                        >
+                        <span class="ui-tflc__meta"><span>{{ view.primary }}</span></span>
                       </span>
                     } @else if (view.slim) {
                       <span class="ui-tflc__name" dir="auto">{{ view.card.label }}</span>

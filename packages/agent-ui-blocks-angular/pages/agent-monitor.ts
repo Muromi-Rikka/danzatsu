@@ -30,8 +30,7 @@ const noop = () => {};
       }
     `,
   ],
-  template: `<span class="caption">{{ title() }}</span
-    ><ng-content />`,
+  template: `<span class="caption">{{ title() }}</span><ng-content />`,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class Story {

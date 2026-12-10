@@ -35,9 +35,7 @@ const FACTS: DeployFact[] = [
         />
       </svg>
     </ng-template>
-    <ng-template #preview
-      ><span>{{ note() }}</span></ng-template
-    >
+    <ng-template #preview><span>{{ note() }}</span></ng-template>
     <dz-approval-card
       title="Deploy to production"
       description="main @ 4f2c1e9 · 3 migrations"

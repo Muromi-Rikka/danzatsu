@@ -190,7 +190,7 @@ export default class Page {
     effect((onCleanup) => {
       const status = this.status();
       const round = this.round();
-      void round;
+      round;
       this.root();
       if (this.bare || this.stopped()) return;
       if (status === "pending") {

@@ -404,9 +404,7 @@ class ContextCompactionEntryIcon {
       </div>
 
       <div class="ui-cpxc__meta">
-        <span
-          ><b>{{ tokens(shown()) }}</b> of {{ tokens(limit()) }}</span
-        >
+        <span><b>{{ tokens(shown()) }}</b> of {{ tokens(limit()) }}</span>
         <span class="ui-cpxc__meta-end">{{ metaEnd() }}</span>
       </div>
 
@@ -464,9 +462,7 @@ class ContextCompactionEntryIcon {
                 </span>
               }
               @if (entry.kind === "summary" && entry.before !== undefined) {
-                <span class="ui-cpxc__was"
-                  ><s>{{ tokens(entry.before ?? 0) }}</s></span
-                >
+                <span class="ui-cpxc__was"><s>{{ tokens(entry.before ?? 0) }}</s></span>
               }
               <span class="ui-cpxc__tokens">{{ tokens(valueOf(entry)) }}</span>
             </span>

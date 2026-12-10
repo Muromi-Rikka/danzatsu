@@ -155,7 +155,7 @@ export default class Page {
       };
       next();
       onCleanup(() => window.clearTimeout(pending));
-      void round;
+      round;
     });
   }
 

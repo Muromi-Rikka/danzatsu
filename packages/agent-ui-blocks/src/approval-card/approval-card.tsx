@@ -234,7 +234,7 @@ export function ApprovalCard({
     if (from === to) return undefined;
     animating.current = true;
     element.style.height = `${from}px`;
-    void element.offsetHeight;
+    void element.getBoundingClientRect();
     element.style.height = `${to}px`;
     const timer = window.setTimeout(() => {
       element.style.height = "";

@@ -518,9 +518,7 @@ interface SectionRow {
               <path d="M21 9H3" />
             </svg>
             <span>Sources</span>
-            <b
-              >{{ read() }}<i> / {{ sourceTotal() }}</i></b
-            >
+            <b>{{ read() }}<i> / {{ sourceTotal() }}</i></b>
           </div>
           <div class="ui-rshc__stat">
             <svg

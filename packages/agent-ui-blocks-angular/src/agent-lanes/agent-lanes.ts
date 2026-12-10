@@ -497,7 +497,7 @@ export class AgentLanes {
       body.style.transition = "none";
       body.style.height = `${previous.height}px`;
       body.style.overflow = "hidden";
-      void body.offsetHeight;
+      void body.getBoundingClientRect();
       body.style.transition = `height ${SLIDE_MS}ms ${EASE}`;
       body.style.height = `${height}px`;
       let timer = 0;

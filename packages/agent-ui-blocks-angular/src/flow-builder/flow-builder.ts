@@ -758,9 +758,7 @@ class FlowPlus {}
       </div>
       <footer class="ui-flbc__foot" role="status" aria-live="polite">
         @if (removed() !== null && !running()) {
-          <span class="ui-flbc__note">
-            Removed <b>{{ removed() }}</b>
-          </span>
+          <span class="ui-flbc__note"> Removed <b>{{ removed() }}</b> </span>
           <button type="button" class="ui-flbc__undo" (click)="undo()">
             <svg
               width="12"

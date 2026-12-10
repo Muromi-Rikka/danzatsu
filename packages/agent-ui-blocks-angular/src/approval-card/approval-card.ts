@@ -553,7 +553,7 @@ export class ApprovalCard {
       if (from === to) return;
       this.animating = true;
       element.style.height = `${from}px`;
-      void element.offsetHeight;
+      void element.getBoundingClientRect();
       element.style.height = `${to}px`;
       const timer = window.setTimeout(() => {
         element.style.height = "";

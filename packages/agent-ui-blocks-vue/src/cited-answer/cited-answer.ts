@@ -627,7 +627,7 @@ export const CitedAnswer = defineComponent({
         ]);
       });
 
-      void rest;
+      rest;
       return h(
         "div",
         {

@@ -2,9 +2,9 @@
 # the same tag. Bun is copied in so the workspace scripts run here unchanged.
 FROM oven/bun:1.4.5 AS bun
 
-FROM mcr.microsoft.com/playwright:v1.65.1-noble
+FROM mcr.microsoft.com/playwright:v1.65.2-noble
 
-ARG PLAYWRIGHT_VERSION=1.65.1
+ARG PLAYWRIGHT_VERSION=1.65.2
 ENV PLAYWRIGHT_VERSION=${PLAYWRIGHT_VERSION}
 
 COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun

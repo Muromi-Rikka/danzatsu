@@ -558,8 +558,8 @@ class HscLight {
     afterRenderEffect((onCleanup) => {
       const d = this.d();
       const delay = this.delay();
-      void d;
-      void delay;
+      d;
+      delay;
       const elements = this.paths().map((path) => path.nativeElement);
       if (
         !elements.length ||

@@ -35,7 +35,7 @@ services:
       context: .
       dockerfile: docker/Dockerfile.visual
       args:
-        PLAYWRIGHT_VERSION: "1.65.1"
+        PLAYWRIGHT_VERSION: "1.65.2"
     image: danzatsu/visual:local
     working_dir: /work
     init: true

@@ -230,9 +230,8 @@ function initialsOf(agent: WatchAgent): string {
                           [attr.data-kpi]="key"
                           [attr.data-zero]="statsOf(agent.id)[key] === 0 ? 'true' : null"
                         >
-                          <b>{{ num(statsOf(agent.id)[key]) }}</b>{{
-                            kpiWord[key][statsOf(agent.id)[key] === 1 ? 0 : 1]
-                          }}
+                          <b>{{ num(statsOf(agent.id)[key]) }}</b
+                          >{{ kpiWord[key][statsOf(agent.id)[key] === 1 ? 0 : 1] }}
                         </span>
                       }
                     </span>
