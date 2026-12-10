@@ -1,0 +1,218 @@
+{
+  "slug": "context-window",
+  "related": ["context-map", "context-compaction", "memory-graph", "memory-panel"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Chat and agent products where people should see what the model currently has in mind – and why answers get slow, expensive or forgetful\n- Next to a composer or in a session panel, to clean up before the window is full: drop files, compact the conversation\n- Debug and admin views that explain a request: how much went to the system prompt, tools, files and history"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Billing and plan usage over a month – use Model Usage\n- A plain \"72% used\" – a single progress bar says that with less\n- More than about six parts – group the small ones, the cells need colors people can tell apart"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useRef, useState } from \"react\";\nimport { ContextWindow, type ContextPart } from \"@danzatsu/agent-ui-blocks/context-window\";\n\nconst BASE_PARTS: ContextPart[] = [\n  { id: \"system\", label: \"System prompt\", tokens: 4200, locked: true },\n  { id: \"tools\", label: \"Tools\", tokens: 12_800 },\n  {\n    id: \"files\",\n    label: \"Files\",\n    items: [\n      { id: \"schema\", label: \"schema.prisma\", tokens: 9400 },\n      { id: \"billing\", label: \"billing.ts\", tokens: 21_300 },\n      { id: \"notes\", label: \"meeting-notes.md\", tokens: 15_400 },\n    ],\n  },\n  { id: \"chat\", label: \"Conversation\", tokens: 108_600, compact: 0.28 },\n  { id: \"memory\", label: \"Memory\", tokens: 3900 },\n];\n\nconst ModelMark = () => (\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <circle cx=\"12\" cy=\"12\" r=\"8\" fill=\"#D97757\" />\n  </svg>\n);\n\nexport default function Example() {\n  const [round, setRound] = useState(0);\n  const [parts, setParts] = useState<ContextPart[]>(BASE_PARTS);\n  const timers = useRef<number[]>([]);\n\n  useEffect(() => {\n    const pending = timers.current;\n    return () => {\n      for (const timer of pending) window.clearTimeout(timer);\n    };\n  }, []);\n\n  const detach = (partId: string, itemId: string) => {\n    setParts((list) =>\n      list.map((part) => {\n        if (part.id !== partId || !part.items) return part;\n        const item = part.items.find((entry) => entry.id === itemId);\n        if (!item) return part;\n        const remaining = part.items.filter((entry) => entry.id !== itemId);\n        if (typeof part.tokens !== \"number\") return { ...part, items: remaining };\n        return {\n          ...part,\n          items: remaining,\n          tokens: Math.max(0, part.tokens - item.tokens),\n        };\n      }),\n    );\n  };\n\n  const compact = (partId: string) => {\n    const { promise, resolve } = Promise.withResolvers<void>();\n    const timer = window.setTimeout(() => {\n      setParts((list) =>\n        list.map((part) =>\n          part.id === partId && typeof part.tokens === \"number\"\n            ? { ...part, tokens: Math.round(part.tokens * (part.compact ?? 0.3)) }\n            : part,\n        ),\n      );\n      resolve();\n    }, 1300);\n    timers.current.push(timer);\n    return promise;\n  };\n\n  const startOver = () => {\n    setParts(BASE_PARTS);\n    setRound((value) => value + 1);\n  };\n\n  return (\n    <ContextWindow\n      key={round}\n      parts={parts}\n      limit={200_000}\n      model=\"claude-sonnet-5-5\"\n      modelIcon={<ModelMark />}\n      onRemoveItem={detach}\n      onCompact={compact}\n      action={{ label: \"New chat\", onClick: startOver }}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| parts | `ContextPart[]` |  | The parts. |\n| limit | `number` |  | The limit. |\n| title | `string` | `\"Context window\"` | Heading text. |\n| model | `string` |  | The model. |\n| modelIcon | `ReactNode` |  | The model icon. |\n| onRemoveItem | `(partId: string, itemId: string) => void` |  | Handler for remove item. |\n| onCompact | `(partId: string) => void \\| Promise<void>` |  | Handler for compact. |\n| action | `{ label: string; onClick: () => void }` |  | The action. |\n| warnAt | `number` | `0.8` | The warn at. |\n| cells | `number` | `216` | The cells. |\n| columns | `number` | `36` | The columns. |\n| className | `string` |  | Extra class names. |\n| ContextItem.id | `string` |  | The id. |\n| ContextItem.label | `string` |  | The label. |\n| ContextItem.tokens | `number` |  | The tokens. |\n| ContextPart.id | `string` |  | The id. |\n| ContextPart.label | `string` |  | The label. |\n| ContextPart.tokens | `number` |  | The tokens. |\n| ContextPart.items | `ContextItem[]` |  | The items. |\n| ContextPart.locked | `boolean` |  | Whether locked. |\n| ContextPart.compact | `number` |  | The compact. |\n| ContextPart.color | `string` |  | The color. |\n| SwapNode.id | `string` |  | The id. |\n| SwapNode.tone | `Tone` |  | The tone. |\n| SwapNode.node | `ReactNode` |  | The node. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-cwc-leave"
+            },
+            {
+              "name": "ui-cwc-shine"
+            },
+            {
+              "name": "ui-cwc-spin"
+            },
+            {
+              "name": "ui-cwc-swap-in"
+            },
+            {
+              "name": "ui-cwc-swap-out"
+            },
+            {
+              "name": "ui-cwc-sweep"
+            },
+            {
+              "name": "ui-cwc-wave"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-delay",
+              "detail": "calc(var(--i) * 15ms)"
+            },
+            {
+              "name": "ui-cwc-leave",
+              "detail": "400ms var(--ui-cwc-ease) both"
+            },
+            {
+              "name": "ui-cwc-shine",
+              "detail": "900ms ease-in-out infinite"
+            },
+            {
+              "name": "ui-cwc-spin",
+              "detail": "700ms linear infinite"
+            },
+            {
+              "name": "ui-cwc-swap-in",
+              "detail": "300ms ease both"
+            },
+            {
+              "name": "ui-cwc-swap-in",
+              "detail": "320ms ease both"
+            },
+            {
+              "name": "ui-cwc-swap-out",
+              "detail": "220ms ease both"
+            },
+            {
+              "name": "ui-cwc-sweep",
+              "detail": "1.6s linear infinite"
+            },
+            {
+              "name": "ui-cwc-wave",
+              "detail": "900ms ease-in-out infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "120ms ease-out"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "380ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "420ms var(--ui-cwc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "320ms ease 80ms"
+            },
+            {
+              "name": "transform",
+              "detail": "220ms var(--ui-cwc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "300ms var(--ui-cwc-ease)"
+            },
+            {
+              "name": "transition-delay",
+              "detail": "calc(var(--i) * 2ms), 0ms, 0ms"
+            },
+            {
+              "name": "transition-duration",
+              "detail": "240ms, 180ms"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 310px",
+              "detail": "@container (max-width: 310px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

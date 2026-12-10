@@ -1,0 +1,269 @@
+{
+  "slug": "commit-trail",
+  "related": ["repo-map", "agent-findings", "context-window", "context-map"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A branch's history where people and agents both commit – who wrote what, at a glance\n- A side panel or a PR page that shows recent commits, with merged branches folded away until you want them\n- Live: an agent that commits while you watch – its marker turns at the top until the commit lands"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The change itself, line by line – use Inline Diff or Diff Timeline\n- The steps an agent works through, not what it committed – use Agent Trail\n- A full branch graph with many parallel lines and cross merges – this shows one branch and the branches merged into it"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  CommitTrail,\n  type TrackAuthor,\n  type TrackCommit,\n} from \"@danzatsu/agent-ui-blocks/commit-trail\";\n\nconst MINUTE = 60_000;\nconst BASE = Date.now();\n\nconst CLAUDE: TrackAuthor = { name: \"Claude\", agent: true };\nconst INES: TrackAuthor = { name: \"Ines Okoro\" };\nconst MARA: TrackAuthor = { name: \"Mara Lind\" };\n\nconst OLDER: TrackCommit[] = [\n  {\n    id: \"4ab73c19\",\n    message: \"Add idempotency keys to refunds\",\n    author: INES,\n    coAuthor: CLAUDE,\n    time: BASE - 12 * MINUTE,\n    kind: \"feat\",\n    files: 4,\n    added: 58,\n    removed: 6,\n  },\n  {\n    id: \"a41c7e2b\",\n    message: \"Bump version in `package.json`\",\n    author: MARA,\n    time: BASE - 26 * MINUTE,\n    kind: \"release\",\n    files: 2,\n    added: 14,\n    removed: 3,\n    body: \"Bumps the version and closes the 3.1 milestone.\",\n  },\n];\n\nexport default function Example() {\n  const [landed, setLanded] = useState(false);\n\n  useEffect(() => {\n    const timer = window.setTimeout(() => setLanded((value) => !value), landed ? 4200 : 1800);\n    return () => window.clearTimeout(timer);\n  }, [landed]);\n\n  const top: TrackCommit = landed\n    ? {\n        id: \"0e8f2ad5\",\n        message: \"Retry failed webhooks in `queue.ts`\",\n        author: CLAUDE,\n        time: BASE,\n        kind: \"fix\",\n        files: 3,\n        added: 72,\n        removed: 11,\n        body: \"Up to five tries, 2s to 32s apart with a little jitter, then the event goes to the dead-letter queue.\",\n      }\n    : {\n        id: \"pending-webhooks\",\n        message: \"Retry failed webhooks in `queue.ts`\",\n        author: CLAUDE,\n        pending: true,\n      };\n\n  return <CommitTrail commits={[top, ...OLDER]} refs={{ \"queue.ts\": \"src/webhooks/queue.ts\" }} />;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| commits | `TrackCommit[]` |  | The commits. |\n| refs | `Record<string, string>` |  | The refs. |\n| kinds | `Record<string, { label?: string; color?: string }>` |  | The kinds. |\n| branches | `string[]` |  | The branches. |\n| branch | `string` |  | The branch. |\n| defaultBranch | `string` |  | Initial branch. |\n| onBranchChange | `(branch: string) => void` |  | Handler for branch change. |\n| open | `string \\| null` |  | The open. |\n| defaultOpen | `string \\| null` | `null` | Initial open. |\n| onOpenChange | `(id: string \\| null) => void` |  | Handler for open change. |\n| expanded | `string[]` |  | The expanded. |\n| defaultExpanded | `string[]` |  | Initial expanded. |\n| onExpandedChange | `(ids: string[]) => void` |  | Handler for expanded change. |\n| hasMore | `boolean` |  | Whether has more. |\n| maxHeight | `number` |  | The max height. |\n| locale | `string` | `\"en-US\"` | The locale. |\n| labels | `Partial<CommitTrailLabels>` |  | Text overrides for the built-in strings. |\n| className | `string` |  | Extra class names. |\n| TrackAuthor.name | `string` |  | The name. |\n| TrackAuthor.agent | `boolean` |  | Whether agent. |\n| TrackAuthor.color | `string` |  | The color. |\n| TrackAuthor.avatar | `React.ReactNode` |  | The avatar. |\n| TrackCommit.id | `string` |  | The id. |\n| TrackCommit.message | `string` |  | The message. |\n| TrackCommit.author | `TrackAuthor` |  | The author. |\n| TrackCommit.coAuthor | `TrackAuthor` |  | The co author. |\n| TrackCommit.time | `number \\| Date \\| string` |  | The time. |\n| TrackCommit.tag | `string` |  | The tag. |\n| TrackCommit.kind | `string` |  | The kind. |\n| TrackCommit.files | `number` |  | The files. |\n| TrackCommit.added | `number` |  | The added. |\n| TrackCommit.removed | `number` |  | The removed. |\n| TrackCommit.body | `string` |  | The body. |\n| TrackCommit.commits | `TrackCommit[]` |  | The commits. |\n| TrackCommit.pending | `boolean` |  | Whether pending. |\n| CommitTrailLabels.title | `string` |  | Heading text. |\n| CommitTrailLabels.empty | `string` |  | The empty. |\n| CommitTrailLabels.committing | `string` |  | The committing. |\n| CommitTrailLabels.untitled | `string` |  | The untitled. |\n| CommitTrailLabels.copy | `string` |  | The copy. |\n| CommitTrailLabels.copied | `string` |  | The copied. |\n| CommitTrailLabels.with | `string` |  | The with. |\n| CommitTrailLabels.now | `string` |  | Clock in milliseconds. |\n| CommitTrailLabels.switchBranch | `string` |  | The switch branch. |\n| CommitTrailLabels.file | `string` |  | The file. |\n| CommitTrailLabels.branch | `string` |  | The branch. |\n| CommitTrailLabels.commits | `(n: number) => string` |  | The commits. |\n| CommitTrailLabels.files | `(n: number) => string` |  | The files. |\n| CommitTrailLabels.landed | `(who: string, message: string) => string` |  | The landed. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel.\n- ArrowDown: Moves selection down.\n- ArrowUp: Moves selection up.\n- Home: Jumps to the first item.\n- End: Jumps to the last item."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "status"
+            },
+            {
+              "name": "tooltip"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-cmtc-draw"
+            },
+            {
+              "name": "ui-cmtc-enter"
+            },
+            {
+              "name": "ui-cmtc-menu"
+            },
+            {
+              "name": "ui-cmtc-pop"
+            },
+            {
+              "name": "ui-cmtc-ring"
+            },
+            {
+              "name": "ui-cmtc-rise"
+            },
+            {
+              "name": "ui-cmtc-run"
+            },
+            {
+              "name": "ui-cmtc-shine"
+            },
+            {
+              "name": "ui-cmtc-spin"
+            },
+            {
+              "name": "ui-cmtc-tip"
+            },
+            {
+              "name": "ui-cmtc-tip-below"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-delay",
+              "detail": "calc(var(--ui-cmtc-i) * 35ms)"
+            },
+            {
+              "name": "animation-name",
+              "detail": "ui-cmtc-tip-below"
+            },
+            {
+              "name": "ui-cmtc-draw",
+              "detail": "360ms 120ms var(--ui-cmtc-ease) both"
+            },
+            {
+              "name": "ui-cmtc-enter",
+              "detail": "520ms var(--ui-cmtc-ease) both"
+            },
+            {
+              "name": "ui-cmtc-menu",
+              "detail": "180ms var(--ui-cmtc-ease) both"
+            },
+            {
+              "name": "ui-cmtc-pop",
+              "detail": "320ms var(--ui-cmtc-ease) both"
+            },
+            {
+              "name": "ui-cmtc-pop",
+              "detail": "380ms var(--ui-cmtc-ease) both"
+            },
+            {
+              "name": "ui-cmtc-ring",
+              "detail": "var(--ui-cmtc-loop) ease-out infinite"
+            },
+            {
+              "name": "ui-cmtc-rise",
+              "detail": "520ms var(--ui-cmtc-ease) both"
+            },
+            {
+              "name": "ui-cmtc-run",
+              "detail": "var(--ui-cmtc-loop) linear infinite"
+            },
+            {
+              "name": "ui-cmtc-shine",
+              "detail": "1300ms linear infinite"
+            },
+            {
+              "name": "ui-cmtc-spin",
+              "detail": "900ms linear infinite"
+            },
+            {
+              "name": "ui-cmtc-tip",
+              "detail": "140ms var(--ui-cmtc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "400ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "360ms var(--ui-cmtc-ease)"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "420ms var(--ui-cmtc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "260ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "420ms var(--ui-cmtc-ease)"
+            },
+            {
+              "name": "rotate",
+              "detail": "200ms var(--ui-cmtc-ease)"
+            },
+            {
+              "name": "translate",
+              "detail": "320ms var(--ui-cmtc-ease)"
+            },
+            {
+              "name": "translate",
+              "detail": "360ms var(--ui-cmtc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "background: none"
+            },
+            {
+              "name": "color: var(--ui-cmtc-accent)"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 340px",
+              "detail": "@container (max-width: 340px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover · coarse pointer",
+              "detail": "@media (hover: none) and (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

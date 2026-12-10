@@ -1,0 +1,62 @@
+{
+  "slug": "combobox",
+  "related": ["command", "context-menu", "date-picker", "dialog"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 选项很多，输入过滤能明显减少查找\n- 选择对象是人、国家或其他大集合\n- 需要从同一份清单里选择多个值"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 选项很少且固定 – 用 Select\n- 值是没有清单的自由文本 – 用 Input"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Combobox,\n  ComboboxContent,\n  ComboboxInput,\n  ComboboxItem,\n  ComboboxList,\n} from \"@danzatsu/agent-ui/combobox\";\n\nexport default function Example() {\n  return (\n    <Combobox>\n      <ComboboxInput aria-label=\"Country\" placeholder=\"Search countries\" />\n      <ComboboxContent>\n        <ComboboxList>\n          <ComboboxItem value=\"se\">Sweden</ComboboxItem>\n          <ComboboxItem value=\"ch\">Switzerland</ComboboxItem>\n          <ComboboxItem value=\"jp\">Japan</ComboboxItem>\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| children | `ReactNode` |  | 输入框与下拉列表。 |\n| inputValue | `string` |  | 受控的搜索文本。 |\n| onInputValueChange | `(value: string) => void` |  | 搜索文本变化时调用的处理函数。 |\n| ComboboxInputProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| ComboboxInputProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| ComboboxTriggerProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| ComboboxTriggerProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| ComboboxTriggerProps.children | `ReactNode` |  | 触发按钮的内容。 |\n| ComboboxContentProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| ComboboxContentProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| ComboboxContentProps.children | `ReactNode` |  | 下拉面板中的列表。 |\n| ComboboxListProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| ComboboxListProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| ComboboxListProps.children | `ReactNode` |  | 可筛选的选项。 |\n| ComboboxItemProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| ComboboxItemProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| ComboboxItemProps.children | `ReactNode` |  | 选项显示的文字。 |\n| ComboboxGroupProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| ComboboxGroupProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| ComboboxGroupProps.children | `ReactNode` |  | 同一分组内的选项。 |\n| ComboboxLabelProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| ComboboxLabelProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| ComboboxLabelProps.children | `ReactNode` |  | 分组标题。 |\n| ComboboxEmptyProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| ComboboxEmptyProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| ComboboxEmptyProps.children | `ReactNode` |  | 没有匹配项时显示的内容。 |\n| ComboboxSeparatorProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| ComboboxSeparatorProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| ComboboxChipsProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| ComboboxChipsProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| ComboboxChipsProps.children | `ReactNode` |  | 已选项的标签。 |\n| ComboboxChipProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| ComboboxChipProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| ComboboxChipProps.showRemove | `boolean` |  | 是否显示移除按钮；默认 true。 |\n| ComboboxChipProps.children | `ReactNode` |  | 标签的内容。 |\n| ComboboxChipsInputProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| ComboboxChipsInputProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| ComboboxValueProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| ComboboxValueProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Remove"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "border-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

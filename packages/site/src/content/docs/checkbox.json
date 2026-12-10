@@ -1,0 +1,45 @@
+{
+  "slug": "checkbox",
+  "related": ["collapsible", "combobox", "command", "context-menu"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- One or more independent settings in a form or a settings list\n- A row commits as soon as the box changes, with no save button\n- The value is a plain yes or no"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Two or more choices exclude each other – use Radio Group\n- The change applies the moment you flip it – use Switch\n- The choice belongs to a toolbar state – use Toggle"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Checkbox } from \"@danzatsu/agent-ui/checkbox\";\n\nexport default function Example() {\n  return (\n    <div style={{ display: \"grid\", gap: 10, width: 320 }}>\n      <div style={{ display: \"flex\", alignItems: \"center\", gap: 10 }}>\n        <Checkbox defaultChecked aria-label=\"Stream tokens as they arrive\" />\n        <span>Stream tokens as they arrive</span>\n      </div>\n      <div style={{ display: \"flex\", alignItems: \"center\", gap: 10 }}>\n        <Checkbox aria-label=\"Ask before running a tool\" />\n        <span>Ask before running a tool</span>\n      </div>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |\n| indicatorClassName | `string` |  | The indicator class name. |\n| children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "border-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

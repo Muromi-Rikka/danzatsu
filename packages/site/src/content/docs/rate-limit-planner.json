@@ -1,0 +1,213 @@
+{
+  "slug": "rate-limit-planner",
+  "related": ["handoff-swimlanes", "agent-timing", "agent-lanes", "trace-waterfall"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Scheduling agent runs, cron jobs or batch work against one API rate limit (tokens per minute)\n- Showing why a run hit 429s – which runs overlap and when the day goes over\n- An ops or settings page where people move their own jobs and see the peak change as they drag"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Live monitoring of every request – use a metrics chart; this plans a day\n- Many separate limits at once (per model, per key) – one planner per limit\n- More than about ten runs a day – the rows get long; group runs per agent first"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  planLoad,\n  RateLimitPlanner,\n  type PlannedRun,\n} from \"@danzatsu/agent-ui-blocks/rate-limit-planner\";\n\nconst START_HOUR = 6;\nconst NOW = 10 * 60 + 30;\n\nconst RUNS: PlannedRun[] = [\n  { id: \"triage\", name: \"Inbox triage\", at: 8 * 60, peak: 46_000, rise: 45, halfLife: 70 },\n  { id: \"research\", name: \"Lead research\", at: 11 * 60, peak: 82_000, rise: 60, halfLife: 90 },\n  { id: \"report\", name: \"Report writer\", at: 15 * 60 + 30, peak: 74_000, rise: 55, halfLife: 100 },\n  { id: \"review\", name: \"Code review\", at: 18 * 60 + 30, peak: 36_000, rise: 30, halfLife: 60 },\n  {\n    id: \"digest\",\n    name: \"Weekly digest\",\n    at: 19 * 60 + 30,\n    peak: 40_000,\n    rise: 40,\n    halfLife: 80,\n    days: \"weekend\",\n  },\n];\n\n/** Measured tokens per minute since 06:00, drifting a little above the plan. */\nconst ACTUAL = (() => {\n  const plan = planLoad(RUNS, START_HOUR);\n  return Array.from(\n    { length: NOW - START_HOUR * 60 },\n    (_, minute) => (plan.values[minute] ?? 0) * (1.12 + 0.04 * Math.sin(minute / 7)),\n  );\n})();\n\n/** The plan and the measurements share one chart; drag a run to move it. */\nexport default function Example() {\n  const [runs, setRuns] = useState<PlannedRun[]>(RUNS);\n  const [selected, setSelected] = useState(\"research\");\n\n  return (\n    <RateLimitPlanner\n      runs={runs}\n      onRunsChange={setRuns}\n      selected={selected}\n      onSelectedChange={setSelected}\n      limit={120_000}\n      startHour={START_HOUR}\n      now={NOW}\n      actual={ACTUAL}\n      checkpoint={{ at: 23 * 60, label: \"Nightly batch\" }}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| runs | `PlannedRun[]` |  | The runs. |\n| defaultRuns | `PlannedRun[]` |  | Initial runs. |\n| onRunsChange | `(runs: PlannedRun[]) => void` |  | Handler for runs change. |\n| limit | `number` |  | The limit. |\n| buffer | `number` |  | The buffer. |\n| startHour | `number` | `6` | The start hour. |\n| checkpoint | `{ at: number; label: string }` |  | The checkpoint. |\n| now | `number` |  | Clock in milliseconds. |\n| actual | `number[]` |  | The actual. |\n| today | `\"weekdays\" \\| \"weekend\"` | `\"weekdays\"` | The today. |\n| selected | `string` |  | The selected. |\n| onSelectedChange | `(id: string) => void` |  | Handler for selected change. |\n| title | `string` | `\"Rate limit\"` | Heading text. |\n| className | `string` |  | Extra class names. |\n| PlannedRun.id | `string` |  | The id. |\n| PlannedRun.name | `string` |  | The name. |\n| PlannedRun.at | `number` |  | The at. |\n| PlannedRun.peak | `number` |  | The peak. |\n| PlannedRun.rise | `number` |  | The rise. |\n| PlannedRun.halfLife | `number` |  | The half life. |\n| PlannedRun.days | `\"daily\" \\| \"weekdays\" \\| \"weekend\"` |  | The days. |\n| PlannedRun.color | `string` |  | The color. |\n| LoadPlan.values | `number[]` |  | The values. |\n| LoadPlan.peak | `number` |  | The peak. |\n| LoadPlan.peakAt | `number` |  | The peak at. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "group"
+            },
+            {
+              "name": "slider"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"dialog\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Scheduled runs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-rlpc-bar-in"
+            },
+            {
+              "name": "ui-rlpc-pop"
+            },
+            {
+              "name": "ui-rlpc-row-in"
+            },
+            {
+              "name": "ui-rlpc-row-out"
+            },
+            {
+              "name": "ui-rlpc-sheen"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-rlpc-bar-in",
+              "detail": "520ms var(--ui-rlpc-ease) 120ms both"
+            },
+            {
+              "name": "ui-rlpc-pop",
+              "detail": "200ms var(--ui-rlpc-ease) both"
+            },
+            {
+              "name": "ui-rlpc-row-in",
+              "detail": "360ms var(--ui-rlpc-ease) both"
+            },
+            {
+              "name": "ui-rlpc-row-out",
+              "detail": "240ms var(--ui-rlpc-ease) both"
+            },
+            {
+              "name": "ui-rlpc-sheen",
+              "detail": "1500ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "left",
+              "detail": "200ms var(--ui-rlpc-ease)"
+            },
+            {
+              "name": "left",
+              "detail": "700ms var(--ui-rlpc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "stroke",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "width",
+              "detail": "200ms var(--ui-rlpc-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "700ms var(--ui-rlpc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 560px",
+              "detail": "@container ui-rlpc (max-width: 560px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover",
+              "detail": "@media (hover: none)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

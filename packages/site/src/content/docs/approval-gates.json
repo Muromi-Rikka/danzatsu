@@ -1,0 +1,217 @@
+{
+  "slug": "approval-gates",
+  "related": ["permission-request", "autonomy-dial", "decision-card", "review-center"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Human-in-the-loop for agent runs: every tool call, file change, sub-agent or message that needs a person before it goes out\n- A run that pauses on approvals – who asks, what exactly and why, with the diff or the arguments right on the card\n- Reviewing several requests one after another, and seeing afterwards what was approved, changed or rejected"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Setting how much an agent may do on its own – use Autonomy Dial\n- Steering a run while it works, without stopping it – use Agent Steering\n- Every message and request of many agents in one place – use Agent Inbox"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  ApprovalGates,\n  type ApprovalDecisionKind,\n  type ApprovalGate,\n} from \"@danzatsu/agent-ui-blocks/approval-gates\";\n\nconst INITIAL: ApprovalGate[] = [\n  {\n    id: \"email\",\n    agent: \"Growth agent\",\n    kind: \"message\",\n    action: \"Email 1,284 trial users\",\n    reason: \"Sends to customers outside the team\",\n    status: \"open\",\n    at: \"just now\",\n    input:\n      \"Subject: New plans, same price for you\\n\\nHi {first_name}, we're changing our plans on Monday. As a trial user you keep today's price for a year.\",\n    context: [\"Exported 1,284 trial users from HubSpot\", \"Drafted the announcement\"],\n    holds: [\"Schedule the send\"],\n    note: \"The draft is ready for your read.\",\n  },\n];\n\nexport default function Example() {\n  const [gates, setGates] = useState<ApprovalGate[]>(INITIAL);\n\n  const decide = (id: string, decision: ApprovalDecisionKind, value?: string) => {\n    setGates((current) =>\n      current.map((gate) =>\n        gate.id === id\n          ? {\n              ...gate,\n              status: decision,\n              at: \"just now\",\n              note:\n                decision === \"edited\" && value\n                  ? `Changed to: ${value.split(\"\\n\")[0] ?? value}`\n                  : gate.note,\n            }\n          : gate,\n      ),\n    );\n  };\n\n  return <ApprovalGates gates={gates} task=\"Launch the new pricing page\" onDecide={decide} />;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| gates | `ApprovalGate[]` |  | The gates. |\n| task | `string` |  | The task. |\n| live | `boolean` | `false` | Whether live. |\n| onDecide | `(id: string, decision: ApprovalDecisionKind, value?: string) => void` |  | Handler for decide. |\n| title | `string` | `\"Approvals\"` | Heading text. |\n| className | `string` |  | Extra class names. |\n| ApprovalDiffLine.type | `\"add\" \\| \"del\" \\| \"same\"` |  | The type. |\n| ApprovalDiffLine.text | `string` |  | The text. |\n| ApprovalDiffFile.file | `string` |  | The file. |\n| ApprovalDiffFile.lines | `ApprovalDiffLine[]` |  | The lines. |\n| ApprovalGate.id | `string` |  | The id. |\n| ApprovalGate.agent | `string` |  | The agent. |\n| ApprovalGate.avatar | `string` |  | The avatar. |\n| ApprovalGate.logo | `string` |  | The logo. |\n| ApprovalGate.kind | `ApprovalGateKind` |  | The kind. |\n| ApprovalGate.action | `string` |  | The action. |\n| ApprovalGate.reason | `string` |  | The reason. |\n| ApprovalGate.status | `ApprovalGateStatus` |  | The status. |\n| ApprovalGate.at | `string` |  | The at. |\n| ApprovalGate.input | `string` |  | The input. |\n| ApprovalGate.diff | `ApprovalDiffFile[]` |  | The diff. |\n| ApprovalGate.files | `string[]` |  | The files. |\n| ApprovalGate.context | `string[]` |  | The context. |\n| ApprovalGate.holds | `string[]` |  | The holds. |\n| ApprovalGate.note | `string` |  | The note. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- ArrowRight: Moves selection right.\n- ArrowLeft: Moves selection left.\n- Escape: Closes the open panel.\n- Enter: Activates the focused element."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            },
+            {
+              "name": "aria-roledescription=\"stack\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Next request"
+            },
+            {
+              "name": "Previous request"
+            },
+            {
+              "name": "Steps before this"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-gatec-behind"
+            },
+            {
+              "name": "ui-gatec-fade"
+            },
+            {
+              "name": "ui-gatec-in"
+            },
+            {
+              "name": "ui-gatec-land"
+            },
+            {
+              "name": "ui-gatec-leave"
+            },
+            {
+              "name": "ui-gatec-leave-no"
+            },
+            {
+              "name": "ui-gatec-pulse"
+            },
+            {
+              "name": "ui-gatec-rise"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-name",
+              "detail": "ui-gatec-leave-no"
+            },
+            {
+              "name": "ui-gatec-behind",
+              "detail": "420ms var(--ui-gatec-ease) both"
+            },
+            {
+              "name": "ui-gatec-fade",
+              "detail": "300ms ease both"
+            },
+            {
+              "name": "ui-gatec-in",
+              "detail": "420ms var(--ui-gatec-ease) both"
+            },
+            {
+              "name": "ui-gatec-land",
+              "detail": "420ms 120ms var(--ui-gatec-ease) both"
+            },
+            {
+              "name": "ui-gatec-leave",
+              "detail": "360ms var(--ui-gatec-ease) both"
+            },
+            {
+              "name": "ui-gatec-pulse",
+              "detail": "1400ms ease-in-out infinite"
+            },
+            {
+              "name": "ui-gatec-rise",
+              "detail": "380ms var(--ui-gatec-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "300ms var(--ui-gatec-ease)"
+            },
+            {
+              "name": "max-height",
+              "detail": "300ms var(--ui-gatec-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "240ms var(--ui-gatec-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "360ms var(--ui-gatec-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 560px",
+              "detail": "@container ui-gatec (max-width: 560px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

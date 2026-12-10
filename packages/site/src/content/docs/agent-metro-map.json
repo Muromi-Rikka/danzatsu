@@ -1,0 +1,170 @@
+{
+  "slug": "agent-metro-map",
+  "related": ["agent-router", "agent-handoff", "agent-workbench", "agent-cursors"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Showing a run where several agents work at once – who's where, where their work meets, what's still ahead\n- A release, a launch or an onboarding as a route people read at a glance, like a metro map\n- Runs with a stop where a person has to approve, right on the map"
+    },
+    {
+      "title": "When not to use",
+      "body": "- One agent's states and how often it moved between them – use Agent State Machine\n- Who does what when, lane by lane – use Handoff Swimlanes\n- Every message and tool call in order – use Agent Sequence"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  AgentMetroMap,\n  type MetroLine,\n  type MetroLineStatus,\n  type MetroStation,\n} from \"@danzatsu/agent-ui-blocks/agent-metro-map\";\n\nconst STATIONS: MetroStation[] = [\n  { id: \"brief\", label: \"Brief\", col: 0, row: 1 },\n  { id: \"split\", label: \"Split work\", col: 1, row: 1 },\n  { id: \"track\", label: \"Track\", col: 2, row: 1 },\n  { id: \"review\", label: \"Review\", col: 3, row: 1 },\n  { id: \"prod\", label: \"Production\", col: 4, row: 1 },\n  { id: \"branch\", label: \"Branch\", col: 1, row: 2 },\n  { id: \"code\", label: \"Write fix\", col: 2, row: 2 },\n  { id: \"tests\", label: \"Tests\", col: 3, row: 2 },\n  { id: \"question\", label: \"Question\", col: 0, row: 0, labelSide: \"above\" },\n  { id: \"search\", label: \"Search\", col: 1, row: 0, labelSide: \"above\" },\n  { id: \"docs\", label: \"Read docs\", col: 2, row: 0, labelSide: \"above\" },\n];\n\nconst LINES: MetroLine[] = [\n  {\n    id: \"planner\",\n    name: \"Planner\",\n    model: \"Claude Opus 5.5\",\n    stations: [\"brief\", \"split\", \"track\", \"review\", \"prod\"],\n  },\n  {\n    id: \"coder\",\n    name: \"Coder\",\n    model: \"GPT-5.5 Codex\",\n    stations: [\"split\", \"branch\", \"code\", \"tests\", \"review\"],\n  },\n  {\n    id: \"research\",\n    name: \"Researcher\",\n    model: \"Claude Sonnet 5.5\",\n    stations: [\"question\", \"search\", \"docs\", \"code\"],\n  },\n];\n\nconst BEATS: Array<Array<[string, MetroLineStatus]>> = [\n  [\n    [\"brief\", \"running\"],\n    [\"split\", \"running\"],\n    [\"question\", \"running\"],\n  ],\n  [\n    [\"split\", \"running\"],\n    [\"code\", \"running\"],\n    [\"docs\", \"running\"],\n  ],\n  [\n    [\"track\", \"running\"],\n    [\"tests\", \"done\"],\n    [\"code\", \"done\"],\n  ],\n  [\n    [\"review\", \"done\"],\n    [\"review\", \"done\"],\n    [\"code\", \"done\"],\n  ],\n  [\n    [\"prod\", \"done\"],\n    [\"review\", \"done\"],\n    [\"code\", \"done\"],\n  ],\n];\n\nexport default function Example() {\n  const [frame, setFrame] = useState(0);\n\n  useEffect(() => {\n    const timer = window.setTimeout(\n      () => setFrame(frame === BEATS.length - 1 ? 0 : frame + 1),\n      1800,\n    );\n    return () => window.clearTimeout(timer);\n  }, [frame]);\n\n  const lines: MetroLine[] = LINES.map((line, index) => {\n    const beat = BEATS[frame]?.[index];\n    const at = beat?.[0] ?? line.stations[0];\n    const status = beat?.[1] ?? \"idle\";\n    return Object.assign({}, line, { at, status });\n  });\n\n  return <AgentMetroMap title=\"Ship v2.4\" lines={lines} stations={STATIONS} />;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| stations | `MetroStation[]` |  | The stations. |\n| lines | `MetroLine[]` |  | The lines. |\n| title | `string` | `\"Metro map\"` | Heading text. |\n| onApprove | `(station: MetroStation) => void` |  | Handler for approve. |\n| onReject | `(station: MetroStation) => void` |  | Handler for reject. |\n| onSelect | `(selection: MetroSelection) => void` |  | Handler for select. |\n| className | `string` |  | Extra class names. |\n| MetroTool.name | `string` |  | The name. |\n| MetroTool.logo | `ReactNode` |  | The logo. |\n| MetroStation.id | `string` |  | The id. |\n| MetroStation.label | `string` |  | The label. |\n| MetroStation.col | `number` |  | The col. |\n| MetroStation.row | `number` |  | The row. |\n| MetroStation.labelSide | `MetroLabelSide` |  | The label side. |\n| MetroStation.status | `MetroStatus` |  | The status. |\n| MetroStation.detail | `string` |  | The detail. |\n| MetroStation.tools | `MetroTool[]` |  | The tools. |\n| MetroStation.duration | `number` |  | The duration. |\n| MetroLine.id | `string` |  | The id. |\n| MetroLine.name | `string` |  | The name. |\n| MetroLine.stations | `string[]` |  | The stations. |\n| MetroLine.at | `string` |  | The at. |\n| MetroLine.status | `MetroLineStatus` |  | The status. |\n| MetroLine.color | `string` |  | The color. |\n| MetroLine.model | `string` |  | The model. |\n| MetroLine.logo | `ReactNode` |  | The logo. |\n| Route.line | `MetroLine` |  | The line. |\n| Route.stops | `string[]` |  | The stops. |\n| Route.points | `Point[]` |  | The points. |\n| Route.index | `number[]` |  | The index. |\n| Route.position | `number` |  | The position. |\n| Diagram.byId | `Map<string, MetroStation>` |  | The by id. |\n| Diagram.list | `MetroStation[]` |  | The list. |\n| Diagram.routes | `Route[]` |  | The routes. |\n| Diagram.through | `Map<string, string[]>` |  | The through. |\n| Diagram.side | `Map<string, MetroLabelSide>` |  | The side. |\n| Diagram.width | `number` |  | The width. |\n| Diagram.height | `number` |  | The height. |\n| Diagram.fit | `number` |  | The fit. |\n| Diagram.at | `(station: MetroStation) => Point` |  | The at. |\n| Diagram.keep | `Set<string>` |  | The keep. |\n| Grow.from | `number` |  | The from. |\n| Grow.to | `number` |  | The to. |\n| Grow.n | `number` |  | The n. |\n| OpenItem.kind | `\"station\" \\| \"line\"` |  | The kind. |\n| OpenItem.id | `string` |  | The id. |\n| OpenItem.el | `HTMLElement` |  | The el. |\n| OpenItem.kb | `boolean` |  | Whether kb. |\n| CardProps.anchor | `HTMLElement` |  | The anchor. |\n| CardProps.bounds | `RefObject<HTMLElement \\| null>` |  | The bounds. |\n| CardProps.label | `string` |  | The label. |\n| CardProps.focusIn | `boolean` |  | Whether focus in. |\n| CardProps.onClose | `(focus?: boolean) => void` |  | Handler for close. |\n| CardProps.children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Close"
+            },
+            {
+              "name": "Lines"
+            },
+            {
+              "name": "Tools"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-ammc-ask"
+            },
+            {
+              "name": "ui-ammc-draw"
+            },
+            {
+              "name": "ui-ammc-fade"
+            },
+            {
+              "name": "ui-ammc-pixel"
+            },
+            {
+              "name": "ui-ammc-pop"
+            },
+            {
+              "name": "ui-ammc-pop-up"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-name",
+              "detail": "ui-ammc-pop-up"
+            },
+            {
+              "name": "ui-ammc-ask",
+              "detail": "2s ease-in-out infinite"
+            },
+            {
+              "name": "ui-ammc-draw",
+              "detail": "ease-in-out both"
+            },
+            {
+              "name": "ui-ammc-fade",
+              "detail": "400ms ease 300ms backwards"
+            },
+            {
+              "name": "ui-ammc-fade",
+              "detail": "500ms ease calc(80ms + var(--ui-ammc-i, 0) * 90ms) backwards"
+            },
+            {
+              "name": "ui-ammc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-ammc-pop",
+              "detail": "180ms var(--ui-ammc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "260ms ease"
+            },
+            {
+              "name": "stroke",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "200ms var(--ui-ammc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

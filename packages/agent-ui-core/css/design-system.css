@@ -1,0 +1,83 @@
+/* Danzatsu palette tokens. Every component reads them with its own fallback,
+   so importing this file is opt-in. */
+:root {
+  --dz-ink: rgba(0, 0, 0, 0.88);
+  --dz-muted: rgba(0, 0, 0, 0.45);
+  --dz-placeholder: rgba(0, 0, 0, 0.3);
+  --dz-surface: #ffffff;
+  --dz-subtle: rgba(0, 0, 0, 0.03);
+  --dz-overlay: #ffffff;
+  --dz-border: rgba(0, 0, 0, 0.08);
+  --dz-border-strong: rgba(0, 0, 0, 0.13);
+  --dz-primary: rgba(0, 0, 0, 0.88);
+  --dz-on-primary: #ffffff;
+  --dz-focus: rgba(0, 96, 226, 0.7);
+  --dz-danger: #c4320a;
+  --dz-danger-soft: rgba(240, 68, 56, 0.1);
+  --dz-warning: #b25e00;
+  --dz-warning-soft: rgba(242, 138, 46, 0.12);
+  --dz-success: #1e8a4f;
+  --dz-success-soft: rgba(95, 200, 138, 0.14);
+  --dz-info: #0070d6;
+  --dz-info-soft: rgba(1, 144, 254, 0.1);
+  --dz-blue: #0190fe;
+  --dz-green: #5fc88a;
+  --dz-amber: #e8b000;
+  --dz-orange: #f28a2e;
+  --dz-red: #f04438;
+  --dz-pink: #ee3e9e;
+  --dz-purple: #a651f0;
+  --dz-teal: #13b3a0;
+  --dz-cyan: #14b3f0;
+
+  --dz-font:
+    "Inter", "InterVariable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    sans-serif;
+  --dz-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --dz-radius-sm: 5px;
+  --dz-radius: 7px;
+  --dz-radius-lg: 10px;
+  --dz-shadow-card:
+    0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1),
+    0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --dz-shadow-popover:
+    0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 8px 24px -6px rgba(0, 0, 0, 0.14),
+    0 2px 6px -2px rgba(0, 0, 0, 0.06);
+  --dz-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* :root above is one class strong, so the dark block must be too — :where would lose the
+   cascade to it. :is keeps ancestor switching: any element carrying the class or attribute
+   redefines the palette for its subtree, and on <html> the later rule wins the tie. */
+:is(.dark, [data-theme="dark"]) {
+  --dz-ink: rgba(255, 255, 255, 0.9);
+  --dz-muted: rgba(255, 255, 255, 0.46);
+  --dz-placeholder: rgba(255, 255, 255, 0.3);
+  --dz-surface: #1c1c1e;
+  --dz-subtle: rgba(255, 255, 255, 0.04);
+  --dz-overlay: #1f1f22;
+  --dz-border: rgba(255, 255, 255, 0.14);
+  --dz-border-strong: rgba(255, 255, 255, 0.2);
+  --dz-primary: rgba(255, 255, 255, 0.9);
+  --dz-on-primary: #161618;
+  --dz-focus: rgba(77, 141, 255, 0.8);
+  --dz-danger: #ff8a7a;
+  --dz-danger-soft: rgba(255, 107, 95, 0.14);
+  --dz-warning: #ffb35c;
+  --dz-warning-soft: rgba(242, 161, 92, 0.14);
+  --dz-success: #7dcf9f;
+  --dz-success-soft: rgba(125, 207, 159, 0.14);
+  --dz-info: #4fb0fe;
+  --dz-info-soft: rgba(79, 176, 254, 0.14);
+  --dz-blue: #4fb0fe;
+  --dz-green: #7dcf9f;
+  --dz-amber: #e6c24d;
+  --dz-orange: #f2a15c;
+  --dz-red: #ff6b5f;
+  --dz-pink: #f06db5;
+  --dz-purple: #b98af0;
+  --dz-teal: #4fc3b4;
+  --dz-cyan: #5cc6ee;
+  --dz-shadow-card: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --dz-shadow-popover: 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 12px 32px -8px rgba(0, 0, 0, 0.6);
+}

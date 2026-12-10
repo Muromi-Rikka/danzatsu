@@ -1,0 +1,45 @@
+{
+  "slug": "scroll-area",
+  "related": ["select", "separator", "sheet", "sidebar"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 侧栏、弹层或面板里的长列表需要独立滚动\n- 聊天记录或运行日志需要固定高度并自动保持最新\n- 希望滚动条样式与应用一致，而不是浏览器默认外观"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 内容很短，不会溢出 – 直接用普通容器\n- 整页滚动即可 – 让页面自己滚动\n- 只是一段截断的文本 – 用省略号或展开按钮"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { ScrollArea } from \"@danzatsu/agent-ui/scroll-area\";\n\nconst steps = [\n  \"Read schema and 14 migrations\",\n  \"Wrote migration 0042_split_users\",\n  \"Dry run on staging – no errors\",\n  \"Waiting on approval to run it on production\",\n  \"Migrated 18,240 rows in batches of 500\",\n  \"Rebuilt the accounts index\",\n  \"Verified counts on both tables\",\n  \"Backfilled profile rows from users\",\n  \"Dropped the mirrored columns\",\n  \"Ran the test suite – 214 passed\",\n  \"Deployed to production\",\n  \"Watching the error rate for 10 minutes\",\n];\n\nexport default function Example() {\n  return (\n    <ScrollArea\n      style={{\n        width: \"100%\",\n        maxWidth: 340,\n        height: 220,\n        border: \"1px solid #e5e5e5\",\n        borderRadius: 10,\n      }}\n    >\n      <div style={{ display: \"grid\", gap: 10, padding: 12, fontSize: 13 }}>\n        {steps.map((step) => (\n          <div key={step} style={{ paddingBottom: 10, borderBottom: \"1px solid #f0f0f0\" }}>\n            {step}\n          </div>\n        ))}\n      </div>\n    </ScrollArea>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| children | `ReactNode` |  | 可滚动区域的内容，渲染在视口内部。 |\n| ScrollBarProps.orientation | `ScrollBarOrientation` |  | 滚动条滚动的轴，渲染为 data-orientation：vertical 或 horizontal；默认 vertical。 |\n| ScrollBarProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| ScrollBarProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "color",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

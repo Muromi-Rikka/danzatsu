@@ -1,0 +1,200 @@
+{
+  "slug": "model-router",
+  "related": [
+    "parallel-attempts",
+    "guardrail-funnel",
+    "deep-research-progress",
+    "collaboration-stream"
+  ],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Showing how an AI gateway splits its traffic across models – and letting people pick a strategy for it\n- Comparing what a cheaper or a stronger split would cost against the policy that's live, before deploying it\n- Setting a fallback model that takes over when another one fails"
+    },
+    {
+      "title": "When not to use",
+      "body": "- How much each model was used over a period – use Model Usage\n- Picking one model for a chat – use Model Picker\n- Requests routed to agents rather than models – use Agent Router"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  ModelRouter,\n  type RouterModel,\n  type RouterPolicy,\n  type RouterStrategy,\n} from \"@danzatsu/agent-ui-blocks/model-router\";\n\nconst Glyph = ({ tone }: { tone: number }) => (\n  <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <circle cx=\"12\" cy=\"12\" r={5 + tone} fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.4\" />\n  </svg>\n);\n\nconst MODELS: RouterModel[] = [\n  {\n    id: \"opus\",\n    name: \"Claude Opus 5.5\",\n    provider: \"Anthropic\",\n    logo: <Glyph tone={3} />,\n    p95: 2.16,\n    cost: 0.0126,\n  },\n  {\n    id: \"gpt\",\n    name: \"GPT-5.5\",\n    provider: \"OpenAI\",\n    logo: <Glyph tone={2} />,\n    p95: 1.34,\n    cost: 0.0048,\n  },\n  {\n    id: \"flash\",\n    name: \"Gemini 3.8 Flash\",\n    provider: \"Google\",\n    logo: <Glyph tone={1} />,\n    p95: 0.64,\n    cost: 0.0007,\n  },\n  {\n    id: \"grok\",\n    name: \"Grok 5 Fast\",\n    provider: \"xAI\",\n    logo: <Glyph tone={0} />,\n    p95: 1.09,\n    cost: 0.0019,\n  },\n  {\n    id: \"deepseek\",\n    name: \"DeepSeek V4\",\n    provider: \"DeepSeek\",\n    logo: <Glyph tone={5} />,\n    p95: 1.9,\n    cost: 0.0054,\n  },\n  {\n    id: \"qwen\",\n    name: \"Qwen 4 Max\",\n    provider: \"Alibaba Cloud\",\n    logo: <Glyph tone={4} />,\n    p95: 2.1,\n    cost: 0.0061,\n  },\n  {\n    id: \"kimi\",\n    name: \"Kimi K3\",\n    provider: \"Moonshot\",\n    logo: <Glyph tone={3} />,\n    p95: 1.7,\n    cost: 0.0052,\n  },\n  {\n    id: \"llama\",\n    name: \"Llama 5 405B\",\n    provider: \"Self-hosted\",\n    logo: <Glyph tone={2} />,\n    p95: 1.2,\n    cost: 0.0011,\n  },\n  {\n    id: \"mistral\",\n    name: \"Mistral Large 3\",\n    provider: \"Mistral\",\n    logo: <Glyph tone={1} />,\n    p95: 1.5,\n    cost: 0.0038,\n  },\n  {\n    id: \"glm\",\n    name: \"GLM-5\",\n    provider: \"Zhipu\",\n    logo: <Glyph tone={0} />,\n    p95: 1.4,\n    cost: 0.0029,\n  },\n];\n\nconst STRATEGIES: RouterStrategy[] = [\n  {\n    id: \"cost\",\n    label: \"Cost\",\n    shares: {\n      opus: 3,\n      gpt: 9,\n      flash: 26,\n      grok: 8,\n      deepseek: 9,\n      qwen: 6,\n      kimi: 5,\n      llama: 20,\n      mistral: 9,\n      glm: 5,\n    },\n  },\n  {\n    id: \"balanced\",\n    label: \"Balanced\",\n    shares: {\n      opus: 12,\n      gpt: 16,\n      flash: 18,\n      grok: 7,\n      deepseek: 11,\n      qwen: 8,\n      kimi: 6,\n      llama: 8,\n      mistral: 8,\n      glm: 6,\n    },\n  },\n  {\n    id: \"quality\",\n    label: \"Quality\",\n    shares: {\n      opus: 30,\n      gpt: 18,\n      flash: 5,\n      grok: 7,\n      deepseek: 14,\n      qwen: 8,\n      kimi: 7,\n      llama: 4,\n      mistral: 4,\n      glm: 3,\n    },\n  },\n];\n\nconst LIVE: RouterPolicy = {\n  strategy: \"balanced\",\n  fallback: { enabled: true, from: \"opus\", to: \"gpt\" },\n};\n\nconst deploy = async (): Promise<void> => {\n  const { promise, resolve } = Promise.withResolvers<void>();\n  window.setTimeout(resolve, 400);\n  await promise;\n};\n\nexport default function Example() {\n  return (\n    <div style={{ width: 660, maxWidth: \"100%\" }}>\n      <ModelRouter\n        models={MODELS}\n        strategies={STRATEGIES}\n        live={LIVE}\n        version={14}\n        environment=\"chat-prod\"\n        onDeploy={deploy}\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| models | `RouterModel[]` |  | The models. |\n| strategies | `RouterStrategy[]` |  | The strategies. |\n| live | `RouterPolicy` |  | The live. |\n| version | `number` | `1` | The version. |\n| environment | `string` |  | The environment. |\n| onDeploy | `(policy: RouterPolicy) => void \\| Promise<void>` |  | Handler for deploy. |\n| onChange | `(policy: RouterPolicy) => void` |  | Handler for change. |\n| title | `string` | `\"Model router\"` | Heading text. |\n| className | `string` |  | Extra class names. |\n| RouterModel.id | `string` |  | The id. |\n| RouterModel.name | `string` |  | The name. |\n| RouterModel.provider | `string` |  | The provider. |\n| RouterModel.logo | `ReactNode` |  | The logo. |\n| RouterModel.color | `string` |  | The color. |\n| RouterModel.p95 | `number` |  | The p95. |\n| RouterModel.cost | `number` |  | The cost. |\n| RouterStrategy.id | `string` |  | The id. |\n| RouterStrategy.label | `string` |  | The label. |\n| RouterStrategy.shares | `Record<string, number>` |  | The shares. |\n| RouterPolicy.strategy | `string` |  | The strategy. |\n| RouterPolicy.fallback | `{ enabled: boolean; from: string; to: string }` |  | The fallback. |\n| RollProps.text | `string` |  | The text. |\n| RollItem.text | `string` |  | The text. |\n| RollItem.k | `number` |  | The k. |\n| RollItem.out | `boolean` |  | Whether out. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- ArrowRight: Moves selection right.\n- ArrowDown: Moves selection down.\n- ArrowLeft: Moves selection left.\n- ArrowUp: Moves selection up.\n- Home: Jumps to the first item.\n- End: Jumps to the last item.\n- Escape: Closes the open panel.\n- Enter: Activates the focused element."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "menu"
+            },
+            {
+              "name": "menuitemradio"
+            },
+            {
+              "name": "radio"
+            },
+            {
+              "name": "radiogroup"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"menu\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Fallback"
+            },
+            {
+              "name": "Strategy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-mrc-menu"
+            },
+            {
+              "name": "ui-mrc-pulse"
+            },
+            {
+              "name": "ui-mrc-roll-in"
+            },
+            {
+              "name": "ui-mrc-roll-out"
+            },
+            {
+              "name": "ui-mrc-spin"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-mrc-menu",
+              "detail": "160ms var(--ui-mrc-ease) both"
+            },
+            {
+              "name": "ui-mrc-pulse",
+              "detail": "900ms ease-in-out infinite"
+            },
+            {
+              "name": "ui-mrc-roll-in",
+              "detail": "460ms var(--ui-mrc-morph) both"
+            },
+            {
+              "name": "ui-mrc-roll-out",
+              "detail": "460ms var(--ui-mrc-morph) both"
+            },
+            {
+              "name": "ui-mrc-spin",
+              "detail": "800ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "stroke-width",
+              "detail": "700ms var(--ui-mrc-morph)"
+            },
+            {
+              "name": "transform",
+              "detail": "220ms var(--ui-mrc-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "700ms var(--ui-mrc-morph)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 380px",
+              "detail": "@container (max-width: 380px)"
+            },
+            {
+              "name": "≤ 440px",
+              "detail": "@container (max-width: 440px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

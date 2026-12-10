@@ -1,0 +1,386 @@
+{
+  "agent-monitor": {
+    "summary": "以卡片呈现单个 Agent 的当前步骤、工具列表、时钟与运行成本。"
+  },
+  "agent-inbox": {
+    "summary": "可筛选的后台任务列表，带实时时钟与状态标签。"
+  },
+  "tool-call-card": {
+    "summary": "一行内呈现工具调用的参数、结果、耗时与重试操作。"
+  },
+  "running-now": {
+    "summary": "状态胶囊，展开后显示正在运行的任务、步骤与控制项。"
+  },
+  "agent-trail": {
+    "summary": "纵向排列的步骤轨迹，当前步骤可展开为子步骤。"
+  },
+  "agent-plan": {
+    "summary": "可编辑的计划步骤列表，每一步运行时都有实时计时。"
+  },
+  "agent-steering": {
+    "summary": "向运行中的 Agent 下达引导的输入框，并保留变更记录。"
+  },
+  "away-summary": {
+    "summary": "你离开期间发生的变化，按类分组并默认折叠。"
+  },
+  "response-stream": {
+    "summary": "流式输出的助手回答，含代码块、来源与停止按钮。"
+  },
+  "run-controls": {
+    "summary": "针对运行中 Agent 任务的暂停、继续与停止控制。"
+  },
+  "agent-tree": {
+    "summary": "以树状卡片展示 Agent，每张卡片带成本、时间与审批。"
+  },
+  "agent-fleet": {
+    "summary": "众多 Agent 的看板，显示状态、模型与最近活动。"
+  },
+  "agent-crew": {
+    "summary": "以团队形式排布 Agent，展示彼此间的交接与引导。"
+  },
+  "agent-org-chart": {
+    "summary": "Agent 及其汇报关系的组织架构图。"
+  },
+  "root-cause-tree": {
+    "summary": "把一次失败拆解为原因与证据的树状图。"
+  },
+  "decision-tree": {
+    "summary": "决策选项构成的树，展示每个分支的结果。"
+  },
+  "agent-checkpoints": {
+    "summary": "保存的运行检查点，支持恢复与对比操作。"
+  },
+  "agent-timing": {
+    "summary": "在共享时间轴上展示任务区间，并标注交接点。"
+  },
+  "agent-lanes": {
+    "summary": "共享时间轴上的并行工作流，各自占用独立轨道。"
+  },
+  "trace-waterfall": {
+    "summary": "调用链片段的瀑布图，带耗时、嵌套与最慢标记。"
+  },
+  "cost-waterfall": {
+    "summary": "按步骤展示成本的瀑布图，含总计与按 Agent 分组。"
+  },
+  "diff-timeline": {
+    "summary": "差异随时间增长的过程，每个节点标出新增与删除行数。"
+  },
+  "plan-vs-actual": {
+    "summary": "逐步并列对比计划与实际的时间和花费。"
+  },
+  "scheduled-runs": {
+    "summary": "即将执行的 Agent 运行日程，带时间与重复规则。"
+  },
+  "rate-limit-planner": {
+    "summary": "对照提供方速率限制的 token 用量，附重置时间。"
+  },
+  "handoff-swimlanes": {
+    "summary": "把 Agent 之间的交接绘成横跨时间窗的轨道。"
+  },
+  "approval-card": {
+    "summary": "单条审批请求，含上下文、操作与倒计时。"
+  },
+  "approval-gates": {
+    "summary": "一次运行必须依次通过的审批闸门序列。"
+  },
+  "permission-request": {
+    "summary": "权限申请，含范围、理由与授权操作。"
+  },
+  "autonomy-dial": {
+    "summary": "设定 Agent 在无人确认时可以自主执行的程度。"
+  },
+  "decision-card": {
+    "summary": "待定决策，附带选项、取舍与已选答案。"
+  },
+  "review-center": {
+    "summary": "Agent 改动的审阅队列，带差异与结论操作。"
+  },
+  "inline-diff": {
+    "summary": "单文件差异，含改动块、行号与变更标记。"
+  },
+  "judge-bracket": {
+    "summary": "候选输出的对阵图，带评比结果与比较说明。"
+  },
+  "delegate-board": {
+    "summary": "以卡片把任务指派给 Agent，显示状态并支持改派。"
+  },
+  "agent-queue": {
+    "summary": "Agent 作业队列，显示积压深度、吞吐与等待时间。"
+  },
+  "agent-recap": {
+    "summary": "Agent 当日作为的回顾，按状态分组。"
+  },
+  "context-window": {
+    "summary": "以进度条展示上下文窗口的占用，标出剩余空间与 token 数。"
+  },
+  "context-map": {
+    "summary": "按 token 大小排布的上下文块矩形树图，按类型着色。"
+  },
+  "context-compaction": {
+    "summary": "压缩前后的对照，标出被摘要与被丢弃的块。"
+  },
+  "memory-graph": {
+    "summary": "以关系图呈现记忆节点，含连线与分类。"
+  },
+  "memory-panel": {
+    "summary": "已存记忆列表，支持分类、搜索与编辑。"
+  },
+  "token-flow": {
+    "summary": "以带状展示 token 在提示词、上下文与输出之间的流动。"
+  },
+  "tool-access-map": {
+    "summary": "以授权矩阵展示每个 Agent 可以调用哪些工具。"
+  },
+  "reasoning-summary": {
+    "summary": "默认折叠的推理摘要，展开后可看到可见步骤。"
+  },
+  "agent-ledger": {
+    "summary": "Agent 操作的记录，标出可回退与已保留的条目。"
+  },
+  "commit-trail": {
+    "summary": "Agent 随时间产生的提交，含提交信息与改动规模。"
+  },
+  "repo-map": {
+    "summary": "Agent 触碰过的文件地图，按改动类型着色。"
+  },
+  "agent-findings": {
+    "summary": "Agent 收集的发现，含严重程度、文件与位置。"
+  },
+  "agent-graph": {
+    "summary": "Agent 之间随时间的调用关系图。"
+  },
+  "agent-state-machine": {
+    "summary": "Agent 经历的状态，以及允许的状态迁移。"
+  },
+  "agent-sequence": {
+    "summary": "用户与 Agent 之间消息往来的时序图。"
+  },
+  "agent-metro-map": {
+    "summary": "把 Agent 运行绘成线路图，含站点与换乘。"
+  },
+  "agent-router": {
+    "summary": "展示请求如何被路由到多个 Agent 之一。"
+  },
+  "agent-handoff": {
+    "summary": "将任务与条目从一个 Agent 交接给另一个 Agent。"
+  },
+  "agent-workbench": {
+    "summary": "把 Agent 的文件、终端与计划合在一处的工作台。"
+  },
+  "agent-cursors": {
+    "summary": "多个 Agent 以带标注的光标同时编辑同一文档。"
+  },
+  "agent-overlap-map": {
+    "summary": "以重叠地图展示并发 Agent 在哪些文件上相互触碰。"
+  },
+  "conflict-radar": {
+    "summary": "按冲突程度排序的重叠编辑，标出保留与丢失的分支。"
+  },
+  "flow-builder": {
+    "summary": "搭建 Agent 流程的画布，含节点与连线。"
+  },
+  "fallback-chain": {
+    "summary": "模型回退链，含每次尝试、错误与最终幸存者。"
+  },
+  "fan-out-grid": {
+    "summary": "并行尝试组成的网格，每个分发展开为一个单元格。"
+  },
+  "model-router": {
+    "summary": "按请求挑选模型的路由器，带规则与成本。"
+  },
+  "parallel-attempts": {
+    "summary": "同一任务的多次尝试，含成本、耗时与胜出者。"
+  },
+  "guardrail-funnel": {
+    "summary": "请求经过各护栏阶段，标出每级被拦下的数量。"
+  },
+  "deep-research-progress": {
+    "summary": "长时间研究运行的进度，含阶段与已找到的来源。"
+  },
+  "collaboration-stream": {
+    "summary": "Agent 之间消息与交接的实时流。"
+  },
+  "voice-session": {
+    "summary": "与 Agent 的语音通话，带实时波形与控制项。"
+  },
+  "message-actions": {
+    "summary": "针对单条消息的操作：复制、引用、编辑、重新生成与评分。"
+  },
+  "writing-assistant": {
+    "summary": "内联写作助手，给出建议与应用操作。"
+  },
+  "comment-thread": {
+    "summary": "文档上的评论串，含回复与解决标记。"
+  },
+  "comments-panel": {
+    "summary": "集中列出整份文档评论的侧边面板。"
+  },
+  "thinking-loader": {
+    "summary": "显示 Agent 当前思考阶段的加载指示。"
+  },
+  "thinking-state": {
+    "summary": "回答之前可见的思考步骤，可展开查看。"
+  },
+  "model-usage": {
+    "summary": "按模型统计的 token 与成本用量，含总计与明细。"
+  },
+  "cited-answer": {
+    "summary": "论点链接到下方编号来源的回答。"
+  },
+  "model-picker": {
+    "summary": "挑选模型的菜单，附价格与能力说明。"
+  },
+  "ai-answer": {
+    "summary": "完整的助手回答，含 Markdown、代码、来源与操作。"
+  },
+  "prompt-library": {
+    "summary": "已保存提示词的库，支持分类与插入。"
+  },
+  "chat-composer": {
+    "summary": "带附件、模型选择与发送按钮的消息编辑器。"
+  },
+  "code-block": {
+    "summary": "带语法高亮、文件名、复制与行号的代码块。"
+  },
+  "accordion": {
+    "summary": "一次展开一个面板的可折叠分区。"
+  },
+  "alert": {
+    "summary": "带标题与描述的行内提示。"
+  },
+  "alert-dialog": {
+    "summary": "确认或取消破坏性操作的模态框。"
+  },
+  "aspect-ratio": {
+    "summary": "随尺寸变化保持宽高比的容器。"
+  },
+  "avatar": {
+    "summary": "用户或 agent 的图像，带备用显示与可选徽标。"
+  },
+  "badge": {
+    "summary": "用于状态、计数与分类的紧凑标签。"
+  },
+  "breadcrumb": {
+    "summary": "返回当前页面的链接轨迹。"
+  },
+  "button": {
+    "summary": "带变体、尺寸与等待状态的可按压操作。"
+  },
+  "calendar": {
+    "summary": "选择单个、多个或范围日期的月历网格。"
+  },
+  "card": {
+    "summary": "带页眉、内容与页脚区域的描边容器。"
+  },
+  "carousel": {
+    "summary": "带上一页与下一页控件的分页幻灯片行。"
+  },
+  "checkbox": {
+    "summary": "带键盘可聚焦指示器的二值选择。"
+  },
+  "collapsible": {
+    "summary": "显示或隐藏一个面板的触发器。"
+  },
+  "combobox": {
+    "summary": "过滤列表并选择一个或多个选项的输入框。"
+  },
+  "command": {
+    "summary": "带分组与快捷键的可搜索命令列表。"
+  },
+  "context-menu": {
+    "summary": "右键元素打开的菜单。"
+  },
+  "date-picker": {
+    "summary": "选择一个日期或范围的输入框与弹出日历。"
+  },
+  "dialog": {
+    "summary": "带标题、描述与关闭控件的模态面板。"
+  },
+  "drawer": {
+    "summary": "从屏幕边缘滑入的面板。"
+  },
+  "dropdown-menu": {
+    "summary": "由按钮打开的菜单，含选项、勾选与子菜单。"
+  },
+  "field": {
+    "summary": "为表单控件连接标签、描述与错误信息。"
+  },
+  "hover-card": {
+    "summary": "指针停留在链接上时打开的富预览。"
+  },
+  "input": {
+    "summary": "带聚焦、无效与禁用状态的单行文本框。"
+  },
+  "input-otp": {
+    "summary": "分槽输入的一次性验证码，支持粘贴。"
+  },
+  "label": {
+    "summary": "点击时聚焦其控件的标题。"
+  },
+  "menubar": {
+    "summary": "由同一窗口或文档共享的一排菜单。"
+  },
+  "navigation-menu": {
+    "summary": "选项打开富面板的站点导航。"
+  },
+  "pagination": {
+    "summary": "上一页、下一页与页码链接。"
+  },
+  "popover": {
+    "summary": "锚定在触发器上的浮动面板。"
+  },
+  "progress": {
+    "summary": "汇报任务进度的进度条。"
+  },
+  "radio-group": {
+    "summary": "一组互斥选项。"
+  },
+  "resizable": {
+    "summary": "可拖动分隔线的面板。"
+  },
+  "scroll-area": {
+    "summary": "带样式化滚动条与自定义视口的区域。"
+  },
+  "select": {
+    "summary": "打开选项列表的按钮。"
+  },
+  "separator": {
+    "summary": "分隔内容的细线。"
+  },
+  "sheet": {
+    "summary": "从边缘滑入的面板，默认模态。"
+  },
+  "sidebar": {
+    "summary": "可折叠的侧边导航，含分组、菜单与导轨。"
+  },
+  "skeleton": {
+    "summary": "内容加载时显示的占位形状。"
+  },
+  "slider": {
+    "summary": "用于选择数值或范围的轨道与滑块。"
+  },
+  "switch": {
+    "summary": "开/关设置的切换开关。"
+  },
+  "table": {
+    "summary": "带页眉、主体、页脚与标题的表格。"
+  },
+  "tabs": {
+    "summary": "一次显示一个面板的一排标签页。"
+  },
+  "textarea": {
+    "summary": "随内容增长的多行文本框。"
+  },
+  "toast": {
+    "summary": "从通知区域显示的短提示。"
+  },
+  "toggle": {
+    "summary": "用于格式或模式的双状态按钮。"
+  },
+  "toggle-group": {
+    "summary": "一个或几个保持按下的一组开关。"
+  },
+  "tooltip": {
+    "summary": "指针停留在控件上时显示的小标签。"
+  }
+}

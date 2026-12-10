@@ -1,0 +1,191 @@
+{
+  "slug": "context-map",
+  "related": ["context-compaction", "memory-graph", "memory-panel", "token-flow"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 展示什么填满了 Agent 的上下文窗口，以及为什么快满了\n- 调试长会话：哪些文件、轮次或工具结果占了空间\n- 让压缩可见——旧轮次被挤进一段摘要"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 只要一个填充比例——用 Context Window 或 Model Usage\n- 一次运行的时间与钱去了哪——用 Trace Waterfall\n- Agent 跨会话记住了什么——用 Memory Panel"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  ContextMap,\n  type ContextBlock,\n  type ContextCompactionState,\n} from \"@danzatsu/agent-ui-blocks/context-map\";\n\nconst BEFORE: ContextBlock[] = [\n  {\n    id: \"system\",\n    label: \"System prompt\",\n    kind: \"system\",\n    tokens: 6200,\n    detail: \"Coding agent instructions and repo rules\",\n  },\n  {\n    id: \"tools\",\n    label: \"Tool definitions\",\n    kind: \"tools\",\n    tokens: 14_800,\n    items: [{ label: \"GitHub\" }, { label: \"Terminal\" }, { label: \"Search\" }],\n  },\n  {\n    id: \"memory\",\n    label: \"Project memory\",\n    kind: \"memory\",\n    tokens: 9400,\n    detail: \"Notes from earlier sessions in this repo\",\n  },\n  {\n    id: \"spec\",\n    label: \"checkout.spec.ts\",\n    kind: \"file\",\n    tokens: 8200,\n    detail: \"Read at 0:09\",\n  },\n  {\n    id: \"payment\",\n    label: \"payment.ts\",\n    kind: \"file\",\n    tokens: 17_600,\n    detail: \"Read at 0:24\",\n  },\n  {\n    id: \"chat\",\n    label: \"Chat\",\n    kind: \"chat\",\n    tokens: 123_000,\n    detail: \"41 turns with you and the agent\",\n  },\n  {\n    id: \"run1\",\n    label: \"Test run · 20×\",\n    kind: \"result\",\n    tokens: 22_400,\n    detail: \"18 passed, 2 failed\",\n  },\n  {\n    id: \"search\",\n    label: \"Search results\",\n    kind: \"result\",\n    tokens: 15_600,\n    detail: '\"confirmPayment\" in 14 files',\n  },\n  {\n    id: \"run2\",\n    label: \"Test run · 20×\",\n    kind: \"result\",\n    tokens: 21_200,\n    detail: \"20 passed\",\n  },\n];\n\nconst AFTER: ContextBlock[] = [\n  ...BEFORE.slice(0, 5),\n  {\n    id: \"summary\",\n    label: \"Summary\",\n    kind: \"summary\",\n    tokens: 8600,\n    detail: \"The chat and old tool results, squeezed\",\n  },\n  {\n    id: \"chat2\",\n    label: \"Chat\",\n    kind: \"chat\",\n    tokens: 5400,\n    detail: \"Since the summary\",\n  },\n];\n\nconst COMPACTION: ContextCompactionState = {\n  before: BEFORE,\n  summarized: [\"chat\", \"run1\", \"run2\"],\n  dropped: [\"search\"],\n  summary: \"summary\",\n};\n\nexport default function Example() {\n  return <ContextMap blocks={AFTER} limit={200_000} compaction={COMPACTION} />;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| blocks | `ContextBlock[]` |  | 块。 |\n| limit | `number` |  | 上限。 |\n| model | `string` |  | 模型。 |\n| modelIcon | `ReactNode` |  | 模型图标。 |\n| agents | `ContextAgent[]` |  | Agent。 |\n| agent | `string` |  | Agent。 |\n| onAgentChange | `(id: string) => void` |  | Agent 变更 的处理函数。 |\n| compaction | `ContextCompactionState \\| null` |  | 压缩。 |\n| view | `\"before\" \\| \"after\"` |  | 视图。 |\n| onViewChange | `(view: \"before\" \\| \"after\") => void` |  | 视图变更 的处理函数。 |\n| status | `string` |  | 状态。 |\n| onSelect | `(block: ContextBlock \\| null) => void` |  | 选择 的处理函数。 |\n| title | `string` | `\"Context\"` | 标题文本。 |\n| className | `string` |  | 额外类名。 |\n| ContextBlockItem.label | `string` |  | 标签。 |\n| ContextBlockItem.icon | `ReactNode` |  | 图标。 |\n| ContextBlock.id | `string` |  | id。 |\n| ContextBlock.label | `string` |  | 标签。 |\n| ContextBlock.kind | `ContextBlockKind` |  | 类型。 |\n| ContextBlock.tokens | `number` |  | token。 |\n| ContextBlock.detail | `string` |  | 细节。 |\n| ContextBlock.icon | `ReactNode` |  | 图标。 |\n| ContextBlock.items | `ContextBlockItem[]` |  | 条目。 |\n| ContextCompactionState.before | `ContextBlock[]` |  | 之前。 |\n| ContextCompactionState.summarized | `string[]` |  | 已总结。 |\n| ContextCompactionState.dropped | `string[]` |  | 已丢弃。 |\n| ContextCompactionState.summary | `string` |  | 摘要。 |\n| ContextAgent.id | `string` |  | id。 |\n| ContextAgent.name | `string` |  | 名称。 |\n| ContextAgent.limit | `number` |  | 上限。 |\n| ContextAgent.limitLabel | `string` |  | 上限标签。 |\n| ContextAgent.model | `string` |  | 模型。 |\n| ContextAgent.icon | `ReactNode` |  | 图标。 |\n| Box.x | `number` |  | x。 |\n| Box.y | `number` |  | y。 |\n| Box.w | `number` |  | w。 |\n| Box.h | `number` |  | h。 |\n| RollNode.k | `string` |  | k。 |\n| RollNode.node | `ReactNode` |  | 节点。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: 关闭已打开的面板。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "list"
+            },
+            {
+              "name": "listitem"
+            },
+            {
+              "name": "tooltip"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Compaction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-cmpc-fade"
+            },
+            {
+              "name": "ui-cmpc-in"
+            },
+            {
+              "name": "ui-cmpc-roll-in"
+            },
+            {
+              "name": "ui-cmpc-roll-out"
+            },
+            {
+              "name": "ui-cmpc-shine"
+            },
+            {
+              "name": "ui-cmpc-spin"
+            },
+            {
+              "name": "ui-cmpc-tip"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-cmpc-fade",
+              "detail": "240ms ease both"
+            },
+            {
+              "name": "ui-cmpc-fade",
+              "detail": "280ms ease both"
+            },
+            {
+              "name": "ui-cmpc-roll-in",
+              "detail": "340ms var(--ui-cmpc-ease) both"
+            },
+            {
+              "name": "ui-cmpc-roll-out",
+              "detail": "300ms var(--ui-cmpc-ease) both"
+            },
+            {
+              "name": "ui-cmpc-shine",
+              "detail": "1100ms linear infinite"
+            },
+            {
+              "name": "ui-cmpc-spin",
+              "detail": "800ms steps(8) infinite"
+            },
+            {
+              "name": "ui-cmpc-tip",
+              "detail": "160ms var(--ui-cmpc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "180ms var(--ui-cmpc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 480px",
+              "detail": "@container ui-cmpc (max-width: 480px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

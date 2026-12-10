@@ -1,0 +1,263 @@
+{
+  "slug": "ai-answer",
+  "related": ["prompt-library", "chat-composer", "code-block", "message-actions"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Answers from an assistant that searched your docs, the web or connected tools and should show where each claim comes from\n- Research, support or knowledge-base products where people need to check the source before they act"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Casual chat without sources – a plain message bubble is lighter\n- Long documents or code – the answer is made for a few paragraphs and lists"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { AiAnswer, type AnswerSource } from \"@danzatsu/agent-ui-blocks/ai-answer\";\n\nconst Tile = ({ bg, letter }: { bg: string; letter: string }) => (\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <rect width=\"24\" height=\"24\" fill={bg} />\n    <text\n      x=\"12\"\n      y=\"16.5\"\n      textAnchor=\"middle\"\n      fontFamily=\"Inter, sans-serif\"\n      fontSize=\"11\"\n      fontWeight=\"700\"\n      fill={bg === \"#fff\" ? \"#111\" : \"rgba(255,255,255,0.95)\"}\n    >\n      {letter}\n    </text>\n  </svg>\n);\n\nconst SOURCES: AnswerSource[] = [\n  {\n    name: \"Notion\",\n    title: \"Offsite plan – shortlist and budget\",\n    href: \"https://www.notion.so\",\n    icon: <Tile bg=\"#fff\" letter=\"N\" />,\n    snippet: \"Shortlist: Alfama, Baixa, LX Factory. Budget €4,500 for three nights, 12 people.\",\n  },\n  {\n    name: \"Slack\",\n    title: \"#team-offsite – who can make which dates\",\n    href: \"https://slack.com\",\n    icon: <Tile bg=\"#4a154b\" letter=\"S\" />,\n    snippet: \"14–16 May works for everyone. Jonas can only fly in on the 15th.\",\n  },\n  {\n    name: \"Wikipedia\",\n    title: \"Alfama – the oldest district of Lisbon\",\n    href: \"https://en.wikipedia.org/wiki/Alfama\",\n    icon: <Tile bg=\"#111\" letter=\"W\" />,\n    snippet: \"Alfama is the oldest district of Lisbon, between the castle and the Tejo.\",\n  },\n  {\n    name: \"Airbnb\",\n    title: \"Two linked houses in Alfama, sleeps 14\",\n    href: \"https://www.airbnb.com\",\n    icon: <Tile bg=\"#fff\" letter=\"A\" />,\n    snippet: \"€2,880 for 3 nights · 7 bedrooms · rooftop terrace.\",\n  },\n];\n\nconst ANSWER = `**Alfama** is the best fit for the 12-person offsite: walkable, quiet in the mornings and inside the budget you set [1][3].\n\n- **Dates:** 14–16 May works for everyone, Jonas joins on day two [2].\n- **Stay:** two linked houses in Alfama come to €2,880 for three nights, about 20% less than the hotel [1][4].\n- **Flights:** direct flights from Berlin and Munich land before 10:30, so day one can start after lunch.\n\nBook the houses this week – only one May weekend is still free.`;\n\nexport default function Example() {\n  const [streaming, setStreaming] = useState(true);\n  const [round, setRound] = useState(0);\n\n  return (\n    <div style={{ display: \"grid\", gap: 10, width: \"100%\", maxWidth: 640 }}>\n      <AiAnswer\n        key={round}\n        question=\"Where should we hold the team offsite in Lisbon?\"\n        sources={SOURCES}\n        answer={ANSWER}\n        streaming={streaming}\n        onStop={() => setStreaming(false)}\n      />\n      {!streaming ? (\n        <button\n          type=\"button\"\n          style={{ width: \"fit-content\" }}\n          onClick={() => {\n            setRound((value) => value + 1);\n            setStreaming(true);\n          }}\n        >\n          Stream it again\n        </button>\n      ) : null}\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| question | `string` |  | The question. |\n| sources | `AnswerSource[]` |  | The sources. |\n| answer | `string` |  | The answer. |\n| streaming | `boolean` | `false` | Whether streaming. |\n| animate | `boolean` | `true` | Whether animate. |\n| speed | `number` | `38` | The speed. |\n| followUps | `string[]` | `[]` | The follow ups. |\n| onFollowUp | `(question: string) => void` |  | Handler for follow up. |\n| onRegenerate | `() => void` |  | Handler for regenerate. |\n| onStop | `() => void` |  | Handler for stop. |\n| onFeedback | `(kind: \"up\" \\| \"down\", reason?: string) => void` |  | Handler for feedback. |\n| feedbackReasons | `string[]` | `[\"Not accurate\", \"Wrong source\", \"Too long\", \"Out of date\"]` | The feedback reasons. |\n| onCopy | `(text: string) => void` |  | Handler for copy. |\n| framed | `boolean` | `false` | Whether framed. |\n| className | `string` |  | Extra class names. |\n| AnswerSource.name | `string` |  | The name. |\n| AnswerSource.title | `string` |  | Heading text. |\n| AnswerSource.href | `string` |  | The href. |\n| AnswerSource.icon | `ReactNode` |  | The icon. |\n| AnswerSource.snippet | `string` |  | The snippet. |\n| CiteToken.i | `number` |  | The i. |\n| CiteToken.kind | `\"cite\"` |  | The kind. |\n| CiteToken.ids | `number[]` |  | The ids. |\n| WordToken.i | `number` |  | The i. |\n| WordToken.kind | `\"word\"` |  | The kind. |\n| WordToken.text | `string` |  | The text. |\n| WordToken.bold | `boolean` |  | Whether bold. |\n| GlyphProps.d | `string` |  | The d. |\n| GlyphProps.solid | `boolean` |  | Whether solid. |\n| GlyphProps.className | `string` |  | Extra class names. |\n| DrawerState.ids | `number[]` |  | The ids. |\n| DrawerState.left | `number` |  | The left. |\n| DrawerState.top | `number` |  | The top. |\n| DrawerState.width | `number` |  | The width. |\n| ChipApi.open | `(ids: number[], anchor: HTMLElement) => void` |  | The open. |\n| ChipApi.close | `() => void` |  | The close. |\n| ChipApi.toggle | `(ids: number[], anchor: HTMLElement) => void` |  | The toggle. |\n| ChipApi.dismiss | `() => void` |  | The dismiss. |\n| BlockPieceProps.block | `AnswerBlock` |  | The block. |\n| BlockPieceProps.shown | `number` |  | The shown. |\n| BlockPieceProps.caret | `boolean` |  | Whether caret. |\n| BlockPieceProps.lit | `string` |  | The lit. |\n| BlockPieceProps.drawerIds | `number[] \\| null` |  | The drawer ids. |\n| BlockPieceProps.drawerId | `string` |  | The drawer id. |\n| BlockPieceProps.sources | `AnswerSource[]` |  | The sources. |\n| BlockPieceProps.chip | `ChipApi` |  | The chip. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "list"
+            },
+            {
+              "name": "listitem"
+            },
+            {
+              "name": "tooltip"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Bad answer"
+            },
+            {
+              "name": "Good answer"
+            },
+            {
+              "name": "Regenerate"
+            },
+            {
+              "name": "Sources"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-ansc-breathe"
+            },
+            {
+              "name": "ui-ansc-card"
+            },
+            {
+              "name": "ui-ansc-chip"
+            },
+            {
+              "name": "ui-ansc-fade"
+            },
+            {
+              "name": "ui-ansc-pop"
+            },
+            {
+              "name": "ui-ansc-pulse"
+            },
+            {
+              "name": "ui-ansc-sweep"
+            },
+            {
+              "name": "ui-ansc-twinkle"
+            },
+            {
+              "name": "ui-ansc-word"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-delay",
+              "detail": "120ms"
+            },
+            {
+              "name": "animation-delay",
+              "detail": "40ms"
+            },
+            {
+              "name": "animation-delay",
+              "detail": "80ms"
+            },
+            {
+              "name": "ui-ansc-breathe",
+              "detail": "1.4s ease-in-out infinite"
+            },
+            {
+              "name": "ui-ansc-card",
+              "detail": "460ms var(--ui-ansc-ease) both"
+            },
+            {
+              "name": "ui-ansc-chip",
+              "detail": "260ms var(--ui-ansc-ease) both"
+            },
+            {
+              "name": "ui-ansc-chip",
+              "detail": "380ms var(--ui-ansc-ease) both"
+            },
+            {
+              "name": "ui-ansc-fade",
+              "detail": "260ms var(--ui-ansc-ease) both"
+            },
+            {
+              "name": "ui-ansc-fade",
+              "detail": "320ms var(--ui-ansc-ease) both"
+            },
+            {
+              "name": "ui-ansc-fade",
+              "detail": "380ms var(--ui-ansc-ease) both"
+            },
+            {
+              "name": "ui-ansc-pop",
+              "detail": "200ms var(--ui-ansc-ease) both"
+            },
+            {
+              "name": "ui-ansc-pulse",
+              "detail": "1s ease-in-out infinite"
+            },
+            {
+              "name": "ui-ansc-sweep",
+              "detail": "1.6s linear infinite"
+            },
+            {
+              "name": "ui-ansc-twinkle",
+              "detail": "1.4s ease-in-out infinite"
+            },
+            {
+              "name": "ui-ansc-word",
+              "detail": "420ms var(--ui-ansc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "320ms var(--ui-ansc-ease)"
+            },
+            {
+              "name": "height",
+              "detail": "360ms var(--ui-ansc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "220ms var(--ui-ansc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "300ms var(--ui-ansc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 330px",
+              "detail": "@container (max-width: 330px)"
+            },
+            {
+              "name": "≤ 480px",
+              "detail": "@container (max-width: 480px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover · coarse pointer",
+              "detail": "@media (hover: none) and (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

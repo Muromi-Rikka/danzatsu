@@ -1,0 +1,185 @@
+{
+  "slug": "away-summary",
+  "related": ["response-stream", "run-controls", "agent-monitor", "agent-inbox"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 回到一个一直在工作的 Agent 聊天；卡片就落在你离开的线程位置\n- 一段简短回顾：先需要你、再失败、再完成，每项带一个动作\n- 线程应保持是线程——点「知道了」把卡片折成一行分隔"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 带图表与待办面板的整夜回顾——用 Agent Recap\n- 许多 Agent 的每条消息与请求集中在一处——用 Agent Inbox\n- 详细批准一次运行的某一步——用 Approval Gates"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useRef, useState } from \"react\";\nimport { AwaySummary, type AwayItem } from \"@danzatsu/agent-ui-blocks/away-summary\";\n\nconst BASE: AwayItem[] = [\n  {\n    id: \"billing\",\n    title: \"Billing sync\",\n    kind: \"failed\",\n    detail: \"Failed: rate limit on Stripe after 1,284 invoices\",\n  },\n  {\n    id: \"ingest\",\n    title: \"Ingest pipeline\",\n    kind: \"needs-you\",\n    detail: \"Waiting on: which queue – Kafka or SQS?\",\n  },\n  {\n    id: \"weekly\",\n    title: \"Weekly report\",\n    kind: \"needs-you\",\n    detail: \"Waiting on: send it to Dana or the whole team?\",\n  },\n  { id: \"auth\", title: \"Auth refactor\", kind: \"done\", detail: \"Opened PR #482 · on staging\" },\n  { id: \"usage\", title: \"Usage page\", kind: \"done\", detail: \"Shipped to Northwind\" },\n];\n\nconst OUTCOME: Record<string, { kind: AwayItem[\"kind\"]; detail: string }> = {\n  billing: { kind: \"done\", detail: \"Retried · synced all 3,900 invoices\" },\n  ingest: { kind: \"done\", detail: \"Answered: Kafka · deploying to staging\" },\n  weekly: { kind: \"done\", detail: \"Answered: the whole team · sent\" },\n};\n\nexport default function Example() {\n  const [items, setItems] = useState<AwayItem[]>(BASE);\n  const [since] = useState(() => Date.now() - 8_040_000);\n  const timers = useRef<number[]>([]);\n\n  useEffect(() => {\n    const current = timers.current;\n    return () => {\n      for (const timer of current) window.clearTimeout(timer);\n    };\n  }, []);\n\n  const settle = (id: string) => {\n    const outcome = OUTCOME[id];\n    if (!outcome) return;\n    setItems((current) => current.map((item) => (item.id === id ? { ...item, ...outcome } : item)));\n  };\n\n  const act = (id: string, item: AwayItem) => {\n    if (item.kind !== \"failed\") {\n      settle(id);\n      return;\n    }\n    const { promise, resolve } = Promise.withResolvers<void>();\n    timers.current.push(\n      window.setTimeout(() => {\n        settle(id);\n        resolve();\n      }, 1400),\n    );\n    return promise;\n  };\n\n  return (\n    <div style={{ width: \"100%\", maxWidth: 420 }}>\n      <AwaySummary since={since} items={items} onAction={act} />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| since | `Date \\| number \\| string` |  | 起始时间。 |\n| items | `AwayItem[]` |  | 条目。 |\n| onAction | `(id: string, item: AwayItem) => void \\| Promise<void>` |  | 动作 的处理函数。 |\n| onDismiss | `() => void` |  | 关闭 的处理函数。 |\n| collapsed | `boolean` |  | 是否已收起。 |\n| defaultCollapsed | `boolean` | `false` | 初始收起状态。 |\n| onCollapsedChange | `(collapsed: boolean) => void` |  | 收起状态变更 的处理函数。 |\n| limit | `number` | `5` | 上限。 |\n| timeStyle | `\"duration\" \\| \"clock\"` | `\"duration\"` | 时间样式。 |\n| now | `Date \\| number` |  | 以毫秒计的时钟。 |\n| locale | `string` |  | 区域设置。 |\n| labels | `AwaySummaryLabelOverrides` |  | 内置文案的覆盖文本。 |\n| className | `string` |  | 额外类名。 |\n| AwayItem.id | `string` |  | id。 |\n| AwayItem.title | `string` |  | 标题文本。 |\n| AwayItem.kind | `AwayKind` |  | 类型。 |\n| AwayItem.detail | `string` |  | 细节。 |\n| AwayItem.action | `string \\| false` |  | 动作。 |\n| AwaySummaryLabels.title | `string` |  | 标题文本。 |\n| AwaySummaryLabels.since | `(clock: string) => string` |  | 起始时间。 |\n| AwaySummaryLabels.done | `(count: number) => string` |  | 完成。 |\n| AwaySummaryLabels.attention | `(count: number) => string` |  | 需关注。 |\n| AwaySummaryLabels.failed | `(count: number) => string` |  | 失败。 |\n| AwaySummaryLabels.action | `Record<AwayKind, string>` |  | 动作。 |\n| AwaySummaryLabels.showMore | `(count: number) => string` |  | 显示更多。 |\n| AwaySummaryLabels.showLess | `string` |  | 显示更少。 |\n| AwaySummaryLabels.gotIt | `string` |  | 已确认。 |\n| AwaySummaryLabels.collapsed | `(head: string, count: number) => string` |  | 已收起。 |\n| AwaySummaryLabels.empty | `string` |  | 空状态。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: 关闭已打开的面板。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-awc-breathe"
+            },
+            {
+              "name": "ui-awc-draw"
+            },
+            {
+              "name": "ui-awc-fade"
+            },
+            {
+              "name": "ui-awc-in"
+            },
+            {
+              "name": "ui-awc-pop"
+            },
+            {
+              "name": "ui-awc-spin"
+            },
+            {
+              "name": "ui-awc-tick"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-awc-breathe",
+              "detail": "2400ms ease-out infinite"
+            },
+            {
+              "name": "ui-awc-draw",
+              "detail": "360ms 120ms ease-out both"
+            },
+            {
+              "name": "ui-awc-fade",
+              "detail": "320ms ease both"
+            },
+            {
+              "name": "ui-awc-in",
+              "detail": "300ms var(--ui-awc-ease) both"
+            },
+            {
+              "name": "ui-awc-pop",
+              "detail": "360ms var(--ui-awc-ease) both"
+            },
+            {
+              "name": "ui-awc-spin",
+              "detail": "700ms linear infinite"
+            },
+            {
+              "name": "ui-awc-tick",
+              "detail": "320ms var(--ui-awc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "320ms var(--ui-awc-ease)"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "380ms var(--ui-awc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "260ms ease"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "opacity: 0"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 460px",
+              "detail": "@container ui-awc (max-width: 460px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

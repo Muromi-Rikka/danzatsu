@@ -1,0 +1,258 @@
+{
+  "slug": "model-picker",
+  "related": ["ai-answer", "prompt-library", "chat-composer", "code-block"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- The model switch in the toolbar of a chat composer – the place people decide between fast, cheap and smart\n- Products with a few models that differ in speed, quality and price, and settings that ride along with the model: thinking, effort, web search\n- When people should see what a choice costs them before they send – the tray shows first-token time and price"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Dozens of models from many providers – use a searchable select where people can type\n- A settings page that lists every parameter – this menu is for the two or three things people change between messages\n- A plain two-way choice – a two-button toggle says it with less"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { ModelPicker, type PickerModel } from \"@danzatsu/agent-ui-blocks/model-picker\";\n\nconst MODELS: PickerModel[] = [\n  {\n    id: \"opus\",\n    name: \"Claude Opus 5.5\",\n    description: \"Hardest problems\",\n    speed: 2,\n    quality: 5,\n    cost: 5,\n    latencyMs: 2100,\n    pricePerM: 25,\n  },\n  {\n    id: \"sonnet\",\n    name: \"Claude Sonnet 5.5\",\n    description: \"Everyday work\",\n    speed: 4,\n    quality: 4,\n    cost: 3,\n    latencyMs: 900,\n    pricePerM: 15,\n  },\n  {\n    id: \"haiku\",\n    name: \"Claude Haiku 5.5\",\n    description: \"Quick and light\",\n    speed: 5,\n    quality: 3,\n    cost: 1,\n    latencyMs: 400,\n    pricePerM: 4,\n  },\n  {\n    id: \"gpt\",\n    name: \"GPT-6 Sol\",\n    description: \"Balanced default\",\n    speed: 4,\n    quality: 5,\n    cost: 4,\n    latencyMs: 1100,\n    pricePerM: 14,\n  },\n  {\n    id: \"flash\",\n    name: \"Gemini 3.8 Flash\",\n    description: \"Quick lookups\",\n    speed: 5,\n    quality: 3,\n    cost: 1,\n    latencyMs: 380,\n    pricePerM: 1,\n  },\n  {\n    id: \"grok\",\n    name: \"Grok 5\",\n    description: \"Contrarian takes\",\n    speed: 3,\n    quality: 4,\n    cost: 2,\n    latencyMs: 1300,\n    pricePerM: 7,\n  },\n  {\n    id: \"deepseek\",\n    name: \"DeepSeek V4\",\n    description: \"Long reasoning\",\n    speed: 3,\n    quality: 5,\n    cost: 4,\n    latencyMs: 1400,\n    pricePerM: 12,\n  },\n  {\n    id: \"qwen\",\n    name: \"Qwen 4 Max\",\n    description: \"Multilingual work\",\n    speed: 3,\n    quality: 4,\n    cost: 3,\n    latencyMs: 1600,\n    pricePerM: 11,\n  },\n  {\n    id: \"kimi\",\n    name: \"Kimi K3\",\n    description: \"Long context\",\n    speed: 3,\n    quality: 4,\n    cost: 3,\n    latencyMs: 1500,\n    pricePerM: 12,\n  },\n  {\n    id: \"llama\",\n    name: \"Llama 5 405B\",\n    description: \"Self-hosted\",\n    speed: 4,\n    quality: 4,\n    cost: 1,\n    latencyMs: 850,\n    pricePerM: 2,\n  },\n  {\n    id: \"mistral\",\n    name: \"Mistral Large 3\",\n    description: \"EU-hosted\",\n    speed: 4,\n    quality: 4,\n    cost: 3,\n    latencyMs: 1000,\n    pricePerM: 9,\n  },\n  {\n    id: \"glm\",\n    name: \"GLM-5\",\n    description: \"Cheap reasoning\",\n    speed: 4,\n    quality: 4,\n    cost: 2,\n    latencyMs: 950,\n    pricePerM: 5,\n  },\n];\n\ninterface Settings {\n  model: string;\n  thinking: boolean;\n  effort: \"low\" | \"medium\" | \"high\";\n  web: boolean;\n}\n\nexport default function Example() {\n  const [settings, setSettings] = useState<Settings>({\n    model: \"sonnet\",\n    thinking: false,\n    effort: \"medium\",\n    web: true,\n  });\n\n  const active = MODELS.find((model) => model.id === settings.model);\n\n  return (\n    <div style={{ display: \"grid\", gap: 10, width: \"100%\", maxWidth: 420 }}>\n      <div style={{ display: \"grid\", gap: 8 }}>\n        <p style={{ display: \"block\" }}>Ask anything…</p>\n        <ModelPicker\n          models={MODELS}\n          value={settings.model}\n          onChange={(model) => setSettings((s) => ({ ...s, model }))}\n          thinking={settings.thinking}\n          onThinkingChange={(thinking) => setSettings((s) => ({ ...s, thinking }))}\n          effort={settings.effort}\n          onEffortChange={(effort) => setSettings((s) => ({ ...s, effort }))}\n          webSearch={settings.web}\n          onWebSearchChange={(web) => setSettings((s) => ({ ...s, web }))}\n        />\n      </div>\n      <p>\n        {active?.name ?? settings.model} · thinking {settings.thinking ? \"on\" : \"off\"} · effort{\" \"}\n        {settings.effort} · web {settings.web ? \"on\" : \"off\"}\n      </p>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| models | `PickerModel[]` |  | The models. |\n| value | `string` |  | The value. |\n| defaultValue | `string` |  | Initial value. |\n| onChange | `(id: string) => void` |  | Handler for change. |\n| thinking | `boolean` |  | Whether thinking. |\n| defaultThinking | `boolean` | `false` | Initial thinking. |\n| onThinkingChange | `(on: boolean) => void` |  | Handler for thinking change. |\n| webSearch | `boolean` |  | Whether web search. |\n| defaultWebSearch | `boolean` | `false` | Initial web search. |\n| onWebSearchChange | `(on: boolean) => void` |  | Handler for web search change. |\n| effort | `PickerEffort` |  | The effort. |\n| defaultEffort | `PickerEffort` | `\"medium\"` | Initial effort. |\n| onEffortChange | `(effort: PickerEffort) => void` |  | Handler for effort change. |\n| open | `boolean` |  | Whether open. |\n| defaultOpen | `boolean` | `false` | Initial open. |\n| onOpenChange | `(open: boolean) => void` |  | Handler for open change. |\n| align | `\"start\" \\| \"end\"` | `\"start\"` | The align. |\n| side | `\"bottom\" \\| \"top\"` | `\"bottom\"` | The side. |\n| className | `string` |  | Extra class names. |\n| PickerModel.id | `string` |  | The id. |\n| PickerModel.name | `string` |  | The name. |\n| PickerModel.description | `string` |  | The description. |\n| PickerModel.icon | `ReactNode` |  | The icon. |\n| PickerModel.speed | `number` |  | The speed. |\n| PickerModel.quality | `number` |  | The quality. |\n| PickerModel.cost | `number` |  | The cost. |\n| PickerModel.latencyMs | `number` |  | The latency ms. |\n| PickerModel.pricePerM | `number` |  | The price per m. |\n| Numbers.latency | `number` |  | The latency. |\n| Numbers.price | `number` |  | The price. |\n| SwapProps.id | `string` |  | The id. |\n| SwapProps.children | `ReactNode` |  | Content inside. |\n| OptionRowProps.model | `PickerModel` |  | The model. |\n| OptionRowProps.index | `number` |  | The index. |\n| OptionRowProps.optionId | `string` |  | The option id. |\n| OptionRowProps.selected | `boolean` |  | Whether selected. |\n| OptionRowProps.active | `boolean` |  | Whether active. |\n| OptionRowProps.lit | `boolean` |  | Whether lit. |\n| OptionRowProps.onPoint | `(index: number) => void` |  | Handler for point. |\n| OptionRowProps.onPick | `(index: number) => void` |  | Handler for pick. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- ArrowDown: Moves selection down.\n- ArrowUp: Moves selection up.\n- Home: Jumps to the first item.\n- End: Jumps to the last item.\n- Enter: Activates the focused element.\n- ArrowRight: Moves selection right.\n- ArrowLeft: Moves selection left.\n- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "listbox"
+            },
+            {
+              "name": "option"
+            },
+            {
+              "name": "radio"
+            },
+            {
+              "name": "radiogroup"
+            },
+            {
+              "name": "switch"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"dialog\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Model"
+            },
+            {
+              "name": "Model settings"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-mdpc-fill"
+            },
+            {
+              "name": "ui-mdpc-pop"
+            },
+            {
+              "name": "ui-mdpc-swap-in"
+            },
+            {
+              "name": "ui-mdpc-swap-out"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-delay",
+              "detail": "calc(var(--c) * 70ms + var(--s) * 45ms)"
+            },
+            {
+              "name": "ui-mdpc-fill",
+              "detail": "360ms var(--ui-mdpc-ease) both"
+            },
+            {
+              "name": "ui-mdpc-pop",
+              "detail": "320ms var(--ui-mdpc-ease) both"
+            },
+            {
+              "name": "ui-mdpc-swap-in",
+              "detail": "320ms ease both"
+            },
+            {
+              "name": "ui-mdpc-swap-out",
+              "detail": "220ms ease both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "90ms ease-out"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "grid-template-columns",
+              "detail": "360ms var(--ui-mdpc-ease)"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "420ms var(--ui-mdpc-ease)"
+            },
+            {
+              "name": "margin",
+              "detail": "360ms var(--ui-mdpc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "280ms ease 80ms"
+            },
+            {
+              "name": "opacity",
+              "detail": "320ms ease 100ms"
+            },
+            {
+              "name": "transform",
+              "detail": "220ms var(--ui-mdpc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "260ms var(--ui-mdpc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "280ms var(--ui-mdpc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "300ms var(--ui-mdpc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "320ms var(--ui-mdpc-ease)"
+            },
+            {
+              "name": "transition-delay",
+              "detail": "calc(var(--c) * 70ms + var(--s) * 45ms)"
+            },
+            {
+              "name": "visibility",
+              "detail": "0s"
+            },
+            {
+              "name": "visibility",
+              "detail": "0s linear 220ms"
+            },
+            {
+              "name": "width",
+              "detail": "220ms var(--ui-mdpc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 300px",
+              "detail": "@container (max-width: 300px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,249 @@
+{
+  "slug": "chat-composer",
+  "related": ["code-block", "message-actions", "writing-assistant", "comment-thread"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- The main input of an AI assistant or agent that can act on connected tools\n- Flows where the user has to grant extra permissions before a run"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Plain chat between people – a simple text field with a send button is enough\n- Very narrow spaces below ~280px, where the toolbar labels get too small"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { ChatComposer, type ComposerModel } from \"@danzatsu/agent-ui-blocks/chat-composer\";\n\nconst MODELS: ComposerModel[] = [\n  { id: \"fast\", name: \"Fast\" },\n  { id: \"deep\", name: \"Deep\" },\n];\n\nexport default function Example() {\n  const [model, setModel] = useState(\"fast\");\n  const [sent, setSent] = useState<string | null>(null);\n\n  return (\n    <div style={{ display: \"grid\", gap: 10, width: \"100%\", maxWidth: 640 }}>\n      <ChatComposer\n        models={MODELS}\n        onModelChange={(next) => setModel(next.id)}\n        onSend={(text) => setSent(text)}\n      />\n      <p>\n        {sent ? `Sent with ${model}: “${sent}”` : `Model: ${model}. Open the model menu to switch.`}\n      </p>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| placeholder | `string` | `\"Start by typing...\"` | The placeholder. |\n| models | `ComposerModel[]` |  | The models. |\n| dictation | `string` | `\"Draft a short update for the team about this week's progress\"` | The dictation. |\n| onSend | `(text: string, meta: { model: string }) => void` |  | Handler for send. |\n| onModelChange | `(model: ComposerModel) => void` |  | Handler for model change. |\n| onAttach | `(id: string) => void` |  | Handler for attach. |\n| approval | `string` | `\"ask\"` | The approval. |\n| onApprovalChange | `(id: string) => void` |  | Handler for approval change. |\n| onLearnMore | `() => void` |  | Handler for learn more. |\n| folders | `string[]` |  | The folders. |\n| folder | `string \\| null` |  | The folder. |\n| onFolderChange | `(folder: string) => void` |  | Handler for folder change. |\n| apps | `ComposerApp[]` |  | The apps. |\n| connectedApps | `string[]` | `[\"gmail\"]` | The connected apps. |\n| onAppsChange | `(ids: string[]) => void` |  | Handler for apps change. |\n| foot | `ReactNode` |  | The foot. |\n| tray | `boolean` | `true` | Whether tray. |\n| className | `string` |  | Extra class names. |\n| ComposerModel.id | `string` |  | The id. |\n| ComposerModel.name | `string` |  | The name. |\n| ComposerModel.description | `string` |  | The description. |\n| ComposerModel.Logo | `() => ReactNode` |  | The logo. |\n| ComposerApp.id | `string` |  | The id. |\n| ComposerApp.name | `string` |  | The name. |\n| ComposerApp.Logo | `() => ReactNode` |  | The logo. |\n| ComposerApproval.id | `string` |  | The id. |\n| ComposerApproval.label | `string` |  | The label. |\n| ComposerApproval.description | `string` |  | The description. |\n| ComposerApproval.Icon | `() => ReactNode` |  | The icon. |\n| ComposerApproval.tone | `string` |  | The tone. |\n| MenuRow.id | `string` |  | The id. |\n| MenuRow.label | `string` |  | The label. |\n| MenuRow.description | `string` |  | The description. |\n| MenuRow.icon | `ReactNode` |  | The icon. |\n| MenuRow.checked | `boolean` |  | Whether checked. |\n| MenuRow.tone | `string` |  | The tone. |\n| MenuSection.title | `string` |  | Heading text. |\n| MenuSection.rows | `MenuRow[]` |  | The rows. |\n| PopoverProps.open | `boolean` |  | Whether open. |\n| PopoverProps.role | `string` |  | The role. |\n| PopoverProps.label | `string` |  | The label. |\n| PopoverProps.head | `ReactNode` |  | The head. |\n| PopoverProps.sections | `MenuSection[]` |  | The sections. |\n| PopoverProps.anchor | `RefObject<HTMLElement \\| null>` |  | The anchor. |\n| PopoverProps.container | `RefObject<HTMLDivElement \\| null>` |  | The container. |\n| PopoverProps.align | `\"start\" \\| \"end\"` |  | The align. |\n| PopoverProps.width | `number` |  | The width. |\n| PopoverProps.wide | `boolean` |  | Whether wide. |\n| PopoverProps.inline | `boolean` |  | Whether inline. |\n| PopoverProps.onPick | `(id: string) => void` |  | Handler for pick. |\n| PopoverProps.onClose | `(focusAnchor?: boolean) => void` |  | Handler for close. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel.\n- Enter: Activates the focused element.\n- ArrowDown: Moves selection down.\n- ArrowUp: Moves selection up."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "menu"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"listbox\""
+            },
+            {
+              "name": "aria-haspopup=\"menu\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Add"
+            },
+            {
+              "name": "Discard recording"
+            },
+            {
+              "name": "Message"
+            },
+            {
+              "name": "Message composer"
+            },
+            {
+              "name": "Send message"
+            },
+            {
+              "name": "Use recording"
+            },
+            {
+              "name": "Voice input"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-ccc-logo-in"
+            },
+            {
+              "name": "ui-ccc-model-in"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-ccc-logo-in",
+              "detail": "520ms cubic-bezier(0.25, 1, 0.5, 1) both"
+            },
+            {
+              "name": "ui-ccc-model-in",
+              "detail": "460ms cubic-bezier(0.25, 1, 0.5, 1) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "clip-path",
+              "detail": "260ms cubic-bezier(0.4, 0, 0.2, 1)"
+            },
+            {
+              "name": "clip-path",
+              "detail": "var(--morph)"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "110ms ease-out"
+            },
+            {
+              "name": "height",
+              "detail": "190ms cubic-bezier(0.25, 1, 0.3, 1)"
+            },
+            {
+              "name": "height",
+              "detail": "260ms var(--ui-ccc-ease)"
+            },
+            {
+              "name": "none",
+              "detail": "!important"
+            },
+            {
+              "name": "opacity",
+              "detail": "120ms ease-in"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease-out"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease-out"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease-out 100ms"
+            },
+            {
+              "name": "transform",
+              "detail": "160ms var(--ui-ccc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "190ms cubic-bezier(0.25, 1, 0.3, 1)"
+            },
+            {
+              "name": "transform",
+              "detail": "220ms var(--ui-ccc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "260ms var(--ui-ccc-ease-pop)"
+            },
+            {
+              "name": "transform",
+              "detail": "320ms var(--ui-ccc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "360ms var(--ui-ccc-ease) 60ms"
+            },
+            {
+              "name": "visibility",
+              "detail": "0s linear 0s"
+            },
+            {
+              "name": "visibility",
+              "detail": "0s linear 300ms"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition-delay: 0ms !important"
+            },
+            {
+              "name": "transition-duration: 1ms !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 400px",
+              "detail": "@container (max-width: 400px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

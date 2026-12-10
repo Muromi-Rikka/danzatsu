@@ -1,0 +1,18 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "customConditions": ["@danzatsu/source"],
+    "types": ["astro/client", "vite/client"],
+    "resolveJsonModule": true
+  },
+  "include": ["src", "test", "vitest.config.ts"],
+  "exclude": [
+    "src/astro/generated",
+    "test/solid.vrt.test.tsx",
+    "test/setup.solid.ts",
+    "vitest.solid.config.ts",
+    "test/angular.vrt.test.ts",
+    "test/setup.angular.ts",
+    "vitest.angular.config.ts"
+  ]
+}

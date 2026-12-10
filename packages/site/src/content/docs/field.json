@@ -1,0 +1,36 @@
+{
+  "slug": "field",
+  "related": ["hover-card", "input", "input-otp", "label"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A control needs a visible label, a hint and an inline error\n- A form where several fields stack in a group\n- A horizontal field where the title and description sit beside the control"
+    },
+    {
+      "title": "When not to use",
+      "body": "- A single control already named by visible text – a plain label is enough\n- Only the surrounding surface needs styling – use Card\n- The value is a command, not a setting – use Button"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Field, FieldDescription, FieldLabel } from \"@danzatsu/agent-ui/field\";\n\nconst inputStyle = {\n  height: 36,\n  padding: \"0 12px\",\n  border: \"1px solid #e5e5e5\",\n  borderRadius: 8,\n  fontSize: 14,\n};\n\nexport default function Example() {\n  return (\n    <Field style={{ width: 320 }}>\n      <FieldLabel>Work email</FieldLabel>\n      <input id=\"work-email\" type=\"email\" defaultValue=\"ada@northwind.dev\" style={inputStyle} />\n      <FieldDescription>Run summaries and approval requests go here.</FieldDescription>\n    </Field>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| orientation | `FieldOrientation` | `\"vertical\"` | The orientation. |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |\n| children | `ReactNode` |  | Content inside. |\n| FieldLabelProps.unstyled | `boolean` |  | Whether unstyled. |\n| FieldLabelProps.className | `string` |  | Extra class names. |\n| FieldLabelProps.children | `ReactNode` |  | Content inside. |\n| FieldDescriptionProps.unstyled | `boolean` |  | Whether unstyled. |\n| FieldDescriptionProps.className | `string` |  | Extra class names. |\n| FieldDescriptionProps.children | `ReactNode` |  | Content inside. |\n| FieldErrorProps.unstyled | `boolean` |  | Whether unstyled. |\n| FieldErrorProps.className | `string` |  | Extra class names. |\n| FieldErrorProps.children | `ReactNode` |  | Content inside. |\n| FieldGroupProps.orientation | `FieldOrientation` |  | The orientation. |\n| FieldGroupProps.unstyled | `boolean` |  | Whether unstyled. |\n| FieldGroupProps.className | `string` |  | Extra class names. |\n| FieldGroupProps.children | `ReactNode` |  | Content inside. |\n| FieldLegendProps.variant | `FieldLegendVariant` |  | The variant. |\n| FieldLegendProps.unstyled | `boolean` |  | Whether unstyled. |\n| FieldLegendProps.className | `string` |  | Extra class names. |\n| FieldLegendProps.children | `ReactNode` |  | Content inside. |\n| FieldSetProps.unstyled | `boolean` |  | Whether unstyled. |\n| FieldSetProps.className | `string` |  | Extra class names. |\n| FieldSetProps.children | `ReactNode` |  | Content inside. |\n| FieldContentProps.unstyled | `boolean` |  | Whether unstyled. |\n| FieldContentProps.className | `string` |  | Extra class names. |\n| FieldContentProps.children | `ReactNode` |  | Content inside. |\n| FieldTitleProps.unstyled | `boolean` |  | Whether unstyled. |\n| FieldTitleProps.className | `string` |  | Extra class names. |\n| FieldTitleProps.children | `ReactNode` |  | Content inside. |\n| FieldSeparatorProps.unstyled | `boolean` |  | Whether unstyled. |\n| FieldSeparatorProps.className | `string` |  | Extra class names. |\n| FieldSeparatorProps.children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

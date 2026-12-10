@@ -1,0 +1,196 @@
+{
+  "slug": "diff-timeline",
+  "related": ["plan-vs-actual", "scheduled-runs", "rate-limit-planner", "handoff-swimlanes"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 展示编码 Agent 对一个 pull request 做了什么——工作时实时显示，或事后回放\n- 审阅界面里人们想知道大改动发生在何时、动了哪些文件"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 成百上千次编辑或文件——行会细得看不清；先按文件夹分组\n- 比较多个 Agent——这里只展示一次运行"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { DiffTimeline, type DiffEdit } from \"@danzatsu/agent-ui-blocks/diff-timeline\";\n\nconst EDITS: DiffEdit[] = [\n  {\n    at: 6,\n    file: \"app/page.tsx\",\n    added: 22,\n    removed: 0,\n    diff: [\n      { kind: \"add\", text: 'import { LandingPage } from \"@/components/landing-page\";' },\n      { kind: \"add\", text: \"export default function Page() {\" },\n    ],\n  },\n  {\n    at: 14,\n    file: \"components/landing-page.tsx\",\n    added: 38,\n    removed: 0,\n    diff: [\n      { kind: \"add\", text: \"export function LandingPage() {\" },\n      { kind: \"add\", text: '  return <main className=\"landing\">' },\n    ],\n  },\n  {\n    at: 30,\n    file: \"components/hero.tsx\",\n    added: 44,\n    removed: 0,\n    diff: [\n      { kind: \"add\", text: \"export function Hero({ title }: HeroProps) {\" },\n      { kind: \"add\", text: '  return <section className=\"hero\">' },\n    ],\n  },\n  {\n    at: 46,\n    file: \"components/pricing.tsx\",\n    added: 6,\n    removed: 28,\n    diff: [\n      { kind: \"del\", text: 'const PLANS = [{ name: \"Starter\", price: 9 },' },\n      { kind: \"del\", text: '  { name: \"Team\", price: 29 }];' },\n      { kind: \"add\", text: 'import { PLANS } from \"@/lib/plans\";' },\n    ],\n  },\n  {\n    at: 58,\n    file: \"lib/brand.ts\",\n    added: 16,\n    removed: 4,\n    diff: [\n      { kind: \"del\", text: 'export const accent = \"#3b82f6\";' },\n      { kind: \"add\", text: 'export const accent = \"var(--brand-accent)\";' },\n    ],\n  },\n  {\n    at: 70,\n    file: \"components/landing-page.tsx\",\n    added: 12,\n    removed: 8,\n    diff: [\n      { kind: \"del\", text: \"  <Hero />\" },\n      { kind: \"add\", text: '  <Hero title=\"Ship faster\" />' },\n      { kind: \"add\", text: \"  <Pricing />\" },\n    ],\n  },\n  { at: 84, file: \"public/hero.png\", added: 0, removed: 0 },\n  {\n    at: 118,\n    file: \"components/hero.tsx\",\n    added: 26,\n    removed: 6,\n    diff: [\n      { kind: \"ctx\", text: '  <section className=\"hero\">' },\n      { kind: \"add\", text: \"    <h1>{title}</h1>\" },\n      { kind: \"add\", text: '    <p className=\"hero__lead\">{lead}</p>' },\n    ],\n  },\n  {\n    at: 152,\n    file: \"components/landing-page.tsx\",\n    added: 24,\n    removed: 6,\n    diff: [\n      { kind: \"add\", text: \"  <Testimonials />\" },\n      { kind: \"add\", text: \"  <Faq items={faq} />\" },\n    ],\n  },\n  {\n    at: 212,\n    file: \"components/hero.test.tsx\",\n    added: 28,\n    removed: 0,\n    diff: [\n      { kind: \"add\", text: 'it(\"loads the hero image eagerly\", () => {' },\n      { kind: \"add\", text: '  expect(img).toHaveAttribute(\"fetchpriority\", \"high\");' },\n    ],\n  },\n];\n\n/** The run is over: every edit is on the timeline and the header reads as finished. */\nexport default function Example() {\n  return (\n    <DiffTimeline\n      agent={{ id: \"frontend\", name: \"Frontend agent\" }}\n      context=\"PR #214\"\n      edits={EDITS}\n      elapsed={226}\n      duration={240}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| agent | `{ id: string; name: string }` |  | Agent。 |\n| context | `string` |  | 上下文。 |\n| edits | `DiffEdit[]` |  | 编辑。 |\n| elapsed | `number` |  | 已用时间。 |\n| live | `boolean` | `false` | 是否实时。 |\n| duration | `number` |  | 时长。 |\n| maxRows | `number` | `7` | 最大行数。 |\n| className | `string` |  | 额外类名。 |\n| DiffLine.kind | `\"add\" \\| \"del\" \\| \"ctx\"` |  | 类型。 |\n| DiffLine.text | `string` |  | 文本。 |\n| DiffEdit.at | `number` |  | 时间点。 |\n| DiffEdit.file | `string` |  | 文件。 |\n| DiffEdit.added | `number` |  | 已添加。 |\n| DiffEdit.removed | `number` |  | 已移除。 |\n| DiffEdit.diff | `DiffLine[]` |  | 差异。 |\n| Point.a | `number` |  | a。 |\n| Point.r | `number` |  | r。 |\n| ChartGeometry.edits | `DiffEdit[]` |  | 编辑。 |\n| ChartGeometry.end | `number` |  | 结束。 |\n| ChartGeometry.endX | `number` |  | 结束 x。 |\n| ChartGeometry.ramp | `number` |  | 坡道。 |\n| ChartGeometry.height | `number` |  | 高度。 |\n| ChartGeometry.top | `number` |  | 顶部。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: 关闭已打开的面板。\n- ArrowRight: 向右移动选择。\n- ArrowLeft: 向左移动选择。\n- Home: 跳到第一项。\n- End: 跳到最后一项。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Changed lines"
+            },
+            {
+              "name": "Files"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-dtlc-fade"
+            },
+            {
+              "name": "ui-dtlc-glow"
+            },
+            {
+              "name": "ui-dtlc-grow"
+            },
+            {
+              "name": "ui-dtlc-piece"
+            },
+            {
+              "name": "ui-dtlc-pixel"
+            },
+            {
+              "name": "ui-dtlc-rise"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-delay",
+              "detail": "0.4s"
+            },
+            {
+              "name": "ui-dtlc-fade",
+              "detail": "200ms ease both"
+            },
+            {
+              "name": "ui-dtlc-fade",
+              "detail": "300ms ease both"
+            },
+            {
+              "name": "ui-dtlc-fade",
+              "detail": "400ms ease both"
+            },
+            {
+              "name": "ui-dtlc-glow",
+              "detail": "1.6s ease-out infinite"
+            },
+            {
+              "name": "ui-dtlc-grow",
+              "detail": "700ms var(--ui-dtlc-ease) both"
+            },
+            {
+              "name": "ui-dtlc-piece",
+              "detail": "600ms var(--ui-dtlc-ease) both"
+            },
+            {
+              "name": "ui-dtlc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-dtlc-rise",
+              "detail": "520ms var(--ui-dtlc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "flex-grow",
+              "detail": "600ms var(--ui-dtlc-ease)"
+            },
+            {
+              "name": "left",
+              "detail": "90ms ease-out"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "180ms var(--ui-dtlc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "420ms var(--ui-dtlc-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "600ms var(--ui-dtlc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 440px",
+              "detail": "@container ui-dtlc (max-width: 440px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

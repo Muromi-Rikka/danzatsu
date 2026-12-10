@@ -1,0 +1,53 @@
+{
+  "slug": "button",
+  "related": ["calendar", "card", "carousel", "checkbox"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 触发一次操作：运行任务、打开面板、提交更改。\n- 需要主次层级时，用 variant 区分主操作、次操作与危险操作。\n- 需要紧凑工具栏或图标按钮时，用 size 控制高度与内边距。"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 跳转到另一个页面时，用链接而不是按钮。\n- 需要持续开/关状态时，用 Toggle 或 Switch，而不是按钮。\n- 操作只在悬停时出现且不承载主要意图时，考虑纯图标 affordance。"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Button } from \"@danzatsu/agent-ui/button\";\n\nexport default function Example() {\n  return (\n    <div style={{ display: \"flex\", gap: 12, alignItems: \"center\", flexWrap: \"wrap\" }}>\n      <Button>Run the task</Button>\n      <Button variant=\"outline\">Review changes</Button>\n      <Button variant=\"ghost\">Cancel</Button>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| variant | `ButtonVariant` | `\"default\"` | The variant. |\n| size | `ButtonSize` | `\"default\"` | The size. |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| asChild | `boolean` | `false` | Whether as child. |\n| className | `string` |  | Extra class names. |\n| children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "border-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

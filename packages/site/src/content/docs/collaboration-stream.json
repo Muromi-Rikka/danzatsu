@@ -1,0 +1,250 @@
+{
+  "slug": "collaboration-stream",
+  "related": ["voice-session", "agent-graph", "agent-state-machine", "agent-sequence"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Showing what the agents of a run say to each other – not just who started whom, but the actual messages, handoffs and questions\n- Multi-agent runs where you step in: a question for you is tagged, and you answer it or name an agent with @ right from the composer\n- Live runs, where messages come in while the agents work and the stream follows the newest one"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Who started whom, at a glance – use Agent Tree\n- What every agent did over time, side by side – use Agent Lanes\n- A chat between one person and one assistant – use Chat Composer with your own message list\n- Requests that wait for a person across many runs – use Agent Inbox"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  CollaborationStream,\n  type StreamAgent,\n  type StreamMessage,\n} from \"@danzatsu/agent-ui-blocks/collaboration-stream\";\n\nconst AGENTS: StreamAgent[] = [\n  { id: \"orch\", name: \"Orchestrator\", model: \"Gemini 3.8 Pro\" },\n  { id: \"research\", name: \"Researcher\", model: \"Gemini 3.8 Flash\" },\n  { id: \"writer\", name: \"Writer\", model: \"DeepSeek V4\" },\n  { id: \"coder\", name: \"Coder\", model: \"Claude Opus 5.5\" },\n];\n\nconst CANNED: Record<string, string> = {\n  orch: \"Got it – I'll pass that on and keep everyone on it.\",\n  research: \"On it – I'll check that against the competitor pages.\",\n  writer: \"Sure – I'll rework the copy and send it to Coder.\",\n  coder: \"Done – switching it over and rebuilding the preview.\",\n};\n\nconst MESSAGES: StreamMessage[] = [\n  {\n    id: \"m1\",\n    from: \"you\",\n    to: \"orch\",\n    kind: \"ask\",\n    text: \"Launch the new pricing page by Friday – per-seat plans, keep a free tier.\",\n    at: \"14:02\",\n  },\n  {\n    id: \"m2\",\n    from: \"orch\",\n    to: \"research\",\n    kind: \"spawn\",\n    text: \"Find out what Linear, Notion and Figma charge per seat.\",\n    at: \"14:02\",\n    replyTo: \"m1\",\n  },\n  {\n    id: \"m3\",\n    from: \"orch\",\n    to: \"writer\",\n    kind: \"spawn\",\n    text: \"Draft the copy for Free, Pro and Team.\",\n    at: \"14:02\",\n    replyTo: \"m1\",\n  },\n  {\n    id: \"m4\",\n    from: \"research\",\n    to: \"orch\",\n    kind: \"share\",\n    text: \"Linear $10, Notion $12, Figma $15 per seat. All three keep a free tier.\",\n    at: \"14:04\",\n    replyTo: \"m2\",\n  },\n  {\n    id: \"m5\",\n    from: \"writer\",\n    to: \"orch\",\n    kind: \"share\",\n    text: \"Copy for the three plans is ready in Notion.\",\n    at: \"14:06\",\n    replyTo: \"m3\",\n  },\n];\n\nexport default function Example() {\n  const [sent, setSent] = useState<StreamMessage[]>([]);\n  return (\n    <div style={{ width: 560, maxWidth: \"100%\" }}>\n      <CollaborationStream\n        agents={AGENTS}\n        messages={[...MESSAGES, ...sent]}\n        task=\"Launch the new pricing page\"\n        live={sent.length > 0}\n        maxHeight={440}\n        onSend={({ text, to, replyTo }) => {\n          const serial = sent.length + 1;\n          const reply = to[0] === \"all\" ? \"orch\" : (to[0] ?? \"orch\");\n          setSent((list) => [\n            ...list,\n            {\n              id: `you-${serial}`,\n              from: \"you\",\n              to,\n              kind: \"reply\",\n              text,\n              at: \"14:08\",\n              replyTo,\n            },\n            {\n              id: `re-${serial}`,\n              from: reply,\n              to: \"you\",\n              kind: \"reply\",\n              text: CANNED[reply] ?? \"On it.\",\n              at: \"14:08\",\n              replyTo: `you-${serial}`,\n            },\n          ]);\n        }}\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| agents | `StreamAgent[]` |  | The agents. |\n| messages | `StreamMessage[]` |  | The messages. |\n| task | `string` |  | The task. |\n| live | `boolean` | `false` | Whether live. |\n| selected | `string \\| null` |  | The selected. |\n| onSelectedChange | `(id: string \\| null) => void` |  | Handler for selected change. |\n| focusAgent | `string \\| null` |  | The focus agent. |\n| onFocusAgentChange | `(id: string \\| null) => void` |  | Handler for focus agent change. |\n| onSend | `(input: StreamSend) => void` |  | Handler for send. |\n| placeholder | `string` |  | The placeholder. |\n| logos | `Record<string, ReactNode>` |  | The logos. |\n| maxHeight | `number` | `520` | The max height. |\n| title | `string` | `\"Agent chat\"` | Heading text. |\n| className | `string` |  | Extra class names. |\n| StreamAgent.id | `string` |  | The id. |\n| StreamAgent.name | `string` |  | The name. |\n| StreamAgent.model | `string` |  | The model. |\n| StreamAgent.avatar | `ReactNode` |  | The avatar. |\n| StreamAttachment.label | `string` |  | The label. |\n| StreamAttachment.kind | `string` |  | The kind. |\n| StreamAttachment.preview | `string` |  | The preview. |\n| StreamAttachment.meta | `string` |  | The meta. |\n| StreamDetailItem.label | `string` |  | The label. |\n| StreamDetailItem.detail | `string` |  | The detail. |\n| StreamDetailItem.icon | `ReactNode` |  | The icon. |\n| StreamDetails.facts | `{ label: string; value: string }[]` |  | The facts. |\n| StreamDetails.items | `(string \\| StreamDetailItem)[]` |  | The items. |\n| StreamMessage.id | `string` |  | The id. |\n| StreamMessage.from | `string` |  | The from. |\n| StreamMessage.to | `string \\| string[]` |  | The to. |\n| StreamMessage.kind | `StreamKind` |  | The kind. |\n| StreamMessage.text | `string` |  | The text. |\n| StreamMessage.at | `number \\| string` |  | The at. |\n| StreamMessage.replyTo | `string` |  | The reply to. |\n| StreamMessage.typing | `boolean` |  | Whether typing. |\n| StreamMessage.attachments | `StreamAttachment[]` |  | The attachments. |\n| StreamMessage.details | `StreamDetails` |  | The details. |\n| StreamSend.text | `string` |  | The text. |\n| StreamSend.to | `string[]` |  | The to. |\n| StreamSend.replyTo | `string` |  | The reply to. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Enter: Activates the focused element.\n- Escape: Closes the open panel.\n- ArrowRight: Moves selection right.\n- ArrowLeft: Moves selection left.\n- Home: Jumps to the first item.\n- End: Jumps to the last item.\n- ArrowDown: Moves selection down.\n- ArrowUp: Moves selection up."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "combobox"
+            },
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "listbox"
+            },
+            {
+              "name": "log"
+            },
+            {
+              "name": "option"
+            },
+            {
+              "name": "toolbar"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-autocomplete=\"list\""
+            },
+            {
+              "name": "aria-haspopup=\"dialog\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-modal=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Agents"
+            },
+            {
+              "name": "Close preview"
+            },
+            {
+              "name": "Don't reply to this message"
+            },
+            {
+              "name": "Message the agents"
+            },
+            {
+              "name": "Name an agent"
+            },
+            {
+              "name": "Send"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-crsc-fade"
+            },
+            {
+              "name": "ui-crsc-flash"
+            },
+            {
+              "name": "ui-crsc-in"
+            },
+            {
+              "name": "ui-crsc-pixel"
+            },
+            {
+              "name": "ui-crsc-pop"
+            },
+            {
+              "name": "ui-crsc-pulse"
+            },
+            {
+              "name": "ui-crsc-sweep"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-crsc-fade",
+              "detail": "160ms ease both"
+            },
+            {
+              "name": "ui-crsc-fade",
+              "detail": "180ms ease both"
+            },
+            {
+              "name": "ui-crsc-fade",
+              "detail": "260ms ease both"
+            },
+            {
+              "name": "ui-crsc-flash",
+              "detail": "1400ms ease both"
+            },
+            {
+              "name": "ui-crsc-in",
+              "detail": "420ms var(--ui-crsc-ease) both"
+            },
+            {
+              "name": "ui-crsc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-crsc-pop",
+              "detail": "260ms var(--ui-crsc-ease) both"
+            },
+            {
+              "name": "ui-crsc-pulse",
+              "detail": "1200ms ease-in-out infinite"
+            },
+            {
+              "name": "ui-crsc-pulse",
+              "detail": "1400ms ease-in-out infinite"
+            },
+            {
+              "name": "ui-crsc-sweep",
+              "detail": "1.6s linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "160ms var(--ui-crsc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "260ms var(--ui-crsc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 480px",
+              "detail": "@container (max-width: 480px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

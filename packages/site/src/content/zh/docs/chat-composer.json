@@ -1,0 +1,249 @@
+{
+  "slug": "chat-composer",
+  "related": ["code-block", "message-actions", "writing-assistant", "comment-thread"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- AI 助手或能操作已连接工具的 Agent 的主输入区\n- 运行前用户需要授予额外权限的流程"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 人与人之间的普通聊天——一个带发送按钮的文本框就够\n- 约 280px 以下的极窄空间，工具栏标签会变得太小"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { ChatComposer, type ComposerModel } from \"@danzatsu/agent-ui-blocks/chat-composer\";\n\nconst MODELS: ComposerModel[] = [\n  { id: \"fast\", name: \"Fast\" },\n  { id: \"deep\", name: \"Deep\" },\n];\n\nexport default function Example() {\n  const [model, setModel] = useState(\"fast\");\n  const [sent, setSent] = useState<string | null>(null);\n\n  return (\n    <div style={{ display: \"grid\", gap: 10, width: \"100%\", maxWidth: 640 }}>\n      <ChatComposer\n        models={MODELS}\n        onModelChange={(next) => setModel(next.id)}\n        onSend={(text) => setSent(text)}\n      />\n      <p>\n        {sent ? `Sent with ${model}: “${sent}”` : `Model: ${model}. Open the model menu to switch.`}\n      </p>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| placeholder | `string` | `\"Start by typing...\"` | 占位符。 |\n| models | `ComposerModel[]` |  | 模型。 |\n| dictation | `string` | `\"Draft a short update for the team about this week's progress\"` | 听写。 |\n| onSend | `(text: string, meta: { model: string }) => void` |  | 发送 的处理函数。 |\n| onModelChange | `(model: ComposerModel) => void` |  | 模型变更 的处理函数。 |\n| onAttach | `(id: string) => void` |  | 附加 的处理函数。 |\n| approval | `string` | `\"ask\"` | 审批。 |\n| onApprovalChange | `(id: string) => void` |  | 审批变更 的处理函数。 |\n| onLearnMore | `() => void` |  | 了解更多 的处理函数。 |\n| folders | `string[]` |  | 文件夹。 |\n| folder | `string \\| null` |  | 文件夹。 |\n| onFolderChange | `(folder: string) => void` |  | 文件夹变更 的处理函数。 |\n| apps | `ComposerApp[]` |  | 应用。 |\n| connectedApps | `string[]` | `[\"gmail\"]` | 已连接应用。 |\n| onAppsChange | `(ids: string[]) => void` |  | 应用变更 的处理函数。 |\n| foot | `ReactNode` |  | 底部。 |\n| tray | `boolean` | `true` | 是否托盘。 |\n| className | `string` |  | 额外类名。 |\n| ComposerModel.id | `string` |  | id。 |\n| ComposerModel.name | `string` |  | 名称。 |\n| ComposerModel.description | `string` |  | 说明。 |\n| ComposerModel.Logo | `() => ReactNode` |  | 标识。 |\n| ComposerApp.id | `string` |  | id。 |\n| ComposerApp.name | `string` |  | 名称。 |\n| ComposerApp.Logo | `() => ReactNode` |  | 标识。 |\n| ComposerApproval.id | `string` |  | id。 |\n| ComposerApproval.label | `string` |  | 标签。 |\n| ComposerApproval.description | `string` |  | 说明。 |\n| ComposerApproval.Icon | `() => ReactNode` |  | 图标。 |\n| ComposerApproval.tone | `string` |  | 语气。 |\n| MenuRow.id | `string` |  | id。 |\n| MenuRow.label | `string` |  | 标签。 |\n| MenuRow.description | `string` |  | 说明。 |\n| MenuRow.icon | `ReactNode` |  | 图标。 |\n| MenuRow.checked | `boolean` |  | 是否选中。 |\n| MenuRow.tone | `string` |  | 语气。 |\n| MenuSection.title | `string` |  | 标题文本。 |\n| MenuSection.rows | `MenuRow[]` |  | 行。 |\n| PopoverProps.open | `boolean` |  | 是否打开。 |\n| PopoverProps.role | `string` |  | 角色。 |\n| PopoverProps.label | `string` |  | 标签。 |\n| PopoverProps.head | `ReactNode` |  | 头部。 |\n| PopoverProps.sections | `MenuSection[]` |  | 分区。 |\n| PopoverProps.anchor | `RefObject<HTMLElement \\| null>` |  | 锚点。 |\n| PopoverProps.container | `RefObject<HTMLDivElement \\| null>` |  | 容器。 |\n| PopoverProps.align | `\"start\" \\| \"end\"` |  | 对齐。 |\n| PopoverProps.width | `number` |  | 宽度。 |\n| PopoverProps.wide | `boolean` |  | 是否宽。 |\n| PopoverProps.inline | `boolean` |  | 是否内联。 |\n| PopoverProps.onPick | `(id: string) => void` |  | 选择 的处理函数。 |\n| PopoverProps.onClose | `(focusAnchor?: boolean) => void` |  | 关闭 的处理函数。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: 关闭已打开的面板。\n- Enter: 激活当前聚焦的元素。\n- ArrowDown: 向下移动选择。\n- ArrowUp: 向上移动选择。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "menu"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"listbox\""
+            },
+            {
+              "name": "aria-haspopup=\"menu\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Add"
+            },
+            {
+              "name": "Discard recording"
+            },
+            {
+              "name": "Message"
+            },
+            {
+              "name": "Message composer"
+            },
+            {
+              "name": "Send message"
+            },
+            {
+              "name": "Use recording"
+            },
+            {
+              "name": "Voice input"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-ccc-logo-in"
+            },
+            {
+              "name": "ui-ccc-model-in"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-ccc-logo-in",
+              "detail": "520ms cubic-bezier(0.25, 1, 0.5, 1) both"
+            },
+            {
+              "name": "ui-ccc-model-in",
+              "detail": "460ms cubic-bezier(0.25, 1, 0.5, 1) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "clip-path",
+              "detail": "260ms cubic-bezier(0.4, 0, 0.2, 1)"
+            },
+            {
+              "name": "clip-path",
+              "detail": "var(--morph)"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "110ms ease-out"
+            },
+            {
+              "name": "height",
+              "detail": "190ms cubic-bezier(0.25, 1, 0.3, 1)"
+            },
+            {
+              "name": "height",
+              "detail": "260ms var(--ui-ccc-ease)"
+            },
+            {
+              "name": "none",
+              "detail": "!important"
+            },
+            {
+              "name": "opacity",
+              "detail": "120ms ease-in"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease-out"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease-out"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease-out 100ms"
+            },
+            {
+              "name": "transform",
+              "detail": "160ms var(--ui-ccc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "190ms cubic-bezier(0.25, 1, 0.3, 1)"
+            },
+            {
+              "name": "transform",
+              "detail": "220ms var(--ui-ccc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "260ms var(--ui-ccc-ease-pop)"
+            },
+            {
+              "name": "transform",
+              "detail": "320ms var(--ui-ccc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "360ms var(--ui-ccc-ease) 60ms"
+            },
+            {
+              "name": "visibility",
+              "detail": "0s linear 0s"
+            },
+            {
+              "name": "visibility",
+              "detail": "0s linear 300ms"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition-delay: 0ms !important"
+            },
+            {
+              "name": "transition-duration: 1ms !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 400px",
+              "detail": "@container (max-width: 400px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

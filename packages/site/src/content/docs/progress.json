@@ -1,0 +1,68 @@
+{
+  "slug": "progress",
+  "related": ["radio-group", "resizable", "scroll-area", "select"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A long task whose completion can be measured, like uploads or indexing\n- Work that may take a while and should reassure people it is moving\n- Unknown duration, where an indeterminate sweep is honest"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The task finishes in a moment – no bar is needed\n- People need to cancel or retry from the bar – pair it with Button\n- Exact numbers matter more than motion – show text"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Progress, ProgressIndicator, ProgressTrack } from \"@danzatsu/agent-ui/progress\";\n\nexport default function Example() {\n  return (\n    <div style={{ width: 340 }}>\n      <Progress value={42} max={100} aria-label=\"Indexing documents\">\n        <ProgressTrack>\n          <ProgressIndicator />\n        </ProgressTrack>\n      </Progress>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |\n| children | `ReactNode` |  | Content inside. |\n| ProgressTrackProps.unstyled | `boolean` |  | Whether unstyled. |\n| ProgressTrackProps.className | `string` |  | Extra class names. |\n| ProgressTrackProps.children | `ReactNode` |  | Content inside. |\n| ProgressIndicatorProps.unstyled | `boolean` |  | Whether unstyled. |\n| ProgressIndicatorProps.className | `string` |  | Extra class names. |\n| ProgressIndicatorProps.children | `ReactNode` |  | Content inside. |\n| ProgressValueProps.unstyled | `boolean` |  | Whether unstyled. |\n| ProgressValueProps.className | `string` |  | Extra class names. |\n| ProgressValueProps.children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-progress-sweep"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-progress-sweep",
+              "detail": "1800ms var(--ui-ease) infinite alternate"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "width",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none"
+            },
+            {
+              "name": "opacity: 0.6"
+            },
+            {
+              "name": "width: 100%"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "slug": "input-otp",
+  "related": ["label", "menubar", "navigation-menu", "pagination"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 通过邮件或短信发送的短验证码\n- 定长验证码，每个字符占一个槽位\n- 用户会整段粘贴而不是逐位输入的验证码"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 密码或任意文本 – 用 Input\n- 超过约八个字符的验证码 – 用 Input\n- 需要多行的自由文本 – 用 Textarea"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  InputOTP,\n  InputOTPGroup,\n  InputOTPSeparator,\n  InputOTPSlot,\n} from \"@danzatsu/agent-ui/input-otp\";\n\nexport default function Example() {\n  return (\n    <InputOTP maxLength={6} aria-label=\"Verification code\">\n      <InputOTPGroup>\n        <InputOTPSlot index={0} />\n        <InputOTPSlot index={1} />\n        <InputOTPSlot index={2} />\n      </InputOTPGroup>\n      <InputOTPSeparator />\n      <InputOTPGroup>\n        <InputOTPSlot index={3} />\n        <InputOTPSlot index={4} />\n        <InputOTPSlot index={5} />\n      </InputOTPGroup>\n    </InputOTP>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| children | `ReactNode` |  | 渲染在输入框内的分组、槽位与分隔符。 |\n| InputOTPGroupProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| InputOTPGroupProps.className | `string` |  | 与分组基础类合并的类名，永远不会被替换。 |\n| InputOTPGroupProps.children | `ReactNode` |  | 分组内的槽位。 |\n| InputOTPSlotProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| InputOTPSlotProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| InputOTPSlotProps.children | `ReactNode` |  | 覆盖槽位的显示内容；默认显示对应字符。 |\n| InputOTPSeparatorProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| InputOTPSeparatorProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| InputOTPSeparatorProps.children | `ReactNode` |  | 分隔符内的自定义内容，默认绘制一条短横线。 |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "separator"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-input-otp-caret-blink"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-input-otp-caret-blink",
+              "detail": "1000ms step-end infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "border-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none"
+            },
+            {
+              "name": "opacity: 1"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

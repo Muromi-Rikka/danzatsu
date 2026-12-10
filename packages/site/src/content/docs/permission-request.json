@@ -1,0 +1,167 @@
+{
+  "slug": "permission-request",
+  "related": ["autonomy-dial", "decision-card", "review-center", "inline-diff"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- An agent hits an action it isn't allowed to do yet and asks for that one right – push to main, send emails, spend money\n- Granting access for a while instead of forever: just once, for an hour, or always\n- Anywhere people should see exactly what will happen – the files, recipients or amounts – before they say yes"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Setting up front how much an agent may do in general – use Autonomy Dial\n- Reviewing a finished result before it goes out – use Approval Card or Agent Inbox\n- Connecting a tool for the first time (OAuth) – that's the provider's consent screen"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  PermissionRequest,\n  type PermissionDecision,\n  type PermissionPreview,\n} from \"@danzatsu/agent-ui-blocks/permission-request\";\n\nfunction MailGlyph() {\n  return (\n    <svg\n      width=\"14\"\n      height=\"14\"\n      viewBox=\"0 0 16 16\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      strokeWidth=\"1.3\"\n      aria-hidden=\"true\"\n    >\n      <rect x=\"1.8\" y=\"3.2\" width=\"12.4\" height=\"9.6\" rx=\"1.4\" />\n      <path d=\"m2.4 4 5.6 4.6L13.6 4\" />\n    </svg>\n  );\n}\n\nconst NOW = Date.now();\n\nconst RECIPIENTS: PermissionPreview[] = [\n  { id: \"a\", label: \"anna.berg@northwind.com\", meta: \"Trial ends Fri\", icon: <MailGlyph /> },\n  { id: \"b\", label: \"j.chen@lumen.io\", meta: \"Trial ends Sat\", icon: <MailGlyph /> },\n  { id: \"c\", label: \"maria@acme-retail.co\", meta: \"Trial ends Sat\", icon: <MailGlyph /> },\n];\n\nexport default function Example() {\n  const [grant, setGrant] = useState<PermissionDecision | null>(null);\n  const [run, setRun] = useState<string | null>(null);\n  const allowed = grant?.allow === true && (grant.scope !== \"timed\" || (grant.until ?? 0) > NOW);\n\n  return (\n    <div style={{ display: \"grid\", gap: 12 }}>\n      <PermissionRequest\n        agent={{ name: \"Sales agent\", model: \"DeepSeek V4\" }}\n        action=\"send 40 emails\"\n        target=\"Gmail · to customers\"\n        risk=\"risky\"\n        reason=\"Follow-ups for everyone who started a trial last week and hasn't logged in since.\"\n        previewTitle=\"Recipients\"\n        preview={RECIPIENTS}\n        decision={grant}\n        onDecisionChange={(next) => {\n          setRun(null);\n          setGrant(next);\n        }}\n      />\n      <div style={{ display: \"grid\", gap: 6 }}>\n        <span>\n          Run-time check: {allowed ? \"allowed to send\" : \"no live grant – the agent must ask again\"}\n        </span>\n        <button\n          type=\"button\"\n          onClick={() => setRun(allowed ? \"Ran – sent 40 emails.\" : \"Stopped – asked you first.\")}\n        >\n          Run “send 40 emails”\n        </button>\n        {run ? <span>{run}</span> : null}\n      </div>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| agent | `PermissionAgent` |  | The agent. |\n| action | `string` |  | The action. |\n| target | `string` |  | The target. |\n| toolIcon | `ReactNode` |  | The tool icon. |\n| risk | `PermissionRisk` | `\"risky\"` | The risk. |\n| reason | `string` |  | The reason. |\n| preview | `PermissionPreview[]` |  | The preview. |\n| previewTitle | `string` | `\"What will happen\"` | The preview title. |\n| previewLimit | `number` | `3` | The preview limit. |\n| scopes | `PermissionScope[]` |  | The scopes. |\n| scope | `PermissionScope` |  | The scope. |\n| defaultScope | `PermissionScope` | `\"once\"` | Initial scope. |\n| onScopeChange | `(scope: PermissionScope) => void` |  | Handler for scope change. |\n| duration | `number` | `60` | The duration. |\n| decision | `PermissionDecision \\| null` |  | The decision. |\n| defaultDecision | `PermissionDecision \\| null` |  | Initial decision. |\n| onDecisionChange | `(decision: PermissionDecision \\| null) => void` |  | Handler for decision change. |\n| now | `number` |  | Clock in milliseconds. |\n| className | `string` |  | Extra class names. |\n| PermissionAgent.name | `string` |  | The name. |\n| PermissionAgent.model | `string` |  | The model. |\n| PermissionAgent.avatar | `ReactNode` |  | The avatar. |\n| PermissionPreview.id | `string` |  | The id. |\n| PermissionPreview.label | `string` |  | The label. |\n| PermissionPreview.meta | `string` |  | The meta. |\n| PermissionPreview.icon | `ReactNode` |  | The icon. |\n| PermissionDecision.allow | `boolean` |  | Whether allow. |\n| PermissionDecision.scope | `PermissionScope` |  | The scope. |\n| PermissionDecision.at | `number` |  | The at. |\n| PermissionDecision.until | `number` |  | The until. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel.\n- Enter: Activates the focused element."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "How long"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-prc-in"
+            },
+            {
+              "name": "ui-prc-pop"
+            },
+            {
+              "name": "ui-prc-swap"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-prc-in",
+              "detail": "260ms var(--ui-prc-ease) both"
+            },
+            {
+              "name": "ui-prc-in",
+              "detail": "300ms var(--ui-prc-ease) both"
+            },
+            {
+              "name": "ui-prc-pop",
+              "detail": "360ms var(--ui-prc-ease) both"
+            },
+            {
+              "name": "ui-prc-swap",
+              "detail": "220ms var(--ui-prc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "120ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "900ms linear"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 340px",
+              "detail": "@container (max-width: 340px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            },
+            {
+              "name": "no hover",
+              "detail": "@media (hover: none)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

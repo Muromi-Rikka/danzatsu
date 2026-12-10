@@ -1,0 +1,9 @@
+---
+import SiteLayout from "@danzatsu/site/astro/SiteLayout";
+import SiteIsland from "@danzatsu/site/astro/SiteIsland";
+import { designSystemTitle } from "@danzatsu/site/routes";
+---
+
+<SiteLayout locale="en" title={designSystemTitle("en", "overview")}>
+  <SiteIsland client:only="react" locale="en" />
+</SiteLayout>

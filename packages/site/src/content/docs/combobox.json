@@ -1,0 +1,62 @@
+{
+  "slug": "combobox",
+  "related": ["command", "context-menu", "date-picker", "dialog"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- The option list is long enough that typing to filter helps\n- The choice is a person, a country or another large set\n- Several values can be picked from the same list"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The options are few and known – use Select\n- The value is free text with no list – use Input"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Combobox,\n  ComboboxContent,\n  ComboboxInput,\n  ComboboxItem,\n  ComboboxList,\n} from \"@danzatsu/agent-ui/combobox\";\n\nexport default function Example() {\n  return (\n    <Combobox>\n      <ComboboxInput aria-label=\"Country\" placeholder=\"Search countries\" />\n      <ComboboxContent>\n        <ComboboxList>\n          <ComboboxItem value=\"se\">Sweden</ComboboxItem>\n          <ComboboxItem value=\"ch\">Switzerland</ComboboxItem>\n          <ComboboxItem value=\"jp\">Japan</ComboboxItem>\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| children | `ReactNode` |  | Content inside. |\n| inputValue | `string` |  | The input value. |\n| onInputValueChange | `(value: string) => void` |  | Handler for input value change. |\n| ComboboxInputProps.unstyled | `boolean` |  | Whether unstyled. |\n| ComboboxInputProps.className | `string` |  | Extra class names. |\n| ComboboxTriggerProps.unstyled | `boolean` |  | Whether unstyled. |\n| ComboboxTriggerProps.className | `string` |  | Extra class names. |\n| ComboboxTriggerProps.children | `ReactNode` |  | Content inside. |\n| ComboboxContentProps.unstyled | `boolean` |  | Whether unstyled. |\n| ComboboxContentProps.className | `string` |  | Extra class names. |\n| ComboboxContentProps.children | `ReactNode` |  | Content inside. |\n| ComboboxListProps.unstyled | `boolean` |  | Whether unstyled. |\n| ComboboxListProps.className | `string` |  | Extra class names. |\n| ComboboxListProps.children | `ReactNode` |  | Content inside. |\n| ComboboxItemProps.unstyled | `boolean` |  | Whether unstyled. |\n| ComboboxItemProps.className | `string` |  | Extra class names. |\n| ComboboxItemProps.children | `ReactNode` |  | Content inside. |\n| ComboboxGroupProps.unstyled | `boolean` |  | Whether unstyled. |\n| ComboboxGroupProps.className | `string` |  | Extra class names. |\n| ComboboxGroupProps.children | `ReactNode` |  | Content inside. |\n| ComboboxLabelProps.unstyled | `boolean` |  | Whether unstyled. |\n| ComboboxLabelProps.className | `string` |  | Extra class names. |\n| ComboboxLabelProps.children | `ReactNode` |  | Content inside. |\n| ComboboxEmptyProps.unstyled | `boolean` |  | Whether unstyled. |\n| ComboboxEmptyProps.className | `string` |  | Extra class names. |\n| ComboboxEmptyProps.children | `ReactNode` |  | Content inside. |\n| ComboboxSeparatorProps.unstyled | `boolean` |  | Whether unstyled. |\n| ComboboxSeparatorProps.className | `string` |  | Extra class names. |\n| ComboboxChipsProps.unstyled | `boolean` |  | Whether unstyled. |\n| ComboboxChipsProps.className | `string` |  | Extra class names. |\n| ComboboxChipsProps.children | `ReactNode` |  | Content inside. |\n| ComboboxChipProps.unstyled | `boolean` |  | Whether unstyled. |\n| ComboboxChipProps.className | `string` |  | Extra class names. |\n| ComboboxChipProps.showRemove | `boolean` |  | Whether show remove. |\n| ComboboxChipProps.children | `ReactNode` |  | Content inside. |\n| ComboboxChipsInputProps.unstyled | `boolean` |  | Whether unstyled. |\n| ComboboxChipsInputProps.className | `string` |  | Extra class names. |\n| ComboboxValueProps.unstyled | `boolean` |  | Whether unstyled. |\n| ComboboxValueProps.className | `string` |  | Extra class names. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Remove"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "border-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

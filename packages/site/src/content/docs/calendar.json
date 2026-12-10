@@ -1,0 +1,41 @@
+{
+  "slug": "calendar",
+  "related": ["card", "carousel", "checkbox", "collapsible"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- One or several dates are picked from a month view\n- A range needs a visible start and end across days\n- Disabled, unavailable or outside days must stay visible"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The user only needs a typed date – DatePicker or Input is faster\n- The choice is a month, not a day – use Select"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Calendar } from \"@danzatsu/agent-ui/calendar\";\n\nexport default function Example() {\n  return (\n    <Calendar\n      mode=\"single\"\n      defaultValue=\"2026-10-16\"\n      defaultMonth=\"2026-10\"\n      today=\"2026-10-16\"\n      aria-label=\"Run date\"\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |\n| children | `ReactNode` |  | Content inside. |\n| CalendarDayProps.unstyled | `boolean` |  | Whether unstyled. |\n| CalendarDayProps.className | `string` |  | Extra class names. |\n| CalendarDayProps.children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "color",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

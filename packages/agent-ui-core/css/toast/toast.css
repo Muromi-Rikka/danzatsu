@@ -1,0 +1,153 @@
+/* shadcn new-york-v4 toast, expressed in the shared palette. */
+.ui-toast-region {
+  --ui-background: var(--dz-surface, #ffffff);
+  --ui-foreground: var(--dz-ink, rgba(0, 0, 0, 0.88));
+  --ui-primary: var(--dz-primary, #18181b);
+  --ui-primary-foreground: var(--dz-on-primary, #fafafa);
+  --ui-secondary: var(--dz-subtle, #f4f4f5);
+  --ui-secondary-foreground: var(--dz-ink, #18181b);
+  --ui-muted: var(--dz-subtle, #f4f4f5);
+  --ui-muted-foreground: var(--dz-muted, rgba(0, 0, 0, 0.45));
+  --ui-accent: var(--dz-subtle, #f4f4f5);
+  --ui-accent-foreground: var(--dz-ink, #18181b);
+  --ui-destructive: var(--dz-danger, #e7000b);
+  --ui-border: var(--dz-border, #e5e5e5);
+  --ui-input: var(--dz-border, #e5e5e5);
+  --ui-ring: var(--dz-focus, rgba(0, 96, 226, 0.7));
+  --ui-overlay: var(--dz-overlay, rgba(0, 0, 0, 0.5));
+  --ui-radius: var(--dz-radius, 0.625rem);
+  --ui-shadow: var(--dz-shadow-popover, 0 8px 24px rgba(0, 0, 0, 0.12));
+  --ui-font: var(--dz-font, "Inter", ui-sans-serif, system-ui, sans-serif);
+  --ui-ease: var(--dz-ease, cubic-bezier(0.32, 0.72, 0.24, 1));
+
+  --ui-toast-success: var(--dz-success, #16a34a);
+  --ui-toast-info: var(--dz-info, #2563eb);
+  --ui-toast-warning: var(--dz-warning, #d97706);
+  --ui-toast-error: var(--dz-danger, #e7000b);
+
+  font-family: var(--ui-font);
+  color: var(--ui-foreground);
+}
+
+.ui-toast {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-width: 280px;
+  padding: 14px 16px;
+  font-family: var(--ui-font);
+  color: var(--ui-foreground);
+  background-color: var(--ui-background);
+  border: 1px solid var(--ui-border);
+  border-radius: calc(var(--ui-radius) + 5px);
+  box-shadow: var(--ui-shadow);
+}
+
+.ui-toast[data-type="success"] {
+  background-color: color-mix(in oklab, var(--ui-toast-success) 8%, var(--ui-background));
+  border-color: color-mix(in oklab, var(--ui-toast-success) 38%, var(--ui-border));
+}
+
+.ui-toast[data-type="info"] {
+  background-color: color-mix(in oklab, var(--ui-toast-info) 8%, var(--ui-background));
+  border-color: color-mix(in oklab, var(--ui-toast-info) 38%, var(--ui-border));
+}
+
+.ui-toast[data-type="warning"] {
+  background-color: color-mix(in oklab, var(--ui-toast-warning) 8%, var(--ui-background));
+  border-color: color-mix(in oklab, var(--ui-toast-warning) 38%, var(--ui-border));
+}
+
+.ui-toast[data-type="error"] {
+  background-color: color-mix(in oklab, var(--ui-toast-error) 8%, var(--ui-background));
+  border-color: color-mix(in oklab, var(--ui-toast-error) 38%, var(--ui-border));
+}
+
+.ui-toast[data-type="loading"] {
+  border-color: color-mix(in oklab, var(--ui-info, var(--ui-ring)) 45%, var(--ui-border));
+}
+
+.ui-toast__content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ui-toast__title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--ui-foreground);
+}
+
+.ui-toast__description {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--ui-muted-foreground);
+}
+
+.ui-toast__action {
+  flex: none;
+  align-self: center;
+  padding: 4px 10px;
+  font-family: var(--ui-font);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--ui-foreground);
+  cursor: pointer;
+  background-color: var(--ui-secondary);
+  border: 1px solid var(--ui-border);
+  border-radius: calc(var(--ui-radius) + 1px);
+  transition: background-color 150ms var(--ui-ease);
+}
+
+.ui-toast__action:hover {
+  background-color: color-mix(in oklab, var(--ui-secondary) 80%, var(--ui-background));
+}
+
+.ui-toast__action:focus-visible,
+.ui-toast__close:focus-visible {
+  outline: none;
+  border-color: var(--ui-ring);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-ring) 50%, transparent);
+}
+
+.ui-toast__close {
+  flex: none;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  color: var(--ui-muted-foreground);
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: calc(var(--ui-radius) - 1px);
+  transition:
+    color 150ms var(--ui-ease),
+    background-color 150ms var(--ui-ease);
+}
+
+.ui-toast__close:hover {
+  color: var(--ui-foreground);
+  background-color: var(--ui-accent);
+}
+
+.ui-toast__close svg {
+  width: 14px;
+  height: 14px;
+}
+
+:is(.dark, [data-theme="dark"]) .ui-toast {
+  background-color: color-mix(in oklab, var(--ui-background) 92%, transparent);
+  border-color: var(--ui-input);
+}

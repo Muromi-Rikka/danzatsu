@@ -1,0 +1,143 @@
+{
+  "slug": "autonomy-dial",
+  "related": ["decision-card", "review-center", "inline-diff", "judge-bracket"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Agent 产品的设置页：Agent 不问就做可以到什么程度\n- 新 Agent 上岗，人们决定第一次运行前信任它多少\n- 权限等级过于抽象的地方——列表展示该等级实际意味着什么"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 一个动作前的一个决定——用 Approval Card\n- 打开或关闭集成——一个设置列表就够\n- 许多彼此独立、没有等级的权限——一排普通开关更清楚"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  asksFirst,\n  AutonomyDial,\n  type AgentAction,\n  type AutonomyLevel,\n} from \"@danzatsu/agent-ui-blocks/autonomy-dial\";\n\nconst ACTIONS: AgentAction[] = [\n  { id: \"read\", label: \"Read files and docs\", risk: \"safe\" },\n  { id: \"draft\", label: \"Draft emails\", risk: \"safe\" },\n  { id: \"send\", label: \"Send emails\", risk: \"risky\" },\n  { id: \"delete\", label: \"Delete files\", risk: \"destructive\" },\n  { id: \"spend\", label: \"Spend money\", risk: \"destructive\" },\n];\n\nconst SEND = ACTIONS.find((action) => action.id === \"send\") ?? ACTIONS[0]!;\n\nexport default function Example() {\n  const [level, setLevel] = useState<AutonomyLevel>(1);\n  const [pinned, setPinned] = useState<string[]>([\"spend\"]);\n  const [outcome, setOutcome] = useState<string | null>(null);\n  const asks = asksFirst(SEND, level, pinned);\n\n  return (\n    <div style={{ display: \"grid\", gap: 12 }}>\n      <AutonomyDial\n        title=\"Sales agent\"\n        actions={ACTIONS}\n        level={level}\n        onLevelChange={setLevel}\n        pinned={pinned}\n        onPinnedChange={setPinned}\n      />\n      <div style={{ display: \"grid\", gap: 6 }}>\n        <span>\n          Run-time check · “Send emails”: {asks ? \"asks you first\" : \"runs straight away\"}\n        </span>\n        <button\n          type=\"button\"\n          onClick={() =>\n            setOutcome(asks ? \"Paused – waiting for your approval.\" : \"Ran – no approval needed.\")\n          }\n        >\n          Run “Send emails”\n        </button>\n        {outcome ? <span>{outcome}</span> : null}\n      </div>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| actions | `AgentAction[]` |  | 动作。 |\n| level | `AutonomyLevel` |  | 层级。 |\n| defaultLevel | `AutonomyLevel` | `1` | 初始层级。 |\n| onLevelChange | `(level: AutonomyLevel) => void` |  | 层级变更 的处理函数。 |\n| pinned | `string[]` |  | 已固定。 |\n| defaultPinned | `string[]` |  | 初始固定状态。 |\n| onPinnedChange | `(pinned: string[]) => void` |  | 固定变更 的处理函数。 |\n| title | `string` | `\"Agent permissions\"` | 标题文本。 |\n| subtitle | `string` | `\"What it may do without asking you\"` | 副标题。 |\n| className | `string` |  | 额外类名。 |\n| AgentAction.id | `string` |  | id。 |\n| AgentAction.label | `string` |  | 标签。 |\n| AgentAction.detail | `string` |  | 细节。 |\n| AgentAction.risk | `AgentActionRisk` |  | 风险。 |\n| AgentAction.icon | `ReactNode` |  | 图标。 |\n| ActionRowProps.action | `KeyedAction` |  | 动作。 |\n| ActionRowProps.asks | `boolean` |  | 是否询问。 |\n| ActionRowProps.locked | `boolean` |  | 是否已锁定。 |\n| ActionRowProps.rowRef | `(key: string, node: HTMLLIElement \\| null) => void` |  | 行 ref。 |\n| ActionRowProps.onLock | `(id: string) => void` |  | 锁定 的处理函数。 |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Autonomy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-adlc-roll-down"
+            },
+            {
+              "name": "ui-adlc-roll-up"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-adlc-roll-down",
+              "detail": "360ms var(--ui-adlc-ease) both"
+            },
+            {
+              "name": "ui-adlc-roll-up",
+              "detail": "360ms var(--ui-adlc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 340px",
+              "detail": "@container (max-width: 340px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            },
+            {
+              "name": "no hover",
+              "detail": "@media (hover: none)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

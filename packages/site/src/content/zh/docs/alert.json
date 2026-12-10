@@ -1,0 +1,36 @@
+{
+  "slug": "alert",
+  "related": ["alert-dialog", "aspect-ratio", "avatar", "badge"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 消息需要在周围内容变化前一直可见\n- 破坏性后果需要强调，但不需要弹窗\n- 静态指引应紧挨着它描述的表单"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 消息会自动消失 – 用 Toast\n- 需要用户确认或取消 – 用 Alert Dialog\n- 一个短状态标签就够 – 用 Badge"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Alert, AlertDescription, AlertTitle } from \"@danzatsu/agent-ui/alert\";\n\nexport default function Example() {\n  return (\n    <Alert style={{ maxWidth: 400 }}>\n      <AlertTitle>Approval needed</AlertTitle>\n      <AlertDescription>\n        This run wants to deploy to production. Nothing changes until you approve it.\n      </AlertDescription>\n    </Alert>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| variant | `AlertVariant` | `\"default\"` | 外观变体，渲染为 data-variant：default 或 destructive；默认 default。 |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "alert"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

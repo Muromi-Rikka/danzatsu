@@ -1,0 +1,88 @@
+{
+  "slug": "code-block",
+  "related": ["message-actions", "writing-assistant", "comment-thread", "comments-panel"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Showing code someone will copy: an install command, a config file, an API example, a snippet an agent wrote\n- Tool inputs and outputs, logs or JSON payloads that need to keep their exact spacing\n- Pointing at a few lines – `highlightLines` marks them, `showLineNumbers` lets people refer to them"
+    },
+    {
+      "title": "When not to use",
+      "body": "- A single name or value inside a sentence – use an inline `<code>` or a Kbd chip for shortcuts\n- A secret someone copies once, like an API key – a read-only text field with a copy button fits better\n- Comparing two versions of code – use the Inline Diff\n- A whole tool call with its arguments and result – use the Tool Call Card"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { CodeBlock } from \"@danzatsu/agent-ui-blocks/code-block\";\n\nconst CONFIG = `export default {\n  model: \"claude-opus\",\n  tools: [\"github\", \"linear\"],\n  // Review only, never push\n  approval: { required: true, timeout: \"2h\" },\n  maxSteps: 24,\n};\n`;\n\nexport default function Example() {\n  return (\n    <CodeBlock\n      language=\"ts\"\n      filename=\"agents/reviewer.ts\"\n      showLineNumbers\n      highlightLines={[5, 6]}\n      code={CONFIG}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| code | `string` |  | The code. |\n| language | `string` |  | The language. |\n| filename | `string` |  | The filename. |\n| showLineNumbers | `boolean` | `false` | Whether show line numbers. |\n| highlightLines | `number[]` |  | The highlight lines. |\n| wrap | `boolean` | `false` | Whether wrap. |\n| maxHeight | `number \\| string` |  | The max height. |\n| copyable | `boolean` | `true` | Whether copyable. |\n| onCopy | `(code: string) => void` |  | Handler for copy. |\n| className | `string` |  | Extra class names. |\n| style | `CSSProperties` |  | The style. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "0.18s ease"
+            },
+            {
+              "name": "color",
+              "detail": "0.18s ease"
+            },
+            {
+              "name": "filter",
+              "detail": "0.18s ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "0.18s ease"
+            },
+            {
+              "name": "transform",
+              "detail": "0.18s ease"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

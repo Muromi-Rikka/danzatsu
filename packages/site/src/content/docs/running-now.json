@@ -1,0 +1,164 @@
+{
+  "slug": "running-now",
+  "related": ["agent-trail", "agent-plan", "agent-steering", "away-summary"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- An app header or sidebar should always say what agents do in the background and whether any of it waits for you\n- Pause, resume or open a task from anywhere without leaving for a full task list"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The full list of tasks with filters – use Agent Inbox\n- One run step by step – use Agent Monitor or Trace Waterfall\n- A decision with its context – use Approval Gates or Agent Inbox"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { RunningNow, type RunningTask } from \"@danzatsu/agent-ui-blocks/running-now\";\n\nconst INITIAL: RunningTask[] = [\n  {\n    id: \"ingest\",\n    title: \"Ingest pipeline\",\n    step: \"Embedding chunks\",\n    done: 2,\n    total: 4,\n    state: \"running\",\n  },\n  {\n    id: \"refund\",\n    title: \"Refund review\",\n    step: \"Approve a $240 refund to Acme\",\n    done: 1,\n    total: 3,\n    state: \"needs-you\",\n  },\n  {\n    id: \"deps\",\n    title: \"Dependency upgrade\",\n    step: \"Running 212 tests\",\n    done: 1,\n    total: 4,\n    state: \"paused\",\n  },\n  {\n    id: \"leads\",\n    title: \"Lead enrichment\",\n    step: \"Loading 420 leads\",\n    done: 0,\n    total: 6,\n    state: \"running\",\n  },\n  {\n    id: \"report\",\n    title: \"Weekly report\",\n    step: \"Drafting the summary\",\n    done: 1,\n    total: 5,\n    state: \"running\",\n  },\n];\n\nexport default function Example() {\n  const [tasks, setTasks] = useState(INITIAL);\n  const [open, setOpen] = useState(true);\n  const [notice, setNotice] = useState<string | null>(null);\n\n  const patch = (id: string, state: RunningTask[\"state\"]) =>\n    setTasks((current) => current.map((task) => (task.id === id ? { ...task, state } : task)));\n\n  return (\n    <div style={{ display: \"grid\", gap: 8, width: \"100%\", maxWidth: 380 }}>\n      <div style={{ minHeight: open ? 420 : undefined }}>\n        <RunningNow\n          tasks={tasks}\n          open={open}\n          onOpenChange={setOpen}\n          align=\"start\"\n          onPause={(id) => patch(id, \"paused\")}\n          onResume={(id) => patch(id, \"running\")}\n          onOpen={(id) => {\n            const task = tasks.find((item) => item.id === id);\n            const next = task ? `Opened “${task.title}”` : null;\n            if (next) setNotice((current) => (current === next ? null : next));\n          }}\n          onOpenAll={() =>\n            setNotice((current) =>\n              current === \"Opened all background tasks\" ? null : \"Opened all background tasks\",\n            )\n          }\n        />\n      </div>\n      {notice && <p style={{ margin: 0 }}>{notice}</p>}\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| tasks | `RunningTask[]` |  | The tasks. |\n| onPause | `(id: string) => void` |  | Handler for pause. |\n| onResume | `(id: string) => void` |  | Handler for resume. |\n| onOpen | `(id: string) => void` |  | Handler for open. |\n| onOpenAll | `() => void` |  | Handler for open all. |\n| defaultOpen | `boolean` | `false` | Initial open. |\n| open | `boolean` |  | Whether open. |\n| onOpenChange | `(open: boolean) => void` |  | Handler for open change. |\n| align | `\"start\" \\| \"end\"` | `\"end\"` | The align. |\n| labels | `Partial<RunningNowLabels>` |  | Text overrides for the built-in strings. |\n| className | `string` |  | Extra class names. |\n| RunningTask.id | `string` |  | The id. |\n| RunningTask.title | `string` |  | Heading text. |\n| RunningTask.step | `string` |  | The step. |\n| RunningTask.done | `number` |  | The done. |\n| RunningTask.total | `number` |  | The total. |\n| RunningTask.state | `RunningTaskState` |  | The state. |\n| RunningNowLabels.title | `string` |  | Heading text. |\n| RunningNowLabels.running | `string` |  | The running. |\n| RunningNowLabels.attention | `string` |  | The attention. |\n| RunningNowLabels.attentionOne | `string` |  | The attention one. |\n| RunningNowLabels.attentionBadge | `string` |  | The attention badge. |\n| RunningNowLabels.paused | `string` |  | The paused. |\n| RunningNowLabels.pausedCount | `string` |  | The paused count. |\n| RunningNowLabels.done | `string` |  | The done. |\n| RunningNowLabels.pause | `string` |  | The pause. |\n| RunningNowLabels.resume | `string` |  | The resume. |\n| RunningNowLabels.open | `string` |  | The open. |\n| RunningNowLabels.openAll | `string` |  | The open all. |\n| RunningNowLabels.empty | `string` |  | The empty. |\n| RunningNowLabels.idle | `string` |  | The idle. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- ArrowDown: Moves selection down.\n- ArrowUp: Moves selection up.\n- Home: Jumps to the first item.\n- End: Jumps to the last item."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-rnc-in"
+            },
+            {
+              "name": "ui-rnc-pop"
+            },
+            {
+              "name": "ui-rnc-swap-in"
+            },
+            {
+              "name": "ui-rnc-swap-out"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-rnc-in",
+              "detail": "260ms var(--ui-rnc-ease) both"
+            },
+            {
+              "name": "ui-rnc-pop",
+              "detail": "180ms var(--ui-rnc-ease) both"
+            },
+            {
+              "name": "ui-rnc-swap-in",
+              "detail": "340ms var(--ui-rnc-ease) both"
+            },
+            {
+              "name": "ui-rnc-swap-out",
+              "detail": "340ms var(--ui-rnc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "400ms ease"
+            },
+            {
+              "name": "rotate",
+              "detail": "200ms var(--ui-rnc-ease)"
+            },
+            {
+              "name": "stroke-dasharray",
+              "detail": "700ms var(--ui-rnc-ease)"
+            },
+            {
+              "name": "translate",
+              "detail": "200ms var(--ui-rnc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            },
+            {
+              "name": "visibility: hidden"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "viewport",
+          "items": [
+            {
+              "name": "≤ 359px",
+              "detail": "@media (max-width: 359px)"
+            },
+            {
+              "name": "≤ 419px",
+              "detail": "@media (max-width: 419px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover · coarse pointer",
+              "detail": "@media (hover: none) and (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "pagination",
+  "related": ["popover", "progress", "radio-group", "resizable"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 长结果集被分页，读者可以在页之间跳转\n- 上一页、下一页加几个页码已经足够\n- 当前页需要向辅助技术标记"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 列表连续加载 – 用无限滚动配加载更多按钮\n- 只有两三条内容 – 全部显示即可"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Pagination,\n  PaginationContent,\n  PaginationEllipsis,\n  PaginationItem,\n  PaginationLink,\n  PaginationNext,\n  PaginationPrevious,\n} from \"@danzatsu/agent-ui/pagination\";\n\nexport default function Example() {\n  return (\n    <Pagination page={2} pageCount={5} aria-label=\"Runs\">\n      <PaginationContent>\n        <PaginationItem>\n          <PaginationPrevious />\n        </PaginationItem>\n        <PaginationItem>\n          <PaginationLink page={1} />\n        </PaginationItem>\n        <PaginationItem>\n          <PaginationLink page={2} isActive />\n        </PaginationItem>\n        <PaginationItem>\n          <PaginationLink page={3} />\n        </PaginationItem>\n        <PaginationItem>\n          <PaginationEllipsis />\n        </PaginationItem>\n        <PaginationItem>\n          <PaginationLink page={5} />\n        </PaginationItem>\n        <PaginationItem>\n          <PaginationNext />\n        </PaginationItem>\n      </PaginationContent>\n    </Pagination>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| children | `ReactNode` |  | 分页列表。 |\n| PaginationContentProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| PaginationContentProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| PaginationContentProps.children | `ReactNode` |  | 页码、上一页和下一页。 |\n| PaginationItemProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| PaginationItemProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| PaginationItemProps.children | `ReactNode` |  | 该分页项的内容。 |\n| PaginationLinkProps.isActive | `boolean` |  | 标记当前页，并将 aria-current 指向它。 |\n| PaginationLinkProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| PaginationLinkProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| PaginationLinkProps.children | `ReactNode` |  | 页码文字。 |\n| PaginationPreviousProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| PaginationPreviousProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| PaginationPreviousProps.children | `ReactNode` |  | 按钮内容；省略时显示内置箭头。 |\n| PaginationNextProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| PaginationNextProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| PaginationNextProps.children | `ReactNode` |  | 按钮内容；省略时显示内置箭头。 |\n| PaginationEllipsisProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| PaginationEllipsisProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| PaginationEllipsisProps.children | `ReactNode` |  | 省略号内容；默认显示省略号。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "color",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

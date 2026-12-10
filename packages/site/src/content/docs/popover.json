@@ -1,0 +1,41 @@
+{
+  "slug": "popover",
+  "related": ["progress", "radio-group", "resizable", "scroll-area"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A short piece of detail should appear next to its trigger\n- The panel may contain links or controls the user can interact with\n- Content should stay in the caller's DOM tree for layout or capture"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The panel is just a text hint – use Tooltip\n- The user must answer before continuing – use Dialog\n- The content needs a rich profile preview on hover – use HoverCard"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Popover,\n  PopoverContent,\n  PopoverDescription,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n} from \"@danzatsu/agent-ui/popover\";\n\nexport default function Example() {\n  return (\n    <Popover>\n      <PopoverTrigger>Show details</PopoverTrigger>\n      <PopoverContent>\n        <PopoverHeader>\n          <PopoverTitle>Run 142</PopoverTitle>\n          <PopoverDescription>Started 4 minutes ago by Mira.</PopoverDescription>\n        </PopoverHeader>\n      </PopoverContent>\n    </Popover>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "opacity",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

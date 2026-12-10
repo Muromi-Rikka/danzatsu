@@ -1,0 +1,257 @@
+{
+  "slug": "prompt-library",
+  "related": ["chat-composer", "code-block", "message-actions", "writing-assistant"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- AI products where people reuse the same prompts with small changes – summaries, release notes, outreach, debugging\n- Next to a chat composer, as the place to pick a saved prompt, fill in the blanks and send it\n- Team prompt libraries where the template stays fixed and only a few words change per use"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Free writing – a plain composer is faster when nothing repeats\n- Long templates with many variables – past about six fields a form with labels reads better than a sentence\n- Choosing a command or action – use a command palette"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { PromptLibrary, type PromptTemplate } from \"@danzatsu/agent-ui-blocks/prompt-library\";\n\nconst TEMPLATES: PromptTemplate[] = [\n  {\n    id: \"release\",\n    title: \"Write release notes\",\n    category: \"Product\",\n    body: \"Write release notes for {product} {version} for {audience}. Keep the tone {tone} and group the changes into New, Improved and Fixed.\",\n    variables: {\n      product: { description: \"Name of the product\" },\n      version: { description: \"Version number, e.g. 2.4\" },\n      audience: { description: \"Who reads the notes\" },\n      tone: { description: \"How it should sound\", default: \"friendly\" },\n    },\n  },\n  {\n    id: \"meeting\",\n    title: \"Summarize a meeting\",\n    category: \"Notes\",\n    body: \"Summarize the meeting below for {audience} in under {length}. Lead with the decisions, then list open questions about {topic}.\",\n    variables: {\n      audience: { description: \"Who reads the summary\" },\n      length: { description: \"How long it may be\", default: \"150 words\" },\n      topic: { description: \"What the open questions are about\" },\n    },\n  },\n  {\n    id: \"error\",\n    title: \"Explain an error\",\n    category: \"Debug\",\n    body: \"Explain this {language} error in plain words: {error}. Say what most likely caused it and suggest a fix.\",\n    variables: {\n      language: { description: \"Programming language\" },\n      error: { description: \"The error message\" },\n    },\n  },\n];\n\nexport default function Example() {\n  const [selected, setSelected] = useState(\"release\");\n  const [draft, setDraft] = useState<string | null>(null);\n\n  return (\n    <div style={{ display: \"grid\", gap: 10, width: \"100%\", maxWidth: 640 }}>\n      <PromptLibrary\n        templates={TEMPLATES}\n        value={selected}\n        onSelect={setSelected}\n        onUse={(prompt) => setDraft(prompt)}\n      />\n      {draft ? (\n        <p>Composer would receive: “{draft}”</p>\n      ) : (\n        <p>Fill the variables to use the prompt.</p>\n      )}\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| templates | `PromptTemplate[]` |  | The templates. |\n| value | `string` |  | The value. |\n| defaultValue | `string` |  | Initial value. |\n| onSelect | `(id: string) => void` |  | Handler for select. |\n| onUse | `(prompt: string, template: PromptTemplate, values: Record<string, string>) => void` |  | Handler for use. |\n| onCopy | `(prompt: string) => void` |  | Handler for copy. |\n| title | `string` | `\"Prompts\"` | Heading text. |\n| useLabel | `string` | `\"Use prompt\"` | The use label. |\n| className | `string` |  | Extra class names. |\n| PromptVariable.description | `string` |  | The description. |\n| PromptVariable.default | `string` |  | The default. |\n| PromptTemplate.id | `string` |  | The id. |\n| PromptTemplate.title | `string` |  | Heading text. |\n| PromptTemplate.category | `string` |  | The category. |\n| PromptTemplate.body | `string` |  | The body. |\n| PromptTemplate.variables | `Record<string, PromptVariable>` |  | The variables. |\n| Part.text | `string` |  | The text. |\n| Part.name | `string` |  | The name. |\n| Part.tail | `string` |  | The tail. |\n| SwapProps.id | `string` |  | The id. |\n| SwapProps.tone | `string` |  | The tone. |\n| SwapProps.children | `ReactNode` |  | Content inside. |\n| PanelProps.template | `PromptTemplate` |  | The template. |\n| PanelProps.tone | `string` |  | The tone. |\n| PanelProps.values | `Record<string, string>` |  | The values. |\n| PanelProps.flash | `{ name: string; n: number } \\| null` |  | The flash. |\n| PanelProps.idBase | `string` |  | The id base. |\n| PanelProps.onChange | `(name: string, value: string) => void` |  | Handler for change. |\n| PanelProps.onHint | `(name: string \\| null) => void` |  | Handler for hint. |\n| PanelProps.onEnter | `(name: string) => void` |  | Handler for enter. |\n| PanelProps.out | `boolean` |  | Whether out. |\n| OptionProps.id | `string` |  | The id. |\n| OptionProps.title | `string` |  | Heading text. |\n| OptionProps.category | `string` |  | The category. |\n| OptionProps.tone | `string` |  | The tone. |\n| OptionProps.on | `boolean` |  | Whether on. |\n| OptionProps.focusable | `boolean` |  | Whether focusable. |\n| OptionProps.pick | `(id: string) => void` |  | The pick. |\n| OptionProps.register | `(id: string, element: HTMLDivElement \\| null) => void` |  | The register. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Enter: Activates the focused element.\n- ArrowDown: Moves selection down.\n- ArrowUp: Moves selection up.\n- Home: Jumps to the first item.\n- End: Jumps to the last item.\n- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "listbox"
+            },
+            {
+              "name": "option"
+            },
+            {
+              "name": "region"
+            },
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Copy prompt"
+            },
+            {
+              "name": "Search templates"
+            },
+            {
+              "name": "Templates"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-plic-flash-a"
+            },
+            {
+              "name": "ui-plic-flash-b"
+            },
+            {
+              "name": "ui-plic-in"
+            },
+            {
+              "name": "ui-plic-mark-a"
+            },
+            {
+              "name": "ui-plic-mark-b"
+            },
+            {
+              "name": "ui-plic-out"
+            },
+            {
+              "name": "ui-plic-pulse-a"
+            },
+            {
+              "name": "ui-plic-pulse-b"
+            },
+            {
+              "name": "ui-plic-swap-in"
+            },
+            {
+              "name": "ui-plic-swap-out"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-plic-flash-a",
+              "detail": "900ms ease-out"
+            },
+            {
+              "name": "ui-plic-flash-b",
+              "detail": "900ms ease-out"
+            },
+            {
+              "name": "ui-plic-in",
+              "detail": "360ms var(--ui-plic-ease) both"
+            },
+            {
+              "name": "ui-plic-mark-a",
+              "detail": "1100ms ease-out"
+            },
+            {
+              "name": "ui-plic-mark-b",
+              "detail": "1100ms ease-out"
+            },
+            {
+              "name": "ui-plic-out",
+              "detail": "240ms ease both"
+            },
+            {
+              "name": "ui-plic-pulse-a",
+              "detail": "1400ms ease-out"
+            },
+            {
+              "name": "ui-plic-pulse-b",
+              "detail": "1400ms ease-out"
+            },
+            {
+              "name": "ui-plic-swap-in",
+              "detail": "300ms ease both"
+            },
+            {
+              "name": "ui-plic-swap-in",
+              "detail": "320ms ease both"
+            },
+            {
+              "name": "ui-plic-swap-out",
+              "detail": "220ms ease both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "90ms ease-out"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "220ms var(--ui-plic-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "90ms ease-out"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 360px",
+              "detail": "@container (max-width: 360px)"
+            },
+            {
+              "name": "≤ 540px",
+              "detail": "@container (max-width: 540px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

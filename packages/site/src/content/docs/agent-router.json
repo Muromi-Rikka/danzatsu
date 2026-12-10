@@ -1,0 +1,277 @@
+{
+  "slug": "agent-router",
+  "related": ["agent-handoff", "agent-workbench", "agent-cursors", "agent-overlap-map"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A support inbox, a help desk or any queue where an agent decides which agent – or person – takes each request\n- Showing that routing happens and why: the confidence, every agent's score and the reason, one click away\n- Live: requests come in, the router reads them and hands them on while you watch"
+    },
+    {
+      "title": "When not to use",
+      "body": "- A lead splitting one task among sub-agents – use Agent Crew or Agent Tree\n- One run, message by message – use Agent Sequence\n- The requests themselves, to read and answer – use Agent Inbox\n- A task passed on from agent to agent – use Agent Handoff"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  AgentRouter,\n  type RouterAgent,\n  type RouterRequest,\n} from \"@danzatsu/agent-ui-blocks/agent-router\";\n\nconst ROUTER: RouterAgent = {\n  id: \"router\",\n  name: \"Router\",\n  model: \"GLM-5 Air\",\n  status: \"idle\",\n  activity: \"Waiting for requests\",\n};\n\nconst AGENTS: RouterAgent[] = [\n  {\n    id: \"billing\",\n    name: \"Billing\",\n    model: \"Qwen 4 Pro\",\n    status: \"idle\",\n    activity: \"Waiting for work\",\n    load: 0.2,\n    queue: 1,\n    color: \"rgba(166, 81, 240, 0.85)\",\n  },\n  {\n    id: \"tech\",\n    name: \"Tech support\",\n    model: \"GPT-5\",\n    status: \"idle\",\n    activity: \"Waiting for work\",\n    load: 0.35,\n    queue: 2,\n    color: \"rgba(20, 179, 240, 0.85)\",\n  },\n  {\n    id: \"sales\",\n    name: \"Sales\",\n    model: \"Gemini 3.8 Flash\",\n    status: \"idle\",\n    activity: \"Waiting for work\",\n    load: 0.1,\n    queue: 0,\n    color: \"rgba(95, 200, 138, 0.9)\",\n  },\n  {\n    id: \"lead\",\n    name: \"Support lead\",\n    model: \"Human\",\n    human: true,\n    status: \"idle\",\n    activity: \"Nothing needs you\",\n  },\n];\n\nconst REQUEST: RouterRequest = {\n  id: \"r1\",\n  title: \"Refund for order #4821\",\n  from: \"maria@northwind.io\",\n  channel: \"email\",\n  preview: \"I was charged twice for the same order – can you refund one?\",\n  status: \"new\",\n  scores: { billing: 0.94, tech: 0.12, sales: 0.04 },\n  reason: \"A double charge – billing owns refunds.\",\n};\n\nconst SECOND: RouterRequest = {\n  id: \"r2\",\n  title: \"API returns 502\",\n  from: \"Bolt · Ticket\",\n  channel: \"ticket\",\n  preview: \"Our webhook calls fail with 502 since this morning.\",\n  status: \"routed\",\n  to: \"tech\",\n  confidence: 0.88,\n  scores: { tech: 0.88, billing: 0.03 },\n  reason: \"A 502 from the API – tech support.\",\n};\n\nexport default function Example() {\n  const [stage, setStage] = useState(0);\n\n  useEffect(() => {\n    const timer = window.setTimeout(() => setStage(stage === 3 ? 0 : stage + 1), 1600);\n    return () => window.clearTimeout(timer);\n  }, [stage]);\n\n  const first: RouterRequest =\n    stage === 0\n      ? REQUEST\n      : stage === 1\n        ? { ...REQUEST, status: \"routing\" }\n        : { ...REQUEST, status: \"routed\", to: \"billing\", confidence: 0.94 };\n  const requests: RouterRequest[] = [first];\n  if (stage >= 3) requests.unshift(SECOND);\n\n  const router: RouterAgent = {\n    ...ROUTER,\n    status: stage === 1 ? \"active\" : \"idle\",\n    activity: stage === 1 ? \"Reading “Refund for order #4821”\" : \"Waiting for requests\",\n  };\n\n  return (\n    <div style={{ display: \"grid\", gap: 10 }}>\n      <AgentRouter\n        title=\"Support inbox\"\n        router={router}\n        agents={AGENTS}\n        requests={requests}\n        status={first.status}\n      />\n      <p style={{ margin: 0 }}>\n        {stage === 0\n          ? \"A request just came in as new.\"\n          : stage === 1\n            ? \"The router is reading it and weighing scores.\"\n            : \"It is routed to Billing at 0.94 confidence.\"}\n      </p>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| router | `RouterAgent` |  | The router. |\n| agents | `RouterAgent[]` |  | The agents. |\n| requests | `RouterRequest[]` |  | The requests. |\n| layout | `\"lanes\" \\| \"columns\"` | `\"lanes\"` | The layout. |\n| modelLogo | `ReactNode` |  | The model logo. |\n| max | `number` | `4` | The max. |\n| onReroute | `(request: RouterRequest, agentId: string) => void` |  | Handler for reroute. |\n| onSelect | `(request: RouterRequest) => void` |  | Handler for select. |\n| title | `string` |  | Heading text. |\n| status | `RouterRequestStatus` |  | The status. |\n| channel | `RouterChannel` |  | The channel. |\n| className | `string` |  | Extra class names. |\n| RouterTag.label | `string` |  | The label. |\n| RouterTag.color | `string` |  | The color. |\n| RouterAgent.id | `string` |  | The id. |\n| RouterAgent.name | `string` |  | The name. |\n| RouterAgent.model | `string` |  | The model. |\n| RouterAgent.status | `RouterStatus` |  | The status. |\n| RouterAgent.activity | `string` |  | The activity. |\n| RouterAgent.load | `number` |  | The load. |\n| RouterAgent.queue | `number` |  | The queue. |\n| RouterAgent.human | `boolean` |  | Whether human. |\n| RouterAgent.color | `string` |  | The color. |\n| RouterAgent.logo | `ReactNode` |  | The logo. |\n| RouterRequest.id | `string` |  | The id. |\n| RouterRequest.title | `string` |  | Heading text. |\n| RouterRequest.from | `string` |  | The from. |\n| RouterRequest.channel | `RouterChannel` |  | The channel. |\n| RouterRequest.icon | `ReactNode` |  | The icon. |\n| RouterRequest.preview | `string` |  | The preview. |\n| RouterRequest.status | `RouterRequestStatus` |  | The status. |\n| RouterRequest.to | `string` |  | The to. |\n| RouterRequest.confidence | `number` |  | The confidence. |\n| RouterRequest.scores | `Record<string, number>` |  | The scores. |\n| RouterRequest.reason | `string` |  | The reason. |\n| RouterRequest.working | `string` |  | The working. |\n| RouterRequest.tags | `(string \\| RouterTag)[]` |  | The tags. |\n| Edge.key | `string` |  | The key. |\n| Edge.d | `string` |  | The d. |\n| Geometry.width | `number` |  | The width. |\n| Geometry.height | `number` |  | The height. |\n| Geometry.edges | `Edge[]` |  | The edges. |\n| Geometry.dots | `{ x: number; y: number }[]` |  | The dots. |\n| Geometry.human | `{ left: number; top: number } \\| null` |  | The human. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Enter: Activates the focused element.\n- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "group"
+            },
+            {
+              "name": "list"
+            },
+            {
+              "name": "listitem"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"dialog\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Agents"
+            },
+            {
+              "name": "Close"
+            },
+            {
+              "name": "Incoming"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-artrc-draw"
+            },
+            {
+              "name": "ui-artrc-drop"
+            },
+            {
+              "name": "ui-artrc-gf-color"
+            },
+            {
+              "name": "ui-artrc-gf-light"
+            },
+            {
+              "name": "ui-artrc-got"
+            },
+            {
+              "name": "ui-artrc-grow"
+            },
+            {
+              "name": "ui-artrc-in"
+            },
+            {
+              "name": "ui-artrc-pixel"
+            },
+            {
+              "name": "ui-artrc-pop"
+            },
+            {
+              "name": "ui-artrc-pop-left"
+            },
+            {
+              "name": "ui-artrc-pop-right"
+            },
+            {
+              "name": "ui-artrc-pop-up"
+            },
+            {
+              "name": "ui-artrc-shine"
+            },
+            {
+              "name": "ui-artrc-spin"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-name",
+              "detail": "ui-artrc-pop-left"
+            },
+            {
+              "name": "animation-name",
+              "detail": "ui-artrc-pop-right"
+            },
+            {
+              "name": "animation-name",
+              "detail": "ui-artrc-pop-up"
+            },
+            {
+              "name": "ui-artrc-draw",
+              "detail": "520ms var(--ui-artrc-ease) 120ms both"
+            },
+            {
+              "name": "ui-artrc-drop",
+              "detail": "420ms var(--ui-artrc-ease) both"
+            },
+            {
+              "name": "ui-artrc-gf-color",
+              "detail": "950ms ease-in-out both"
+            },
+            {
+              "name": "ui-artrc-gf-light",
+              "detail": "950ms ease-in-out both"
+            },
+            {
+              "name": "ui-artrc-got",
+              "detail": "950ms cubic-bezier(0.22, 1, 0.36, 1) both"
+            },
+            {
+              "name": "ui-artrc-grow",
+              "detail": "520ms var(--ui-artrc-ease) both"
+            },
+            {
+              "name": "ui-artrc-in",
+              "detail": "380ms var(--ui-artrc-ease) both"
+            },
+            {
+              "name": "ui-artrc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-artrc-pop",
+              "detail": "200ms var(--ui-artrc-ease) both"
+            },
+            {
+              "name": "ui-artrc-shine",
+              "detail": "2s linear infinite"
+            },
+            {
+              "name": "ui-artrc-spin",
+              "detail": "900ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "400ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "grid-template-columns",
+              "detail": "320ms var(--ui-artrc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease 80ms"
+            },
+            {
+              "name": "opacity",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "400ms ease 200ms"
+            },
+            {
+              "name": "opacity",
+              "detail": "500ms ease"
+            },
+            {
+              "name": "transition-delay",
+              "detail": "0ms"
+            },
+            {
+              "name": "width",
+              "detail": "700ms var(--ui-artrc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "-webkit-text-fill-color: currentColor"
+            },
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "background: none"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover · coarse pointer",
+              "detail": "@media (hover: none) and (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

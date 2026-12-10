@@ -1,0 +1,23 @@
+{
+  "slug": "aspect-ratio",
+  "related": ["avatar", "badge", "breadcrumb", "button"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 图片或视频在容器缩放时必须保持比例\n- 媒体卡片需要固定的 16:9 或 1:1 画框\n- 资源加载前，占位内容应预留最终空间"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 高度应随内容变化 – 固定比例会裁切或留黑边\n- 盒子已由网格决定尺寸 – 额外的比例会和网格冲突\n- 需要裁切的头像 – 用 Avatar"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { AspectRatio } from \"@danzatsu/agent-ui/aspect-ratio\";\n\nexport default function Example() {\n  return (\n    <AspectRatio\n      ratio={16 / 9}\n      style={{\n        maxWidth: 360,\n        borderRadius: 8,\n        background: \"#f4f4f5\",\n        display: \"grid\",\n        placeItems: \"center\",\n      }}\n    >\n      <span style={{ fontSize: 14, color: \"rgba(0, 0, 0, 0.45)\" }}>16 : 9 preview</span>\n    </AspectRatio>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| ratio | `number` |  | 宽高比，默认 16 / 9，以内联样式写入 aspect-ratio。 |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |"
+    }
+  ]
+}

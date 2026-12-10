@@ -1,0 +1,214 @@
+{
+  "slug": "scheduled-runs",
+  "related": ["rate-limit-planner", "handoff-swimlanes", "agent-timing", "agent-lanes"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Agents that run against a usage limit per session – coding agents, API quotas, rate-limited tools – and a week of work to fit in\n- Showing people where their queued tasks will run before they run, and which ones need more than one session\n- A backlog that gets sorted into a calendar automatically, next to runs that were booked by hand"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Tasks handed from agent to agent – use Agent Handoff\n- A queue that runs as soon as a worker is free, with no sessions – use Agent Queue\n- What a single run costs in time and money – use Trace Waterfall"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { ScheduledRuns, type ScheduledTask } from \"@danzatsu/agent-ui-blocks/scheduled-runs\";\n\nconst TASKS: ScheduledTask[] = [\n  {\n    id: \"react-19\",\n    title: \"Upgrade to React 19\",\n    usage: 30,\n    agent: \"Claude Code\",\n    logo: \"github\",\n    detail: \"Bump every package and fix the breaking changes\",\n    at: { day: 0, session: 0 },\n    stats: [\n      { label: \"48 files changed\", value: \"48\", glyph: \"file\" },\n      { label: \"1 pull request\", value: \"1\", glyph: \"pr\" },\n    ],\n  },\n  {\n    id: \"metrics\",\n    title: \"Q4 metrics report\",\n    usage: 40,\n    agent: \"Claude Code\",\n    logo: \"drive\",\n    detail: \"Signups, activation and churn with a summary for the board\",\n    at: { day: 0, session: 1 },\n    stats: [{ label: \"6 sheets\", value: \"6\", glyph: \"file\" }],\n  },\n  {\n    id: \"triage\",\n    title: \"Triage 120 open issues\",\n    usage: 25,\n    agent: \"Codex\",\n    logo: \"linear\",\n    detail: \"Label, size and route every issue older than 30 days\",\n    at: { day: 1, session: 0 },\n    stats: [{ label: \"120 issues\", value: \"120\", glyph: \"issue\" }],\n  },\n  {\n    id: \"oauth\",\n    title: \"Migrate auth to OAuth 2.1\",\n    usage: 60,\n    agent: \"Claude Code\",\n    logo: \"github\",\n    detail: \"Move every login to PKCE and keep the old tokens working\",\n    stats: [{ label: \"63 files changed\", value: \"63\", glyph: \"file\" }],\n  },\n  {\n    id: \"flaky\",\n    title: \"Fix the flaky checkout suite\",\n    usage: 35,\n    agent: \"Claude Code\",\n    logo: \"github\",\n    detail: \"Find why 12 tests fail one run in twenty\",\n    stats: [{ label: \"12 flaky tests\", value: \"12\", glyph: \"check\" }],\n  },\n  {\n    id: \"support\",\n    title: \"Support themes for October\",\n    usage: 45,\n    agent: \"Gemini CLI\",\n    logo: \"slack\",\n    detail: \"Cluster 480 tickets into themes, with quotes for each\",\n    stats: [{ label: \"480 tickets\", value: \"480\", glyph: \"comment\" }],\n  },\n];\n\nconst AGENTS = [\n  { name: \"Claude Code\", logo: \"claude\" },\n  { name: \"Codex\", logo: \"openai\" },\n  { name: \"Gemini CLI\", logo: \"gemini\" },\n];\n\n/** `autoRun` places the stacked tasks one by one; `loop` replays the plan. */\nexport default function Example() {\n  return (\n    <ScheduledRuns\n      tasks={TASKS}\n      days={[\"Mon\", \"Tue\", \"Wed\"]}\n      sessions={[\"07:00\", \"12:00\", \"17:00\"]}\n      now={{ day: 0, session: 0 }}\n      agents={AGENTS}\n      note=\"5-hour sessions\"\n      autoRun\n      loop\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| tasks | `ScheduledTask[]` |  | The tasks. |\n| days | `(string \\| { name: string; date?: string })[]` |  | The days. |\n| sessions | `string[]` |  | The sessions. |\n| now | `SessionSlot` |  | Clock in milliseconds. |\n| limit | `number` | `100` | The limit. |\n| minPiece | `number` | `15` | The min piece. |\n| agents | `ScheduledAgent[]` |  | The agents. |\n| defaultMode | `\"auto\" \\| \"manual\"` | `\"auto\"` | Initial mode. |\n| autoRun | `boolean \\| number` | `false` | The auto run. |\n| loop | `boolean` | `false` | Whether loop. |\n| title | `string` | `\"This week\"` | Heading text. |\n| note | `string` |  | The note. |\n| onScheduled | `(parts: ScheduledPart[]) => void` |  | Handler for scheduled. |\n| onPlace | `(task: ScheduledTask, parts: ScheduledPart[]) => void` |  | Handler for place. |\n| onMove | `(part: ScheduledPart, to: SessionSlot) => void` |  | Handler for move. |\n| className | `string` |  | Extra class names. |\n| SessionSlot.day | `number` |  | The day. |\n| SessionSlot.session | `number` |  | The session. |\n| ScheduledStat.label | `string` |  | The label. |\n| ScheduledStat.value | `string \\| number` |  | The value. |\n| ScheduledStat.glyph | `ScheduledGlyph` |  | The glyph. |\n| ScheduledTask.id | `string` |  | The id. |\n| ScheduledTask.title | `string` |  | Heading text. |\n| ScheduledTask.usage | `number` |  | The usage. |\n| ScheduledTask.agent | `string` |  | The agent. |\n| ScheduledTask.detail | `string` |  | The detail. |\n| ScheduledTask.logo | `ReactNode` |  | The logo. |\n| ScheduledTask.at | `SessionSlot` |  | The at. |\n| ScheduledTask.stats | `readonly ScheduledStat[]` |  | The stats. |\n| ScheduledPart.task | `ScheduledTask` |  | The task. |\n| ScheduledPart.day | `number` |  | The day. |\n| ScheduledPart.session | `number` |  | The session. |\n| ScheduledPart.usage | `number` |  | The usage. |\n| ScheduledPart.part | `number` |  | The part. |\n| ScheduledPart.parts | `number` |  | The parts. |\n| ScheduledAgent.name | `string` |  | The name. |\n| ScheduledAgent.logo | `ReactNode` |  | The logo. |\n| WeekPlan.parts | `ScheduledPart[]` |  | The parts. |\n| WeekPlan.stack | `ScheduledTask[]` |  | The stack. |\n| CellState.used | `number[]` |  | The used. |\n| CellState.count | `number[]` |  | The count. |\n| Piece.cell | `number` |  | The cell. |\n| Piece.usage | `number` |  | The usage. |\n| Part.key | `string` |  | The key. |\n| Part.task | `ScheduledTask` |  | The task. |\n| Part.cell | `number` |  | The cell. |\n| Part.usage | `number` |  | The usage. |\n| Part.part | `number` |  | The part. |\n| Part.parts | `number` |  | The parts. |\n| Part.booked | `boolean` |  | Whether booked. |\n| Part.manual | `boolean` |  | Whether manual. |\n| Flight.id | `string` |  | The id. |\n| Flight.key | `string` |  | The key. |\n| Flight.rest | `Part[]` |  | The rest. |\n| DragState.of | `Target` |  | The of. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel.\n- ArrowRight: Moves selection right.\n- ArrowLeft: Moves selection left.\n- ArrowDown: Moves selection down.\n- ArrowUp: Moves selection up.\n- Enter: Activates the focused element."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "button"
+            },
+            {
+              "name": "columnheader"
+            },
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "grid"
+            },
+            {
+              "name": "gridcell"
+            },
+            {
+              "name": "group"
+            },
+            {
+              "name": "radio"
+            },
+            {
+              "name": "radiogroup"
+            },
+            {
+              "name": "row"
+            },
+            {
+              "name": "rowheader"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Scheduling"
+            },
+            {
+              "name": "Show one agent's tasks"
+            },
+            {
+              "name": "To schedule"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-srn-drop"
+            },
+            {
+              "name": "ui-srn-pop"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-srn-drop",
+              "detail": "460ms var(--ui-srn-ease) both"
+            },
+            {
+              "name": "ui-srn-pop",
+              "detail": "140ms ease both"
+            },
+            {
+              "name": "ui-srn-pop",
+              "detail": "180ms var(--ui-srn-ease) both"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "420ms var(--ui-srn-ease) 140ms"
+            },
+            {
+              "name": "margin",
+              "detail": "380ms var(--ui-srn-ease)"
+            },
+            {
+              "name": "margin-left",
+              "detail": "380ms var(--ui-srn-ease)"
+            },
+            {
+              "name": "max-width",
+              "detail": "380ms var(--ui-srn-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "300ms ease 300ms"
+            },
+            {
+              "name": "transform",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "visibility",
+              "detail": "0s linear 160ms"
+            },
+            {
+              "name": "width",
+              "detail": "520ms var(--ui-srn-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 640px",
+              "detail": "@container ui-srn (max-width: 640px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,338 @@
+{
+  "slug": "agent-cursors",
+  "related": ["agent-overlap-map", "conflict-radar", "flow-builder", "fallback-chain"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Agents that write or edit a document, a brief or a spec while you watch – text, images, code and comments – and you want to see who is where\n- Several agents on one text at once: each change stays a suggestion in its agent's color until you accept it\n- Making agent work feel like working with teammates – the same pointers people know from Figma or Google Docs"
+    },
+    {
+      "title": "When not to use",
+      "body": "- One agent rewriting a reply – use Writing Assistant or Inline Diff\n- Changes to code or files – use Inline Diff\n- Who started which agent – use Agent Tree"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  AgentCursors,\n  type CursorAgent,\n  type CursorBlock,\n} from \"@danzatsu/agent-ui-blocks/agent-cursors\";\n\nconst Mark = () => (\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <path\n      d=\"M12 2.6 13.9 8l5.5-1.9-3.4 4.4 4.4 3.4-5.5 1.9.1 5.7-3.9-4.1-4 4 .3-5.7L2.4 14l4.3-3.5L3.4 6l5.5 2z\"\n      fill=\"currentColor\"\n    />\n  </svg>\n);\n\nconst AGENTS: CursorAgent[] = [{ id: \"writer\", name: \"Writer\", avatar: <Mark /> }];\n\nconst BLOCKS: CursorBlock[] = [\n  { id: \"title\", kind: \"title\", text: \"The Friday note\" },\n  {\n    id: \"brief\",\n    text: \"Pulse sends your team one short brief, written from the work itself\",\n  },\n];\n\nconst INSERT = \" – one page, every Friday\";\n\nexport default function Example() {\n  const [insert, setInsert] = useState(\"\");\n\n  useEffect(() => {\n    let index = 0;\n    const handle = window.setInterval(() => {\n      index += 1;\n      setInsert(INSERT.slice(0, index));\n      if (index >= INSERT.length) window.clearInterval(handle);\n    }, 90);\n    return () => window.clearInterval(handle);\n  }, []);\n\n  const typing = insert.length < INSERT.length;\n\n  return (\n    <AgentCursors\n      title=\"Product / Launches\"\n      agents={AGENTS}\n      blocks={BLOCKS}\n      suggestions={[\n        { id: \"s1\", agent: \"writer\", block: \"brief\", at: BLOCKS[1]!.text!.length, insert },\n      ]}\n      cursors={{\n        writer: {\n          block: \"brief\",\n          at: insert.length,\n          in: \"s1\",\n          doing: \"Adding detail\",\n          typing,\n        },\n      }}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| agents | `CursorAgent[]` |  | The agents. |\n| blocks | `CursorBlock[]` |  | The blocks. |\n| cursors | `Record<string, CursorState \\| null>` |  | The cursors. |\n| comments | `CursorComment[]` |  | The comments. |\n| onResolveComment | `(comment: CursorComment) => void` |  | Handler for resolve comment. |\n| onReply | `(comment: CursorComment, text: string) => void` |  | Handler for reply. |\n| height | `number` |  | The height. |\n| tabs | `{ id: string; label: string }[]` |  | The tabs. |\n| tab | `string` |  | The tab. |\n| onTabChange | `(id: string) => void` |  | Handler for tab change. |\n| renderCost | `(cost: number) => string` |  | Formats cost. |\n| suggestions | `CursorSuggestion[]` |  | The suggestions. |\n| onAccept | `(suggestion: CursorSuggestion) => void` |  | Handler for accept. |\n| onReject | `(suggestion: CursorSuggestion) => void` |  | Handler for reject. |\n| onAcceptAll | `() => void` |  | Handler for accept all. |\n| following | `string \\| null` |  | The following. |\n| onFollowingChange | `(id: string \\| null) => void` |  | Handler for following change. |\n| title | `string` | `\"Untitled\"` | Heading text. |\n| className | `string` |  | Extra class names. |\n| CursorBlock.id | `string` |  | The id. |\n| CursorBlock.kind | `CursorKind` |  | The kind. |\n| CursorBlock.text | `string` |  | The text. |\n| CursorBlock.width | `number` |  | The width. |\n| CursorBlock.ratio | `number` |  | The ratio. |\n| CursorBlock.float | `\"left\" \\| \"right\"` |  | The float. |\n| CursorBlock.loading | `boolean` |  | Whether loading. |\n| CursorBlock.src | `string` |  | The src. |\n| CursorBlock.alt | `string` |  | The alt. |\n| CursorBlock.tone | `\"gray\" \\| \"blue\" \\| \"green\" \\| \"amber\"` |  | The tone. |\n| CursorBlock.rows | `CursorBlock[][]` |  | The rows. |\n| CursorBlock.addRow | `boolean` |  | Whether add row. |\n| CursorAgent.id | `string` |  | The id. |\n| CursorAgent.name | `string` |  | The name. |\n| CursorAgent.color | `string` |  | The color. |\n| CursorAgent.avatar | `ReactNode` |  | The avatar. |\n| CursorAgent.tint | `string` |  | The tint. |\n| CursorAgent.cost | `number` |  | The cost. |\n| CursorState.block | `string` |  | The block. |\n| CursorState.at | `number` |  | The at. |\n| CursorState.in | `string` |  | The in. |\n| CursorState.select | `number` |  | The select. |\n| CursorState.point | `string` |  | The point. |\n| CursorState.doing | `string` |  | The doing. |\n| CursorState.typing | `boolean` |  | Whether typing. |\n| CursorState.press | `boolean` |  | Whether press. |\n| CursorComment.id | `string` |  | The id. |\n| CursorComment.agent | `string` |  | The agent. |\n| CursorComment.block | `string` |  | The block. |\n| CursorComment.at | `number` |  | The at. |\n| CursorComment.x | `number` |  | The x. |\n| CursorComment.y | `number` |  | The y. |\n| CursorComment.text | `string` |  | The text. |\n| CursorComment.open | `boolean` |  | Whether open. |\n| CursorSuggestion.id | `string` |  | The id. |\n| CursorSuggestion.agent | `string` |  | The agent. |\n| CursorSuggestion.block | `string` |  | The block. |\n| CursorSuggestion.at | `number` |  | The at. |\n| CursorSuggestion.remove | `number` |  | The remove. |\n| CursorSuggestion.insert | `string` |  | The insert. |\n| CursorSuggestion.note | `string` |  | The note. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Enter: Activates the focused element.\n- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "button"
+            },
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "presentation"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"dialog\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Add row"
+            },
+            {
+              "name": "Documents"
+            },
+            {
+              "name": "Resolve comment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-acuc-blink"
+            },
+            {
+              "name": "ui-acuc-fade"
+            },
+            {
+              "name": "ui-acuc-in"
+            },
+            {
+              "name": "ui-acuc-pop"
+            },
+            {
+              "name": "ui-acuc-rise"
+            },
+            {
+              "name": "ui-acuc-row"
+            },
+            {
+              "name": "ui-acuc-shimmer"
+            },
+            {
+              "name": "ui-acuc-spin"
+            },
+            {
+              "name": "ui-acuc-view"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-acuc-blink",
+              "detail": "1100ms steps(1, end) infinite"
+            },
+            {
+              "name": "ui-acuc-fade",
+              "detail": "160ms ease both"
+            },
+            {
+              "name": "ui-acuc-fade",
+              "detail": "220ms ease both"
+            },
+            {
+              "name": "ui-acuc-fade",
+              "detail": "260ms ease both"
+            },
+            {
+              "name": "ui-acuc-fade",
+              "detail": "500ms ease both"
+            },
+            {
+              "name": "ui-acuc-in",
+              "detail": "300ms ease both"
+            },
+            {
+              "name": "ui-acuc-pop",
+              "detail": "300ms var(--ui-acuc-ease) both"
+            },
+            {
+              "name": "ui-acuc-rise",
+              "detail": "180ms var(--ui-acuc-ease) both"
+            },
+            {
+              "name": "ui-acuc-row",
+              "detail": "420ms var(--ui-acuc-ease) both"
+            },
+            {
+              "name": "ui-acuc-shimmer",
+              "detail": "1600ms linear infinite"
+            },
+            {
+              "name": "ui-acuc-spin",
+              "detail": "850ms linear infinite"
+            },
+            {
+              "name": "ui-acuc-view",
+              "detail": "380ms var(--ui-acuc-ease) both"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "border-radius",
+              "detail": "340ms var(--ui-acuc-ease)"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "340ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "340ms var(--ui-acuc-ease)"
+            },
+            {
+              "name": "height",
+              "detail": "420ms var(--ui-acuc-ease)"
+            },
+            {
+              "name": "left",
+              "detail": "340ms var(--ui-acuc-ease)"
+            },
+            {
+              "name": "margin-top",
+              "detail": "320ms var(--ui-acuc-ease)"
+            },
+            {
+              "name": "max-height",
+              "detail": "320ms var(--ui-acuc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "120ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease 140ms"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "260ms ease"
+            },
+            {
+              "name": "top",
+              "detail": "340ms var(--ui-acuc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "110ms linear"
+            },
+            {
+              "name": "transform",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "220ms var(--ui-acuc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "var(--ui-acuc-glide) var(--ui-acuc-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "340ms var(--ui-acuc-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "620ms var(--ui-acuc-ease)"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "viewport",
+          "items": [
+            {
+              "name": "≤ 520px",
+              "detail": "@media (max-width: 520px)"
+            }
+          ]
+        },
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 340px",
+              "detail": "@container agc (max-width: 340px)"
+            },
+            {
+              "name": "≤ 480px",
+              "detail": "@container (max-width: 480px)"
+            },
+            {
+              "name": "≤ 480px",
+              "detail": "@container agc (max-width: 480px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

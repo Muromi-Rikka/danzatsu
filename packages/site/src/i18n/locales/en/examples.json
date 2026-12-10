@@ -1,0 +1,564 @@
+{
+  "accordion": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "alert": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "alert-dialog": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "aspect-ratio": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "avatar": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "badge": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "breadcrumb": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "button": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "calendar": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "card": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "carousel": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "checkbox": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "collapsible": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "combobox": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "command": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "context-menu": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "date-picker": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "dialog": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "drawer": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "dropdown-menu": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "field": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "hover-card": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "input": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "input-otp": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "label": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "menubar": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "navigation-menu": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "pagination": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "popover": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "progress": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "radio-group": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "resizable": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "scroll-area": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "select": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "separator": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "sheet": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "sidebar": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "skeleton": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "slider": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "switch": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "table": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "tabs": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "textarea": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "toast": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "toggle": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "toggle-group": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "tooltip": {
+    "default": "Default",
+    "states": "States and sizes"
+  },
+  "agent-monitor": {
+    "a-run-that-waits-for-your-approval": "Paused until you approve it",
+    "a-finished-run-with-its-outcome": "Closed run and its result"
+  },
+  "agent-inbox": {
+    "wired-to-your-task-queue": "Pulled from your task queue",
+    "as-a-list-in-a-side-panel": "Rendered inside a side panel"
+  },
+  "tool-call-card": {
+    "a-single-call-with-your-own-icon": "One call, custom leading icon",
+    "failed-call-with-retry-group-open-by-default": "Failure shown with retry expanded"
+  },
+  "running-now": {
+    "in-a-sidebar-opening-to-the-right": "Sidebar panel sliding from right",
+    "other-words": "Custom labels replace defaults"
+  },
+  "agent-trail": {
+    "stream-steps-from-the-agent": "Steps arriving as they happen",
+    "pink-like-a-brand-color": "Accent tinted to brand color",
+    "without-the-header-all-steps-open": "No header, every step expanded"
+  },
+  "agent-plan": {
+    "stream-step-updates-while-it-runs": "Step status changing during run",
+    "uncontrolled-just-read-the-result": "State left unmanaged, read output"
+  },
+  "agent-steering": {
+    "apply-a-note-right-away": "Note applied immediately",
+    "a-note-that-changes-the-step": "Note that redirects the step"
+  },
+  "away-summary": {
+    "retry-that-takes-a-while": "Slow retry with a timer",
+    "since-a-time-folded-at-first": "Timestamp range, collapsed initially"
+  },
+  "response-stream": {
+    "failed-with-what-went-wrong": "Error with diagnostic detail",
+    "a-steer-and-a-queued-message": "Steering plus one queued message"
+  },
+  "run-controls": {
+    "lost-connection": "Connection dropped mid run",
+    "chat-only": "Text chat without tools"
+  },
+  "agent-tree": {
+    "fold-finished-branches": "Completed branches collapsed away",
+    "credits-instead-of-dollars": "Cost counted in credits"
+  },
+  "agent-fleet": {
+    "open-the-agent-that-needs-you": "Opening the agent awaiting you",
+    "all-folded-at-first": "Every row collapsed initially",
+    "credits-instead-of-dollars": "Prices shown as credits"
+  },
+  "agent-crew": {
+    "stream-handoffs-from-your-orchestrator": "Relays streamed from the orchestrator",
+    "switch-between-projects": "Switching project contexts",
+    "steer-the-agents": "Redirecting work mid flight",
+    "details-on-a-click": "Expanded details after a click"
+  },
+  "agent-org-chart": {
+    "an-escalation": "Escalation along the chain",
+    "sub-agents-and-escalating-past-a-lead": "Helpers escalating past their lead"
+  },
+  "root-cause-tree": {
+    "read-only": "Static tree, no controls",
+    "live-as-the-agent-checks": "Updating while checks run"
+  },
+  "decision-tree": {
+    "without-other": "No free-form choice offered",
+    "the-agent-answers-your-instruction": "Agent replies to your prompt",
+    "drive-it-from-outside": "Controlled by external actions"
+  },
+  "agent-checkpoints": {
+    "read-only-history": "Past states, no editing",
+    "rewind-in-your-data": "Restoring from stored data"
+  },
+  "agent-timing": {
+    "follow-a-live-run": "Watching an active run",
+    "a-finished-run": "Timeline of a completed run"
+  },
+  "agent-lanes": {
+    "a-hand-off-between-agents": "Work passing between agents",
+    "a-longer-window": "Extended time range"
+  },
+  "trace-waterfall": {
+    "your-own-clock": "Times supplied by the host",
+    "fold-finished-branches": "Collapsing completed spans",
+    "open-a-span-from-outside": "External trigger expands a span",
+    "credits-instead-of-dollars": "Token costs in credits"
+  },
+  "cost-waterfall": {
+    "open-in-the-tokens-view": "Toggle to token display",
+    "long-runs-scroll": "Scrolling through extended runs",
+    "fold-finished-sub-agents": "Nested helpers collapsed",
+    "credits-instead-of-dollars": "Budget measured in credits"
+  },
+  "diff-timeline": {
+    "a-finished-run": "Completed run diff summary",
+    "replay-at-a-moment": "Scrubbing to one instant"
+  },
+  "plan-vs-actual": {
+    "live-pass-the-elapsed-time-every-second": "Tick elapsed seconds while live",
+    "your-own-time-format": "Custom duration formatting"
+  },
+  "scheduled-runs": {
+    "sort-in-on-its-own": "Sorting handled internally",
+    "a-whole-week-four-sessions-a-day": "Week ahead, four per day",
+    "save-the-plan": "Persisting the schedule",
+    "only-the-plan-without-the-component": "Schedule logic without the UI"
+  },
+  "rate-limit-planner": {
+    "with-today-s-measured-load": "Loaded with real traffic data",
+    "uncontrolled-with-a-tighter-safety-buffer": "Unmanaged, smaller safety margin",
+    "compare-your-measurements-with-the-plan": "Measured usage against forecasts"
+  },
+  "handoff-swimlanes": {
+    "parallel-work": "Concurrent jobs side by side",
+    "approve-right-in-the-diagram": "Approval inside the diagram",
+    "follow-what-s-opened": "Selection follows expanded lane"
+  },
+  "approval-card": {
+    "controlled-with-a-custom-preview-and-edit": "Managed state, preview, edit action",
+    "deploy-with-a-countdown-no-always-option": "Rollout countdown, no permanent grant"
+  },
+  "approval-gates": {
+    "a-request-with-arguments-to-edit": "Editable arguments before approval",
+    "decided-elsewhere": "Outcome settled on another screen"
+  },
+  "permission-request": {
+    "keep-the-grant-and-check-it-at-run-time": "Grant stored, verified at execution",
+    "only-short-grants": "Brief access windows only"
+  },
+  "autonomy-dial": {
+    "check-an-action-at-run-time": "Permission checked before acting",
+    "uncontrolled": "Unmanaged dial state"
+  },
+  "decision-card": {
+    "an-approval": "Yes or no request",
+    "a-pick-with-preview-tiles": "Choice shown as preview tiles",
+    "bring-it-up-from-elsewhere": "Surfaced from another view"
+  },
+  "review-center": {
+    "your-own-rejection-reasons": "Custom reasons for decline",
+    "a-tighter-service-level": "Stricter response deadline",
+    "a-code-change": "Patch awaiting sign off",
+    "a-plan": "Proposal under review",
+    "drive-it-from-outside": "External control of decisions"
+  },
+  "inline-diff": {
+    "pre-computed-changes-from-your-model": "Model supplies finished edits",
+    "your-own-buttons-and-the-diff-helper": "Custom actions with diff helper"
+  },
+  "judge-bracket": {
+    "live-as-the-judge-works": "Updating during evaluation",
+    "read-only": "Finished match, no controls"
+  },
+  "delegate-board": {
+    "suggest-a-hand-off": "Proposing a relay onward",
+    "uncontrolled": "Unmanaged board state"
+  },
+  "agent-queue": {
+    "a-rate-limit": "Throttled by request quota",
+    "pause-and-the-number-of-workers": "Halt and adjust worker count",
+    "actions-on-a-job": "Per-job action buttons",
+    "only-the-recent-jobs": "Recent entries only"
+  },
+  "agent-recap": {
+    "retry-that-takes-a-while": "Long retry in the recap",
+    "no-replay": "Replay control removed"
+  },
+  "context-window": {
+    "wired-to-your-session": "Bound to live session",
+    "warn-earlier-coarser-field": "Early warning at coarser grain"
+  },
+  "context-map": {
+    "before-and-after-a-compaction": "States around a compaction",
+    "while-compacting": "Shown during compaction",
+    "open-a-part": "Expanding one section"
+  },
+  "context-compaction": {
+    "compacting": "Summary being written",
+    "a-summary-loaded-later": "Summary fetched afterwards"
+  },
+  "memory-graph": {
+    "show-what-the-agent-is-doing": "Live activity overlay",
+    "learn-something-new": "Fresh fact added",
+    "switch-off-forget-add": "Toggles, removal, new entry",
+    "artifacts-get-their-app-s-logo": "Each artifact keeps its icon"
+  },
+  "memory-panel": {
+    "wired-to-your-api": "Backed by host API",
+    "fixed-groups-longer-undo-a-tray-action": "Pinned groups, longer revert, tray"
+  },
+  "token-flow": {
+    "streaming-a-run": "Live token accounting",
+    "sources-with-faces-logos-and-files": "Sources mixing avatars, marks, files",
+    "your-own-costs": "Prices from your table"
+  },
+  "tool-access-map": {
+    "read-only": "Inspection without editing",
+    "follow-the-agent-you-pick-elsewhere": "Selection arriving from elsewhere",
+    "replay-into-your-data": "Replaying into stored data"
+  },
+  "reasoning-summary": {
+    "while-it-reasons": "Thinking exposed as it streams",
+    "model-details": "Model metadata expanded",
+    "sources": "Cited material listed",
+    "kinds-of-your-own": "Custom reasoning categories"
+  },
+  "agent-ledger": {
+    "undo-kept-in-your-state": "Revert state held by host",
+    "logos-for-the-systems": "System marks beside entries"
+  },
+  "commit-trail": {
+    "an-agent-committing-live": "Agent writing commits live",
+    "switch-branches": "Changing tracked branch",
+    "every-merge-open-scrolling-past-480px": "All merges open beyond 480px"
+  },
+  "repo-map": {
+    "follow-your-agents-tool-calls": "Tracing tool calls by agent",
+    "group-deeper-folders": "Nested folders grouped apart"
+  },
+  "agent-findings": {
+    "open-a-finding-in-your-review-tool": "Jump to review tool",
+    "show-a-short-feed-with-your-own-clock": "Compact feed, host timestamps"
+  },
+  "agent-graph": {
+    "stream-calls-from-your-agent-runtime": "Calls pushed from runtime",
+    "an-agent-that-waits-for-you": "Node paused awaiting input",
+    "open-your-own-panel-instead-of-the-card": "Replace the card with custom panel"
+  },
+  "agent-state-machine": {
+    "live": "Transitions updating live",
+    "approve-where-the-agent-waits": "Approving at the pause point",
+    "place-the-states-yourself": "Hand-placed state positions"
+  },
+  "agent-sequence": {
+    "stream-messages-from-your-orchestrator": "Messages flowing from orchestrator",
+    "parallel-work-and-retries-in-frames": "Frames for parallel work and retries",
+    "what-the-cards-show": "Card content options",
+    "react-to-a-selected-message": "Selection fires a callback"
+  },
+  "agent-metro-map": {
+    "live": "Routes updating in real time",
+    "where-agents-hand-work-over": "Interchange points between agents",
+    "approve-on-the-map": "Approval from the map"
+  },
+  "agent-router": {
+    "stream-decisions-from-your-router": "Routing decisions streamed in",
+    "let-people-send-a-request-elsewhere": "Send a request onward"
+  },
+  "agent-handoff": {
+    "restore-an-item-that-got-lost": "Recovering a dropped item",
+    "move-a-task-down-the-relay": "Pushing a task downstream"
+  },
+  "agent-workbench": {
+    "play-a-run": "Scrubbing through a run",
+    "info-cards": "Metadata cards beside the run",
+    "finish": "Closing state after completion",
+    "what-a-tool-did": "Tool result inspection"
+  },
+  "agent-cursors": {
+    "an-agent-typing-a-suggestion": "Agent drafting inline text",
+    "a-rewrite-remove-and-insert-at-once": "Simultaneous removal and insertion",
+    "an-image-that-loads-then-gets-resized": "Image loading then reflowing",
+    "code-and-comment-pins": "Pins on code and comments",
+    "tables-and-tabs": "Tables and tab strips",
+    "a-window-onto-a-long-document": "Viewport over a long document",
+    "follow-one-agent": "Tracking a single agent"
+  },
+  "agent-overlap-map": {
+    "link-it-to-a-list": "Bound to a list view",
+    "open-a-conflict-from-outside": "External trigger opens a conflict",
+    "open-a-person-s-agent": "Opening someone's agent"
+  },
+  "conflict-radar": {
+    "pick-a-way-through-each-conflict": "Resolving each conflict in turn",
+    "merge-once-everything-is-settled": "Merging after all clear"
+  },
+  "flow-builder": {
+    "your-own-step-menu": "Custom step insert menu",
+    "starting-empty": "Blank canvas at start"
+  },
+  "fallback-chain": {
+    "show-why-each-model-failed": "Reasons behind model failures",
+    "retry-the-whole-route": "Restarting the full chain"
+  },
+  "fan-out-grid": {
+    "open-a-task-s-run": "Opening one task's execution",
+    "credits-instead-of-dollars": "Amounts in credits"
+  },
+  "model-router": {
+    "deploy": "Rolling out a model",
+    "follow-every-change": "Tracking each revision",
+    "your-own-colors": "Brand color overrides"
+  },
+  "parallel-attempts": {
+    "your-own-pick": "Choosing the winner yourself",
+    "model-logos": "Provider marks on attempts"
+  },
+  "guardrail-funnel": {
+    "what-a-stage-caught": "Blocked at a specific stage",
+    "where-requests-come-from": "Origins of incoming requests",
+    "stepping-in": "Manual intervention point",
+    "range-and-live": "Window plus live mode"
+  },
+  "deep-research-progress": {
+    "reading-a-source": "Scanning one source",
+    "finished": "Completed research report"
+  },
+  "collaboration-stream": {
+    "a-composer-under-the-stream": "Input box beneath messages",
+    "a-question-for-you": "Direct question to you",
+    "attachments-that-open": "Attachments you can open",
+    "details-behind-a-message": "Message details on expand",
+    "company-logos-in-the-text": "Inline company marks",
+    "pick-one-agent-from-outside": "Choosing an agent from elsewhere"
+  },
+  "voice-session": {
+    "an-agent-turn-while-it-speaks-with-where-the-time-went": "Spoken turn with latency breakdown",
+    "cut-off-by-the-person": "Interrupted by the user"
+  },
+  "message-actions": {
+    "spinning-while-a-new-version-is-written": "Loading while regenerating reply",
+    "real-read-aloud-with-the-web-speech-api": "Aloud playback via speech API"
+  },
+  "writing-assistant": {
+    "wire-it-to-your-own-model": "Connected to a custom model",
+    "start-with-suggestions": "Opening with writing prompts"
+  },
+  "comment-thread": {
+    "let-the-assistant-answer-in-the-thread": "Assistant replies within thread",
+    "close-a-resolved-thread": "Marking a thread solved"
+  },
+  "comments-panel": {
+    "run-an-edit-suggestion": "Applying an edit prompt",
+    "close-the-panel-when-done": "Panel dismisses on completion"
+  },
+  "thinking-loader": {
+    "phases-from-your-stream-events": "Phases driven by events",
+    "plain-small-inside-a-message": "Compact inline within a message"
+  },
+  "thinking-state": {
+    "sources-with-icons": "Sources carrying icons",
+    "faster-looping-preview": "Quicker looping preview"
+  },
+  "model-usage": {
+    "tasks-below-the-bars": "Task breakdown under bars",
+    "one-measure-your-own-period": "Single metric, custom window",
+    "colors-and-task-kinds-of-your-own": "Custom colors and task types"
+  },
+  "cited-answer": {
+    "from-your-model-s-citations": "Built from model citations",
+    "start-with-a-source-open-track-what-people-check": "First source open, clicks traced"
+  },
+  "model-picker": {
+    "wired-to-your-chat-settings": "Bound to chat settings",
+    "composer-at-the-bottom-with-a-router-option": "Bottom composer with routing choice"
+  },
+  "ai-answer": {
+    "stream-an-answer-from-your-model": "Answer streaming from model",
+    "offer-follow-up-questions": "Suggested next questions"
+  },
+  "prompt-library": {
+    "controlled-with-descriptions": "Managed state, item descriptions",
+    "into-the-composer-with-your-own-labels": "Inserted with custom labels"
+  },
+  "chat-composer": {
+    "your-own-models": "Model list you supply",
+    "react-to-the-plus-menu": "Plus menu callbacks",
+    "start-with-approvals-handled-by-the-agent": "Agent resolves approvals for you",
+    "your-own-folders-and-apps-in-the-last-row": "Custom folders and apps row"
+  },
+  "code-block": {
+    "a-config-with-marked-lines": "Highlighted lines in config",
+    "a-long-line-that-scrolls": "Overlong line scrolls sideways"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "customConditions": ["@danzatsu/source"]
+  },
+  "include": ["src", "vitest.config.ts", "tsdown.config.ts"]
+}

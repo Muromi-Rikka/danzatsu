@@ -1,0 +1,59 @@
+{
+  "slug": "dialog",
+  "related": ["drawer", "dropdown-menu", "field", "hover-card"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 需要用户集中注意力完成一件事，然后才能继续\n- 表单或短编辑应在页面变暗时保持上下文\n- 确认信息超过一行能承载的细节"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 消息紧急且会阻塞流程 – 用 AlertDialog\n- 简单选项就放在触发按钮旁 – 用 Popover\n- 内容需要在操作期间一直可见 – 保持内联展示"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Dialog,\n  DialogClose,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogTitle,\n  DialogTrigger,\n} from \"@danzatsu/agent-ui/dialog\";\n\nexport default function Example() {\n  return (\n    <Dialog>\n      <DialogTrigger>Open dialog</DialogTrigger>\n      <DialogContent>\n        <DialogHeader>\n          <DialogTitle>Edit profile</DialogTitle>\n          <DialogDescription>\n            Update the display name and visibility of this workspace.\n          </DialogDescription>\n        </DialogHeader>\n        <DialogFooter>\n          <DialogClose>Cancel</DialogClose>\n          <DialogClose>Save changes</DialogClose>\n        </DialogFooter>\n      </DialogContent>\n    </Dialog>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| children | `ReactNode` |  | 对话框内容：触发器、遮罩与内容面板。 |\n| DialogPortalProps.container | `ComponentProps<typeof UIDialogContent>[\"container\"]` |  | 把弹层渲染到该元素内，而不是就地渲染。 |\n| DialogPortalProps.inline | `boolean` |  | 为 true 时让对话框与遮罩留在页面原位置。 |\n| DialogPortalProps.children | `ReactNode` |  | 由该默认值作用域包裹的触发器与内容。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "opacity",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms var(--ui-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "200ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "viewport",
+          "items": [
+            {
+              "name": "≥ 640px",
+              "detail": "@media (min-width: 640px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "slug": "agent-crew",
+  "related": ["agent-org-chart", "root-cause-tree", "decision-tree", "agent-checkpoints"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A multi-agent run where every agent stays in view: who works, who rests, who hands what to whom\n- A dashboard or side panel showing, per agent, what it does, how full its context is and what it was handed last\n- Several projects' crews from one place – switch between them and step in where an agent needs you"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Agents that come and go, with cost, time and approvals per card – use Agent Tree\n- One agent's steps – use Agent Trail\n- A full conversation between agents – use Collaboration Stream"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  AgentCrew,\n  type TeamAgent,\n  type TeamRelay,\n  type TeamTool,\n} from \"@danzatsu/agent-ui-blocks/agent-crew\";\n\nconst NOW = Date.now();\n\nconst GitHubLogo = (\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\">\n    <path\n      d=\"M6 5.5v6a5 5 0 0 0 5 5h7\"\n      stroke=\"currentColor\"\n      strokeWidth=\"2\"\n      strokeLinecap=\"round\"\n    />\n    <circle cx=\"6\" cy=\"4\" r=\"2\" fill=\"currentColor\" />\n    <circle cx=\"18\" cy=\"18\" r=\"2\" fill=\"currentColor\" />\n    <circle cx=\"6\" cy=\"13\" r=\"2\" fill=\"currentColor\" />\n  </svg>\n);\n\nconst NotionLogo = (\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\">\n    <rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"2.5\" stroke=\"currentColor\" strokeWidth=\"2\" />\n    <path d=\"M8 17V8l7 9V8\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" />\n  </svg>\n);\n\nconst LinearLogo = (\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\">\n    <path d=\"M4 15 15 4M8 19 19 8M4 9l11 11\" stroke=\"currentColor\" strokeWidth=\"2\" />\n  </svg>\n);\n\nconst VercelLogo = (\n  <svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\">\n    <path d=\"M12 4l9 16H3z\" />\n  </svg>\n);\n\nconst MODEL = (\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\">\n    <path d=\"M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z\" fill=\"currentColor\" />\n  </svg>\n);\n\nconst TOOLS: Record<string, TeamTool> = {\n  github: { logo: GitHubLogo, name: \"GitHub\" },\n  notion: { logo: NotionLogo, name: \"Notion\" },\n  linear: { logo: LinearLogo, name: \"Linear\" },\n  vercel: { logo: VercelLogo, name: \"Vercel\" },\n};\n\nconst ROOT: TeamAgent = {\n  id: \"lead\",\n  name: \"Lead\",\n  status: \"active\",\n  activity: \"Watching the patch\",\n  context: 0.29,\n  contextLimit: 200_000,\n  model: \"Claude Opus\",\n  modelLogo: MODEL,\n  tools: [TOOLS.linear!, TOOLS.github!],\n  task: \"Fix the checkout crash on empty carts, get it reviewed and merged\",\n  started: NOW - 40_000,\n  cost: 0.54,\n  children: [\n    {\n      id: \"research\",\n      name: \"Researcher\",\n      status: \"done\",\n      activity: \"Found the cause\",\n      context: 0.52,\n      contextLimit: 200_000,\n      model: \"Qwen 4 Pro\",\n      modelLogo: MODEL,\n      tools: [TOOLS.linear!, TOOLS.notion!],\n      task: \"Find where and why empty carts crash the checkout\",\n      started: NOW - 39_000,\n      ended: NOW - 20_000,\n      cost: 0.32,\n      children: [\n        {\n          id: \"web\",\n          name: \"Web search\",\n          status: \"done\",\n          activity: \"Found 3 matches\",\n          context: 0.41,\n          contextLimit: 64_000,\n          model: \"GLM-5 Air\",\n          modelLogo: MODEL,\n          task: \"Look for known issues with empty payment sessions\",\n          started: NOW - 38_000,\n          ended: NOW - 26_000,\n          cost: 0.09,\n        },\n      ],\n    },\n    {\n      id: \"coder\",\n      name: \"Coder\",\n      status: \"active\",\n      activity: \"Opening PR #482\",\n      context: 0.83,\n      contextLimit: 200_000,\n      model: \"Qwen 4 Pro\",\n      modelLogo: MODEL,\n      tools: [TOOLS.github!, TOOLS.vercel!],\n      task: \"Guard empty carts in cart.ts, add tests and open a pull request\",\n      started: NOW - 30_000,\n      cost: 0.61,\n      children: [\n        {\n          id: \"tests\",\n          name: \"Test runner\",\n          status: \"active\",\n          activity: \"214/214 passing\",\n          context: 0.74,\n          contextLimit: 64_000,\n          model: \"GLM-5 Air\",\n          modelLogo: MODEL,\n          tools: [TOOLS.github!],\n          task: \"Run the checkout test suite\",\n          started: NOW - 18_000,\n          cost: 0.14,\n        },\n      ],\n    },\n    {\n      id: \"review\",\n      name: \"Reviewer\",\n      status: \"waiting\",\n      activity: \"Merge PR #482?\",\n      context: 0.52,\n      contextLimit: 200_000,\n      model: \"Claude Opus\",\n      modelLogo: MODEL,\n      tools: [TOOLS.github!],\n      task: \"Review PR #482 before it merges\",\n      started: NOW - 12_000,\n      cost: 0.28,\n    },\n  ],\n};\n\nconst PINGS: [string, string, string][] = [\n  [\"lead\", \"research\", \"Find where empty carts crash\"],\n  [\"research\", \"web\", \"Known empty-session issues?\"],\n  [\"web\", \"research\", \"3 matching reports\"],\n  [\"research\", \"lead\", \"Root cause: cart.ts:142\"],\n  [\"lead\", \"coder\", \"Guard empty carts, add tests\"],\n  [\"coder\", \"tests\", \"Run the checkout suite\"],\n  [\"tests\", \"coder\", \"214/214 pass\"],\n  [\"coder\", \"review\", \"Review PR #482\"],\n  [\"review\", \"lead\", \"Approved – ready to merge\"],\n];\n\nexport default function Example() {\n  const [relays, setRelays] = useState<TeamRelay[]>([]);\n\n  useEffect(() => {\n    let step = 0;\n    const timer = window.setInterval(() => {\n      const [from, to, label] = PINGS[step % PINGS.length]!;\n      step += 1;\n      setRelays((list) => [...list.slice(-2), { id: `${from}-${to}-${step}`, from, to, label }]);\n    }, 1600);\n    return () => window.clearInterval(timer);\n  }, []);\n\n  return <AgentCrew title=\"Fix the checkout crash\" root={ROOT} relays={relays} />;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| root | `TeamAgent` |  | The root. |\n| relays | `TeamRelay[]` |  | The relays. |\n| title | `string` | `\"Agents\"` | Heading text. |\n| projects | `TeamProject[]` |  | The projects. |\n| project | `string` |  | The project. |\n| onProjectChange | `(id: string) => void` |  | Handler for project change. |\n| onSteer | `(agent: TeamAgent, action: TeamSteerAction, message?: string) => void` |  | Handler for steer. |\n| onSelect | `(agent: TeamAgent) => void` |  | Handler for select. |\n| renderCost | `(amount: number) => string` |  | Formats cost. |\n| className | `string` |  | Extra class names. |\n| TeamTool.logo | `ReactNode` |  | The logo. |\n| TeamTool.name | `string` |  | The name. |\n| TeamRelay.id | `string` |  | The id. |\n| TeamRelay.from | `string` |  | The from. |\n| TeamRelay.to | `string` |  | The to. |\n| TeamRelay.label | `string` |  | The label. |\n| TeamAgent.id | `string` |  | The id. |\n| TeamAgent.name | `string` |  | The name. |\n| TeamAgent.status | `TeamStatus` |  | The status. |\n| TeamAgent.activity | `string` |  | The activity. |\n| TeamAgent.context | `number` |  | The context. |\n| TeamAgent.contextLimit | `number` |  | The context limit. |\n| TeamAgent.model | `string` |  | The model. |\n| TeamAgent.modelLogo | `ReactNode` |  | The model logo. |\n| TeamAgent.tools | `TeamTool[]` |  | The tools. |\n| TeamAgent.last | `{ from: string; text: string }` |  | The last. |\n| TeamAgent.task | `string` |  | The task. |\n| TeamAgent.started | `number` |  | The started. |\n| TeamAgent.ended | `number` |  | The ended. |\n| TeamAgent.cost | `number` |  | The cost. |\n| TeamAgent.logo | `ReactNode` |  | The logo. |\n| TeamAgent.children | `TeamAgent[]` |  | Content inside. |\n| TeamProject.id | `string` |  | The id. |\n| TeamProject.name | `string` |  | The name. |\n| TeamProject.working | `number` |  | The working. |\n| TeamProject.attention | `number` |  | The attention. |\n| FloorShape.k | `number` |  | The k. |\n| FloorShape.v1 | `[number, number]` |  | The v1. |\n| FloorShape.c | `[number, number]` |  | The c. |\n| FloorShape.l | `[number, number]` |  | The l. |\n| FloorShape.bottom | `number` |  | The bottom. |\n| FloorShape.r | `[number, number]` |  | The r. |\n| FloorShape.v4 | `[number, number]` |  | The v4. |\n| FloorShape.v3 | `[number, number]` |  | The v3. |\n| FloorShape.m2 | `[number, number]` |  | The m2. |\n| FloorShape.m1 | `[number, number]` |  | The m1. |\n| FloorShape.v2 | `[number, number]` |  | The v2. |\n| NodeCardProps.agent | `TeamAgent` |  | The agent. |\n| NodeCardProps.depth | `number` |  | The depth. |\n| NodeCardProps.color | `string` |  | The color. |\n| NodeCardProps.open | `string \\| null` |  | The open. |\n| NodeCardProps.roving | `boolean` |  | Whether roving. |\n| NodeCardProps.landing | `{ n: number; side: \"top\" \\| \"left\" \\| \"bottom\" }` |  | The landing. |\n| NodeCardProps.onToggle | `(agent: TeamAgent) => void` |  | Handler for toggle. |\n| NodeCardProps.onFocusNode | `(id: string) => void` |  | Handler for focus node. |\n| NodeCardProps.onKeyDown | `(event: KeyboardEvent<HTMLDivElement>, agent: TeamAgent) => void` |  | Handler for key down. |\n| NodeCardProps.register | `(id: string, el: HTMLDivElement \\| null) => void` |  | The register. |\n| LinkGeometry.id | `string` |  | The id. |\n| LinkGeometry.d | `string` |  | The d. |\n| LinkGeometry.dot | `[number, number]` |  | The dot. |\n| LinkGeometry.rest | `boolean` |  | Whether rest. |\n| LinkGeometry.color | `string \\| undefined` |  | The color. |\n| Geometry.w | `number` |  | The w. |\n| Geometry.h | `number` |  | The h. |\n| Geometry.links | `LinkGeometry[]` |  | The links. |\n| Geometry.sig | `string` |  | The sig. |\n| Hop.id | `string` |  | The id. |\n| Hop.back | `boolean` |  | Whether back. |\n| Flight.key | `string` |  | The key. |\n| Flight.hops | `Hop[]` |  | The hops. |\n| Flight.to | `string` |  | The to. |\n| PathHop.d | `string \\| undefined` |  | The d. |\n| PathHop.back | `boolean` |  | Whether back. |\n| PathHop.color | `string \\| undefined` |  | The color. |\n| PanelProps.agent | `TeamAgent` |  | The agent. |\n| PanelProps.color | `string` |  | The color. |\n| PanelProps.anchor | `string \\| null` |  | The anchor. |\n| PanelProps.resolveNode | `(id: string) => HTMLElement \\| null` |  | The resolve node. |\n| PanelProps.renderCost | `(amount: number) => string` |  | Formats cost. |\n| PanelProps.onClose | `() => void` |  | Handler for close. |\n| PanelProps.onSteer | `(action: TeamSteerAction, message?: string) => void` |  | Handler for steer. |\n| ProjectPickerProps.projects | `TeamProject[]` |  | The projects. |\n| ProjectPickerProps.value | `string \\| undefined` |  | The value. |\n| ProjectPickerProps.onChange | `(id: string) => void` |  | Handler for change. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel.\n- ArrowRight: Moves selection right.\n- ArrowDown: Moves selection down.\n- ArrowLeft: Moves selection left.\n- ArrowUp: Moves selection up.\n- Home: Jumps to the first item.\n- End: Jumps to the last item.\n- Enter: Activates the focused element."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "group"
+            },
+            {
+              "name": "tree"
+            },
+            {
+              "name": "treeitem"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"dialog\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Close"
+            },
+            {
+              "name": "Projects"
+            },
+            {
+              "name": "Send"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-acrc-draw"
+            },
+            {
+              "name": "ui-acrc-gf-color"
+            },
+            {
+              "name": "ui-acrc-gf-light"
+            },
+            {
+              "name": "ui-acrc-got"
+            },
+            {
+              "name": "ui-acrc-in"
+            },
+            {
+              "name": "ui-acrc-pixel"
+            },
+            {
+              "name": "ui-acrc-pop"
+            },
+            {
+              "name": "ui-acrc-pop-up"
+            },
+            {
+              "name": "ui-acrc-shine"
+            },
+            {
+              "name": "ui-acrc-spin"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-name",
+              "detail": "ui-acrc-pop-up"
+            },
+            {
+              "name": "ui-acrc-draw",
+              "detail": "520ms var(--ui-acrc-ease) 120ms both"
+            },
+            {
+              "name": "ui-acrc-gf-color",
+              "detail": "950ms ease-in-out both"
+            },
+            {
+              "name": "ui-acrc-gf-light",
+              "detail": "950ms ease-in-out both"
+            },
+            {
+              "name": "ui-acrc-got",
+              "detail": "950ms cubic-bezier(0.22, 1, 0.36, 1) both"
+            },
+            {
+              "name": "ui-acrc-in",
+              "detail": "380ms var(--ui-acrc-ease) both"
+            },
+            {
+              "name": "ui-acrc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-acrc-pop",
+              "detail": "180ms var(--ui-acrc-ease) both"
+            },
+            {
+              "name": "ui-acrc-pop",
+              "detail": "200ms var(--ui-acrc-ease) both"
+            },
+            {
+              "name": "ui-acrc-shine",
+              "detail": "2s linear infinite"
+            },
+            {
+              "name": "ui-acrc-spin",
+              "detail": "900ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "400ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "500ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "200ms var(--ui-acrc-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "700ms var(--ui-acrc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "-webkit-text-fill-color: currentColor"
+            },
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "background: none"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "viewport",
+          "items": [
+            {
+              "name": "≤ 480px",
+              "detail": "@media (max-width: 480px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover · coarse pointer",
+              "detail": "@media (hover: none) and (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

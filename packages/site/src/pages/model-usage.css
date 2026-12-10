@@ -1,0 +1,14 @@
+.mu-demo {
+  grid-template-columns: minmax(0, 1fr);
+  place-content: center;
+  width: 100%;
+  margin-inline: 0;
+  padding: 24px 0;
+  opacity: 1;
+  display: grid;
+  transition: opacity 400ms ease;
+}
+
+.mu-demo[data-fading] {
+  opacity: 0;
+}

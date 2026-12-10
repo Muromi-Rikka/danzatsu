@@ -1,0 +1,36 @@
+{
+  "slug": "field",
+  "related": ["hover-card", "input", "input-otp", "label"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 控件需要可见标签、提示与就地错误信息\n- 多个字段叠加成一组表单\n- 标题与说明放在控件旁边的横向字段"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 单个控件已由可见文字命名 – 普通 label 就够\n- 只需要给外层表面造型 – 用 Card\n- 值是一个命令而不是设置 – 用 Button"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Field, FieldDescription, FieldLabel } from \"@danzatsu/agent-ui/field\";\n\nconst inputStyle = {\n  height: 36,\n  padding: \"0 12px\",\n  border: \"1px solid #e5e5e5\",\n  borderRadius: 8,\n  fontSize: 14,\n};\n\nexport default function Example() {\n  return (\n    <Field style={{ width: 320 }}>\n      <FieldLabel>Work email</FieldLabel>\n      <input id=\"work-email\" type=\"email\" defaultValue=\"ada@northwind.dev\" style={inputStyle} />\n      <FieldDescription>Run summaries and approval requests go here.</FieldDescription>\n    </Field>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| orientation | `FieldOrientation` | `\"vertical\"` | 布局方向，渲染为 data-orientation：vertical 或 horizontal；默认 vertical。 |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| children | `ReactNode` |  | 标签、控件、说明与错误提示。 |\n| FieldLabelProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| FieldLabelProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| FieldLabelProps.children | `ReactNode` |  | 标签文本。 |\n| FieldDescriptionProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| FieldDescriptionProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| FieldDescriptionProps.children | `ReactNode` |  | 辅助说明文本。 |\n| FieldErrorProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| FieldErrorProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| FieldErrorProps.children | `ReactNode` |  | 校验错误文本。 |\n| FieldGroupProps.orientation | `FieldOrientation` |  | 组内字段的排列方向，渲染为 data-orientation：vertical 或 horizontal；默认 vertical。 |\n| FieldGroupProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| FieldGroupProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| FieldGroupProps.children | `ReactNode` |  | 分组内的多个字段。 |\n| FieldLegendProps.variant | `FieldLegendVariant` |  | 图例字号，渲染为 data-variant：legend 或 label；默认 legend。 |\n| FieldLegendProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| FieldLegendProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| FieldLegendProps.children | `ReactNode` |  | 图例文本。 |\n| FieldSetProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| FieldSetProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| FieldSetProps.children | `ReactNode` |  | 字段集内的图例与分组。 |\n| FieldContentProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| FieldContentProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| FieldContentProps.children | `ReactNode` |  | 与控件并排的内容区。 |\n| FieldTitleProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| FieldTitleProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| FieldTitleProps.children | `ReactNode` |  | 字段标题文本。 |\n| FieldSeparatorProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| FieldSeparatorProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| FieldSeparatorProps.children | `ReactNode` |  | 分隔符中的文字，例如 or。 |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

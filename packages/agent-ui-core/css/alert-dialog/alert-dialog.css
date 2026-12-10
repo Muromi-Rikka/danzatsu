@@ -1,0 +1,180 @@
+/* shadcn new-york-v4 alert dialog, expressed in the shared palette. All values
+   are local so the file works on its own in a registry consumer. */
+.ui-alert-dialog__content {
+  --ui-background: var(--dz-surface, #ffffff);
+  --ui-foreground: var(--dz-ink, rgba(0, 0, 0, 0.88));
+  --ui-primary: var(--dz-primary, #18181b);
+  --ui-primary-foreground: var(--dz-on-primary, #fafafa);
+  --ui-secondary: var(--dz-subtle, #f4f4f5);
+  --ui-secondary-foreground: var(--dz-ink, #18181b);
+  --ui-muted: var(--dz-subtle, #f4f4f5);
+  --ui-muted-foreground: var(--dz-muted, rgba(0, 0, 0, 0.45));
+  --ui-accent: var(--dz-subtle, #f4f4f5);
+  --ui-accent-foreground: var(--dz-ink, #18181b);
+  --ui-destructive: var(--dz-danger, #e7000b);
+  --ui-border: var(--dz-border, #e5e5e5);
+  --ui-input: var(--dz-border, #e5e5e5);
+  --ui-ring: var(--dz-focus, rgba(0, 96, 226, 0.7));
+  --ui-overlay: var(--dz-overlay, rgba(0, 0, 0, 0.5));
+  --ui-radius: var(--dz-radius, 0.625rem);
+  --ui-shadow: var(--dz-shadow-popover, 0 8px 24px rgba(0, 0, 0, 0.12));
+  --ui-font: var(--dz-font, "Inter", ui-sans-serif, system-ui, sans-serif);
+  --ui-ease: var(--dz-ease, cubic-bezier(0.32, 0.72, 0.24, 1));
+
+  box-sizing: border-box;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 50;
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  max-width: calc(100% - 32px);
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--ui-border);
+  border-radius: calc(var(--ui-radius) + 5px);
+  background-color: var(--ui-background);
+  padding: 24px;
+  color: var(--ui-foreground);
+  font-family: var(--ui-font);
+  font-size: 14px;
+  line-height: 20px;
+  box-shadow: var(--ui-shadow);
+  outline: none;
+  transition:
+    opacity 200ms var(--ui-ease),
+    transform 200ms var(--ui-ease);
+}
+
+.ui-alert-dialog__content[data-size="sm"] {
+  max-width: 320px;
+}
+
+@media (min-width: 640px) {
+  .ui-alert-dialog__content[data-size="default"] {
+    max-width: 512px;
+  }
+}
+
+.ui-alert-dialog__content[data-starting-style],
+.ui-alert-dialog__content[data-ending-style] {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.95);
+}
+
+.ui-alert-dialog__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: var(--ui-overlay);
+  transition: opacity 200ms var(--ui-ease);
+}
+
+.ui-alert-dialog__overlay[data-starting-style],
+.ui-alert-dialog__overlay[data-ending-style] {
+  opacity: 0;
+}
+
+.ui-alert-dialog__header {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  place-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .ui-alert-dialog__header {
+    place-items: start;
+    text-align: left;
+  }
+}
+
+.ui-alert-dialog__footer {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .ui-alert-dialog__footer {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+}
+
+.ui-alert-dialog__title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+  color: var(--ui-foreground);
+}
+
+.ui-alert-dialog__description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ui-muted-foreground);
+}
+
+.ui-alert-dialog__action {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: calc(var(--ui-radius) + 1px);
+  background-color: transparent;
+  color: var(--ui-foreground);
+  font-family: var(--ui-font);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms var(--ui-ease);
+}
+
+.ui-alert-dialog__action[data-variant="default"] {
+  background-color: var(--ui-primary);
+  color: var(--ui-primary-foreground);
+}
+
+.ui-alert-dialog__action[data-variant="default"]:hover {
+  background-color: color-mix(in oklab, var(--ui-primary) 90%, var(--ui-background));
+}
+
+.ui-alert-dialog__action[data-variant="destructive"] {
+  background-color: var(--ui-destructive);
+  color: var(--ui-primary-foreground);
+}
+
+.ui-alert-dialog__action[data-variant="outline"] {
+  border-color: var(--ui-border);
+  background-color: var(--ui-background);
+}
+
+.ui-alert-dialog__action[data-variant="outline"]:hover {
+  background-color: var(--ui-accent);
+}
+
+.ui-alert-dialog__action[data-size="sm"] {
+  height: 32px;
+  padding: 6px 12px;
+}
+
+.ui-alert-dialog__action:focus-visible {
+  outline: none;
+  border-color: var(--ui-ring);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-ring) 50%, transparent);
+}
+
+.ui-alert-dialog__action:disabled,
+.ui-alert-dialog__action[data-disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}

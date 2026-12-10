@@ -1,0 +1,186 @@
+{
+  "slug": "agent-steering",
+  "related": ["away-summary", "response-stream", "run-controls", "agent-monitor"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- An agent runs for a while and people notice something to change without stopping it\n- Long runs where a correction at the next step is cheaper than a restart\n- Which instruction changed which step must stay visible afterwards"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Reviewing a plan before the run starts – use Agent Plan\n- Many background runs at a glance – use Agent Inbox\n- A single yes or no before the agent acts – use Approval Card"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  AgentSteering,\n  type SteerNote,\n  type SteerStatus,\n  type SteerStep,\n} from \"@danzatsu/agent-ui-blocks/agent-steering\";\n\nconst PLAN: SteerStep[] = [\n  { id: \"read\", title: \"Read schema and 14 migrations\", status: \"done\", duration: 1400 },\n  { id: \"draft\", title: \"Plan the split into accounts and profiles\", status: \"active\" },\n  { id: \"write\", title: \"Write migration 0042_split_users\" },\n  { id: \"dry\", title: \"Dry run on staging\" },\n  { id: \"pr\", title: \"Open a pull request for review\" },\n];\n\nexport default function Example() {\n  const [steps, setSteps] = useState<SteerStep[]>(PLAN);\n  const [queue, setQueue] = useState<SteerNote[]>([]);\n  const [status, setStatus] = useState<SteerStatus>(\"running\");\n\n  // Finish the active step, then move on to the next one.\n  useEffect(() => {\n    let index = 1;\n    let timer = 0;\n    const advance = () => {\n      index += 1;\n      if (index >= PLAN.length) {\n        setSteps((current) =>\n          current.map((step) =>\n            step.status === \"done\" ? step : { ...step, status: \"done\", duration: 2400 },\n          ),\n        );\n        setStatus(\"done\");\n        return;\n      }\n      setSteps((current) =>\n        current.map((step, at) =>\n          at < index\n            ? { ...step, status: \"done\", duration: 2400 }\n            : at === index\n              ? { ...step, status: \"active\", startedAt: Date.now() }\n              : step,\n        ),\n      );\n      timer = window.setTimeout(advance, 3000);\n    };\n    timer = window.setTimeout(advance, 3000);\n    return () => window.clearTimeout(timer);\n  }, []);\n\n  const interrupt = (text: string, queuedId?: string) => {\n    if (queuedId) setQueue((current) => current.filter((note) => note.id !== queuedId));\n    const id = queuedId ?? `n${Date.now()}`;\n    if (!steps.some((step) => step.status === \"active\")) {\n      setQueue((current) => [...current, { id, text }]);\n      return;\n    }\n    setSteps((current) =>\n      current.map((step) =>\n        step.status === \"active\"\n          ? {\n              ...step,\n              startedAt: Date.now(),\n              notes: [...(step.notes ?? []), { id, text, picked: \"now\" as const }],\n            }\n          : step,\n      ),\n    );\n  };\n\n  return (\n    <div style={{ width: \"100%\", maxWidth: 480 }}>\n      <AgentSteering\n        title=\"Migrate users table\"\n        agent=\"Claude Opus 5.5\"\n        steps={steps}\n        queue={queue}\n        status={status}\n        onQueue={(text) => setQueue((current) => [...current, { id: `n${Date.now()}`, text }])}\n        onInterrupt={interrupt}\n        onRemove={(id) => setQueue((current) => current.filter((note) => note.id !== id))}\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| title | `string` |  | Heading text. |\n| agent | `string` |  | The agent. |\n| steps | `SteerStep[]` |  | The steps. |\n| queue | `SteerNote[]` |  | The queue. |\n| status | `SteerStatus` | `\"running\"` | The status. |\n| startedAt | `number \\| Date` |  | The started at. |\n| onQueue | `(text: string) => void` |  | Handler for queue. |\n| onInterrupt | `(text: string, queuedId?: string) => void` |  | Handler for interrupt. |\n| onRemove | `(id: string) => void` |  | Handler for remove. |\n| onPause | `() => void` |  | Handler for pause. |\n| onResume | `() => void` |  | Handler for resume. |\n| draft | `string` |  | The draft. |\n| onDraftChange | `(text: string) => void` |  | Handler for draft change. |\n| placeholder | `string` | `\"Steer the agent…\"` | The placeholder. |\n| highlight | `string[]` |  | The highlight. |\n| compose | `boolean` | `true` | Whether compose. |\n| className | `string` |  | Extra class names. |\n| SteerNote.id | `string` |  | The id. |\n| SteerNote.text | `string` |  | The text. |\n| SteerNote.picked | `SteerPick` |  | The picked. |\n| SteerStep.id | `string` |  | The id. |\n| SteerStep.title | `string` |  | Heading text. |\n| SteerStep.status | `\"done\" \\| \"active\" \\| \"pending\"` |  | The status. |\n| SteerStep.duration | `number` |  | The duration. |\n| SteerStep.startedAt | `number` |  | The started at. |\n| SteerStep.notes | `SteerNote[]` |  | The notes. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Enter: Activates the focused element.\n- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Pause the run"
+            },
+            {
+              "name": "Plan"
+            },
+            {
+              "name": "Queue for the next step"
+            },
+            {
+              "name": "Resume the run"
+            },
+            {
+              "name": "Steer the agent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-stc-land"
+            },
+            {
+              "name": "ui-stc-pop"
+            },
+            {
+              "name": "ui-stc-pulse"
+            },
+            {
+              "name": "ui-stc-shimmer"
+            },
+            {
+              "name": "ui-stc-spin"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-stc-land",
+              "detail": "1400ms ease both"
+            },
+            {
+              "name": "ui-stc-pop",
+              "detail": "360ms var(--ui-stc-ease) both"
+            },
+            {
+              "name": "ui-stc-pulse",
+              "detail": "1600ms ease-out infinite"
+            },
+            {
+              "name": "ui-stc-shimmer",
+              "detail": "2200ms linear infinite"
+            },
+            {
+              "name": "ui-stc-spin",
+              "detail": "900ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "160ms ease"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "background: none"
+            },
+            {
+              "name": "color: var(--ui-stc-ink)"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 380px",
+              "detail": "@container (max-width: 380px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

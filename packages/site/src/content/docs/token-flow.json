@@ -1,0 +1,165 @@
+{
+  "slug": "token-flow",
+  "related": ["tool-access-map", "reasoning-summary", "agent-ledger", "commit-trail"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Showing where an agent run's tokens and money went – from what filled the prompt, through each model, to what came of it\n- Making waste visible: how much went into retries and cancelled calls, and which sources and models fed them\n- A cost panel next to a run's trace, or a report after a run"
+    },
+    {
+      "title": "When not to use",
+      "body": "- How the cost adds up step by step in order – use Cost Waterfall\n- What fills one context window right now – use Context Window or Context Compaction\n- Usage per model over days or weeks – use Model Usage"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  TokenFlow,\n  type TokenLink,\n  type TokenModel,\n  type TokenOutcome,\n  type TokenSource,\n} from \"@danzatsu/agent-ui-blocks/token-flow\";\n\nconst Mark = ({ color }: { color: string }) => (\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <circle cx=\"12\" cy=\"12\" r=\"8\" fill={color} />\n  </svg>\n);\n\nconst AVATAR =\n  \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' fill='%23c98f6b'/%3E%3Ccircle cx='15' cy='11.5' r='5.2' fill='%236b5b4d'/%3E%3Cpath d='M4.5 30c0-6.6 4.7-10.4 10.5-10.4S25.5 23.4 25.5 30z' fill='%236b5b4d'/%3E%3C/svg%3E\";\n\nconst SOURCES: TokenSource[] = [\n  { id: \"system\", label: \"System prompt\", kind: \"system\" },\n  { id: \"user\", label: \"You\", kind: \"user\", avatar: AVATAR },\n  { id: \"agent\", label: \"Agent turns\", kind: \"agent\" },\n  {\n    id: \"tools\",\n    label: \"Tool results\",\n    kind: \"tool\",\n    apps: [\n      { name: \"GitHub\", icon: <Mark color=\"#24292f\" /> },\n      { name: \"Linear\", icon: <Mark color=\"#5E6AD2\" /> },\n      { name: \"Notion\", icon: <Mark color=\"#111\" /> },\n    ],\n    total: 9,\n  },\n  { id: \"files\", label: \"Files\", kind: \"file\", file: \"pdf\" },\n  { id: \"memory\", label: \"Memory\", kind: \"memory\" },\n];\n\nconst MODELS: TokenModel[] = [\n  { id: \"sonnet\", label: \"Mistral Large 3\", logo: <Mark color=\"#D97757\" />, price: 6 },\n  { id: \"gpt\", label: \"Kimi K3\", logo: <Mark color=\"#10A37F\" />, price: 5 },\n  { id: \"flash\", label: \"Gemini 3.8 Flash\", logo: <Mark color=\"#4285F4\" />, price: 0.6 },\n];\n\nconst OUTCOMES: TokenOutcome[] = [\n  { id: \"done\", label: \"Answer delivered\", tone: \"delivered\" },\n  { id: \"retry\", label: \"Retried\", tone: \"retried\" },\n  { id: \"waste\", label: \"Cancelled\", tone: \"wasted\" },\n];\n\ninterface DemoLink extends TokenLink {\n  from0: number;\n  to0: number;\n}\n\nconst LINKS: DemoLink[] = [\n  { from: \"system\", to: \"sonnet\", tokens: 9000, from0: 0, to0: 0.08 },\n  { from: \"system\", to: \"gpt\", tokens: 3000, from0: 0.1, to0: 0.16 },\n  { from: \"system\", to: \"flash\", tokens: 2000, from0: 0.18, to0: 0.22 },\n  { from: \"user\", to: \"sonnet\", tokens: 4200, from0: 0, to0: 0.06 },\n  { from: \"user\", to: \"gpt\", tokens: 1200, from0: 0.1, to0: 0.14 },\n  { from: \"user\", to: \"flash\", tokens: 600, from0: 0.18, to0: 0.2 },\n  { from: \"tools\", to: \"sonnet\", tokens: 104_000, from0: 0.08, to0: 0.9 },\n  { from: \"tools\", to: \"gpt\", tokens: 46_000, from0: 0.16, to0: 0.75 },\n  { from: \"tools\", to: \"flash\", tokens: 32_000, from0: 0.22, to0: 0.7 },\n  { from: \"files\", to: \"sonnet\", tokens: 62_000, from0: 0.05, to0: 0.6 },\n  { from: \"files\", to: \"flash\", tokens: 34_000, from0: 0.2, to0: 0.55 },\n  { from: \"agent\", to: \"sonnet\", tokens: 11_000, from0: 0.1, to0: 0.95 },\n  { from: \"agent\", to: \"flash\", tokens: 4000, from0: 0.3, to0: 0.7 },\n  { from: \"memory\", to: \"sonnet\", tokens: 14_000, from0: 0.02, to0: 0.3 },\n  { from: \"memory\", to: \"gpt\", tokens: 8000, from0: 0.12, to0: 0.35 },\n  { from: \"sonnet\", to: \"done\", tokens: 159_000, from0: 0.3, to0: 1 },\n  { from: \"sonnet\", to: \"retry\", tokens: 33_200, from0: 0.15, to0: 0.55 },\n  { from: \"sonnet\", to: \"waste\", tokens: 12_000, from0: 0.6, to0: 0.8 },\n  { from: \"gpt\", to: \"done\", tokens: 31_200, from0: 0.4, to0: 0.95 },\n  { from: \"gpt\", to: \"retry\", tokens: 18_000, from0: 0.2, to0: 0.6 },\n  { from: \"gpt\", to: \"waste\", tokens: 9000, from0: 0.65, to0: 0.85 },\n  { from: \"flash\", to: \"done\", tokens: 56_600, from0: 0.35, to0: 0.9 },\n  { from: \"flash\", to: \"retry\", tokens: 6000, from0: 0.3, to0: 0.5 },\n  { from: \"flash\", to: \"waste\", tokens: 10_000, from0: 0.7, to0: 0.88 },\n];\n\nconst STEPS = 22;\n\nconst interpolated = (progress: number): TokenLink[] =>\n  LINKS.map((link) => {\n    const ratio = Math.min(1, Math.max(0, (progress - link.from0) / (link.to0 - link.from0)));\n    return {\n      from: link.from,\n      to: link.to,\n      tokens: Math.round(link.tokens * (1 - (1 - ratio) ** 2)),\n    };\n  });\n\nexport default function Example() {\n  const [step, setStep] = useState(0);\n\n  useEffect(() => {\n    const delay = step === 0 ? 700 : step >= STEPS ? 4200 : 700;\n    const timer = window.setTimeout(\n      () => setStep((value) => (value >= STEPS ? 0 : value + 1)),\n      delay,\n    );\n    return () => window.clearTimeout(timer);\n  }, [step]);\n\n  return (\n    <TokenFlow\n      title=\"Answer a refund question\"\n      streaming={step < STEPS}\n      height={449}\n      sources={SOURCES}\n      models={MODELS}\n      outcomes={OUTCOMES}\n      links={interpolated(step / STEPS)}\n      previous={{ tokens: 381_000, cost: 1.82 }}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| sources | `TokenSource[]` |  | The sources. |\n| models | `TokenModel[]` |  | The models. |\n| outcomes | `TokenOutcome[]` |  | The outcomes. |\n| links | `TokenLink[]` |  | The links. |\n| previous | `{ tokens?: number; cost?: number }` |  | The previous. |\n| unit | `TokenUnit` |  | The unit. |\n| defaultUnit | `TokenUnit` | `\"tokens\"` | Initial unit. |\n| onUnitChange | `(unit: TokenUnit) => void` |  | Handler for unit change. |\n| streaming | `boolean` | `false` | Whether streaming. |\n| title | `string` | `\"Token flow\"` | Heading text. |\n| height | `number` | `400` | The height. |\n| className | `string` |  | Extra class names. |\n| TokenApp.name | `string` |  | The name. |\n| TokenApp.path | `string` |  | The path. |\n| TokenApp.icon | `ReactNode` |  | The icon. |\n| TokenApp.color | `string` |  | The color. |\n| TokenApp.tile | `string` |  | The tile. |\n| TokenSource.id | `string` |  | The id. |\n| TokenSource.label | `string` |  | The label. |\n| TokenSource.kind | `TokenSourceKind` |  | The kind. |\n| TokenSource.color | `string` |  | The color. |\n| TokenSource.avatar | `string` |  | The avatar. |\n| TokenSource.apps | `TokenApp[]` |  | The apps. |\n| TokenSource.total | `number` |  | The total. |\n| TokenSource.file | `string` |  | The file. |\n| TokenModel.id | `string` |  | The id. |\n| TokenModel.label | `string` |  | The label. |\n| TokenModel.logo | `ReactNode` |  | The logo. |\n| TokenModel.price | `number` |  | The price. |\n| TokenModel.color | `string` |  | The color. |\n| TokenOutcome.id | `string` |  | The id. |\n| TokenOutcome.label | `string` |  | The label. |\n| TokenOutcome.tone | `TokenOutcomeTone` |  | The tone. |\n| TokenOutcome.color | `string` |  | The color. |\n| TokenLink.from | `string` |  | The from. |\n| TokenLink.to | `string` |  | The to. |\n| TokenLink.tokens | `number` |  | The tokens. |\n| TokenLink.cost | `number` |  | The cost. |\n| Card.key | `string` |  | The key. |\n| Card.id | `string` |  | The id. |\n| Card.col | `0 \\| 1 \\| 2` |  | The col. |\n| Card.index | `number` |  | The index. |\n| Card.label | `string` |  | The label. |\n| Card.color | `string` |  | The color. |\n| Card.price | `number` |  | The price. |\n| Card.source | `TokenSource` |  | The source. |\n| Card.model | `TokenModel` |  | The model. |\n| Card.outcome | `TokenOutcome` |  | The outcome. |\n| Card.kind | `TokenSourceKind` |  | The kind. |\n| Card.tone | `TokenOutcomeTone` |  | The tone. |\n| Flow.key | `string` |  | The key. |\n| Flow.a | `Card` |  | The a. |\n| Flow.b | `Card` |  | The b. |\n| Flow.tokens | `number` |  | The tokens. |\n| Flow.cost | `number` |  | The cost. |\n| Built.cards | `Card[]` |  | The cards. |\n| Built.flows | `Flow[]` |  | The flows. |\n| Built.byKey | `Map<string, Card>` |  | The by key. |\n| Box.x | `number` |  | The x. |\n| Box.y | `number` |  | The y. |\n| Box.w | `number` |  | The w. |\n| Box.h | `number` |  | The h. |\n| Index.incoming | `Map<string, Flow[]>` |  | The incoming. |\n| Index.outgoing | `Map<string, Flow[]>` |  | The outgoing. |\n| Layout.width | `number` |  | The width. |\n| Layout.height | `number` |  | The height. |\n| Layout.inner | `number` |  | The inner. |\n| Layout.compact | `boolean` |  | Whether compact. |\n| Layout.slim | `[boolean, boolean, boolean]` |  | The slim. |\n| Layout.sideW | `number` |  | The side w. |\n| Layout.midW | `number` |  | The mid w. |\n| Layout.xs | `[number, number, number]` |  | The xs. |\n| Layout.boxes | `Map<string, Box>` |  | The boxes. |\n| Layout.scale | `number` |  | The scale. |\n| Observed.tok | `number` |  | The tok. |\n| Observed.usd | `number` |  | The usd. |\n| View.shownTok | `number` |  | The shown tok. |\n| View.shownUsd | `number` |  | The shown usd. |\n| Anim.at | `number` |  | The at. |\n| Anim.links | `Map<string, Observed>` |  | The links. |\n| Anim.shown | `Map<string, Observed>` |  | The shown. |\n| Anim.total | `Observed` |  | The total. |\n| Anim.mix | `number` |  | The mix. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Show"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-tflc-draw"
+            },
+            {
+              "name": "ui-tflc-fade"
+            },
+            {
+              "name": "ui-tflc-open"
+            },
+            {
+              "name": "ui-tflc-pixel"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-tflc-draw",
+              "detail": "1100ms var(--ui-tflc-ease) both"
+            },
+            {
+              "name": "ui-tflc-fade",
+              "detail": "140ms ease both"
+            },
+            {
+              "name": "ui-tflc-fade",
+              "detail": "160ms ease both"
+            },
+            {
+              "name": "ui-tflc-fade",
+              "detail": "240ms ease both"
+            },
+            {
+              "name": "ui-tflc-open",
+              "detail": "180ms var(--ui-tflc-ease) both"
+            },
+            {
+              "name": "ui-tflc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "fill-opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "flex-grow",
+              "detail": "500ms var(--ui-tflc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "width",
+              "detail": "400ms var(--ui-tflc-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "500ms var(--ui-tflc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 420px",
+              "detail": "@container ui-tflc (max-width: 420px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.angular.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node", "vite/client"]
+  },
+  "include": [
+    "../../packages/agent-ui-angular/src/**/*.ts",
+    "../../packages/agent-ui-angular/examples/**/*.ts",
+    "../../packages/agent-ui-angular/pages/**/*.ts",
+    "../../packages/agent-ui-blocks-angular/src/**/*.ts",
+    "../../packages/agent-ui-blocks-angular/examples/**/*.ts",
+    "../../packages/agent-ui-blocks-angular/pages/**/*.ts"
+  ]
+}

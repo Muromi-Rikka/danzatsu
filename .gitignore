@@ -1,0 +1,25 @@
+node_modules/
+.turbo/
+dist/
+coverage/
+.vitest/
+.reference/
+.playwright-mcp/
+*.log
+
+.astro/
+
+# temporary build inputs
+.shadcn/
+.tmp-i18n/
+
+# generated comparison rows (scripts/gen-compare.mjs)
+apps/gallery/src/astro/generated/
+
+# Playwright visual harness (apps/gallery/visual)
+apps/gallery/visual/.results/
+apps/gallery/visual/.report/
+playwright-report/
+blob-report/
+test-results/
+.visual-ref/

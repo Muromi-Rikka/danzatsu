@@ -1,0 +1,189 @@
+{
+  "slug": "reasoning-summary",
+  "related": ["agent-ledger", "commit-trail", "repo-map", "agent-findings"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 展示 Agent 为一个答案思考了多久，以及时间花在什么上——搜索、分析、编码、测试\n- 展示哪些模型参与了一个答案、各自想得多深、做了什么、花了多少\n- 答案上方或下方的小卡片，说明它从哪来，步骤与来源一键可达"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 答案流式输出时的实时「思考中」行——用 Thinking State\n- 一次运行的每个 span 及其嵌套与耗时——用 Trace Waterfall\n- 一次运行的钱逐步去了哪——用 Cost Waterfall"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  ReasoningSummary,\n  type ReasonModel,\n  type ReasonStep,\n} from \"@danzatsu/agent-ui-blocks/reasoning-summary\";\n\nconst Mark = ({ color }: { color: string }) => (\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <circle cx=\"12\" cy=\"12\" r=\"8\" fill={color} />\n  </svg>\n);\n\nconst STEPS: ReasonStep[] = [\n  { id: \"s1\", kind: \"search\", label: \"Searched the docs for rate limits\", model: \"opus\", ms: 1800 },\n  {\n    id: \"s2\",\n    kind: \"search\",\n    label: \"Searched GitHub issues for 429 errors\",\n    model: \"qwen\",\n    ms: 1500,\n  },\n  {\n    id: \"s3\",\n    kind: \"analyze\",\n    label: \"Compared the limits across three plans\",\n    model: \"kimi\",\n    ms: 2200,\n  },\n  { id: \"s4\", kind: \"code\", label: \"Wrote a retry with backoff\", model: \"gpt\", ms: 1600 },\n  { id: \"s5\", kind: \"test\", label: \"Ran it against the sandbox\", model: \"gpt\", ms: 2600 },\n  { id: \"s6\", kind: \"test\", label: \"Checked it stays under the limit\", model: \"gpt\", ms: 1100 },\n];\n\nconst MODELS: ReasonModel[] = [\n  {\n    id: \"opus\",\n    name: \"Claude Opus 5.5\",\n    logo: <Mark color=\"#D97757\" />,\n    effort: \"medium\",\n    role: \"Researching\",\n    provider: \"Anthropic\",\n    tokens: { input: 18_400, output: 2100 },\n    cost: 0.06,\n    note: \"Picked for long docs and issue threads\",\n  },\n  {\n    id: \"qwen\",\n    name: \"Qwen 4 Max\",\n    logo: <Mark color=\"#623AE7\" />,\n    effort: \"medium\",\n    role: \"Researching\",\n    provider: \"Alibaba Cloud\",\n    tokens: { input: 12_800, output: 1_600 },\n    cost: 0.04,\n    note: \"Reads the issue threads in Chinese and English\",\n  },\n  {\n    id: \"kimi\",\n    name: \"Kimi K3\",\n    logo: <Mark color=\"#16161A\" />,\n    effort: \"high\",\n    role: \"Analyzing\",\n    provider: \"Moonshot\",\n    tokens: { input: 9_600, output: 1_200 },\n    cost: 0.03,\n    note: \"Picked for comparing numbers across sources\",\n  },\n  {\n    id: \"gpt\",\n    name: \"GPT-5.5\",\n    logo: <Mark color=\"#10A37F\" />,\n    effort: \"max\",\n    role: \"Solving\",\n    provider: \"OpenAI\",\n    tokens: { input: 24_100, output: 3900 },\n    cost: 0.09,\n    note: \"Picked for writing and running code\",\n  },\n];\n\nexport default function Example() {\n  const [visible, setVisible] = useState(2);\n\n  useEffect(() => {\n    const timer = window.setInterval(\n      () => setVisible((value) => (value >= STEPS.length ? 2 : value + 1)),\n      2400,\n    );\n    return () => window.clearInterval(timer);\n  }, []);\n\n  const shown = STEPS.slice(0, visible).map((step, index) => {\n    const next: ReasonStep = { id: step.id, kind: step.kind, label: step.label };\n    if (step.model !== undefined) next.model = step.model;\n    if (index === visible - 1) next.running = true;\n    else if (step.ms !== undefined) next.ms = step.ms;\n    return next;\n  });\n\n  return <ReasoningSummary running estimate={11_000} steps={shown} models={MODELS} />;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| steps | `ReasonStep[]` |  | 步骤。 |\n| models | `ReasonModel[]` |  | 模型。 |\n| sources | `ReasonSource[]` |  | 来源。 |\n| sourceCount | `number` |  | 来源数量。 |\n| running | `boolean` | `false` | 是否运行中。 |\n| estimate | `number` |  | 预估。 |\n| kinds | `Record<string, ReasonKind>` |  | 类型。 |\n| agent | `{ id: string; color?: string }` |  | Agent。 |\n| defaultOpen | `boolean` | `false` | 初始展开状态。 |\n| className | `string` |  | 额外类名。 |\n| ReasonStep.id | `string` |  | id。 |\n| ReasonStep.kind | `string` |  | 类型。 |\n| ReasonStep.label | `string` |  | 标签。 |\n| ReasonStep.model | `string` |  | 模型。 |\n| ReasonStep.ms | `number` |  | 毫秒。 |\n| ReasonStep.running | `boolean` |  | 是否运行中。 |\n| ReasonModel.id | `string` |  | id。 |\n| ReasonModel.name | `string` |  | 名称。 |\n| ReasonModel.logo | `React.ReactNode` |  | 标识。 |\n| ReasonModel.effort | `ReasonEffort` |  | 投入。 |\n| ReasonModel.role | `string` |  | 角色。 |\n| ReasonModel.provider | `string` |  | 提供方。 |\n| ReasonModel.tokens | `{ input?: number; output?: number }` |  | token。 |\n| ReasonModel.cost | `number` |  | 成本。 |\n| ReasonModel.note | `string` |  | 备注。 |\n| ReasonSource.id | `string` |  | id。 |\n| ReasonSource.name | `string` |  | 名称。 |\n| ReasonSource.detail | `string` |  | 细节。 |\n| ReasonSource.href | `string` |  | href。 |\n| ReasonSource.logo | `React.ReactNode` |  | 标识。 |\n| ReasonKind.label | `string` |  | 标签。 |\n| ReasonKind.color | `string` |  | 颜色。 |\n| ReasonKind.icon | `React.ReactNode` |  | 图标。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: 关闭已打开的面板。\n- ArrowRight: 向右移动选择。\n- ArrowLeft: 向左移动选择。\n- ArrowDown: 向下移动选择。\n- ArrowUp: 向上移动选择。\n- Home: 跳到第一项。\n- End: 跳到最后一项。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "img"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Models"
+            },
+            {
+              "name": "Reasoning summary"
+            },
+            {
+              "name": "Sources"
+            },
+            {
+              "name": "Steps"
+            },
+            {
+              "name": "Time per kind"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-rsc-glow"
+            },
+            {
+              "name": "ui-rsc-grow"
+            },
+            {
+              "name": "ui-rsc-in"
+            },
+            {
+              "name": "ui-rsc-pixel"
+            },
+            {
+              "name": "ui-rsc-shine"
+            },
+            {
+              "name": "ui-rsc-sweep"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-rsc-glow",
+              "detail": "1.6s ease-in-out infinite alternate"
+            },
+            {
+              "name": "ui-rsc-grow",
+              "detail": "700ms var(--ui-rsc-ease) both"
+            },
+            {
+              "name": "ui-rsc-in",
+              "detail": "360ms var(--ui-rsc-ease) both"
+            },
+            {
+              "name": "ui-rsc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-rsc-shine",
+              "detail": "2s linear infinite"
+            },
+            {
+              "name": "ui-rsc-sweep",
+              "detail": "2.4s linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "grid-template-rows",
+              "detail": "320ms var(--ui-rsc-ease)"
+            },
+            {
+              "name": "height",
+              "detail": "360ms var(--ui-rsc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "-webkit-text-fill-color: currentColor"
+            },
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "background: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 340px",
+              "detail": "@container (max-width: 340px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

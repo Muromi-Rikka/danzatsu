@@ -1,0 +1,23 @@
+{
+  "slug": "avatar",
+  "related": ["badge", "breadcrumb", "button", "calendar"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A person or agent needs a compact visual identity\n- Several participants belong in a stacked group\n- Presence or a count can sit on the avatar as a badge"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The name is the important part – show the name first\n- A logo belongs in a brand slot, not a person avatar\n- A large profile header – use a bigger image with the name beside it"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Avatar, AvatarFallback } from \"@danzatsu/agent-ui/avatar\";\n\nexport default function Example() {\n  return (\n    <Avatar aria-label=\"Ada Lovelace\">\n      <AvatarFallback>AL</AvatarFallback>\n    </Avatar>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| size | `AvatarSize` | `\"default\"` | The size. |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |"
+    }
+  ]
+}

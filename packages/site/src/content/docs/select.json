@@ -1,0 +1,54 @@
+{
+  "slug": "select",
+  "related": ["separator", "sheet", "sidebar", "skeleton"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A closed list of options is enough and the saved value is one of them\n- The list has groups or a placeholder, like a model or an effort level\n- Form space is tight and a native-looking trigger is wanted"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The user must search many options – use Combobox\n- There are fewer than three choices – segmented controls or radios may read faster"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n} from \"@danzatsu/agent-ui/select\";\n\nexport default function Example() {\n  return (\n    <Select>\n      <SelectTrigger aria-label=\"Model\">\n        <SelectValue placeholder=\"Pick a model\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"sonnet\">Claude Sonnet</SelectItem>\n        <SelectItem value=\"opus\">Claude Opus</SelectItem>\n        <SelectItem value=\"haiku\">Claude Haiku</SelectItem>\n      </SelectContent>\n    </Select>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| multiple | `false` |  | The multiple. |\n| value | `string \\| null` |  | The value. |\n| defaultValue | `string \\| null` |  | Initial value. |\n| onValueChange | `(value: string \\| null, details: ChangeDetails<SelectValueChangeReason>) => void` |  | Handler for value change. |\n| items | `ListData` |  | The items. |\n| open | `boolean` |  | Whether open. |\n| defaultOpen | `boolean` |  | Initial open. |\n| onOpenChange | `(open: boolean, details: ChangeDetails) => void` |  | Handler for open change. |\n| disabled | `boolean` |  | Whether disabled. |\n| required | `boolean` |  | Whether required. |\n| name | `string` |  | The name. |\n| container | `Element \\| DocumentFragment \\| null` |  | The container. |\n| children | `ReactNode` |  | Content inside. |\n| SelectTriggerProps.size | `SelectTriggerSize` |  | The size. |\n| SelectTriggerProps.unstyled | `boolean` |  | Whether unstyled. |\n| SelectTriggerProps.className | `string` |  | Extra class names. |\n| SelectTriggerProps.children | `ReactNode` |  | Content inside. |\n| SelectValueProps.unstyled | `boolean` |  | Whether unstyled. |\n| SelectValueProps.className | `string` |  | Extra class names. |\n| SelectValueProps.children | `ReactNode` |  | Content inside. |\n| SelectContentProps.unstyled | `boolean` |  | Whether unstyled. |\n| SelectContentProps.className | `string` |  | Extra class names. |\n| SelectContentProps.children | `ReactNode` |  | Content inside. |\n| SelectGroupProps.unstyled | `boolean` |  | Whether unstyled. |\n| SelectGroupProps.className | `string` |  | Extra class names. |\n| SelectGroupProps.children | `ReactNode` |  | Content inside. |\n| SelectLabelProps.unstyled | `boolean` |  | Whether unstyled. |\n| SelectLabelProps.className | `string` |  | Extra class names. |\n| SelectLabelProps.children | `ReactNode` |  | Content inside. |\n| SelectItemProps.unstyled | `boolean` |  | Whether unstyled. |\n| SelectItemProps.className | `string` |  | Extra class names. |\n| SelectItemProps.children | `ReactNode` |  | Content inside. |\n| SelectSeparatorProps.unstyled | `boolean` |  | Whether unstyled. |\n| SelectSeparatorProps.className | `string` |  | Extra class names. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "border-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

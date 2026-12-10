@@ -1,0 +1,181 @@
+{
+  "slug": "comment-thread",
+  "related": ["comments-panel", "thinking-loader", "thinking-state", "model-usage"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A single conversation attached to a selection, a cell or a line of text\n- Showing what an assistant did after someone asked for a change"
+    },
+    {
+      "title": "When not to use",
+      "body": "- A feed of many comments – use the Comments Panel\n- Activity or notifications that are not attached to a selection – a feed or inbox fits better"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  AssistantAvatar,\n  CommentThread,\n  type ThreadAuthor,\n  type ThreadMessage,\n} from \"@danzatsu/agent-ui-blocks/comment-thread\";\n\nconst avatar = (initials: string, from: string, to: string): string =>\n  `data:image/svg+xml,${encodeURIComponent(\n    `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><defs><linearGradient id=\"g\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\" stop-color=\"${from}\"/><stop offset=\"1\" stop-color=\"${to}\"/></linearGradient></defs><rect width=\"24\" height=\"24\" fill=\"url(#g)\"/><text x=\"12\" y=\"16\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"rgba(255,255,255,0.95)\">${initials}</text></svg>`,\n  )}`;\n\nconst LENA = avatar(\"LL\", \"#5b9dff\", \"#2f6bff\");\nconst MINUTE = 60_000;\n\nconst MESSAGES: ThreadMessage[] = [\n  {\n    id: \"m1\",\n    author: { name: \"Lena Lindqvist\", avatar: LENA },\n    createdAt: Date.now() - 3 * MINUTE,\n    text: \"/edit Rename every “customers” to “members” on the pricing page.\",\n  },\n  {\n    id: \"m2\",\n    author: { name: \"Atlas\", assistant: true, avatar: <AssistantAvatar /> },\n    createdAt: Date.now() - MINUTE,\n    text: \"\",\n    status: \"Edit completed\",\n    details: [\"Renamed 12 mentions in 3 sections\", \"Left the legal pages untouched\"],\n  },\n];\n\nconst ME: ThreadAuthor = { name: \"Lena Lindqvist\", avatar: LENA };\nconst ATLAS: ThreadAuthor = { name: \"Atlas\", assistant: true };\n\nexport default function Example() {\n  const [replies, setReplies] = useState(0);\n\n  return (\n    <div style={{ display: \"grid\", gap: 10, width: \"100%\", maxWidth: 560 }}>\n      <CommentThread\n        title=\"Comment\"\n        messages={MESSAGES}\n        currentUser={ME}\n        assistant={ATLAS}\n        onReply={async (text) => {\n          if (!text.includes(\"@Atlas\")) return undefined;\n          const { promise, resolve } = Promise.withResolvers<void>();\n          window.setTimeout(resolve, 800);\n          await promise;\n          setReplies((value) => value + 1);\n          return {\n            id: `reply-${replies + 1}`,\n            author: { name: \"Atlas\", assistant: true, avatar: <AssistantAvatar /> },\n            createdAt: Date.now(),\n            text: \"On it – I am renaming every mention across the pricing page now.\",\n            status: \"Edit completed\",\n            details: [\"Renamed every mention\", \"Diff ready for review\"],\n          };\n        }}\n      />\n      <p>\n        {replies === 0\n          ? \"Mention @Atlas in a reply to see the assistant answer.\"\n          : `${replies} assistant ${replies === 1 ? \"reply\" : \"replies\"} so far.`}\n      </p>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| title | `string` | `\"Comment\"` | Heading text. |\n| messages | `ThreadMessage[]` |  | The messages. |\n| currentUser | `ThreadAuthor` |  | The current user. |\n| assistant | `ThreadAuthor` |  | The assistant. |\n| onReply | `(text: string) => ThreadMessage \\| void \\| Promise<ThreadMessage \\| void>` |  | Handler for reply. |\n| onClose | `() => void` |  | Handler for close. |\n| className | `string` |  | Extra class names. |\n| ThreadAuthor.name | `string` |  | The name. |\n| ThreadAuthor.avatar | `ReactNode \\| string` |  | The avatar. |\n| ThreadAuthor.assistant | `boolean` |  | Whether assistant. |\n| ThreadMessage.id | `string` |  | The id. |\n| ThreadMessage.author | `ThreadAuthor` |  | The author. |\n| ThreadMessage.createdAt | `number` |  | The created at. |\n| ThreadMessage.text | `string` |  | The text. |\n| ThreadMessage.status | `string` |  | The status. |\n| ThreadMessage.details | `string[]` |  | The details. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Close comment"
+            },
+            {
+              "name": "Reply"
+            },
+            {
+              "name": "Send reply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-ctc-in"
+            },
+            {
+              "name": "ui-ctc-sweep"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-delay",
+              "detail": "calc(var(--ui-ctc-d) + 160ms)"
+            },
+            {
+              "name": "animation-delay",
+              "detail": "calc(var(--ui-ctc-d) + 80ms)"
+            },
+            {
+              "name": "animation-delay",
+              "detail": "var(--ui-ctc-d)"
+            },
+            {
+              "name": "ui-ctc-in",
+              "detail": "420ms var(--ui-ctc-ease) both"
+            },
+            {
+              "name": "ui-ctc-sweep",
+              "detail": "1.4s linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "320ms var(--ui-ctc-ease)"
+            },
+            {
+              "name": "height",
+              "detail": "380ms var(--ui-ctc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "160ms var(--ui-ctc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "220ms var(--ui-ctc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "260ms var(--ui-ctc-ease)"
+            },
+            {
+              "name": "transition-delay",
+              "detail": "calc(60ms + var(--i, 0) * 60ms)"
+            },
+            {
+              "name": "transition-duration",
+              "detail": "320ms, 420ms"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "thinking: :after { animation: none"
+            },
+            {
+              "name": "transition: none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 340px",
+              "detail": "@container (max-width: 340px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

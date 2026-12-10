@@ -1,0 +1,194 @@
+{
+  "slug": "voice-session",
+  "related": ["agent-graph", "agent-state-machine", "agent-sequence", "agent-metro-map"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 与 Agent 的实时语音通话——客服热线、电话 Agent、应用里的语音助手\n- 展示谁在说话、Agent 多久回应、它逐字说了什么\n- 按轮观察语音到语音的延迟相对预算——时间去了哪、整通电话的 P50"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 文字聊天——答案用 Response Stream，输入用 Chat Composer\n- 同时监控许多通话——这里只展示一通"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  VoiceSession,\n  type VoiceLatencyPart,\n  type VoiceTurn,\n} from \"@danzatsu/agent-ui-blocks/voice-session\";\n\nconst AVATAR =\n  \"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23d9d2c7'/%3E%3Ccircle cx='20' cy='15' r='7' fill='%236a6258'/%3E%3Cpath d='M6 40c0-8 6-13 14-13s14 5 14 13z' fill='%236a6258'/%3E%3C/svg%3E\";\n\nconst TEXT =\n  \"Refunds usually land in three to five business days, depending on your bank. You'll also get an email as soon as it is on its way.\";\n\nconst LATENCY: VoiceLatencyPart[] = [\n  { id: \"endpoint\", label: \"Endpoint\", ms: 40 },\n  { id: \"transcribe\", label: \"Transcribe\", ms: 80 },\n  { id: \"model\", label: \"Model\", ms: 560 },\n  { id: \"voice\", label: \"Voice\", ms: 170 },\n];\n\nconst PERSON: VoiceTurn = {\n  id: \"p1\",\n  speaker: \"person\",\n  text: \"Great. How long does the refund take?\",\n};\n\nexport default function Example() {\n  const [spoken, setSpoken] = useState(24);\n\n  useEffect(() => {\n    const id = window.setInterval(() => {\n      setSpoken((value) => (value >= TEXT.length ? 0 : Math.min(TEXT.length, value + 2)));\n    }, 110);\n    return () => window.clearInterval(id);\n  }, []);\n\n  const turns: VoiceTurn[] = [\n    PERSON,\n    {\n      id: \"a2\",\n      speaker: \"agent\",\n      text: TEXT,\n      spoken,\n      latency: LATENCY,\n    },\n  ];\n\n  return (\n    <div style={{ width: 480, maxWidth: \"100%\" }}>\n      <VoiceSession\n        agent={{ id: \"atlas\", name: \"Atlas\" }}\n        subtitle=\"Billing support\"\n        personName=\"Maya\"\n        personAvatar={AVATAR}\n        status=\"speaking\"\n        turns={turns}\n        levels={{ person: 0, agent: 0.6 }}\n        budgetMs={800}\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| agent | `{ id: string; name: string; color?: string }` |  | Agent。 |\n| title | `string` |  | 标题文本。 |\n| subtitle | `string` |  | 副标题。 |\n| personName | `string` | `\"You\"` | 成员名称。 |\n| personAvatar | `string` |  | 成员头像。 |\n| status | `VoiceStatus` |  | 状态。 |\n| turns | `VoiceTurn[]` |  | 轮次。 |\n| levels | `{ person?: number; agent?: number }` |  | 层级。 |\n| initialLevels | `{ person?: number; agent?: number }[]` |  | 初始层级。 |\n| startedAt | `number` |  | 开始时间。 |\n| budgetMs | `number` | `800` | 预算（毫秒）。 |\n| paused | `boolean` |  | 是否已暂停。 |\n| onPauseChange | `(paused: boolean) => void` |  | 暂停变更 的处理函数。 |\n| onBargeIn | `() => void` |  | 插话 的处理函数。 |\n| settings | `VoiceSettingsSection[]` |  | 设置。 |\n| showTranscript | `boolean` | `true` | 是否显示文稿。 |\n| className | `string` |  | 额外类名。 |\n| VoiceTurn.id | `string` |  | id。 |\n| VoiceTurn.speaker | `VoiceSpeaker` |  | 发言人。 |\n| VoiceTurn.text | `string` |  | 文本。 |\n| VoiceTurn.spoken | `number` |  | 已发言。 |\n| VoiceTurn.interrupted | `boolean` |  | 是否已中断。 |\n| VoiceTurn.responseMs | `number` |  | 响应时间（毫秒）。 |\n| VoiceTurn.latency | `VoiceLatencyPart[]` |  | 延迟。 |\n| VoiceSettingsItem.id | `string` |  | id。 |\n| VoiceSettingsItem.label | `string` |  | 标签。 |\n| VoiceSettingsItem.icon | `ReactNode` |  | 图标。 |\n| VoiceSettingsItem.checked | `boolean` |  | 是否选中。 |\n| VoiceSettingsItem.onSelect | `() => void` |  | 选择 的处理函数。 |\n| VoiceSettingsSection.title | `string` |  | 标题文本。 |\n| VoiceSettingsSection.items | `VoiceSettingsItem[]` |  | 条目。 |\n| VoiceLatencyPart.id | `string` |  | id。 |\n| VoiceLatencyPart.label | `string` |  | 标签。 |\n| VoiceLatencyPart.ms | `number` |  | 毫秒。 |\n| VoiceLatencyPart.icon | `ReactNode` |  | 图标。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- ArrowDown: 向下移动选择。\n- ArrowUp: 向上移动选择。\n- Home: 跳到第一项。\n- End: 跳到最后一项。\n- Escape: 关闭已打开的面板。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "img"
+            },
+            {
+              "name": "menu"
+            },
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"menu\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Call settings"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-vsnc-menu"
+            },
+            {
+              "name": "ui-vsnc-pixel"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-vsnc-menu",
+              "detail": "180ms var(--ui-vsnc-ease) both"
+            },
+            {
+              "name": "ui-vsnc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "120ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "320ms var(--ui-vsnc-ease)"
+            },
+            {
+              "name": "left",
+              "detail": "420ms var(--ui-vsnc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "180ms var(--ui-vsnc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "220ms var(--ui-vsnc-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "600ms var(--ui-vsnc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none"
+            },
+            {
+              "name": "transition: none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 380px",
+              "detail": "@container (max-width: 380px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "collapsible",
+  "related": ["combobox", "command", "context-menu", "date-picker"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 一个可选内容块隐藏在一个触发器后面\n- 一行需要就地展开细节，而不是打开完整对话框\n- 触发器与它揭示的内容排在一起"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 多个同级分区各自独立展开 – 用 Accordion\n- 内容必须始终可见 – 不要加触发器"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Collapsible,\n  CollapsibleContent,\n  CollapsibleTrigger,\n} from \"@danzatsu/agent-ui/collapsible\";\n\nexport default function Example() {\n  return (\n    <Collapsible>\n      <CollapsibleTrigger>Show run details</CollapsibleTrigger>\n      <CollapsibleContent>\n        Fourteen tool calls, one approval and a cached prompt of 82 percent.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| children | `ReactNode` |  | 触发器与展开内容。 |\n| CollapsibleTriggerProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| CollapsibleTriggerProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| CollapsibleTriggerProps.children | `ReactNode` |  | 触发器显示的文字。 |\n| CollapsibleContentProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| CollapsibleContentProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| CollapsibleContentProps.children | `ReactNode` |  | 展开后显示的内容。 |"
+    }
+  ]
+}

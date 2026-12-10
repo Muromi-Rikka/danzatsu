@@ -1,0 +1,76 @@
+{
+  "slug": "drawer",
+  "related": ["dropdown-menu", "field", "hover-card", "input"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A bottom panel should follow a drag and snap between heights\n- Mobile-style details need a grabber and quick dismissal\n- A list or filter panel benefits from swipe gestures"
+    },
+    {
+      "title": "When not to use",
+      "body": "- A fixed-width settings panel is enough – use Sheet\n- The content must stay inline – use Collapsible\n- The user needs to compare two panels side by side – a dialog or page layout fits better"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Drawer,\n  DrawerClose,\n  DrawerContent,\n  DrawerDescription,\n  DrawerFooter,\n  DrawerHeader,\n  DrawerTitle,\n  DrawerTrigger,\n} from \"@danzatsu/agent-ui/drawer\";\n\nexport default function Example() {\n  return (\n    <Drawer>\n      <DrawerTrigger>Open drawer</DrawerTrigger>\n      <DrawerContent>\n        <DrawerHeader>\n          <DrawerTitle>Recent runs</DrawerTitle>\n          <DrawerDescription>Swipe or drag the sheet to browse earlier runs.</DrawerDescription>\n        </DrawerHeader>\n        <DrawerFooter>\n          <DrawerClose>Close</DrawerClose>\n        </DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| side | `DrawerSide` | `\"bottom\"` | The side. |\n| children | `ReactNode` |  | Content inside. |\n| DrawerPortalProps.container | `ComponentProps<typeof UIDrawerContent>[\"container\"]` |  | The container. |\n| DrawerPortalProps.children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Resize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "opacity",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms var(--ui-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "300ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "viewport",
+          "items": [
+            {
+              "name": "≥ 640px",
+              "detail": "@media (min-width: 640px)"
+            },
+            {
+              "name": "≥ 768px",
+              "detail": "@media (min-width: 768px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

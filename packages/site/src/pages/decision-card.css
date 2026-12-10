@@ -1,0 +1,73 @@
+.dc-demo {
+  --dc-card: #fff;
+  --dc-muted: #8a8a8a;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  max-width: 600px;
+  margin: 0 auto;
+  font-family:
+    Inter,
+    InterVariable,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    sans-serif;
+  display: flex;
+}
+.dc-demo--clean {
+  --dc-muted: #00000073;
+}
+:where(.dark, [data-theme="dark"]) .dc-demo {
+  --dc-card: #232326;
+  --dc-muted: #7c7c82;
+}
+:where(.dark, [data-theme="dark"]) .dc-demo--clean {
+  --dc-card: #1c1c1f;
+  --dc-muted: #ffffff73;
+}
+.dc-demo__line {
+  min-width: 0;
+  color: var(--dc-muted);
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  padding: 0 12px;
+  font-size: 13px;
+  line-height: 20px;
+  display: flex;
+}
+.dc-demo__mark {
+  background: var(--dc-card);
+  border-radius: 6px;
+  flex: none;
+  grid-template-columns: repeat(3, 4px);
+  place-content: center;
+  gap: 1.5px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  box-shadow:
+    0 0 0 0.5px #00000014,
+    0 1px 2px #0000000d;
+}
+.dc-demo__mark i {
+  background: #a651f0;
+  border-radius: 1px;
+  width: 4px;
+  height: 4px;
+}
+:where(.dark, [data-theme="dark"]) .dc-demo__mark {
+  box-shadow:
+    0 0 0 0.5px #ffffff1a,
+    0 1px 2px #0006;
+}
+.dc-demo__text {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  min-width: 0;
+  overflow: hidden;
+}

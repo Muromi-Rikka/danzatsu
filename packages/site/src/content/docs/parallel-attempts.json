@@ -1,0 +1,177 @@
+{
+  "slug": "parallel-attempts",
+  "related": [
+    "guardrail-funnel",
+    "deep-research-progress",
+    "collaboration-stream",
+    "voice-session"
+  ],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- An agent tries a task several ways at once – different models, prompts or approaches – and the best result wins\n- Best-of-N runs, where you want to see them race, compare their scores and keep the say in which one is used\n- Code fixes, drafts or plans that are cheap to try in parallel and easy to score"
+    },
+    {
+      "title": "When not to use",
+      "body": "- One run and where its time goes – use Trace Waterfall\n- Many small tasks spread over workers – use Fan Out Grid\n- A single decision the agent can't take alone – use Decision Tree"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { ParallelAttempts, type Attempt } from \"@danzatsu/agent-ui-blocks/parallel-attempts\";\n\nconst ICON = (\n  <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.4\" />\n  </svg>\n);\n\nconst ATTEMPTS: Attempt[] = [\n  {\n    id: \"a\",\n    name: \"Claude Opus 5.5\",\n    approach: \"Read the test, patch the timer mock\",\n    icon: ICON,\n    status: \"done\",\n    score: 94,\n    note: \"Passes 20/20, tightest diff\",\n    took: 74_000,\n    cost: 0.021,\n  },\n  {\n    id: \"b\",\n    name: \"GPT-6 Sol\",\n    approach: \"Rewrite the suite around fake timers\",\n    icon: ICON,\n    status: \"done\",\n    score: 88,\n    note: \"Passes 20/20, larger diff\",\n    took: 61_000,\n    cost: 0.014,\n  },\n  {\n    id: \"c\",\n    name: \"Gemini 3.8 Pro\",\n    approach: \"Retry the flaky assertion\",\n    icon: ICON,\n    status: \"failed\",\n    note: \"Still flaky on CI\",\n    took: 22_000,\n    cost: 0.004,\n  },\n];\n\nexport default function Example() {\n  const [picked, setPicked] = useState<string | null>(\"a\");\n  return (\n    <div style={{ width: 620, maxWidth: \"100%\" }}>\n      <ParallelAttempts\n        attempts={ATTEMPTS}\n        picked={picked}\n        onPick={(attempt) => setPicked(attempt.id)}\n        title=\"Best of 3\"\n        task=\"Fix the flaky checkout test\"\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| attempts | `Attempt[]` |  | The attempts. |\n| task | `string` |  | The task. |\n| picked | `string \\| null` |  | The picked. |\n| onPick | `(attempt: Attempt) => void` |  | Handler for pick. |\n| renderCost | `(amount: number) => string` |  | Formats cost. |\n| title | `string` | `\"Best of N\"` | Heading text. |\n| className | `string` |  | Extra class names. |\n| Attempt.id | `string` |  | The id. |\n| Attempt.name | `string` |  | The name. |\n| Attempt.approach | `string` |  | The approach. |\n| Attempt.model | `string` |  | The model. |\n| Attempt.icon | `React.ReactNode` |  | The icon. |\n| Attempt.status | `AttemptStatus` |  | The status. |\n| Attempt.progress | `number` |  | The progress. |\n| Attempt.step | `string` |  | The step. |\n| Attempt.score | `number` |  | The score. |\n| Attempt.note | `string` |  | The note. |\n| Attempt.took | `number` |  | The took. |\n| Attempt.cost | `number` |  | The cost. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "radio"
+            },
+            {
+              "name": "radiogroup"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-pac-fade"
+            },
+            {
+              "name": "ui-pac-glow"
+            },
+            {
+              "name": "ui-pac-in"
+            },
+            {
+              "name": "ui-pac-pop"
+            },
+            {
+              "name": "ui-pac-sweep"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-pac-fade",
+              "detail": "320ms ease both"
+            },
+            {
+              "name": "ui-pac-glow",
+              "detail": "1100ms ease-in-out infinite alternate"
+            },
+            {
+              "name": "ui-pac-in",
+              "detail": "420ms var(--ui-pac-ease) calc(min(var(--i, 0), 12) * 70ms) backwards"
+            },
+            {
+              "name": "ui-pac-pop",
+              "detail": "420ms var(--ui-pac-ease) both"
+            },
+            {
+              "name": "ui-pac-sweep",
+              "detail": "1500ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "400ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "500ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "400ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "320ms ease"
+            },
+            {
+              "name": "width",
+              "detail": "600ms var(--ui-pac-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 560px",
+              "detail": "@container ui-pac (max-width: 560px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover",
+              "detail": "@media (hover: none)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

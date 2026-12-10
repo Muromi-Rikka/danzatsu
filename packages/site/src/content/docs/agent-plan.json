@@ -1,0 +1,267 @@
+{
+  "slug": "agent-plan",
+  "related": ["agent-steering", "away-summary", "response-stream", "run-controls"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- An agent is about to do several things in a row and people should agree to the plan first\n- Long or expensive runs where a wrong order or an extra step costs real time\n- The same plan as it executes: which step runs, how long each took, where it failed"
+    },
+    {
+      "title": "When not to use",
+      "body": "- One action that needs a yes or no – use Approval Card\n- Model reasoning without editable steps – use Thinking State\n- A user's onboarding checklist – a progress list says it with less"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport { AgentPlan, type PlanStatus, type PlanStep } from \"@danzatsu/agent-ui-blocks/agent-plan\";\n\nconst BASE: PlanStep[] = [\n  {\n    id: \"revenue\",\n    title: \"Pull Q3 revenue and ARR\",\n    detail: \"Monthly revenue, ARR and net retention\",\n    tool: \"stripe.query\",\n  },\n  {\n    id: \"launches\",\n    title: \"Summarize product launches\",\n    detail: \"Shipped projects and adoption\",\n    tool: \"linear.search\",\n  },\n  {\n    id: \"slides\",\n    title: \"Build the KPI slides\",\n    detail: \"Six charts in the board template\",\n    tool: \"slides.create\",\n  },\n  {\n    id: \"memo\",\n    title: \"Draft the board memo\",\n    detail: \"One page, wins, risks and asks\",\n    tool: \"docs.write\",\n  },\n];\n\nconst STEP_MS = 1300;\n\nexport default function Example() {\n  const [steps, setSteps] = useState<PlanStep[]>(() =>\n    BASE.map((step, index) => ({ ...step, status: index === 0 ? \"active\" : \"pending\" })),\n  );\n  const [status, setStatus] = useState<PlanStatus>(\"running\");\n\n  useEffect(() => {\n    const timers: number[] = [];\n    BASE.forEach((_, index) => {\n      timers.push(\n        window.setTimeout(\n          () => {\n            setSteps((current) =>\n              current.map((step, at) =>\n                at === index\n                  ? { ...step, status: \"done\", duration: STEP_MS }\n                  : at === index + 1\n                    ? { ...step, status: \"active\" }\n                    : step,\n              ),\n            );\n            if (index === BASE.length - 1) setStatus(\"done\");\n          },\n          (index + 1) * STEP_MS,\n        ),\n      );\n    });\n    return () => {\n      for (const timer of timers) window.clearTimeout(timer);\n    };\n  }, []);\n\n  return (\n    <div style={{ width: \"100%\", maxWidth: 520 }}>\n      <AgentPlan\n        title=\"Prepare the Q3 board update\"\n        estimate=\"~2 min\"\n        steps={steps}\n        status={status}\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| steps | `PlanStep[]` |  | The steps. |\n| defaultSteps | `PlanStep[]` |  | Initial steps. |\n| status | `PlanStatus` | `\"draft\"` | The status. |\n| onChange | `(steps: PlanStep[]) => void` |  | Handler for change. |\n| onRun | `(steps: PlanStep[]) => void` |  | Handler for run. |\n| onCancel | `() => void` |  | Handler for cancel. |\n| onRetry | `(stepId: string) => void` |  | Handler for retry. |\n| title | `string` |  | Heading text. |\n| estimate | `string` |  | The estimate. |\n| className | `string` |  | Extra class names. |\n| PlanStep.id | `string` |  | The id. |\n| PlanStep.title | `string` |  | Heading text. |\n| PlanStep.detail | `string` |  | The detail. |\n| PlanStep.tool | `string` |  | The tool. |\n| PlanStep.status | `PlanStepStatus` |  | The status. |\n| PlanStep.duration | `number` |  | The duration. |\n| PlanStep.error | `string` |  | The error. |\n| DragInfo.from | `number` |  | The from. |\n| DragInfo.target | `number` |  | The target. |\n| DragInfo.startY | `number` |  | The start y. |\n| DragInfo.slot | `number` |  | The slot. |\n| DragInfo.steps | `PlanStep[]` |  | The steps. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- ArrowUp: Moves selection up.\n- ArrowDown: Moves selection down.\n- Enter: Activates the focused element.\n- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Add a step at the end"
+            },
+            {
+              "name": "Step title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-plc-draw"
+            },
+            {
+              "name": "ui-plc-enter"
+            },
+            {
+              "name": "ui-plc-fade"
+            },
+            {
+              "name": "ui-plc-pop"
+            },
+            {
+              "name": "ui-plc-ray"
+            },
+            {
+              "name": "ui-plc-sweep"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-plc-draw",
+              "detail": "420ms var(--ui-plc-ease) 80ms forwards"
+            },
+            {
+              "name": "ui-plc-enter",
+              "detail": "380ms var(--ui-plc-ease) both"
+            },
+            {
+              "name": "ui-plc-fade",
+              "detail": "300ms ease both"
+            },
+            {
+              "name": "ui-plc-fade",
+              "detail": "320ms var(--ui-plc-ease) both"
+            },
+            {
+              "name": "ui-plc-fade",
+              "detail": "360ms var(--ui-plc-ease) both"
+            },
+            {
+              "name": "ui-plc-pop",
+              "detail": "360ms var(--ui-plc-ease) both"
+            },
+            {
+              "name": "ui-plc-ray",
+              "detail": "800ms linear infinite"
+            },
+            {
+              "name": "ui-plc-sweep",
+              "detail": "1.6s linear infinite"
+            },
+            {
+              "name": "none !important"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "320ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "320ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "320ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "420ms var(--ui-plc-ease)"
+            },
+            {
+              "name": "height",
+              "detail": "260ms var(--ui-plc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "260ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "padding",
+              "detail": "420ms var(--ui-plc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "160ms var(--ui-plc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "420ms var(--ui-plc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "560ms var(--ui-plc-ease)"
+            },
+            {
+              "name": "transition-delay",
+              "detail": "240ms"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation-delay: 0ms !important"
+            },
+            {
+              "name": "animation-duration: 1ms !important"
+            },
+            {
+              "name": "animation-iteration-count: 1 !important"
+            },
+            {
+              "name": "opacity: 0.6"
+            },
+            {
+              "name": "shimmer: :after { display: none"
+            },
+            {
+              "name": "stroke-dashoffset: 0"
+            },
+            {
+              "name": "transition-delay: 0ms !important"
+            },
+            {
+              "name": "transition-duration: 1ms !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 340px",
+              "detail": "@container (max-width: 340px)"
+            },
+            {
+              "name": "≤ 400px",
+              "detail": "@container (max-width: 400px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            },
+            {
+              "name": "no hover",
+              "detail": "@media (hover: none)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "name": "@danzatsu/agent-ui-blocks-angular",
+  "version": "0.1.0",
+  "description": "Angular 22 composite components for agent UIs: 81 agent-UI blocks, one subpath each.",
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    "./manifest": {
+      "@danzatsu/source": "./src/manifest.ts",
+      "types": "./dist/manifest.d.ts",
+      "default": "./dist/manifest.js"
+    },
+    "./marks": {
+      "@danzatsu/source": "./src/lib/model-marks.ts",
+      "types": "./dist/lib/model-marks.d.ts",
+      "default": "./dist/lib/model-marks.js"
+    },
+    "./*": {
+      "@danzatsu/source": "./src/*/index.ts",
+      "types": "./dist/*/index.d.ts",
+      "default": "./dist/*/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "bun ../../scripts/angular-build.mjs .",
+    "pack": "bun pm pack",
+    "typecheck": "ngc -p tsconfig.build.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@danzatsu/agent-ui-angular": "workspace:*",
+    "@danzatsu/agent-ui-core": "workspace:*",
+    "@shikijs/langs": "4.6.0",
+    "@shikijs/themes": "4.6.0",
+    "@shikijs/transformers": "4.6.0",
+    "@ui-sdk/angular": "0.1.0-beta.23",
+    "@ui-sdk/core": "0.1.0-beta.23",
+    "shiki": "4.6.0"
+  },
+  "devDependencies": {
+    "@analogjs/vite-plugin-angular": "3.0.1",
+    "@analogjs/vitest-angular": "3.0.1",
+    "@angular-devkit/architect": "0.2203.0",
+    "@angular-devkit/schematics": "22.3.0",
+    "@angular/common": "22.3.0",
+    "@angular/compiler": "22.3.0",
+    "@angular/compiler-cli": "22.3.0",
+    "@angular/core": "22.3.0",
+    "@angular/platform-browser": "22.3.0",
+    "@angular/platform-browser-dynamic": "22.3.0",
+    "@testing-library/jest-dom": "catalog:",
+    "@testing-library/user-event": "catalog:",
+    "@types/node": "catalog:",
+    "jsdom": "catalog:",
+    "typescript": "6.0.3",
+    "vitest": "catalog:",
+    "zone.js": "0.16.3"
+  },
+  "peerDependencies": {
+    "@angular/common": "^22.0.0",
+    "@angular/core": "^22.0.0",
+    "rxjs": "^7.8.0",
+    "tslib": "^2.4.0"
+  }
+}

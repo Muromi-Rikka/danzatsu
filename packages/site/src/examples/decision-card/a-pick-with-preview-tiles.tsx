@@ -1,0 +1,56 @@
+import { useState } from "react";
+import {
+  DecisionCard,
+  type Decision,
+  type DecisionAnswer,
+} from "@danzatsu/agent-ui-blocks/decision-card";
+
+function ChecklistTile() {
+  return (
+    <svg
+      width="96"
+      height="64"
+      viewBox="0 0 96 64"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <rect x="5" y="5" width="86" height="54" rx="7" />
+      <path d="M14 21h14M14 31h36M14 41h26" />
+      <rect x="60" y="17" width="20" height="11" rx="2.5" />
+    </svg>
+  );
+}
+
+const PICK: Decision = {
+  id: "empty",
+  kind: "pick",
+  task: "Client dashboard",
+  question: "Which empty state for the dashboard?",
+  options: [
+    { id: "list", title: "Setup checklist", recommended: true, preview: <ChecklistTile /> },
+    { id: "chart", title: "Sample data", blocks: ["title", "bar", "bar", "chart"] },
+    { id: "figure", title: "Illustration", blocks: ["figure", "line", "button"] },
+  ],
+};
+
+function picked(answer: DecisionAnswer): string {
+  if (typeof answer === "object") {
+    if ("option" in answer) return `${answer.option.title} – building it now.`;
+    return `“${answer.text}” – building it now.`;
+  }
+  return answer === "approve" ? "Approved." : "Declined.";
+}
+
+export default function Example() {
+  const [line, setLine] = useState("Three ways to fill the first screen.");
+
+  return (
+    <div style={{ display: "grid", gap: 12 }}>
+      <span>{line}</span>
+      <DecisionCard decisions={[PICK]} onDecide={(_id, answer) => setLine(picked(answer))} />
+    </div>
+  );
+}

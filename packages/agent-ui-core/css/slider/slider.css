@@ -1,0 +1,118 @@
+/* shadcn new-york-v4 slider, expressed in the shared palette. All values are
+   local so the file works on its own in a registry consumer. */
+.ui-slider {
+  --ui-background: var(--dz-surface, #ffffff);
+  --ui-foreground: var(--dz-ink, rgba(0, 0, 0, 0.88));
+  --ui-primary: var(--dz-primary, #18181b);
+  --ui-primary-foreground: var(--dz-on-primary, #fafafa);
+  --ui-secondary: var(--dz-subtle, #f4f4f5);
+  --ui-secondary-foreground: var(--dz-ink, #18181b);
+  --ui-muted: var(--dz-subtle, #f4f4f5);
+  --ui-muted-foreground: var(--dz-muted, rgba(0, 0, 0, 0.45));
+  --ui-accent: var(--dz-subtle, #f4f4f5);
+  --ui-accent-foreground: var(--dz-ink, #18181b);
+  --ui-destructive: var(--dz-danger, #e7000b);
+  --ui-border: var(--dz-border, #e5e5e5);
+  --ui-input: var(--dz-border, #e5e5e5);
+  --ui-ring: var(--dz-focus, rgba(0, 96, 226, 0.7));
+  --ui-overlay: var(--dz-overlay, rgba(0, 0, 0, 0.5));
+  --ui-radius: var(--dz-radius, 0.625rem);
+  --ui-shadow: var(--dz-shadow-popover, 0 8px 24px rgba(0, 0, 0, 0.12));
+  --ui-font: var(--dz-font, "Inter", ui-sans-serif, system-ui, sans-serif);
+  --ui-ease: var(--dz-ease, cubic-bezier(0.32, 0.72, 0.24, 1));
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  font-family: var(--ui-font);
+  touch-action: none;
+  user-select: none;
+}
+
+.ui-slider[data-orientation="vertical"] {
+  flex-direction: column;
+  width: auto;
+  height: 100%;
+  min-height: 176px;
+}
+
+.ui-slider[data-disabled] {
+  opacity: 0.5;
+}
+
+.ui-slider__control {
+  position: relative;
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+}
+
+.ui-slider[data-orientation="vertical"] .ui-slider__control {
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+}
+
+.ui-slider__track {
+  position: relative;
+  flex-grow: 1;
+  overflow: visible;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--ui-muted);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.ui-slider[data-orientation="vertical"] .ui-slider__track {
+  width: 6px;
+  height: auto;
+  min-height: 176px;
+}
+
+.ui-slider__indicator {
+  position: absolute;
+  height: 100%;
+  border-radius: 9999px;
+  background-color: var(--ui-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.ui-slider[data-orientation="vertical"] .ui-slider__indicator {
+  width: 100%;
+  height: auto;
+}
+
+.ui-slider__thumb {
+  display: block;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--ui-primary);
+  border-radius: 9999px;
+  background-color: var(--ui-background, #ffffff);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.1),
+    0 0 0 0.5px var(--ui-border);
+  outline: none;
+  transition: box-shadow 150ms var(--ui-ease);
+}
+
+.ui-slider__thumb:hover {
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--ui-ring) 50%, transparent);
+}
+
+.ui-slider__thumb:has(:focus-visible) {
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--ui-ring) 50%, transparent);
+}
+
+.ui-slider__thumb[data-disabled] {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.ui-slider[data-disabled] .ui-slider__thumb:hover {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}

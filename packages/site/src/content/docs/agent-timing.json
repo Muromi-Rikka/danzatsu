@@ -1,0 +1,140 @@
+{
+  "slug": "agent-timing",
+  "related": ["agent-lanes", "trace-waterfall", "cost-waterfall", "diff-timeline"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- An agent run where it matters when each agent worked, how long, and where it waited\n- Finding where a run loses time – long tool calls, agents sitting idle, the run waiting on you\n- A live view of a multi-agent run next to its chat or log"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Who said what to whom, in order – use Agent Sequence\n- Spans of one trace with their nesting – use Trace Waterfall\n- Agents working side by side on separate tasks – use Agent Lanes"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  AgentTiming,\n  type TimingRelay,\n  type TimingParticipant,\n  type TimingSegment,\n} from \"@danzatsu/agent-ui-blocks/agent-timing\";\n\nconst DURATION = 46;\nconst HOLD = 55.6;\nconst SPEED = 3;\n\nconst PARTICIPANTS: TimingParticipant[] = [\n  { id: \"you\", name: \"You\", kind: \"person\" },\n  { id: \"lead\", name: \"Lead\" },\n  { id: \"coder\", name: \"Coder\" },\n  { id: \"tester\", name: \"Tester\" },\n  { id: \"reviewer\", name: \"Reviewer\" },\n  { id: \"docs\", name: \"Docs\" },\n];\n\nconst SEGMENTS: TimingSegment[] = [\n  { who: \"lead\", state: \"thinking\", start: 0.6, end: 4, label: \"Planning the fix\" },\n  { who: \"lead\", state: \"tool\", start: 4, end: 8, label: \"search_code\" },\n  { who: \"lead\", state: \"thinking\", start: 9, end: 10.5, label: \"Splitting the work\" },\n  { who: \"coder\", state: \"thinking\", start: 9, end: 11.5, label: \"Reading the cart code\" },\n  { who: \"coder\", state: \"tool\", start: 11.5, end: 15, label: \"read_file\" },\n  { who: \"coder\", state: \"thinking\", start: 15, end: 17, label: \"Finding the rounding error\" },\n  { who: \"coder\", state: \"tool\", start: 17, end: 22.5, label: \"edit_file\" },\n  { who: \"tester\", state: \"tool\", start: 23.5, end: 29, label: \"run_tests\" },\n  { who: \"tester\", state: \"thinking\", start: 29, end: 30, label: \"Reading the results\" },\n  { who: \"reviewer\", state: \"thinking\", start: 25, end: 26.5, label: \"Reading the diff\" },\n  { who: \"reviewer\", state: \"tool\", start: 26.5, end: 29.5, label: \"review_diff\" },\n  { who: \"reviewer\", state: \"thinking\", start: 29.5, end: 31.2, label: \"Writing notes\" },\n  { who: \"docs\", state: \"thinking\", start: 40.6, end: 41.6, label: \"Reading the change\" },\n  { who: \"docs\", state: \"tool\", start: 41.6, end: 43.6, label: \"update_changelog\" },\n  { who: \"lead\", state: \"thinking\", start: 30.5, end: 33, label: \"Checking the change\" },\n  { who: \"lead\", state: \"waiting\", start: 33.5, end: 39.5, label: \"Approve the fix?\" },\n  { who: \"lead\", state: \"tool\", start: 40, end: 44, label: \"open_pull_request\" },\n];\n\nconst RELAYS: TimingRelay[] = [\n  { from: \"you\", to: \"lead\", at: 0.2, label: \"Fix the cart total bug\" },\n  { from: \"lead\", to: \"coder\", at: 8.6, label: \"Fix rounding in cart.ts\" },\n  { from: \"coder\", to: \"tester\", at: 23, label: \"Run the cart tests\" },\n  { from: \"coder\", to: \"reviewer\", at: 24.6, label: \"Review the rounding fix\" },\n  { from: \"tester\", to: \"lead\", at: 30.2, label: \"All 48 tests pass\" },\n  { from: \"reviewer\", to: \"lead\", at: 31.5, label: \"Looks good, one nit\" },\n  { from: \"lead\", to: \"you\", at: 33.2, label: \"Approve the fix?\" },\n  { from: \"you\", to: \"lead\", at: 39.6, label: \"Approved\" },\n  { from: \"lead\", to: \"docs\", at: 40.2, label: \"Add it to the changelog\" },\n  { from: \"docs\", to: \"lead\", at: 43.9, label: \"Changelog updated\" },\n  { from: \"lead\", to: \"you\", at: 44.4, label: \"Pull request #482 is ready\" },\n];\n\n/** The run plays back at 3×; a step stays open until its end is reached. */\nexport default function Example() {\n  const [now, setNow] = useState(0);\n\n  useEffect(() => {\n    let frame = 0;\n    const started = performance.now();\n    const tick = (time: number) => {\n      const seconds = ((time - started) / 1000) * SPEED;\n      setNow(Math.min(DURATION, seconds % HOLD));\n      frame = requestAnimationFrame(tick);\n    };\n    frame = requestAnimationFrame(tick);\n    return () => cancelAnimationFrame(frame);\n  }, []);\n\n  const running = SEGMENTS.filter((segment) => segment.start <= now).map((segment) =>\n    segment.end !== undefined && segment.end > now\n      ? Object.assign({}, segment, { end: undefined })\n      : segment,\n  );\n\n  return (\n    <AgentTiming\n      title=\"Fix the cart total\"\n      participants={PARTICIPANTS}\n      segments={running}\n      relays={RELAYS.filter((relay) => relay.at <= now)}\n      now={now >= DURATION ? undefined : now}\n      duration={DURATION}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| participants | `TimingParticipant[]` |  | The participants. |\n| segments | `TimingSegment[]` |  | The segments. |\n| relays | `TimingRelay[]` |  | The relays. |\n| now | `number` |  | Clock in milliseconds. |\n| duration | `number` |  | The duration. |\n| title | `string` | `\"Run\"` | Heading text. |\n| className | `string` |  | Extra class names. |\n| TimingParticipant.id | `string` |  | The id. |\n| TimingParticipant.name | `string` |  | The name. |\n| TimingParticipant.kind | `\"person\" \\| \"agent\"` |  | The kind. |\n| TimingParticipant.color | `string` |  | The color. |\n| TimingSegment.who | `string` |  | The who. |\n| TimingSegment.state | `\"thinking\" \\| \"tool\" \\| \"waiting\"` |  | The state. |\n| TimingSegment.start | `number` |  | The start. |\n| TimingSegment.end | `number` |  | The end. |\n| TimingSegment.label | `string` |  | The label. |\n| TimingSegment.id | `string` |  | The id. |\n| TimingRelay.from | `string` |  | The from. |\n| TimingRelay.to | `string` |  | The to. |\n| TimingRelay.at | `number` |  | The at. |\n| TimingRelay.label | `string` |  | The label. |\n| TimingRelay.id | `string` |  | The id. |\n| Segment.id | `string` |  | The id. |\n| Segment.who | `string` |  | The who. |\n| Segment.state | `TimingSegment[\"state\"]` |  | The state. |\n| Segment.start | `number` |  | The start. |\n| Segment.end | `number \\| null` |  | The end. |\n| Segment.label | `string` |  | The label. |\n| Relay.id | `string` |  | The id. |\n| Relay.from | `string` |  | The from. |\n| Relay.to | `string` |  | The to. |\n| Relay.at | `number` |  | The at. |\n| Relay.label | `string` |  | The label. |\n| Geometry.x0 | `number` |  | The x0. |\n| Geometry.x1 | `number` |  | The x1. |\n| Geometry.y | `number` |  | The y. |\n| Geometry.base | `number` |  | The base. |\n| Geometry.from | `number` |  | The from. |\n| Geometry.to | `number \\| null` |  | The to. |\n| Geometry.rIn | `number` |  | The r in. |\n| Geometry.rOut | `number` |  | The r out. |\n| Geometry.open | `boolean` |  | Whether open. |\n| Geometry.drop | `number` |  | The drop. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- ArrowRight: Moves selection right.\n- ArrowLeft: Moves selection left.\n- ArrowDown: Moves selection down.\n- ArrowUp: Moves selection up.\n- Home: Jumps to the first item.\n- End: Jumps to the last item.\n- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "tooltip"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Participants"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-atgc-fade"
+            },
+            {
+              "name": "ui-atgc-pixel"
+            },
+            {
+              "name": "ui-atgc-pulse"
+            },
+            {
+              "name": "ui-atgc-tip"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-atgc-fade",
+              "detail": "200ms ease both"
+            },
+            {
+              "name": "ui-atgc-fade",
+              "detail": "240ms ease both"
+            },
+            {
+              "name": "ui-atgc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-atgc-pulse",
+              "detail": "1.8s var(--ui-atgc-ease) infinite"
+            },
+            {
+              "name": "ui-atgc-tip",
+              "detail": "160ms var(--ui-atgc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 520px",
+              "detail": "@container ui-atgc (max-width: 520px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "slug": "sheet",
+  "related": ["sidebar", "skeleton", "slider", "switch"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 次要设置或导航应从屏幕边缘滑入覆盖页面\n- 面板需要比对话框更高的空间，同时保留背后的页面\n- 移动端友好的面板需要支持 Escape 或滑动关闭"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 内容只是简短的确认 – 用 AlertDialog\n- 面板本应内联在页面中 – 用 Card 或侧栏\n- 面板应跟随指针像底部抽屉 – 用 Drawer"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Sheet,\n  SheetClose,\n  SheetContent,\n  SheetDescription,\n  SheetFooter,\n  SheetHeader,\n  SheetTitle,\n  SheetTrigger,\n} from \"@danzatsu/agent-ui/sheet\";\n\nexport default function Example() {\n  return (\n    <Sheet>\n      <SheetTrigger>Open settings</SheetTrigger>\n      <SheetContent>\n        <SheetHeader>\n          <SheetTitle>Workspace settings</SheetTitle>\n          <SheetDescription>Choose how this workspace behaves for the team.</SheetDescription>\n        </SheetHeader>\n        <SheetFooter>\n          <SheetClose>Done</SheetClose>\n        </SheetFooter>\n      </SheetContent>\n    </Sheet>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| side | `SheetSide` | `\"right\"` | 面板滑入的边缘：right、left、top 或 bottom；默认 right。 |\n| children | `ReactNode` |  | 侧栏面板的触发器、遮罩与内容。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "opacity",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms var(--ui-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "300ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "viewport",
+          "items": [
+            {
+              "name": "≥ 640px",
+              "detail": "@media (min-width: 640px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

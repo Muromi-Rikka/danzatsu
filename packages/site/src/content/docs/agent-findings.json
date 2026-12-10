@@ -1,0 +1,171 @@
+{
+  "slug": "agent-findings",
+  "related": ["context-window", "context-map", "context-compaction", "memory-graph"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Several agents check, audit or verify something in parallel and people want to follow along without drowning in detail\n- Security reviews, code audits, test runs, data checks – anything that turns up findings as it goes"
+    },
+    {
+      "title": "When not to use",
+      "body": "- When it matters who started whom – use Agent Tree\n- When the timeline matters – use Agent Lanes or Trace Waterfall"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  AgentFindings,\n  type Finding,\n  type FindingAgent,\n} from \"@danzatsu/agent-ui-blocks/agent-findings\";\n\nconst SECOND = 1000;\nconst BASE = Date.now();\n\nconst Mark = ({ color }: { color: string }) => (\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <circle cx=\"12\" cy=\"12\" r=\"9\" fill={color} />\n  </svg>\n);\n\nconst AGENTS: FindingAgent[] = [\n  {\n    id: \"auditor\",\n    name: \"Auditor\",\n    model: \"Claude Opus 5.5\",\n    avatar: <Mark color=\"#D97757\" />,\n    step: \"Tracing calls in Vault.withdraw\",\n    done: 18,\n    total: 24,\n    status: \"running\",\n  },\n  {\n    id: \"fuzzer\",\n    name: \"Fuzzer\",\n    model: \"GPT-6 Sol\",\n    avatar: <Mark color=\"#10A37F\" />,\n    step: \"Fuzzing transfer with 10k inputs\",\n    done: 11,\n    total: 18,\n    status: \"running\",\n  },\n  {\n    id: \"prover\",\n    name: \"Prover\",\n    model: \"Gemini 3.8 Pro\",\n    avatar: <Mark color=\"#4285F4\" />,\n    step: \"Proving totalSupply invariant\",\n    done: 7,\n    total: 12,\n    status: \"running\",\n  },\n];\n\nconst FINDINGS: Finding[] = [\n  {\n    id: \"f1\",\n    agentId: \"auditor\",\n    severity: \"critical\",\n    title: \"Reentrancy in withdraw()\",\n    location: \"Vault.sol:142\",\n    at: BASE - 40 * SECOND,\n  },\n  {\n    id: \"f2\",\n    agentId: \"fuzzer\",\n    severity: \"warning\",\n    title: \"Return value of transfer not checked\",\n    location: \"Token.sol:88\",\n    at: BASE - 24 * SECOND,\n  },\n  {\n    id: \"f3\",\n    agentId: \"prover\",\n    severity: \"critical\",\n    title: \"totalSupply can differ from the sum of balances\",\n    location: \"Token.sol:204\",\n    at: BASE - 9 * SECOND,\n  },\n];\n\nexport default function Example() {\n  const [selected, setSelected] = useState<Finding | null>(null);\n\n  return (\n    <div style={{ display: \"grid\", gap: 8, width: \"100%\", maxWidth: 620 }}>\n      <AgentFindings\n        title=\"Security audit\"\n        agents={AGENTS}\n        findings={FINDINGS}\n        now={BASE}\n        onOpen={setSelected}\n      />\n      <p style={{ display: \"flex\", gap: 6, padding: \"0 2px\" }}>\n        {selected\n          ? `Open in review: ${selected.title} · ${selected.location ?? \"no location\"}`\n          : \"Click a finding to open it in your review tool\"}\n      </p>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| agents | `FindingAgent[]` |  | The agents. |\n| findings | `Finding[]` |  | The findings. |\n| title | `string` | `\"Verification\"` | Heading text. |\n| rows | `number` | `4` | The rows. |\n| now | `number` |  | Clock in milliseconds. |\n| onOpen | `(finding: Finding) => void` |  | Handler for open. |\n| className | `string` |  | Extra class names. |\n| FindingAgent.id | `string` |  | The id. |\n| FindingAgent.name | `string` |  | The name. |\n| FindingAgent.model | `string` |  | The model. |\n| FindingAgent.avatar | `ReactNode` |  | The avatar. |\n| FindingAgent.step | `string` |  | The step. |\n| FindingAgent.done | `number` |  | The done. |\n| FindingAgent.total | `number` |  | The total. |\n| FindingAgent.status | `FindingStatus` |  | The status. |\n| Finding.id | `string` |  | The id. |\n| Finding.agentId | `string` |  | The agent id. |\n| Finding.title | `string` |  | Heading text. |\n| Finding.severity | `FindingSeverity` |  | The severity. |\n| Finding.location | `string` |  | The location. |\n| Finding.at | `number \\| Date \\| string` |  | The at. |\n| Entry.key | `string` |  | The key. |\n| Entry.src | `Finding` |  | The src. |\n| Entry.id | `string` |  | The id. |\n| Entry.agentId | `string` |  | The agent id. |\n| Entry.title | `string` |  | Heading text. |\n| Entry.severity | `FindingSeverity` |  | The severity. |\n| Entry.location | `string` |  | The location. |\n| Entry.at | `number` |  | The at. |\n| Agent.id | `string` |  | The id. |\n| Agent.key | `string` |  | The key. |\n| Agent.name | `string` |  | The name. |\n| Agent.model | `string` |  | The model. |\n| Agent.avatar | `ReactNode` |  | The avatar. |\n| Agent.step | `string` |  | The step. |\n| Agent.done | `number` |  | The done. |\n| Agent.total | `number` |  | The total. |\n| Agent.status | `FindingStatus` |  | The status. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Agents"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-afc-breathe"
+            },
+            {
+              "name": "ui-afc-in"
+            },
+            {
+              "name": "ui-afc-roll"
+            },
+            {
+              "name": "ui-afc-sheen"
+            },
+            {
+              "name": "ui-afc-swap"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-afc-breathe",
+              "detail": "1100ms ease-in-out infinite alternate"
+            },
+            {
+              "name": "ui-afc-in",
+              "detail": "560ms var(--ui-afc-ease)"
+            },
+            {
+              "name": "ui-afc-roll",
+              "detail": "420ms var(--ui-afc-ease)"
+            },
+            {
+              "name": "ui-afc-sheen",
+              "detail": "1500ms linear infinite"
+            },
+            {
+              "name": "ui-afc-swap",
+              "detail": "260ms var(--ui-afc-ease)"
+            },
+            {
+              "name": "ui-afc-swap",
+              "detail": "360ms var(--ui-afc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "520ms var(--ui-afc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "320ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "520ms var(--ui-afc-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "700ms var(--ui-afc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 480px",
+              "detail": "@container (max-width: 480px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

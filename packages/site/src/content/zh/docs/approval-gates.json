@@ -1,0 +1,217 @@
+{
+  "slug": "approval-gates",
+  "related": ["permission-request", "autonomy-dial", "decision-card", "review-center"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Agent 运行的人在环：每次工具调用、文件改动、子 Agent 或消息发出前都需要一个人\n- 运行在审批处暂停：谁在问、到底要做什么、为什么，diff 或参数就在卡片上\n- 连续审阅多个请求，事后还能看到哪些被批准、修改或拒绝"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 设定 Agent 能独自做多少——用 Autonomy Dial\n- 不停下运行地调整它——用 Agent Steering\n- 许多 Agent 的每条消息与请求集中一处——用 Agent Inbox"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  ApprovalGates,\n  type ApprovalDecisionKind,\n  type ApprovalGate,\n} from \"@danzatsu/agent-ui-blocks/approval-gates\";\n\nconst INITIAL: ApprovalGate[] = [\n  {\n    id: \"email\",\n    agent: \"Growth agent\",\n    kind: \"message\",\n    action: \"Email 1,284 trial users\",\n    reason: \"Sends to customers outside the team\",\n    status: \"open\",\n    at: \"just now\",\n    input:\n      \"Subject: New plans, same price for you\\n\\nHi {first_name}, we're changing our plans on Monday. As a trial user you keep today's price for a year.\",\n    context: [\"Exported 1,284 trial users from HubSpot\", \"Drafted the announcement\"],\n    holds: [\"Schedule the send\"],\n    note: \"The draft is ready for your read.\",\n  },\n];\n\nexport default function Example() {\n  const [gates, setGates] = useState<ApprovalGate[]>(INITIAL);\n\n  const decide = (id: string, decision: ApprovalDecisionKind, value?: string) => {\n    setGates((current) =>\n      current.map((gate) =>\n        gate.id === id\n          ? {\n              ...gate,\n              status: decision,\n              at: \"just now\",\n              note:\n                decision === \"edited\" && value\n                  ? `Changed to: ${value.split(\"\\n\")[0] ?? value}`\n                  : gate.note,\n            }\n          : gate,\n      ),\n    );\n  };\n\n  return <ApprovalGates gates={gates} task=\"Launch the new pricing page\" onDecide={decide} />;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| gates | `ApprovalGate[]` |  | 闸门。 |\n| task | `string` |  | 任务。 |\n| live | `boolean` | `false` | 是否实时。 |\n| onDecide | `(id: string, decision: ApprovalDecisionKind, value?: string) => void` |  | 决定 的处理函数。 |\n| title | `string` | `\"Approvals\"` | 标题文本。 |\n| className | `string` |  | 额外类名。 |\n| ApprovalDiffLine.type | `\"add\" \\| \"del\" \\| \"same\"` |  | 类型。 |\n| ApprovalDiffLine.text | `string` |  | 文本。 |\n| ApprovalDiffFile.file | `string` |  | 文件。 |\n| ApprovalDiffFile.lines | `ApprovalDiffLine[]` |  | 行。 |\n| ApprovalGate.id | `string` |  | id。 |\n| ApprovalGate.agent | `string` |  | Agent。 |\n| ApprovalGate.avatar | `string` |  | 头像。 |\n| ApprovalGate.logo | `string` |  | 标识。 |\n| ApprovalGate.kind | `ApprovalGateKind` |  | 类型。 |\n| ApprovalGate.action | `string` |  | 动作。 |\n| ApprovalGate.reason | `string` |  | 原因。 |\n| ApprovalGate.status | `ApprovalGateStatus` |  | 状态。 |\n| ApprovalGate.at | `string` |  | 时间点。 |\n| ApprovalGate.input | `string` |  | 输入。 |\n| ApprovalGate.diff | `ApprovalDiffFile[]` |  | 差异。 |\n| ApprovalGate.files | `string[]` |  | 文件。 |\n| ApprovalGate.context | `string[]` |  | 上下文。 |\n| ApprovalGate.holds | `string[]` |  | 持续时长。 |\n| ApprovalGate.note | `string` |  | 备注。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- ArrowRight: 向右移动选择。\n- ArrowLeft: 向左移动选择。\n- Escape: 关闭已打开的面板。\n- Enter: 激活当前聚焦的元素。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            },
+            {
+              "name": "aria-roledescription=\"stack\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Next request"
+            },
+            {
+              "name": "Previous request"
+            },
+            {
+              "name": "Steps before this"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-gatec-behind"
+            },
+            {
+              "name": "ui-gatec-fade"
+            },
+            {
+              "name": "ui-gatec-in"
+            },
+            {
+              "name": "ui-gatec-land"
+            },
+            {
+              "name": "ui-gatec-leave"
+            },
+            {
+              "name": "ui-gatec-leave-no"
+            },
+            {
+              "name": "ui-gatec-pulse"
+            },
+            {
+              "name": "ui-gatec-rise"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-name",
+              "detail": "ui-gatec-leave-no"
+            },
+            {
+              "name": "ui-gatec-behind",
+              "detail": "420ms var(--ui-gatec-ease) both"
+            },
+            {
+              "name": "ui-gatec-fade",
+              "detail": "300ms ease both"
+            },
+            {
+              "name": "ui-gatec-in",
+              "detail": "420ms var(--ui-gatec-ease) both"
+            },
+            {
+              "name": "ui-gatec-land",
+              "detail": "420ms 120ms var(--ui-gatec-ease) both"
+            },
+            {
+              "name": "ui-gatec-leave",
+              "detail": "360ms var(--ui-gatec-ease) both"
+            },
+            {
+              "name": "ui-gatec-pulse",
+              "detail": "1400ms ease-in-out infinite"
+            },
+            {
+              "name": "ui-gatec-rise",
+              "detail": "380ms var(--ui-gatec-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "300ms var(--ui-gatec-ease)"
+            },
+            {
+              "name": "max-height",
+              "detail": "300ms var(--ui-gatec-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "240ms var(--ui-gatec-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "360ms var(--ui-gatec-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 560px",
+              "detail": "@container ui-gatec (max-width: 560px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

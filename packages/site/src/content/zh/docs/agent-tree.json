@@ -1,0 +1,195 @@
+{
+  "slug": "agent-tree",
+  "related": ["agent-fleet", "agent-crew", "agent-org-chart", "root-cause-tree"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 由一个主 Agent 把工作分给子 Agent、子 Agent 再自己分活的多 Agent 运行\n- 一眼看出哪条分支还在跑、哪条在等你、哪条最花钱\n- 聊天或日志旁的运行总览——点卡片打开该 Agent 做过什么"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 要看事情按时间发生的顺序——用 Agent Lanes\n- 只看一个 Agent 自己的步骤——用 Agent Monitor\n- 按调用而不是按分支看成本——用 Cost Waterfall"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { AgentTree, type TreeAgent } from \"@danzatsu/agent-ui-blocks/agent-tree\";\n\nconst NOW = Date.now();\nconst MINUTE = 60_000;\n\nconst RUN: TreeAgent = {\n  id: \"lead\",\n  name: \"Orchestrator\",\n  model: \"Claude Opus 5.5\",\n  task: \"Launch the new pricing page by Friday\",\n  status: \"done\",\n  cost: 0.12,\n  started: NOW - 44 * MINUTE,\n  ended: NOW - 31 * MINUTE,\n  children: [\n    {\n      id: \"research\",\n      name: \"Researcher\",\n      model: \"DeepSeek V4\",\n      task: \"Compare the pricing of five competitors\",\n      status: \"done\",\n      cost: 0.021,\n      started: NOW - 43 * MINUTE,\n      ended: NOW - 37 * MINUTE,\n      children: [\n        {\n          id: \"scrape\",\n          name: \"Scraper\",\n          model: \"Gemini 3.8 Flash\",\n          task: \"Read the pricing pages of Linear, Notion and three more\",\n          status: \"done\",\n          cost: 0.004,\n          started: NOW - 42 * MINUTE,\n          ended: NOW - 38 * MINUTE,\n        },\n        {\n          id: \"reviews\",\n          name: \"Analyst\",\n          model: \"DeepSeek V4\",\n          task: \"Summarize 120 G2 reviews that mention price\",\n          status: \"done\",\n          cost: 0.009,\n          started: NOW - 41 * MINUTE,\n          ended: NOW - 36 * MINUTE,\n        },\n      ],\n    },\n    {\n      id: \"build\",\n      name: \"Coder\",\n      model: \"GPT-6 Sol\",\n      task: \"Build the page and wire up checkout\",\n      status: \"done\",\n      cost: 0.058,\n      started: NOW - 42 * MINUTE,\n      ended: NOW - 31 * MINUTE,\n      children: [\n        {\n          id: \"tests\",\n          name: \"Tester\",\n          model: \"Qwen 4 Flash\",\n          task: \"Write and run the checkout tests\",\n          status: \"failed\",\n          cost: 0.012,\n          started: NOW - 40 * MINUTE,\n          ended: NOW - 35 * MINUTE,\n          error: \"2 of 14 checkout tests fail – coupon codes aren't applied\",\n        },\n        {\n          id: \"retry\",\n          name: \"Tester\",\n          model: \"Qwen 4 Flash\",\n          task: \"Fix the coupon test and run all again\",\n          status: \"done\",\n          cost: 0.016,\n          started: NOW - 34 * MINUTE,\n          ended: NOW - 32 * MINUTE,\n        },\n      ],\n    },\n    {\n      id: \"copy\",\n      name: \"Writer\",\n      model: \"DeepSeek V4\",\n      task: \"Write the copy for the three plans\",\n      status: \"done\",\n      cost: 0.034,\n      started: NOW - 43 * MINUTE,\n      ended: NOW - 33 * MINUTE,\n    },\n  ],\n};\n\nexport default function Example() {\n  const [folded, setFolded] = useState<string[]>([\"research\"]);\n\n  return (\n    <AgentTree title=\"Pricing launch\" root={RUN} collapsed={folded} onCollapsedChange={setFolded} />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| root | `TreeAgent` |  | 根。 |\n| companion | `TreeAgent` |  | 伴随。 |\n| top | `ReactNode` |  | 顶部。 |\n| collapsed | `string[]` |  | 已收起。 |\n| defaultCollapsed | `string[]` |  | 初始收起状态。 |\n| onCollapsedChange | `(collapsed: string[]) => void` |  | 收起状态变更 的处理函数。 |\n| onSelect | `(agent: TreeAgent) => void` |  | 选择 的处理函数。 |\n| selected | `string` |  | 已选择。 |\n| onResolve | `(agent: TreeAgent, action: TreeResolveAction) => void` |  | 解决 的处理函数。 |\n| now | `number` |  | 以毫秒计的时钟。 |\n| renderCost | `(amount: number) => string` |  | 格式化成本。 |\n| title | `string` | `\"Agents\"` | 标题文本。 |\n| className | `string` |  | 额外类名。 |\n| TreeAgent.id | `string` |  | id。 |\n| TreeAgent.name | `string` |  | 名称。 |\n| TreeAgent.task | `string` |  | 任务。 |\n| TreeAgent.model | `string` |  | 模型。 |\n| TreeAgent.avatar | `ReactNode` |  | 头像。 |\n| TreeAgent.tools | `ReactNode[]` |  | 工具。 |\n| TreeAgent.status | `TreeAgentStatus` |  | 状态。 |\n| TreeAgent.ask | `string` |  | 询问。 |\n| TreeAgent.error | `string` |  | 错误。 |\n| TreeAgent.cost | `number` |  | 成本。 |\n| TreeAgent.started | `number` |  | 已开始。 |\n| TreeAgent.ended | `number` |  | 已结束。 |\n| TreeAgent.extra | `ReactNode` |  | 额外。 |\n| TreeAgent.children | `TreeAgent[]` |  | 内部内容。 |\n| DisplayNode.agent | `TreeAgent` |  | Agent。 |\n| DisplayNode.kids | `DisplayNode[]` |  | 子节点。 |\n| DisplayNode.leaving | `number` |  | 离开中。 |\n| LeavingEntry.shown | `DisplayNode` |  | 已显示。 |\n| LeavingEntry.parent | `string` |  | 父级。 |\n| LeavingEntry.index | `number` |  | 索引。 |\n| Edge.id | `string` |  | id。 |\n| Edge.d | `string` |  | d。 |\n| Edge.dot | `[number, number]` |  | 圆点。 |\n| Edge.muted | `boolean` |  | 是否弱化。 |\n| Edge.leaving | `number` |  | 离开中。 |\n| Edge.enter | `number` |  | 回车。 |\n| Edge.dashed | `boolean` |  | 是否为虚线。 |\n| Dot.key | `string` |  | 键。 |\n| Dot.x | `number` |  | x。 |\n| Dot.y | `number` |  | y。 |\n| Dot.muted | `boolean` |  | 是否弱化。 |\n| Dot.leaving | `number` |  | 离开中。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Enter: 激活当前聚焦的元素。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "group"
+            },
+            {
+              "name": "tree"
+            },
+            {
+              "name": "treeitem"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"dialog\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-agtc-draw"
+            },
+            {
+              "name": "ui-agtc-fade"
+            },
+            {
+              "name": "ui-agtc-leave"
+            },
+            {
+              "name": "ui-agtc-pop"
+            },
+            {
+              "name": "ui-agtc-retract"
+            },
+            {
+              "name": "ui-agtc-rise"
+            },
+            {
+              "name": "ui-agtc-shine"
+            },
+            {
+              "name": "ui-agtc-spin"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-agtc-draw",
+              "detail": "420ms var(--ui-agtc-ease) both"
+            },
+            {
+              "name": "ui-agtc-fade",
+              "detail": "280ms ease forwards"
+            },
+            {
+              "name": "ui-agtc-leave",
+              "detail": "280ms var(--ui-agtc-ease) forwards"
+            },
+            {
+              "name": "ui-agtc-pop",
+              "detail": "200ms var(--ui-agtc-ease) both"
+            },
+            {
+              "name": "ui-agtc-retract",
+              "detail": "280ms var(--ui-agtc-ease) forwards"
+            },
+            {
+              "name": "ui-agtc-rise",
+              "detail": "360ms var(--ui-agtc-ease) both"
+            },
+            {
+              "name": "ui-agtc-shine",
+              "detail": "1100ms linear infinite"
+            },
+            {
+              "name": "ui-agtc-spin",
+              "detail": "900ms linear infinite"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "stroke",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "220ms var(--ui-agtc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

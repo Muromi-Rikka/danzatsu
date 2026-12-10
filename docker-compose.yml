@@ -1,0 +1,53 @@
+services:
+  gallery:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: gallery-serve
+    image: danzatsu/gallery:local
+    ports:
+      - "${GALLERY_PORT:-47080}:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/ >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+  website:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: website-serve
+    image: danzatsu/website:local
+    ports:
+      - "${WEBSITE_PORT:-47081}:80"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/ >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+  # Pixel baselines for `apps/gallery/visual`: same image tag as CI, so a local Linux run
+  # and a CI run are the same renderer. Profile-gated: `docker compose up` never builds it.
+  visual:
+    profiles: ["visual"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.visual
+      args:
+        PLAYWRIGHT_VERSION: "1.65.1"
+    image: danzatsu/visual:local
+    working_dir: /work
+    init: true
+    shm_size: "1gb"
+    environment:
+      CI: "${CI:-false}"
+      VISUAL_IN_CONTAINER: "1"
+    volumes:
+      - .:/src
+      - visual-node-modules:/work/node_modules
+      - visual-turbo:/work/.turbo
+
+volumes:
+  visual-node-modules:
+  visual-turbo:

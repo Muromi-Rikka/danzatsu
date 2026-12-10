@@ -1,0 +1,171 @@
+{
+  "slug": "agent-findings",
+  "related": ["context-window", "context-map", "context-compaction", "memory-graph"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 多个 Agent 并行检查、审计或验证，人们想跟上进展又不被细节淹没\n- 安全审查、代码审计、测试运行、数据检查——任何边跑边冒发现的场景"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 谁启动了谁很重要——用 Agent Tree\n- 时间顺序很重要——用 Agent Lanes 或 Trace Waterfall"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  AgentFindings,\n  type Finding,\n  type FindingAgent,\n} from \"@danzatsu/agent-ui-blocks/agent-findings\";\n\nconst SECOND = 1000;\nconst BASE = Date.now();\n\nconst Mark = ({ color }: { color: string }) => (\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <circle cx=\"12\" cy=\"12\" r=\"9\" fill={color} />\n  </svg>\n);\n\nconst AGENTS: FindingAgent[] = [\n  {\n    id: \"auditor\",\n    name: \"Auditor\",\n    model: \"Claude Opus 5.5\",\n    avatar: <Mark color=\"#D97757\" />,\n    step: \"Tracing calls in Vault.withdraw\",\n    done: 18,\n    total: 24,\n    status: \"running\",\n  },\n  {\n    id: \"fuzzer\",\n    name: \"Fuzzer\",\n    model: \"GPT-6 Sol\",\n    avatar: <Mark color=\"#10A37F\" />,\n    step: \"Fuzzing transfer with 10k inputs\",\n    done: 11,\n    total: 18,\n    status: \"running\",\n  },\n  {\n    id: \"prover\",\n    name: \"Prover\",\n    model: \"Gemini 3.8 Pro\",\n    avatar: <Mark color=\"#4285F4\" />,\n    step: \"Proving totalSupply invariant\",\n    done: 7,\n    total: 12,\n    status: \"running\",\n  },\n];\n\nconst FINDINGS: Finding[] = [\n  {\n    id: \"f1\",\n    agentId: \"auditor\",\n    severity: \"critical\",\n    title: \"Reentrancy in withdraw()\",\n    location: \"Vault.sol:142\",\n    at: BASE - 40 * SECOND,\n  },\n  {\n    id: \"f2\",\n    agentId: \"fuzzer\",\n    severity: \"warning\",\n    title: \"Return value of transfer not checked\",\n    location: \"Token.sol:88\",\n    at: BASE - 24 * SECOND,\n  },\n  {\n    id: \"f3\",\n    agentId: \"prover\",\n    severity: \"critical\",\n    title: \"totalSupply can differ from the sum of balances\",\n    location: \"Token.sol:204\",\n    at: BASE - 9 * SECOND,\n  },\n];\n\nexport default function Example() {\n  const [selected, setSelected] = useState<Finding | null>(null);\n\n  return (\n    <div style={{ display: \"grid\", gap: 8, width: \"100%\", maxWidth: 620 }}>\n      <AgentFindings\n        title=\"Security audit\"\n        agents={AGENTS}\n        findings={FINDINGS}\n        now={BASE}\n        onOpen={setSelected}\n      />\n      <p style={{ display: \"flex\", gap: 6, padding: \"0 2px\" }}>\n        {selected\n          ? `Open in review: ${selected.title} · ${selected.location ?? \"no location\"}`\n          : \"Click a finding to open it in your review tool\"}\n      </p>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| agents | `FindingAgent[]` |  | Agent。 |\n| findings | `Finding[]` |  | 发现。 |\n| title | `string` | `\"Verification\"` | 标题文本。 |\n| rows | `number` | `4` | 行。 |\n| now | `number` |  | 以毫秒计的时钟。 |\n| onOpen | `(finding: Finding) => void` |  | 展开 的处理函数。 |\n| className | `string` |  | 额外类名。 |\n| FindingAgent.id | `string` |  | id。 |\n| FindingAgent.name | `string` |  | 名称。 |\n| FindingAgent.model | `string` |  | 模型。 |\n| FindingAgent.avatar | `ReactNode` |  | 头像。 |\n| FindingAgent.step | `string` |  | 步骤。 |\n| FindingAgent.done | `number` |  | 完成。 |\n| FindingAgent.total | `number` |  | 总计。 |\n| FindingAgent.status | `FindingStatus` |  | 状态。 |\n| Finding.id | `string` |  | id。 |\n| Finding.agentId | `string` |  | Agent id。 |\n| Finding.title | `string` |  | 标题文本。 |\n| Finding.severity | `FindingSeverity` |  | 严重程度。 |\n| Finding.location | `string` |  | 位置。 |\n| Finding.at | `number \\| Date \\| string` |  | 时间点。 |\n| Entry.key | `string` |  | 键。 |\n| Entry.src | `Finding` |  | src。 |\n| Entry.id | `string` |  | id。 |\n| Entry.agentId | `string` |  | Agent id。 |\n| Entry.title | `string` |  | 标题文本。 |\n| Entry.severity | `FindingSeverity` |  | 严重程度。 |\n| Entry.location | `string` |  | 位置。 |\n| Entry.at | `number` |  | 时间点。 |\n| Agent.id | `string` |  | id。 |\n| Agent.key | `string` |  | 键。 |\n| Agent.name | `string` |  | 名称。 |\n| Agent.model | `string` |  | 模型。 |\n| Agent.avatar | `ReactNode` |  | 头像。 |\n| Agent.step | `string` |  | 步骤。 |\n| Agent.done | `number` |  | 完成。 |\n| Agent.total | `number` |  | 总计。 |\n| Agent.status | `FindingStatus` |  | 状态。 |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Agents"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-afc-breathe"
+            },
+            {
+              "name": "ui-afc-in"
+            },
+            {
+              "name": "ui-afc-roll"
+            },
+            {
+              "name": "ui-afc-sheen"
+            },
+            {
+              "name": "ui-afc-swap"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-afc-breathe",
+              "detail": "1100ms ease-in-out infinite alternate"
+            },
+            {
+              "name": "ui-afc-in",
+              "detail": "560ms var(--ui-afc-ease)"
+            },
+            {
+              "name": "ui-afc-roll",
+              "detail": "420ms var(--ui-afc-ease)"
+            },
+            {
+              "name": "ui-afc-sheen",
+              "detail": "1500ms linear infinite"
+            },
+            {
+              "name": "ui-afc-swap",
+              "detail": "260ms var(--ui-afc-ease)"
+            },
+            {
+              "name": "ui-afc-swap",
+              "detail": "360ms var(--ui-afc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "520ms var(--ui-afc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "320ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "520ms var(--ui-afc-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "700ms var(--ui-afc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 480px",
+              "detail": "@container (max-width: 480px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

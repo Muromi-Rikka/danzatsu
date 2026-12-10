@@ -1,0 +1,41 @@
+{
+  "slug": "accordion",
+  "related": ["alert", "alert-dialog", "aspect-ratio", "avatar"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Several related questions each open their own answer\n- The reader scans headings and opens only what matters\n- Only one section should stay open at a time"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The sections are top-level navigation – use Tabs\n- Only one short disclosure is needed – use Collapsible"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Accordion,\n  AccordionContent,\n  AccordionItem,\n  AccordionTrigger,\n} from \"@danzatsu/agent-ui/accordion\";\n\nexport default function Example() {\n  return (\n    <Accordion type=\"single\" collapsible>\n      <AccordionItem value=\"model\">\n        <AccordionTrigger>Which model runs the agent?</AccordionTrigger>\n        <AccordionContent>Claude Sonnet, with Opus for the planning step.</AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"budget\">\n        <AccordionTrigger>What is the run budget?</AccordionTrigger>\n        <AccordionContent>Four dollars per run, with a warning at eighty percent.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| type | `AccordionType` |  | The type. |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |\n| children | `ReactNode` |  | Content inside. |\n| AccordionItemProps.unstyled | `boolean` |  | Whether unstyled. |\n| AccordionItemProps.className | `string` |  | Extra class names. |\n| AccordionItemProps.children | `ReactNode` |  | Content inside. |\n| AccordionTriggerProps.unstyled | `boolean` |  | Whether unstyled. |\n| AccordionTriggerProps.className | `string` |  | Extra class names. |\n| AccordionTriggerProps.children | `ReactNode` |  | Content inside. |\n| AccordionContentProps.unstyled | `boolean` |  | Whether unstyled. |\n| AccordionContentProps.className | `string` |  | Extra class names. |\n| AccordionContentProps.children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "200ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

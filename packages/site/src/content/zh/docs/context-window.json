@@ -1,0 +1,218 @@
+{
+  "slug": "context-window",
+  "related": ["context-map", "context-compaction", "memory-graph", "memory-panel"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 聊天与 Agent 产品里，人应看到模型此刻装着什么，以及答案为何变慢、变贵或开始忘事\n- 放在输入区旁或会话面板里，在窗口塞满前清理：丢掉文件、压缩对话\n- 解释一次请求的调试与管理视图：系统提示、工具、文件与历史各占多少"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 按月看账单与套餐用量——用 Model Usage\n- 只是一句「已用 72%」——单条进度条更省\n- 超过约六个部分——把小项合并，色块要让人分得清"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useRef, useState } from \"react\";\nimport { ContextWindow, type ContextPart } from \"@danzatsu/agent-ui-blocks/context-window\";\n\nconst BASE_PARTS: ContextPart[] = [\n  { id: \"system\", label: \"System prompt\", tokens: 4200, locked: true },\n  { id: \"tools\", label: \"Tools\", tokens: 12_800 },\n  {\n    id: \"files\",\n    label: \"Files\",\n    items: [\n      { id: \"schema\", label: \"schema.prisma\", tokens: 9400 },\n      { id: \"billing\", label: \"billing.ts\", tokens: 21_300 },\n      { id: \"notes\", label: \"meeting-notes.md\", tokens: 15_400 },\n    ],\n  },\n  { id: \"chat\", label: \"Conversation\", tokens: 108_600, compact: 0.28 },\n  { id: \"memory\", label: \"Memory\", tokens: 3900 },\n];\n\nconst ModelMark = () => (\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <circle cx=\"12\" cy=\"12\" r=\"8\" fill=\"#D97757\" />\n  </svg>\n);\n\nexport default function Example() {\n  const [round, setRound] = useState(0);\n  const [parts, setParts] = useState<ContextPart[]>(BASE_PARTS);\n  const timers = useRef<number[]>([]);\n\n  useEffect(() => {\n    const pending = timers.current;\n    return () => {\n      for (const timer of pending) window.clearTimeout(timer);\n    };\n  }, []);\n\n  const detach = (partId: string, itemId: string) => {\n    setParts((list) =>\n      list.map((part) => {\n        if (part.id !== partId || !part.items) return part;\n        const item = part.items.find((entry) => entry.id === itemId);\n        if (!item) return part;\n        const remaining = part.items.filter((entry) => entry.id !== itemId);\n        if (typeof part.tokens !== \"number\") return { ...part, items: remaining };\n        return {\n          ...part,\n          items: remaining,\n          tokens: Math.max(0, part.tokens - item.tokens),\n        };\n      }),\n    );\n  };\n\n  const compact = (partId: string) => {\n    const { promise, resolve } = Promise.withResolvers<void>();\n    const timer = window.setTimeout(() => {\n      setParts((list) =>\n        list.map((part) =>\n          part.id === partId && typeof part.tokens === \"number\"\n            ? { ...part, tokens: Math.round(part.tokens * (part.compact ?? 0.3)) }\n            : part,\n        ),\n      );\n      resolve();\n    }, 1300);\n    timers.current.push(timer);\n    return promise;\n  };\n\n  const startOver = () => {\n    setParts(BASE_PARTS);\n    setRound((value) => value + 1);\n  };\n\n  return (\n    <ContextWindow\n      key={round}\n      parts={parts}\n      limit={200_000}\n      model=\"claude-sonnet-5-5\"\n      modelIcon={<ModelMark />}\n      onRemoveItem={detach}\n      onCompact={compact}\n      action={{ label: \"New chat\", onClick: startOver }}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| parts | `ContextPart[]` |  | 部分。 |\n| limit | `number` |  | 上限。 |\n| title | `string` | `\"Context window\"` | 标题文本。 |\n| model | `string` |  | 模型。 |\n| modelIcon | `ReactNode` |  | 模型图标。 |\n| onRemoveItem | `(partId: string, itemId: string) => void` |  | 移除条目 的处理函数。 |\n| onCompact | `(partId: string) => void \\| Promise<void>` |  | 压缩 的处理函数。 |\n| action | `{ label: string; onClick: () => void }` |  | 动作。 |\n| warnAt | `number` | `0.8` | 警告阈值。 |\n| cells | `number` | `216` | 单元格。 |\n| columns | `number` | `36` | 列。 |\n| className | `string` |  | 额外类名。 |\n| ContextItem.id | `string` |  | id。 |\n| ContextItem.label | `string` |  | 标签。 |\n| ContextItem.tokens | `number` |  | token。 |\n| ContextPart.id | `string` |  | id。 |\n| ContextPart.label | `string` |  | 标签。 |\n| ContextPart.tokens | `number` |  | token。 |\n| ContextPart.items | `ContextItem[]` |  | 条目。 |\n| ContextPart.locked | `boolean` |  | 是否已锁定。 |\n| ContextPart.compact | `number` |  | 紧凑。 |\n| ContextPart.color | `string` |  | 颜色。 |\n| SwapNode.id | `string` |  | id。 |\n| SwapNode.tone | `Tone` |  | 语气。 |\n| SwapNode.node | `ReactNode` |  | 节点。 |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-cwc-leave"
+            },
+            {
+              "name": "ui-cwc-shine"
+            },
+            {
+              "name": "ui-cwc-spin"
+            },
+            {
+              "name": "ui-cwc-swap-in"
+            },
+            {
+              "name": "ui-cwc-swap-out"
+            },
+            {
+              "name": "ui-cwc-sweep"
+            },
+            {
+              "name": "ui-cwc-wave"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-delay",
+              "detail": "calc(var(--i) * 15ms)"
+            },
+            {
+              "name": "ui-cwc-leave",
+              "detail": "400ms var(--ui-cwc-ease) both"
+            },
+            {
+              "name": "ui-cwc-shine",
+              "detail": "900ms ease-in-out infinite"
+            },
+            {
+              "name": "ui-cwc-spin",
+              "detail": "700ms linear infinite"
+            },
+            {
+              "name": "ui-cwc-swap-in",
+              "detail": "300ms ease both"
+            },
+            {
+              "name": "ui-cwc-swap-in",
+              "detail": "320ms ease both"
+            },
+            {
+              "name": "ui-cwc-swap-out",
+              "detail": "220ms ease both"
+            },
+            {
+              "name": "ui-cwc-sweep",
+              "detail": "1.6s linear infinite"
+            },
+            {
+              "name": "ui-cwc-wave",
+              "detail": "900ms ease-in-out infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "120ms ease-out"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "380ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "420ms var(--ui-cwc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "320ms ease 80ms"
+            },
+            {
+              "name": "transform",
+              "detail": "220ms var(--ui-cwc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "300ms var(--ui-cwc-ease)"
+            },
+            {
+              "name": "transition-delay",
+              "detail": "calc(var(--i) * 2ms), 0ms, 0ms"
+            },
+            {
+              "name": "transition-duration",
+              "detail": "240ms, 180ms"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 310px",
+              "detail": "@container (max-width: 310px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

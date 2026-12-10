@@ -1,0 +1,187 @@
+{
+  "slug": "handoff-swimlanes",
+  "related": ["agent-timing", "agent-lanes", "trace-waterfall", "cost-waterfall"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Showing who does what in a multi-agent run – and where the work changes hands between agents, tools and people\n- Runs with an approval in the middle, where someone has to see what's waiting for them and approve it in place\n- Explaining a fixed process – release, onboarding, review – as a diagram people already know from BPMN"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Every message and tool call of one run in order – use Agent Sequence\n- Agents spawning sub-agents as a tree – use Agent Tree\n- How long each step took on a time axis – use Trace Waterfall"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  HandoffSwimlanes,\n  type SwimLane,\n  type SwimTask,\n} from \"@danzatsu/agent-ui-blocks/handoff-swimlanes\";\n\nconst LANES: SwimLane[] = [\n  { id: \"you\", name: \"You\", kind: \"person\", role: \"Owner\" },\n  { id: \"planner\", name: \"Planner\", role: \"Splits the work\" },\n  { id: \"coder\", name: \"Coder\", role: \"Writes code\" },\n  { id: \"writer\", name: \"Writer\", role: \"Docs & changelog\" },\n  { id: \"vercel\", name: \"Vercel\", kind: \"tool\", role: \"Deploys\" },\n];\n\nconst TASKS: SwimTask[] = [\n  { id: \"start\", lane: \"you\", title: \"Ship the billing fix\", kind: \"start\", status: \"done\" },\n  {\n    id: \"plan\",\n    lane: \"planner\",\n    title: \"Split into tasks\",\n    status: \"done\",\n    duration: \"14s\",\n    detail: \"A rounding fix and a changelog entry for it.\",\n  },\n  {\n    id: \"fix\",\n    lane: \"coder\",\n    title: \"Fix invoice rounding\",\n    status: \"active\",\n    after: [\"plan\"],\n    detail: \"Rounds once per invoice instead of per line – PR #482.\",\n  },\n  {\n    id: \"notes\",\n    lane: \"writer\",\n    title: \"Draft the changelog\",\n    status: \"active\",\n    after: [\"plan\"],\n    detail: \"Invoice totals now match your line items to the cent.\",\n  },\n  {\n    id: \"approve\",\n    lane: \"you\",\n    title: \"Approve deploy\",\n    kind: \"gate\",\n    status: \"queued\",\n    after: [\"fix\", \"notes\"],\n    detail: \"PR #482 and the changelog go out together.\",\n  },\n  {\n    id: \"deploy\",\n    lane: \"vercel\",\n    title: \"Deploy to production\",\n    status: \"queued\",\n    after: [\"approve\"],\n  },\n  { id: \"end\", lane: \"you\", title: \"Shipped\", kind: \"end\", status: \"queued\" },\n];\n\n/** Two tasks after the same one run side by side; the gate waits for both. */\nexport default function Example() {\n  return <HandoffSwimlanes title=\"Ship the billing fix\" lanes={LANES} tasks={TASKS} />;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| lanes | `SwimLane[]` |  | The lanes. |\n| tasks | `SwimTask[]` |  | The tasks. |\n| title | `string` | `\"Handoffs\"` | Heading text. |\n| onSelect | `(task: SwimTask \\| null) => void` |  | Handler for select. |\n| onApprove | `(task: SwimTask) => void` |  | Handler for approve. |\n| onReject | `(task: SwimTask) => void` |  | Handler for reject. |\n| className | `string` |  | Extra class names. |\n| SwimLane.id | `string` |  | The id. |\n| SwimLane.name | `string` |  | The name. |\n| SwimLane.kind | `\"person\" \\| \"agent\" \\| \"tool\"` |  | The kind. |\n| SwimLane.role | `string` |  | The role. |\n| SwimLane.logo | `ReactNode` |  | The logo. |\n| SwimLane.color | `string` |  | The color. |\n| SwimLane.description | `string` |  | The description. |\n| SwimTask.id | `string` |  | The id. |\n| SwimTask.lane | `string` |  | The lane. |\n| SwimTask.title | `string` |  | Heading text. |\n| SwimTask.status | `\"queued\" \\| \"active\" \\| \"waiting\" \\| \"done\" \\| \"failed\" \\| \"skipped\"` |  | The status. |\n| SwimTask.kind | `\"task\" \\| \"gate\" \\| \"start\" \\| \"end\"` |  | The kind. |\n| SwimTask.after | `string[]` |  | The after. |\n| SwimTask.duration | `string` |  | The duration. |\n| SwimTask.detail | `string` |  | The detail. |\n| Graph.tasks | `SwimTask[]` |  | The tasks. |\n| Graph.deps | `Map<string, string[]>` |  | The deps. |\n| Graph.children | `Map<string, string[]>` |  | Content inside. |\n| Graph.depth | `Map<string, number>` |  | The depth. |\n| Graph.columns | `number` |  | The columns. |\n| NodeGeom.task | `SwimTask` |  | The task. |\n| NodeGeom.kind | `NodeKind` |  | The kind. |\n| NodeGeom.status | `NodeStatus` |  | The status. |\n| NodeGeom.col | `number` |  | The col. |\n| NodeGeom.lane | `number` |  | The lane. |\n| NodeGeom.x | `number` |  | The x. |\n| NodeGeom.y | `number` |  | The y. |\n| NodeGeom.w | `number` |  | The w. |\n| EdgeGeom.key | `string` |  | The key. |\n| EdgeGeom.from | `NodeGeom` |  | The from. |\n| EdgeGeom.to | `NodeGeom` |  | The to. |\n| EdgeGeom.d | `string` |  | The d. |\n| EdgeGeom.head | `string` |  | The head. |\n| EdgeGeom.state | `EdgeState` |  | The state. |\n| DotGeom.key | `string` |  | The key. |\n| DotGeom.from | `NodeGeom` |  | The from. |\n| DotGeom.x | `number` |  | The x. |\n| DotGeom.y | `number` |  | The y. |\n| DotGeom.state | `\"live\" \\| \"done\" \\| \"next\"` |  | The state. |\n| DotGeom.color | `string \\| undefined` |  | The color. |\n| Layout.nodes | `Map<string, NodeGeom>` |  | The nodes. |\n| Layout.edges | `EdgeGeom[]` |  | The edges. |\n| Layout.dots | `DotGeom[]` |  | The dots. |\n| Layout.order | `NodeGeom[]` |  | The order. |\n| Layout.width | `number` |  | The width. |\n| Layout.height | `number` |  | The height. |\n| Layout.boxW | `number` |  | The box w. |\n| Layout.fit | `number` |  | The fit. |\n| Layout.label | `number` |  | The label. |\n| Layout.narrow | `boolean` |  | Whether narrow. |\n| OpenCard.kind | `\"task\" \\| \"lane\"` |  | The kind. |\n| OpenCard.id | `string` |  | The id. |\n| OpenCard.el | `HTMLElement` |  | The el. |\n| OpenCard.kb | `boolean` |  | Whether kb. |\n| CardProps.target | `OpenCard` |  | The target. |\n| CardProps.nodes | `Map<string, NodeGeom>` |  | The nodes. |\n| CardProps.edges | `EdgeGeom[]` |  | The edges. |\n| CardProps.lanes | `Map<string, SwimLane>` |  | The lanes. |\n| CardProps.colors | `Map<string, string>` |  | The colors. |\n| CardProps.busyLanes | `Set<string>` |  | The busy lanes. |\n| CardProps.boundsRef | `RefObject<HTMLElement \\| null>` |  | The bounds ref. |\n| CardProps.clipRef | `RefObject<HTMLDivElement \\| null>` |  | The clip ref. |\n| CardProps.onClose | `(restore?: boolean) => void` |  | Handler for close. |\n| CardProps.onApprove | `(task: SwimTask) => void` |  | Handler for approve. |\n| CardProps.onReject | `(task: SwimTask) => void` |  | Handler for reject. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Close"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-hsc-ask"
+            },
+            {
+              "name": "ui-hsc-draw"
+            },
+            {
+              "name": "ui-hsc-fade"
+            },
+            {
+              "name": "ui-hsc-in"
+            },
+            {
+              "name": "ui-hsc-pixel"
+            },
+            {
+              "name": "ui-hsc-pop"
+            },
+            {
+              "name": "ui-hsc-pop-up"
+            },
+            {
+              "name": "ui-hsc-pulse"
+            },
+            {
+              "name": "ui-hsc-sheen"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-name",
+              "detail": "ui-hsc-pop-up"
+            },
+            {
+              "name": "ui-hsc-ask",
+              "detail": "2s ease-in-out infinite"
+            },
+            {
+              "name": "ui-hsc-draw",
+              "detail": "520ms var(--ui-hsc-ease) calc(120ms + var(--ui-hsc-i) * 70ms) backwards"
+            },
+            {
+              "name": "ui-hsc-fade",
+              "detail": "240ms ease calc(520ms + var(--ui-hsc-i) * 70ms) backwards"
+            },
+            {
+              "name": "ui-hsc-fade",
+              "detail": "240ms ease calc(80ms + var(--ui-hsc-i) * 70ms) backwards"
+            },
+            {
+              "name": "ui-hsc-in",
+              "detail": "360ms var(--ui-hsc-ease) calc(80ms + var(--ui-hsc-i) * 70ms) backwards"
+            },
+            {
+              "name": "ui-hsc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-hsc-pop",
+              "detail": "180ms var(--ui-hsc-ease) both"
+            },
+            {
+              "name": "ui-hsc-pulse",
+              "detail": "1.6s ease-in-out infinite"
+            },
+            {
+              "name": "ui-hsc-sheen",
+              "detail": "1.8s ease-in-out infinite"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "stroke",
+              "detail": "300ms ease"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

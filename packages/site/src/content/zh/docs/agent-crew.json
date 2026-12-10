@@ -1,0 +1,250 @@
+{
+  "slug": "agent-crew",
+  "related": ["agent-org-chart", "root-cause-tree", "decision-tree", "agent-checkpoints"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 多 Agent 运行里每个 Agent 都应留在视野内：谁在工作、谁在休息、谁把什么交给谁\n- 仪表盘或侧栏逐 Agent 展示：在做什么、上下文有多满、上一次被交了什么\n- 从一处看多个项目的团队——切换项目，在需要你的 Agent 处介入"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Agent 来来去去，每张卡片带成本、时间与审批——用 Agent Tree\n- 一个 Agent 的步骤——用 Agent Trail\n- Agent 之间的完整对话——用 Collaboration Stream"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  AgentCrew,\n  type TeamAgent,\n  type TeamRelay,\n  type TeamTool,\n} from \"@danzatsu/agent-ui-blocks/agent-crew\";\n\nconst NOW = Date.now();\n\nconst GitHubLogo = (\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\">\n    <path\n      d=\"M6 5.5v6a5 5 0 0 0 5 5h7\"\n      stroke=\"currentColor\"\n      strokeWidth=\"2\"\n      strokeLinecap=\"round\"\n    />\n    <circle cx=\"6\" cy=\"4\" r=\"2\" fill=\"currentColor\" />\n    <circle cx=\"18\" cy=\"18\" r=\"2\" fill=\"currentColor\" />\n    <circle cx=\"6\" cy=\"13\" r=\"2\" fill=\"currentColor\" />\n  </svg>\n);\n\nconst NotionLogo = (\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\">\n    <rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"2.5\" stroke=\"currentColor\" strokeWidth=\"2\" />\n    <path d=\"M8 17V8l7 9V8\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" />\n  </svg>\n);\n\nconst LinearLogo = (\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\">\n    <path d=\"M4 15 15 4M8 19 19 8M4 9l11 11\" stroke=\"currentColor\" strokeWidth=\"2\" />\n  </svg>\n);\n\nconst VercelLogo = (\n  <svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\">\n    <path d=\"M12 4l9 16H3z\" />\n  </svg>\n);\n\nconst MODEL = (\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\">\n    <path d=\"M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z\" fill=\"currentColor\" />\n  </svg>\n);\n\nconst TOOLS: Record<string, TeamTool> = {\n  github: { logo: GitHubLogo, name: \"GitHub\" },\n  notion: { logo: NotionLogo, name: \"Notion\" },\n  linear: { logo: LinearLogo, name: \"Linear\" },\n  vercel: { logo: VercelLogo, name: \"Vercel\" },\n};\n\nconst ROOT: TeamAgent = {\n  id: \"lead\",\n  name: \"Lead\",\n  status: \"active\",\n  activity: \"Watching the patch\",\n  context: 0.29,\n  contextLimit: 200_000,\n  model: \"Claude Opus\",\n  modelLogo: MODEL,\n  tools: [TOOLS.linear!, TOOLS.github!],\n  task: \"Fix the checkout crash on empty carts, get it reviewed and merged\",\n  started: NOW - 40_000,\n  cost: 0.54,\n  children: [\n    {\n      id: \"research\",\n      name: \"Researcher\",\n      status: \"done\",\n      activity: \"Found the cause\",\n      context: 0.52,\n      contextLimit: 200_000,\n      model: \"Qwen 4 Pro\",\n      modelLogo: MODEL,\n      tools: [TOOLS.linear!, TOOLS.notion!],\n      task: \"Find where and why empty carts crash the checkout\",\n      started: NOW - 39_000,\n      ended: NOW - 20_000,\n      cost: 0.32,\n      children: [\n        {\n          id: \"web\",\n          name: \"Web search\",\n          status: \"done\",\n          activity: \"Found 3 matches\",\n          context: 0.41,\n          contextLimit: 64_000,\n          model: \"GLM-5 Air\",\n          modelLogo: MODEL,\n          task: \"Look for known issues with empty payment sessions\",\n          started: NOW - 38_000,\n          ended: NOW - 26_000,\n          cost: 0.09,\n        },\n      ],\n    },\n    {\n      id: \"coder\",\n      name: \"Coder\",\n      status: \"active\",\n      activity: \"Opening PR #482\",\n      context: 0.83,\n      contextLimit: 200_000,\n      model: \"Qwen 4 Pro\",\n      modelLogo: MODEL,\n      tools: [TOOLS.github!, TOOLS.vercel!],\n      task: \"Guard empty carts in cart.ts, add tests and open a pull request\",\n      started: NOW - 30_000,\n      cost: 0.61,\n      children: [\n        {\n          id: \"tests\",\n          name: \"Test runner\",\n          status: \"active\",\n          activity: \"214/214 passing\",\n          context: 0.74,\n          contextLimit: 64_000,\n          model: \"GLM-5 Air\",\n          modelLogo: MODEL,\n          tools: [TOOLS.github!],\n          task: \"Run the checkout test suite\",\n          started: NOW - 18_000,\n          cost: 0.14,\n        },\n      ],\n    },\n    {\n      id: \"review\",\n      name: \"Reviewer\",\n      status: \"waiting\",\n      activity: \"Merge PR #482?\",\n      context: 0.52,\n      contextLimit: 200_000,\n      model: \"Claude Opus\",\n      modelLogo: MODEL,\n      tools: [TOOLS.github!],\n      task: \"Review PR #482 before it merges\",\n      started: NOW - 12_000,\n      cost: 0.28,\n    },\n  ],\n};\n\nconst PINGS: [string, string, string][] = [\n  [\"lead\", \"research\", \"Find where empty carts crash\"],\n  [\"research\", \"web\", \"Known empty-session issues?\"],\n  [\"web\", \"research\", \"3 matching reports\"],\n  [\"research\", \"lead\", \"Root cause: cart.ts:142\"],\n  [\"lead\", \"coder\", \"Guard empty carts, add tests\"],\n  [\"coder\", \"tests\", \"Run the checkout suite\"],\n  [\"tests\", \"coder\", \"214/214 pass\"],\n  [\"coder\", \"review\", \"Review PR #482\"],\n  [\"review\", \"lead\", \"Approved – ready to merge\"],\n];\n\nexport default function Example() {\n  const [relays, setRelays] = useState<TeamRelay[]>([]);\n\n  useEffect(() => {\n    let step = 0;\n    const timer = window.setInterval(() => {\n      const [from, to, label] = PINGS[step % PINGS.length]!;\n      step += 1;\n      setRelays((list) => [...list.slice(-2), { id: `${from}-${to}-${step}`, from, to, label }]);\n    }, 1600);\n    return () => window.clearInterval(timer);\n  }, []);\n\n  return <AgentCrew title=\"Fix the checkout crash\" root={ROOT} relays={relays} />;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| root | `TeamAgent` |  | 根。 |\n| relays | `TeamRelay[]` |  | 中继。 |\n| title | `string` | `\"Agents\"` | 标题文本。 |\n| projects | `TeamProject[]` |  | 项目。 |\n| project | `string` |  | 项目。 |\n| onProjectChange | `(id: string) => void` |  | 项目变更 的处理函数。 |\n| onSteer | `(agent: TeamAgent, action: TeamSteerAction, message?: string) => void` |  | 下达指令 的处理函数。 |\n| onSelect | `(agent: TeamAgent) => void` |  | 选择 的处理函数。 |\n| renderCost | `(amount: number) => string` |  | 格式化成本。 |\n| className | `string` |  | 额外类名。 |\n| TeamTool.logo | `ReactNode` |  | 标识。 |\n| TeamTool.name | `string` |  | 名称。 |\n| TeamRelay.id | `string` |  | id。 |\n| TeamRelay.from | `string` |  | 起点。 |\n| TeamRelay.to | `string` |  | 目标。 |\n| TeamRelay.label | `string` |  | 标签。 |\n| TeamAgent.id | `string` |  | id。 |\n| TeamAgent.name | `string` |  | 名称。 |\n| TeamAgent.status | `TeamStatus` |  | 状态。 |\n| TeamAgent.activity | `string` |  | 活动。 |\n| TeamAgent.context | `number` |  | 上下文。 |\n| TeamAgent.contextLimit | `number` |  | 上下文上限。 |\n| TeamAgent.model | `string` |  | 模型。 |\n| TeamAgent.modelLogo | `ReactNode` |  | 模型标识。 |\n| TeamAgent.tools | `TeamTool[]` |  | 工具。 |\n| TeamAgent.last | `{ from: string; text: string }` |  | 最后一个。 |\n| TeamAgent.task | `string` |  | 任务。 |\n| TeamAgent.started | `number` |  | 已开始。 |\n| TeamAgent.ended | `number` |  | 已结束。 |\n| TeamAgent.cost | `number` |  | 成本。 |\n| TeamAgent.logo | `ReactNode` |  | 标识。 |\n| TeamAgent.children | `TeamAgent[]` |  | 内部内容。 |\n| TeamProject.id | `string` |  | id。 |\n| TeamProject.name | `string` |  | 名称。 |\n| TeamProject.working | `number` |  | 工作中。 |\n| TeamProject.attention | `number` |  | 需关注。 |\n| FloorShape.k | `number` |  | k。 |\n| FloorShape.v1 | `[number, number]` |  | v1。 |\n| FloorShape.c | `[number, number]` |  | c。 |\n| FloorShape.l | `[number, number]` |  | l。 |\n| FloorShape.bottom | `number` |  | 底部。 |\n| FloorShape.r | `[number, number]` |  | r。 |\n| FloorShape.v4 | `[number, number]` |  | v4。 |\n| FloorShape.v3 | `[number, number]` |  | v3。 |\n| FloorShape.m2 | `[number, number]` |  | m2。 |\n| FloorShape.m1 | `[number, number]` |  | m1。 |\n| FloorShape.v2 | `[number, number]` |  | v2。 |\n| NodeCardProps.agent | `TeamAgent` |  | Agent。 |\n| NodeCardProps.depth | `number` |  | 深度。 |\n| NodeCardProps.color | `string` |  | 颜色。 |\n| NodeCardProps.open | `string \\| null` |  | 展开状态。 |\n| NodeCardProps.roving | `boolean` |  | 是否漫游。 |\n| NodeCardProps.landing | `{ n: number; side: \"top\" \\| \"left\" \\| \"bottom\" }` |  | 落地。 |\n| NodeCardProps.onToggle | `(agent: TeamAgent) => void` |  | 切换 的处理函数。 |\n| NodeCardProps.onFocusNode | `(id: string) => void` |  | 聚焦节点 的处理函数。 |\n| NodeCardProps.onKeyDown | `(event: KeyboardEvent<HTMLDivElement>, agent: TeamAgent) => void` |  | 按键按下 的处理函数。 |\n| NodeCardProps.register | `(id: string, el: HTMLDivElement \\| null) => void` |  | 登记。 |\n| LinkGeometry.id | `string` |  | id。 |\n| LinkGeometry.d | `string` |  | d。 |\n| LinkGeometry.dot | `[number, number]` |  | 圆点。 |\n| LinkGeometry.rest | `boolean` |  | 是否其余。 |\n| LinkGeometry.color | `string \\| undefined` |  | 颜色。 |\n| Geometry.w | `number` |  | w。 |\n| Geometry.h | `number` |  | h。 |\n| Geometry.links | `LinkGeometry[]` |  | 链接。 |\n| Geometry.sig | `string` |  | 签名。 |\n| Hop.id | `string` |  | id。 |\n| Hop.back | `boolean` |  | 是否返回。 |\n| Flight.key | `string` |  | 键。 |\n| Flight.hops | `Hop[]` |  | 跳数。 |\n| Flight.to | `string` |  | 目标。 |\n| PathHop.d | `string \\| undefined` |  | d。 |\n| PathHop.back | `boolean` |  | 是否返回。 |\n| PathHop.color | `string \\| undefined` |  | 颜色。 |\n| PanelProps.agent | `TeamAgent` |  | Agent。 |\n| PanelProps.color | `string` |  | 颜色。 |\n| PanelProps.anchor | `string \\| null` |  | 锚点。 |\n| PanelProps.resolveNode | `(id: string) => HTMLElement \\| null` |  | 解决节点。 |\n| PanelProps.renderCost | `(amount: number) => string` |  | 格式化成本。 |\n| PanelProps.onClose | `() => void` |  | 关闭 的处理函数。 |\n| PanelProps.onSteer | `(action: TeamSteerAction, message?: string) => void` |  | 下达指令 的处理函数。 |\n| ProjectPickerProps.projects | `TeamProject[]` |  | 项目。 |\n| ProjectPickerProps.value | `string \\| undefined` |  | 值。 |\n| ProjectPickerProps.onChange | `(id: string) => void` |  | 变更 的处理函数。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: 关闭已打开的面板。\n- ArrowRight: 向右移动选择。\n- ArrowDown: 向下移动选择。\n- ArrowLeft: 向左移动选择。\n- ArrowUp: 向上移动选择。\n- Home: 跳到第一项。\n- End: 跳到最后一项。\n- Enter: 激活当前聚焦的元素。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "group"
+            },
+            {
+              "name": "tree"
+            },
+            {
+              "name": "treeitem"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"dialog\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Close"
+            },
+            {
+              "name": "Projects"
+            },
+            {
+              "name": "Send"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-acrc-draw"
+            },
+            {
+              "name": "ui-acrc-gf-color"
+            },
+            {
+              "name": "ui-acrc-gf-light"
+            },
+            {
+              "name": "ui-acrc-got"
+            },
+            {
+              "name": "ui-acrc-in"
+            },
+            {
+              "name": "ui-acrc-pixel"
+            },
+            {
+              "name": "ui-acrc-pop"
+            },
+            {
+              "name": "ui-acrc-pop-up"
+            },
+            {
+              "name": "ui-acrc-shine"
+            },
+            {
+              "name": "ui-acrc-spin"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-name",
+              "detail": "ui-acrc-pop-up"
+            },
+            {
+              "name": "ui-acrc-draw",
+              "detail": "520ms var(--ui-acrc-ease) 120ms both"
+            },
+            {
+              "name": "ui-acrc-gf-color",
+              "detail": "950ms ease-in-out both"
+            },
+            {
+              "name": "ui-acrc-gf-light",
+              "detail": "950ms ease-in-out both"
+            },
+            {
+              "name": "ui-acrc-got",
+              "detail": "950ms cubic-bezier(0.22, 1, 0.36, 1) both"
+            },
+            {
+              "name": "ui-acrc-in",
+              "detail": "380ms var(--ui-acrc-ease) both"
+            },
+            {
+              "name": "ui-acrc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-acrc-pop",
+              "detail": "180ms var(--ui-acrc-ease) both"
+            },
+            {
+              "name": "ui-acrc-pop",
+              "detail": "200ms var(--ui-acrc-ease) both"
+            },
+            {
+              "name": "ui-acrc-shine",
+              "detail": "2s linear infinite"
+            },
+            {
+              "name": "ui-acrc-spin",
+              "detail": "900ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "400ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "500ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "200ms var(--ui-acrc-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "700ms var(--ui-acrc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "-webkit-text-fill-color: currentColor"
+            },
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "background: none"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "viewport",
+          "items": [
+            {
+              "name": "≤ 480px",
+              "detail": "@media (max-width: 480px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover · coarse pointer",
+              "detail": "@media (hover: none) and (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+---
+import { AGENT_COMPONENTS } from "@danzatsu/agent-ui-core/manifest";
+import { groupForSlug } from "@danzatsu/site/nav";
+import componentsEn from "@danzatsu/site/locales/en/components.json";
+import componentsZh from "@danzatsu/site/locales/zh/components.json";
+import commonEn from "@danzatsu/site/locales/en/common.json";
+import commonZh from "@danzatsu/site/locales/zh/common.json";
+import CompareLayout from "./CompareLayout.astro";
+import { ROW_LOADERS } from "./generated/registry";
+import type { AstroComponentFactory } from "astro/runtime/server/index.js";
+
+const { slug, locale } = Astro.props as { slug: string; locale: "en" | "zh" };
+
+const entry = AGENT_COMPONENTS.find((item) => item.slug === slug);
+if (!entry) throw new Error(`Unknown component: ${slug}`);
+
+const common = locale === "zh" ? commonZh : commonEn;
+const components = (locale === "zh" ? componentsZh : componentsEn) as unknown as Record<
+  string,
+  { summary?: string }
+>;
+const title = (common.titles.component ?? "").replace("{{title}}", entry.title);
+const lead = components[slug]?.summary ?? entry.summary;
+
+const group = groupForSlug(slug);
+if (!group) throw new Error(`No group for ${slug}`);
+const groupLabel = common.groups[group.id];
+
+const loader = ROW_LOADERS[locale][slug];
+if (!loader) throw new Error(`Missing compare rows for ${locale}/${slug}`);
+const Rows = (await loader()).default as AstroComponentFactory;
+---
+
+<CompareLayout
+  locale={locale}
+  slug={slug}
+  title={title}
+  heading={entry.title}
+  lead={lead}
+  groupLabel={groupLabel}
+>
+  <Rows />
+</CompareLayout>

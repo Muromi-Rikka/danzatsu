@@ -1,0 +1,120 @@
+/* shadcn new-york-v4 checkbox, expressed in the shared palette. All values are
+   local so the file works on its own in a registry consumer. */
+.ui-checkbox {
+  --ui-background: var(--dz-surface, #ffffff);
+  --ui-foreground: var(--dz-ink, rgba(0, 0, 0, 0.88));
+  --ui-primary: var(--dz-primary, #18181b);
+  --ui-primary-foreground: var(--dz-on-primary, #fafafa);
+  --ui-secondary: var(--dz-subtle, #f4f4f5);
+  --ui-secondary-foreground: var(--dz-ink, #18181b);
+  --ui-muted: var(--dz-subtle, #f4f4f5);
+  --ui-muted-foreground: var(--dz-muted, rgba(0, 0, 0, 0.45));
+  --ui-accent: var(--dz-subtle, #f4f4f5);
+  --ui-accent-foreground: var(--dz-ink, #18181b);
+  --ui-destructive: var(--dz-danger, #e7000b);
+  --ui-border: var(--dz-border, #e5e5e5);
+  --ui-input: var(--dz-border, #e5e5e5);
+  --ui-ring: var(--dz-focus, rgba(0, 96, 226, 0.7));
+  --ui-overlay: var(--dz-overlay, rgba(0, 0, 0, 0.5));
+  --ui-radius: var(--dz-radius, 0.625rem);
+  --ui-shadow: var(--dz-shadow-popover, 0 8px 24px rgba(0, 0, 0, 0.12));
+  --ui-font: var(--dz-font, "Inter", ui-sans-serif, system-ui, sans-serif);
+  --ui-ease: var(--dz-ease, cubic-bezier(0.32, 0.72, 0.24, 1));
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 1px solid var(--ui-input);
+  border-radius: 5px;
+  background-color: transparent;
+  color: var(--ui-primary-foreground);
+  font-family: var(--ui-font);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color 150ms var(--ui-ease),
+    border-color 150ms var(--ui-ease),
+    box-shadow 150ms var(--ui-ease);
+}
+
+.ui-checkbox[data-checked] {
+  border-color: var(--ui-primary);
+  background-color: var(--ui-primary);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.ui-checkbox[data-indeterminate] {
+  border-color: var(--ui-primary);
+  background-color: var(--ui-primary);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.ui-checkbox:hover:not(:disabled):not([data-disabled]):not([data-checked]):not(
+    [data-indeterminate]
+  ) {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-ring) 16%, transparent);
+}
+
+.ui-checkbox:focus-visible {
+  outline: none;
+  border-color: var(--ui-ring);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-ring) 50%, transparent);
+}
+
+.ui-checkbox[aria-invalid="true"] {
+  border-color: var(--ui-destructive);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-destructive) 20%, transparent);
+}
+
+.ui-checkbox:disabled,
+.ui-checkbox[data-disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.ui-checkbox__indicator {
+  display: grid;
+  place-content: center;
+  color: currentColor;
+}
+
+.ui-checkbox__indicator::after {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 6px;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg) translateY(-1px);
+}
+
+.ui-checkbox__indicator[data-indeterminate]::after {
+  width: 8px;
+  height: 2px;
+  border: 0;
+  background-color: currentColor;
+  transform: none;
+}
+
+:is(.dark, [data-theme="dark"]) .ui-checkbox {
+  background-color: color-mix(in oklab, var(--ui-input) 30%, transparent);
+}
+
+:is(.dark, [data-theme="dark"]) .ui-checkbox[data-checked],
+:is(.dark, [data-theme="dark"]) .ui-checkbox[data-indeterminate] {
+  background-color: var(--ui-primary);
+}
+
+:is(.dark, [data-theme="dark"]) .ui-checkbox[aria-invalid="true"] {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-destructive) 40%, transparent);
+}

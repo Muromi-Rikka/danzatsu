@@ -1,0 +1,41 @@
+{
+  "slug": "input",
+  "related": ["input-otp", "label", "menubar", "navigation-menu"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- One line of text: a search query, a name or a filter\n- A form field needs native paste, autofill and keyboard behaviour\n- A field needs a clear part or wiring to a label and a form"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Several lines of text – use Textarea\n- A fixed set of options – use Select or Radio Group\n- Rich text with formatting – a plain input cannot carry it"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Input } from \"@danzatsu/agent-ui/input\";\n\nexport default function Example() {\n  return (\n    <Input\n      aria-label=\"Search runs\"\n      placeholder=\"Search runs by name or agent\"\n      style={{ maxWidth: 320 }}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "color",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

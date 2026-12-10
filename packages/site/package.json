@@ -1,0 +1,58 @@
+{
+  "name": "@danzatsu/site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./app": "./src/app.tsx",
+    "./i18n": "./src/i18n/index.ts",
+    "./i18n/provider": "./src/i18n/provider.tsx",
+    "./nav": "./src/nav.ts",
+    "./routes": "./src/routes.ts",
+    "./icons": "./src/site/icons.tsx",
+    "./locales/*": "./src/i18n/locales/*",
+    "./styles.css": "./src/site.css",
+    "./astro/SiteLayout": "./src/astro/SiteLayout.astro",
+    "./astro/SiteIsland": "./src/astro/SiteIsland.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@angular/animations": "22.3.0",
+    "@angular/common": "22.3.0",
+    "@angular/compiler": "22.3.0",
+    "@angular/core": "22.3.0",
+    "@angular/forms": "22.3.0",
+    "@angular/platform-browser": "22.3.0",
+    "@angular/platform-browser-dynamic": "22.3.0",
+    "@danzatsu/agent-ui": "workspace:*",
+    "@danzatsu/agent-ui-angular": "workspace:*",
+    "@danzatsu/agent-ui-blocks": "workspace:*",
+    "@danzatsu/agent-ui-blocks-angular": "workspace:*",
+    "@danzatsu/agent-ui-blocks-solid": "workspace:*",
+    "@danzatsu/agent-ui-blocks-vue": "workspace:*",
+    "@danzatsu/agent-ui-core": "workspace:*",
+    "@danzatsu/agent-ui-solid": "workspace:*",
+    "@danzatsu/agent-ui-vue": "workspace:*",
+    "@fontsource/inter": "^5",
+    "@iconify-icons/hugeicons": "2.0.3",
+    "@iconify/react": "6.0.4",
+    "@solidjs/web": "catalog:",
+    "i18next": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "react-i18next": "catalog:",
+    "solid-js": "catalog:",
+    "vue": "catalog:"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

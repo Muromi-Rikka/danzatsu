@@ -1,0 +1,204 @@
+{
+  "slug": "tool-call-card",
+  "related": ["running-now", "agent-trail", "agent-plan", "agent-steering"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Agent 聊天或运行日志里的工具与函数调用：调了什么、传了什么、回来了什么\n- 每轮调用多个工具时把它们分组，答案才不会被卡片淹没\n- 面向开发者的视图，需要复制确切参数或结果来排查"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 没有工具调用的纯推理——用 Thinking State 或 Thinking Loader\n- 从不关心 JSON 的终端用户——一行状态加日志就够了\n- 兆字节级的载荷——先裁剪或分页；卡片会把整段字符串渲染出来"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { ToolCallCard } from \"@danzatsu/agent-ui-blocks/tool-call-card\";\n\nfunction GlobeIcon() {\n  return (\n    <svg viewBox=\"0 0 16 16\" aria-hidden=\"true\">\n      <circle cx=\"8\" cy=\"8\" r=\"6\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.2\" />\n      <path\n        d=\"M2 8h12M8 2c2.2 2 2.2 10 0 12M8 2c-2.2 2-2.2 10 0 12\"\n        fill=\"none\"\n        stroke=\"currentColor\"\n        strokeWidth=\"1.2\"\n      />\n    </svg>\n  );\n}\n\nconst ARGS = { query: \"CRM pricing 2026\", max_results: 5 };\n\nconst RESULT = {\n  results: [\n    {\n      title: \"HubSpot Sales Hub pricing\",\n      url: \"https://www.hubspot.com/pricing/sales\",\n      price_per_seat: 90,\n    },\n    {\n      title: \"Pipedrive plans and pricing\",\n      url: \"https://www.pipedrive.com/en/pricing\",\n      price_per_seat: 49,\n    },\n    { title: \"Attio pricing\", url: \"https://attio.com/pricing\", price_per_seat: 59 },\n    { title: \"Close CRM pricing\", url: \"https://www.close.com/pricing\", price_per_seat: 49 },\n    {\n      title: \"Salesforce Starter Suite\",\n      url: \"https://www.salesforce.com/sales/pricing\",\n      price_per_seat: 25,\n    },\n  ],\n  total: 5,\n  cached: false,\n};\n\nexport default function Example() {\n  const [open, setOpen] = useState(true);\n\n  return (\n    <div style={{ display: \"grid\", gap: 10, width: \"100%\", maxWidth: 480 }}>\n      <ToolCallCard\n        name=\"search_web\"\n        icon={<GlobeIcon />}\n        status=\"success\"\n        summary=\"Searched the web for 'CRM pricing 2026'\"\n        args={ARGS}\n        result={RESULT}\n        duration={1420}\n        open={open}\n        onOpenChange={setOpen}\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| name | `string` |  | 名称。 |\n| status | `ToolCallStatus` |  | 状态。 |\n| summary | `ReactNode` |  | 摘要。 |\n| icon | `ReactNode` |  | 图标。 |\n| args | `unknown` |  | 参数。 |\n| result | `unknown` |  | 结果。 |\n| error | `string` |  | 错误。 |\n| startedAt | `number` |  | 开始时间。 |\n| duration | `number` |  | 时长。 |\n| defaultOpen | `boolean` | `false` | 初始展开状态。 |\n| open | `boolean` |  | 是否打开。 |\n| onOpenChange | `(open: boolean) => void` |  | 展开变更 的处理函数。 |\n| openOnError | `boolean` | `true` | 是否出错时打开。 |\n| onRetry | `() => void` |  | 重试 的处理函数。 |\n| maxCodeHeight | `number` | `220` | 代码最大高度。 |\n| className | `string` |  | 额外类名。 |\n| ToolCallGroupProps.children | `ReactNode` |  | 内部内容。 |\n| ToolCallGroupProps.label | `string` |  | 标签。 |\n| ToolCallGroupProps.runningLabel | `string` |  | 运行中标签。 |\n| ToolCallGroupProps.duration | `number` |  | 时长。 |\n| ToolCallGroupProps.defaultOpen | `boolean` |  | 初始展开状态。 |\n| ToolCallGroupProps.open | `boolean` |  | 是否打开。 |\n| ToolCallGroupProps.onOpenChange | `(open: boolean) => void` |  | 展开变更 的处理函数。 |\n| ToolCallGroupProps.className | `string` |  | 额外类名。 |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-tclc-draw"
+            },
+            {
+              "name": "ui-tclc-in"
+            },
+            {
+              "name": "ui-tclc-pop"
+            },
+            {
+              "name": "ui-tclc-spin"
+            },
+            {
+              "name": "ui-tclc-sweep"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-tclc-draw",
+              "detail": "360ms var(--ui-tclc-ease) 160ms forwards"
+            },
+            {
+              "name": "ui-tclc-in",
+              "detail": "360ms var(--ui-tclc-ease) both"
+            },
+            {
+              "name": "ui-tclc-pop",
+              "detail": "420ms var(--ui-tclc-ease) both"
+            },
+            {
+              "name": "ui-tclc-pop",
+              "detail": "460ms cubic-bezier(0.34, 1.56, 0.64, 1) both"
+            },
+            {
+              "name": "ui-tclc-spin",
+              "detail": "800ms linear infinite"
+            },
+            {
+              "name": "ui-tclc-sweep",
+              "detail": "1.8s linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "border-radius",
+              "detail": "0ms linear 380ms"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "filter",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "380ms var(--ui-tclc-ease)"
+            },
+            {
+              "name": "max-height",
+              "detail": "420ms var(--ui-tclc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "stroke",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "200ms var(--ui-tclc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "320ms var(--ui-tclc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "360ms var(--ui-tclc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation-delay: 0ms !important"
+            },
+            {
+              "name": "animation-duration: 1ms !important"
+            },
+            {
+              "name": "animation-iteration-count: 1 !important"
+            },
+            {
+              "name": "shine: :after { display: none"
+            },
+            {
+              "name": "stroke-dashoffset: 0"
+            },
+            {
+              "name": "transition-duration: 1ms !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 360px",
+              "detail": "@container (max-width: 360px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            },
+            {
+              "name": "hover",
+              "detail": "@media (hover: hover)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

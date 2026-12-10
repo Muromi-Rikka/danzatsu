@@ -1,0 +1,105 @@
+/* shadcn new-york-v4 table, expressed in the shared palette. All values are
+   local so the file works on its own in a registry consumer. */
+.ui-table {
+  --ui-background: var(--dz-surface, #ffffff);
+  --ui-foreground: var(--dz-ink, rgba(0, 0, 0, 0.88));
+  --ui-primary: var(--dz-primary, #18181b);
+  --ui-primary-foreground: var(--dz-on-primary, #fafafa);
+  --ui-secondary: var(--dz-subtle, #f4f4f5);
+  --ui-secondary-foreground: var(--dz-ink, #18181b);
+  --ui-muted: var(--dz-subtle, #f4f4f5);
+  --ui-muted-foreground: var(--dz-muted, rgba(0, 0, 0, 0.45));
+  --ui-accent: var(--dz-subtle, #f4f4f5);
+  --ui-accent-foreground: var(--dz-ink, #18181b);
+  --ui-destructive: var(--dz-danger, #e7000b);
+  --ui-border: var(--dz-border, #e5e5e5);
+  --ui-input: var(--dz-border, #e5e5e5);
+  --ui-ring: var(--dz-focus, rgba(0, 96, 226, 0.7));
+  --ui-overlay: var(--dz-overlay, rgba(0, 0, 0, 0.5));
+  --ui-radius: var(--dz-radius, 0.625rem);
+  --ui-shadow: var(--dz-shadow-popover, 0 8px 24px rgba(0, 0, 0, 0.12));
+  --ui-font: var(--dz-font, "Inter", ui-sans-serif, system-ui, sans-serif);
+  --ui-ease: var(--dz-ease, cubic-bezier(0.32, 0.72, 0.24, 1));
+
+  box-sizing: border-box;
+  width: 100%;
+  caption-side: bottom;
+  border-collapse: collapse;
+  font-family: var(--ui-font);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ui-foreground);
+}
+
+.ui-table__container {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ui-table__header tr {
+  border-bottom: 1px solid var(--ui-border);
+  background-color: color-mix(in oklab, var(--ui-muted) 45%, transparent);
+}
+
+.ui-table__body tr:last-child {
+  border-bottom: 0;
+}
+
+.ui-table__footer {
+  border-top: 1px solid var(--ui-border);
+  background-color: color-mix(in oklab, var(--ui-muted) 50%, transparent);
+  font-weight: 500;
+}
+
+.ui-table__footer tr:last-child {
+  border-bottom: 0;
+}
+
+.ui-table__row {
+  border-bottom: 1px solid var(--ui-border);
+  transition: background-color 150ms var(--ui-ease);
+}
+
+.ui-table__row:hover {
+  background-color: color-mix(in oklab, var(--ui-muted) 50%, transparent);
+}
+
+.ui-table__row[aria-expanded="true"] {
+  background-color: color-mix(in oklab, var(--ui-muted) 50%, transparent);
+}
+
+.ui-table__row[data-state="selected"] {
+  background-color: var(--ui-muted);
+}
+
+.ui-table__head {
+  height: 40px;
+  padding: 0 8px;
+  text-align: left;
+  vertical-align: middle;
+  font-weight: 500;
+  color: var(--ui-muted-foreground);
+  white-space: nowrap;
+}
+
+.ui-table__head:has([role="checkbox"]) {
+  padding-right: 0;
+}
+
+.ui-table__cell {
+  padding: 8px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.ui-table__cell:has([role="checkbox"]) {
+  padding-right: 0;
+}
+
+.ui-table__caption {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ui-muted-foreground);
+}

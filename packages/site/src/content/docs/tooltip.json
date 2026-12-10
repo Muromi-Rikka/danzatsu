@@ -1,0 +1,41 @@
+{
+  "slug": "tooltip",
+  "related": ["accordion", "alert", "alert-dialog", "aspect-ratio"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A control needs a short explanation on hover or keyboard focus\n- An icon carries meaning that is not obvious from its shape\n- The hint is plain text and needs no interaction"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The panel has links or controls – use Popover\n- The text is long or needs structure – use HoverCard\n- The information must stay visible – place it inline"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Tooltip, TooltipContent, TooltipTrigger } from \"@danzatsu/agent-ui/tooltip\";\n\nexport default function Example() {\n  return (\n    <Tooltip>\n      <TooltipTrigger>Hover me</TooltipTrigger>\n      <TooltipContent>Saved two minutes ago</TooltipContent>\n    </Tooltip>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| children | `ReactNode` |  | Content inside. |\n| TooltipProviderProps.delayDuration | `number` |  | The delay duration. |\n| TooltipProviderProps.children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "opacity",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+---
+const { title } = Astro.props as { title: string };
+---
+
+<section class="compare__row">
+  <h3 class="doc__h3">{title}</h3>
+  <div class="compare__grid">
+    <slot />
+  </div>
+</section>

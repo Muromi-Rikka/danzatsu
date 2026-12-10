@@ -1,0 +1,338 @@
+{
+  "slug": "agent-cursors",
+  "related": ["agent-overlap-map", "conflict-radar", "flow-builder", "fallback-chain"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Agent 在你眼前写或改文档、简报或规格——文字、图片、代码与评论——你想看到谁在哪\n- 多个 Agent 同时处理一段文字：每次改动都以该 Agent 的颜色作为建议保留，直到你接受\n- 让 Agent 的工作像与队友协作——人们从 Figma 或 Google Docs 就认识的指针"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 一个 Agent 改写一条回复——用 Writing Assistant 或 Inline Diff\n- 代码或文件的改动——用 Inline Diff\n- 谁启动了哪个 Agent——用 Agent Tree"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  AgentCursors,\n  type CursorAgent,\n  type CursorBlock,\n} from \"@danzatsu/agent-ui-blocks/agent-cursors\";\n\nconst Mark = () => (\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <path\n      d=\"M12 2.6 13.9 8l5.5-1.9-3.4 4.4 4.4 3.4-5.5 1.9.1 5.7-3.9-4.1-4 4 .3-5.7L2.4 14l4.3-3.5L3.4 6l5.5 2z\"\n      fill=\"currentColor\"\n    />\n  </svg>\n);\n\nconst AGENTS: CursorAgent[] = [{ id: \"writer\", name: \"Writer\", avatar: <Mark /> }];\n\nconst BLOCKS: CursorBlock[] = [\n  { id: \"title\", kind: \"title\", text: \"The Friday note\" },\n  {\n    id: \"brief\",\n    text: \"Pulse sends your team one short brief, written from the work itself\",\n  },\n];\n\nconst INSERT = \" – one page, every Friday\";\n\nexport default function Example() {\n  const [insert, setInsert] = useState(\"\");\n\n  useEffect(() => {\n    let index = 0;\n    const handle = window.setInterval(() => {\n      index += 1;\n      setInsert(INSERT.slice(0, index));\n      if (index >= INSERT.length) window.clearInterval(handle);\n    }, 90);\n    return () => window.clearInterval(handle);\n  }, []);\n\n  const typing = insert.length < INSERT.length;\n\n  return (\n    <AgentCursors\n      title=\"Product / Launches\"\n      agents={AGENTS}\n      blocks={BLOCKS}\n      suggestions={[\n        { id: \"s1\", agent: \"writer\", block: \"brief\", at: BLOCKS[1]!.text!.length, insert },\n      ]}\n      cursors={{\n        writer: {\n          block: \"brief\",\n          at: insert.length,\n          in: \"s1\",\n          doing: \"Adding detail\",\n          typing,\n        },\n      }}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| agents | `CursorAgent[]` |  | Agent。 |\n| blocks | `CursorBlock[]` |  | 块。 |\n| cursors | `Record<string, CursorState \\| null>` |  | 光标。 |\n| comments | `CursorComment[]` |  | 评论。 |\n| onResolveComment | `(comment: CursorComment) => void` |  | 解决评论 的处理函数。 |\n| onReply | `(comment: CursorComment, text: string) => void` |  | 回复 的处理函数。 |\n| height | `number` |  | 高度。 |\n| tabs | `{ id: string; label: string }[]` |  | 选项卡。 |\n| tab | `string` |  | 选项卡。 |\n| onTabChange | `(id: string) => void` |  | 选项卡变更 的处理函数。 |\n| renderCost | `(cost: number) => string` |  | 格式化成本。 |\n| suggestions | `CursorSuggestion[]` |  | 建议。 |\n| onAccept | `(suggestion: CursorSuggestion) => void` |  | 接受 的处理函数。 |\n| onReject | `(suggestion: CursorSuggestion) => void` |  | 拒绝 的处理函数。 |\n| onAcceptAll | `() => void` |  | 全部接受 的处理函数。 |\n| following | `string \\| null` |  | 关注中。 |\n| onFollowingChange | `(id: string \\| null) => void` |  | 关注变更 的处理函数。 |\n| title | `string` | `\"Untitled\"` | 标题文本。 |\n| className | `string` |  | 额外类名。 |\n| CursorBlock.id | `string` |  | id。 |\n| CursorBlock.kind | `CursorKind` |  | 类型。 |\n| CursorBlock.text | `string` |  | 文本。 |\n| CursorBlock.width | `number` |  | 宽度。 |\n| CursorBlock.ratio | `number` |  | 比例。 |\n| CursorBlock.float | `\"left\" \\| \"right\"` |  | 浮点。 |\n| CursorBlock.loading | `boolean` |  | 是否加载中。 |\n| CursorBlock.src | `string` |  | src。 |\n| CursorBlock.alt | `string` |  | alt 文本。 |\n| CursorBlock.tone | `\"gray\" \\| \"blue\" \\| \"green\" \\| \"amber\"` |  | 语气。 |\n| CursorBlock.rows | `CursorBlock[][]` |  | 行。 |\n| CursorBlock.addRow | `boolean` |  | 是否添加行。 |\n| CursorAgent.id | `string` |  | id。 |\n| CursorAgent.name | `string` |  | 名称。 |\n| CursorAgent.color | `string` |  | 颜色。 |\n| CursorAgent.avatar | `ReactNode` |  | 头像。 |\n| CursorAgent.tint | `string` |  | 色调。 |\n| CursorAgent.cost | `number` |  | 成本。 |\n| CursorState.block | `string` |  | 块。 |\n| CursorState.at | `number` |  | 时间点。 |\n| CursorState.in | `string` |  | 内。 |\n| CursorState.select | `number` |  | 选择。 |\n| CursorState.point | `string` |  | 坐标点。 |\n| CursorState.doing | `string` |  | 进行中。 |\n| CursorState.typing | `boolean` |  | 是否输入中。 |\n| CursorState.press | `boolean` |  | 是否按压。 |\n| CursorComment.id | `string` |  | id。 |\n| CursorComment.agent | `string` |  | Agent。 |\n| CursorComment.block | `string` |  | 块。 |\n| CursorComment.at | `number` |  | 时间点。 |\n| CursorComment.x | `number` |  | x。 |\n| CursorComment.y | `number` |  | y。 |\n| CursorComment.text | `string` |  | 文本。 |\n| CursorComment.open | `boolean` |  | 是否打开。 |\n| CursorSuggestion.id | `string` |  | id。 |\n| CursorSuggestion.agent | `string` |  | Agent。 |\n| CursorSuggestion.block | `string` |  | 块。 |\n| CursorSuggestion.at | `number` |  | 时间点。 |\n| CursorSuggestion.remove | `number` |  | 移除。 |\n| CursorSuggestion.insert | `string` |  | 插入。 |\n| CursorSuggestion.note | `string` |  | 备注。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Enter: 激活当前聚焦的元素。\n- Escape: 关闭已打开的面板。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "button"
+            },
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "presentation"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"dialog\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Add row"
+            },
+            {
+              "name": "Documents"
+            },
+            {
+              "name": "Resolve comment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-acuc-blink"
+            },
+            {
+              "name": "ui-acuc-fade"
+            },
+            {
+              "name": "ui-acuc-in"
+            },
+            {
+              "name": "ui-acuc-pop"
+            },
+            {
+              "name": "ui-acuc-rise"
+            },
+            {
+              "name": "ui-acuc-row"
+            },
+            {
+              "name": "ui-acuc-shimmer"
+            },
+            {
+              "name": "ui-acuc-spin"
+            },
+            {
+              "name": "ui-acuc-view"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-acuc-blink",
+              "detail": "1100ms steps(1, end) infinite"
+            },
+            {
+              "name": "ui-acuc-fade",
+              "detail": "160ms ease both"
+            },
+            {
+              "name": "ui-acuc-fade",
+              "detail": "220ms ease both"
+            },
+            {
+              "name": "ui-acuc-fade",
+              "detail": "260ms ease both"
+            },
+            {
+              "name": "ui-acuc-fade",
+              "detail": "500ms ease both"
+            },
+            {
+              "name": "ui-acuc-in",
+              "detail": "300ms ease both"
+            },
+            {
+              "name": "ui-acuc-pop",
+              "detail": "300ms var(--ui-acuc-ease) both"
+            },
+            {
+              "name": "ui-acuc-rise",
+              "detail": "180ms var(--ui-acuc-ease) both"
+            },
+            {
+              "name": "ui-acuc-row",
+              "detail": "420ms var(--ui-acuc-ease) both"
+            },
+            {
+              "name": "ui-acuc-shimmer",
+              "detail": "1600ms linear infinite"
+            },
+            {
+              "name": "ui-acuc-spin",
+              "detail": "850ms linear infinite"
+            },
+            {
+              "name": "ui-acuc-view",
+              "detail": "380ms var(--ui-acuc-ease) both"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "border-radius",
+              "detail": "340ms var(--ui-acuc-ease)"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "340ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "340ms var(--ui-acuc-ease)"
+            },
+            {
+              "name": "height",
+              "detail": "420ms var(--ui-acuc-ease)"
+            },
+            {
+              "name": "left",
+              "detail": "340ms var(--ui-acuc-ease)"
+            },
+            {
+              "name": "margin-top",
+              "detail": "320ms var(--ui-acuc-ease)"
+            },
+            {
+              "name": "max-height",
+              "detail": "320ms var(--ui-acuc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "120ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease 140ms"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "260ms ease"
+            },
+            {
+              "name": "top",
+              "detail": "340ms var(--ui-acuc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "110ms linear"
+            },
+            {
+              "name": "transform",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "220ms var(--ui-acuc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "var(--ui-acuc-glide) var(--ui-acuc-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "340ms var(--ui-acuc-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "620ms var(--ui-acuc-ease)"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "viewport",
+          "items": [
+            {
+              "name": "≤ 520px",
+              "detail": "@media (max-width: 520px)"
+            }
+          ]
+        },
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 340px",
+              "detail": "@container agc (max-width: 340px)"
+            },
+            {
+              "name": "≤ 480px",
+              "detail": "@container (max-width: 480px)"
+            },
+            {
+              "name": "≤ 480px",
+              "detail": "@container agc (max-width: 480px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

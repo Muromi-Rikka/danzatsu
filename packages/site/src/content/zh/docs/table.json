@@ -1,0 +1,37 @@
+{
+  "slug": "table",
+  "related": ["tabs", "textarea", "toast", "toggle"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 可对比的记录行需要对齐列和表头\n- 页脚需要对行求和或汇总\n- 密集数据应在自己的容器内滚动"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 只有两三个值 – 定义列表或卡片更易读\n- 树形或层级数据 – 用树组件\n- 带复杂控件的可编辑单元格 – 那是网格的职责"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Table,\n  TableBody,\n  TableCell,\n  TableHead,\n  TableHeader,\n  TableRow,\n} from \"@danzatsu/agent-ui/table\";\n\nconst ROWS = [\n  [\"Migrate users table\", \"Claude Opus 5.5\", \"Waiting\"],\n  [\"Clean up CRM contacts\", \"Llama 5 8B\", \"Failed\"],\n  [\"Review PR #482\", \"DeepSeek V4\", \"Running\"],\n  [\"Weekly metrics digest\", \"Llama 5 8B\", \"Done\"],\n];\n\nexport default function Example() {\n  return (\n    <Table>\n      <TableHeader>\n        <TableRow>\n          <TableHead>Task</TableHead>\n          <TableHead>Agent</TableHead>\n          <TableHead>Status</TableHead>\n        </TableRow>\n      </TableHeader>\n      <TableBody>\n        {ROWS.map(([task, agent, status]) => (\n          <TableRow key={task}>\n            <TableCell>{task}</TableCell>\n            <TableCell>{agent}</TableCell>\n            <TableCell>{status}</TableCell>\n          </TableRow>\n        ))}\n      </TableBody>\n    </Table>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

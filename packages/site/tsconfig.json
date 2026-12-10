@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "customConditions": ["@danzatsu/source"],
+    "types": ["vite/client"],
+    "resolveJsonModule": true
+  },
+  "include": ["src"]
+}

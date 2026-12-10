@@ -1,0 +1,170 @@
+{
+  "slug": "agent-metro-map",
+  "related": ["agent-router", "agent-handoff", "agent-workbench", "agent-cursors"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 展示多个 Agent 同时工作的一次运行——谁在哪、工作在哪里交汇、前面还有什么\n- 把发布、上线或入职画成一眼能读的路线，像地铁图\n- 运行中有需要人批准的一站，就标在地图上"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 一个 Agent 的状态以及它在状态间移动了多频繁——用 Agent State Machine\n- 谁在何时做什么，按泳道——用 Handoff Swimlanes\n- 每条消息与工具调用按顺序——用 Agent Sequence"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  AgentMetroMap,\n  type MetroLine,\n  type MetroLineStatus,\n  type MetroStation,\n} from \"@danzatsu/agent-ui-blocks/agent-metro-map\";\n\nconst STATIONS: MetroStation[] = [\n  { id: \"brief\", label: \"Brief\", col: 0, row: 1 },\n  { id: \"split\", label: \"Split work\", col: 1, row: 1 },\n  { id: \"track\", label: \"Track\", col: 2, row: 1 },\n  { id: \"review\", label: \"Review\", col: 3, row: 1 },\n  { id: \"prod\", label: \"Production\", col: 4, row: 1 },\n  { id: \"branch\", label: \"Branch\", col: 1, row: 2 },\n  { id: \"code\", label: \"Write fix\", col: 2, row: 2 },\n  { id: \"tests\", label: \"Tests\", col: 3, row: 2 },\n  { id: \"question\", label: \"Question\", col: 0, row: 0, labelSide: \"above\" },\n  { id: \"search\", label: \"Search\", col: 1, row: 0, labelSide: \"above\" },\n  { id: \"docs\", label: \"Read docs\", col: 2, row: 0, labelSide: \"above\" },\n];\n\nconst LINES: MetroLine[] = [\n  {\n    id: \"planner\",\n    name: \"Planner\",\n    model: \"Claude Opus 5.5\",\n    stations: [\"brief\", \"split\", \"track\", \"review\", \"prod\"],\n  },\n  {\n    id: \"coder\",\n    name: \"Coder\",\n    model: \"GPT-5.5 Codex\",\n    stations: [\"split\", \"branch\", \"code\", \"tests\", \"review\"],\n  },\n  {\n    id: \"research\",\n    name: \"Researcher\",\n    model: \"Claude Sonnet 5.5\",\n    stations: [\"question\", \"search\", \"docs\", \"code\"],\n  },\n];\n\nconst BEATS: Array<Array<[string, MetroLineStatus]>> = [\n  [\n    [\"brief\", \"running\"],\n    [\"split\", \"running\"],\n    [\"question\", \"running\"],\n  ],\n  [\n    [\"split\", \"running\"],\n    [\"code\", \"running\"],\n    [\"docs\", \"running\"],\n  ],\n  [\n    [\"track\", \"running\"],\n    [\"tests\", \"done\"],\n    [\"code\", \"done\"],\n  ],\n  [\n    [\"review\", \"done\"],\n    [\"review\", \"done\"],\n    [\"code\", \"done\"],\n  ],\n  [\n    [\"prod\", \"done\"],\n    [\"review\", \"done\"],\n    [\"code\", \"done\"],\n  ],\n];\n\nexport default function Example() {\n  const [frame, setFrame] = useState(0);\n\n  useEffect(() => {\n    const timer = window.setTimeout(\n      () => setFrame(frame === BEATS.length - 1 ? 0 : frame + 1),\n      1800,\n    );\n    return () => window.clearTimeout(timer);\n  }, [frame]);\n\n  const lines: MetroLine[] = LINES.map((line, index) => {\n    const beat = BEATS[frame]?.[index];\n    const at = beat?.[0] ?? line.stations[0];\n    const status = beat?.[1] ?? \"idle\";\n    return Object.assign({}, line, { at, status });\n  });\n\n  return <AgentMetroMap title=\"Ship v2.4\" lines={lines} stations={STATIONS} />;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| stations | `MetroStation[]` |  | 站点。 |\n| lines | `MetroLine[]` |  | 行。 |\n| title | `string` | `\"Metro map\"` | 标题文本。 |\n| onApprove | `(station: MetroStation) => void` |  | 批准 的处理函数。 |\n| onReject | `(station: MetroStation) => void` |  | 拒绝 的处理函数。 |\n| onSelect | `(selection: MetroSelection) => void` |  | 选择 的处理函数。 |\n| className | `string` |  | 额外类名。 |\n| MetroTool.name | `string` |  | 名称。 |\n| MetroTool.logo | `ReactNode` |  | 标识。 |\n| MetroStation.id | `string` |  | id。 |\n| MetroStation.label | `string` |  | 标签。 |\n| MetroStation.col | `number` |  | 列。 |\n| MetroStation.row | `number` |  | 行。 |\n| MetroStation.labelSide | `MetroLabelSide` |  | 标签侧。 |\n| MetroStation.status | `MetroStatus` |  | 状态。 |\n| MetroStation.detail | `string` |  | 细节。 |\n| MetroStation.tools | `MetroTool[]` |  | 工具。 |\n| MetroStation.duration | `number` |  | 时长。 |\n| MetroLine.id | `string` |  | id。 |\n| MetroLine.name | `string` |  | 名称。 |\n| MetroLine.stations | `string[]` |  | 站点。 |\n| MetroLine.at | `string` |  | 时间点。 |\n| MetroLine.status | `MetroLineStatus` |  | 状态。 |\n| MetroLine.color | `string` |  | 颜色。 |\n| MetroLine.model | `string` |  | 模型。 |\n| MetroLine.logo | `ReactNode` |  | 标识。 |\n| Route.line | `MetroLine` |  | 行。 |\n| Route.stops | `string[]` |  | 停靠点。 |\n| Route.points | `Point[]` |  | 坐标点。 |\n| Route.index | `number[]` |  | 索引。 |\n| Route.position | `number` |  | 位置。 |\n| Diagram.byId | `Map<string, MetroStation>` |  | 按 id。 |\n| Diagram.list | `MetroStation[]` |  | 列表。 |\n| Diagram.routes | `Route[]` |  | 路由。 |\n| Diagram.through | `Map<string, string[]>` |  | 通过。 |\n| Diagram.side | `Map<string, MetroLabelSide>` |  | 方向。 |\n| Diagram.width | `number` |  | 宽度。 |\n| Diagram.height | `number` |  | 高度。 |\n| Diagram.fit | `number` |  | 适配。 |\n| Diagram.at | `(station: MetroStation) => Point` |  | 时间点。 |\n| Diagram.keep | `Set<string>` |  | 保留。 |\n| Grow.from | `number` |  | 起点。 |\n| Grow.to | `number` |  | 目标。 |\n| Grow.n | `number` |  | n。 |\n| OpenItem.kind | `\"station\" \\| \"line\"` |  | 类型。 |\n| OpenItem.id | `string` |  | id。 |\n| OpenItem.el | `HTMLElement` |  | 元素。 |\n| OpenItem.kb | `boolean` |  | 是否有键盘。 |\n| CardProps.anchor | `HTMLElement` |  | 锚点。 |\n| CardProps.bounds | `RefObject<HTMLElement \\| null>` |  | 边界。 |\n| CardProps.label | `string` |  | 标签。 |\n| CardProps.focusIn | `boolean` |  | 是否聚焦进入。 |\n| CardProps.onClose | `(focus?: boolean) => void` |  | 关闭 的处理函数。 |\n| CardProps.children | `ReactNode` |  | 内部内容。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: 关闭已打开的面板。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Close"
+            },
+            {
+              "name": "Lines"
+            },
+            {
+              "name": "Tools"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-ammc-ask"
+            },
+            {
+              "name": "ui-ammc-draw"
+            },
+            {
+              "name": "ui-ammc-fade"
+            },
+            {
+              "name": "ui-ammc-pixel"
+            },
+            {
+              "name": "ui-ammc-pop"
+            },
+            {
+              "name": "ui-ammc-pop-up"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-name",
+              "detail": "ui-ammc-pop-up"
+            },
+            {
+              "name": "ui-ammc-ask",
+              "detail": "2s ease-in-out infinite"
+            },
+            {
+              "name": "ui-ammc-draw",
+              "detail": "ease-in-out both"
+            },
+            {
+              "name": "ui-ammc-fade",
+              "detail": "400ms ease 300ms backwards"
+            },
+            {
+              "name": "ui-ammc-fade",
+              "detail": "500ms ease calc(80ms + var(--ui-ammc-i, 0) * 90ms) backwards"
+            },
+            {
+              "name": "ui-ammc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-ammc-pop",
+              "detail": "180ms var(--ui-ammc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "260ms ease"
+            },
+            {
+              "name": "stroke",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "200ms var(--ui-ammc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

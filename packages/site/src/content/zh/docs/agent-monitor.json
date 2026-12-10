@@ -1,0 +1,259 @@
+{
+  "slug": "agent-monitor",
+  "related": ["agent-inbox", "tool-call-card", "running-now", "agent-trail"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 在仪表盘卡片或侧栏里始终盯着一个 Agent：当前步骤、计时与至今的花费\n- Agent 碰真实系统前必须先问一句——部署、退款、发布：卡片显示确切命令，键盘上按 Allow 或 Decline\n- 需要知道时间花在哪个工具上：时间条与图标不用打开日志就能回答"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 需要每次工具调用的完整输入与输出——用 Trace Waterfall\n- 同时有多个 Agent 在跑——用 Agent Lanes 或 Agent Tree\n- 只需要一行「思考中」——一个会闪的标签就够了"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { AgentMonitor, type AgentRunStep } from \"@danzatsu/agent-ui-blocks/agent-monitor\";\n\nconst STEPS: AgentRunStep[] = [\n  {\n    id: \"issues\",\n    label: \"Collected 14 issues\",\n    tool: \"Linear\",\n    state: \"done\",\n    took: 1700,\n    output: \"cycle:v3.2 status:done\",\n  },\n  {\n    id: \"diff\",\n    label: \"Compared 38 commits\",\n    tool: \"GitHub\",\n    state: \"done\",\n    took: 2300,\n    output: \"git log v3.1..main --oneline\",\n  },\n  {\n    id: \"notes\",\n    label: \"Drafted the release notes\",\n    tool: \"Notion\",\n    state: \"done\",\n    took: 2800,\n    output: \"Releases / v3.2\",\n  },\n  {\n    id: \"build\",\n    label: \"Building the preview\",\n    tool: \"Terminal\",\n    kind: \"run\",\n    state: \"running\",\n    output: \"npm run build && npm run smoke\",\n  },\n  {\n    id: \"tag\",\n    label: \"Publishing v3.2.0\",\n    tool: \"GitHub\",\n    kind: \"run\",\n    state: \"queued\",\n    output: \"gh release create v3.2.0 --latest\",\n  },\n];\n\nexport default function Example() {\n  const [decision, setDecision] = useState<\"waiting\" | \"allowed\" | \"declined\">(\"waiting\");\n\n  return (\n    <AgentMonitor\n      state={decision === \"allowed\" ? \"running\" : decision === \"declined\" ? \"cancelled\" : \"waiting\"}\n      agent={{ name: \"Release agent\", role: \"web-app v3.2\" }}\n      steps={STEPS}\n      cost={0.024}\n      ask={\n        decision === \"waiting\"\n          ? { title: \"Ready to ship\", command: \"gh release create v3.2.0 --latest\" }\n          : undefined\n      }\n      onAllow={() => setDecision(\"allowed\")}\n      onDecline={() => setDecision(\"declined\")}\n      onOpenLog={() => setDecision(\"waiting\")}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| state | `AgentRunState` | `\"idle\"` | 状态。 |\n| agent | `{ name: string; role?: string; mark?: ReactNode }` |  | Agent。 |\n| steps | `AgentRunStep[]` |  | 步骤。 |\n| current | `{ label: string; kind?: AgentStepKind; icon?: ReactNode }` |  | 当前。 |\n| since | `number` |  | 起始时间。 |\n| until | `number` |  | 截止时间。 |\n| now | `number` |  | 以毫秒计的时钟。 |\n| pausedFor | `number` | `0` | 暂停时长。 |\n| cost | `number` |  | 成本。 |\n| ask | `{ title: string; command?: string; icon?: ReactNode }` |  | 询问。 |\n| outcome | `{ added?: number; removed?: number; files?: number; note?: string }` |  | 结果。 |\n| error | `string` |  | 错误。 |\n| onAllow | `() => void` |  | 允许 的处理函数。 |\n| onDecline | `() => void` |  | 拒绝 的处理函数。 |\n| onPause | `() => void` |  | 暂停 的处理函数。 |\n| onResume | `() => void` |  | 继续 的处理函数。 |\n| onCancel | `() => void` |  | 取消 的处理函数。 |\n| onRetry | `() => void` |  | 重试 的处理函数。 |\n| onOpenLog | `() => void` |  | 打开日志 的处理函数。 |\n| defaultFolded | `boolean` | `false` | 初始折叠状态。 |\n| className | `string` |  | 额外类名。 |\n| AgentRunStep.id | `string` |  | id。 |\n| AgentRunStep.label | `string` |  | 标签。 |\n| AgentRunStep.kind | `AgentStepKind` |  | 类型。 |\n| AgentRunStep.icon | `ReactNode` |  | 图标。 |\n| AgentRunStep.state | `AgentRunStepState` |  | 状态。 |\n| AgentRunStep.since | `number` |  | 起始时间。 |\n| AgentRunStep.took | `number` |  | 耗时。 |\n| AgentRunStep.tool | `string` |  | 工具。 |\n| AgentRunStep.detail | `string` |  | 细节。 |\n| AgentRunStep.output | `string` |  | 输出。 |\n| SwapLayer.id | `number` |  | id。 |\n| SwapLayer.value | `string` |  | 值。 |\n| SwapLayer.node | `ReactNode` |  | 节点。 |\n| SwapLayer.state | `\"leaving\" \\| \"coming\"` |  | 状态。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- ArrowDown: 向下移动选择。\n- ArrowUp: 向上移动选择。\n- Escape: 关闭已打开的面板。\n- Enter: 激活当前聚焦的元素。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "img"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Close"
+            },
+            {
+              "name": "Fold away"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-agmc-breathe"
+            },
+            {
+              "name": "ui-agmc-drop"
+            },
+            {
+              "name": "ui-agmc-grow"
+            },
+            {
+              "name": "ui-agmc-in"
+            },
+            {
+              "name": "ui-agmc-join"
+            },
+            {
+              "name": "ui-agmc-morph-in"
+            },
+            {
+              "name": "ui-agmc-morph-out"
+            },
+            {
+              "name": "ui-agmc-open"
+            },
+            {
+              "name": "ui-agmc-out"
+            },
+            {
+              "name": "ui-agmc-pop"
+            },
+            {
+              "name": "ui-agmc-sheen"
+            },
+            {
+              "name": "ui-agmc-shine"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-agmc-breathe",
+              "detail": "1400ms ease-in-out infinite"
+            },
+            {
+              "name": "ui-agmc-breathe",
+              "detail": "1600ms ease-in-out infinite"
+            },
+            {
+              "name": "ui-agmc-drop",
+              "detail": "460ms var(--ui-agmc-ease) backwards"
+            },
+            {
+              "name": "ui-agmc-grow",
+              "detail": "420ms var(--ui-agmc-ease) backwards"
+            },
+            {
+              "name": "ui-agmc-in",
+              "detail": "380ms var(--ui-agmc-ease) both"
+            },
+            {
+              "name": "ui-agmc-join",
+              "detail": "480ms var(--ui-agmc-ease) backwards"
+            },
+            {
+              "name": "ui-agmc-morph-in",
+              "detail": "380ms var(--ui-agmc-ease) both"
+            },
+            {
+              "name": "ui-agmc-morph-out",
+              "detail": "240ms ease both"
+            },
+            {
+              "name": "ui-agmc-open",
+              "detail": "300ms var(--ui-agmc-ease) both"
+            },
+            {
+              "name": "ui-agmc-open",
+              "detail": "340ms var(--ui-agmc-ease) both"
+            },
+            {
+              "name": "ui-agmc-out",
+              "detail": "380ms var(--ui-agmc-ease) both"
+            },
+            {
+              "name": "ui-agmc-pop",
+              "detail": "260ms var(--ui-agmc-ease) both"
+            },
+            {
+              "name": "ui-agmc-sheen",
+              "detail": "1600ms ease-in-out infinite"
+            },
+            {
+              "name": "ui-agmc-shine",
+              "detail": "1500ms linear infinite"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "400ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "150ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "150ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "filter",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "flex-grow",
+              "detail": "300ms linear"
+            },
+            {
+              "name": "height",
+              "detail": "420ms var(--ui-agmc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "150ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "220ms var(--ui-agmc-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "380ms var(--ui-agmc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation-duration: 1ms !important"
+            },
+            {
+              "name": "animation-iteration-count: 1 !important"
+            },
+            {
+              "name": "transition-duration: 1ms !important"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

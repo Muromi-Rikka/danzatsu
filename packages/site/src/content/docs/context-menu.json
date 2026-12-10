@@ -1,0 +1,41 @@
+{
+  "slug": "context-menu",
+  "related": ["date-picker", "dialog", "drawer", "dropdown-menu"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A canvas, file or list row exposes actions on right-click\n- The actions apply only to the region under the pointer\n- Long-press should offer the same menu on touch devices"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The actions belong to the page toolbar – use DropdownMenu\n- The user needs a persistent command strip – use Menubar\n- The right-click should open a form – use Dialog instead"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuItem,\n  ContextMenuLabel,\n  ContextMenuSeparator,\n  ContextMenuTrigger,\n} from \"@danzatsu/agent-ui/context-menu\";\n\nexport default function Example() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger>\n        <div\n          style={{\n            border: \"1px dashed rgba(0, 0, 0, 0.24)\",\n            borderRadius: 8,\n            padding: \"18px 20px\",\n          }}\n        >\n          Right-click this area\n        </div>\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuLabel>trace.json</ContextMenuLabel>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Copy path</ContextMenuItem>\n        <ContextMenuSeparator />\n        <ContextMenuItem>Reveal in folder</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "opacity",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

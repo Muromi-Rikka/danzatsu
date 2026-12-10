@@ -1,0 +1,187 @@
+{
+  "slug": "handoff-swimlanes",
+  "related": ["agent-timing", "agent-lanes", "trace-waterfall", "cost-waterfall"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 展示多 Agent 运行里谁做什么，以及工作何时在 Agent、工具与人之间转手\n- 运行中间有审批：有人得看到什么在等自己，并就地批准\n- 把固定流程——发布、入职、审核——画成人们从 BPMN 就熟悉的图"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 一次运行的每条消息与工具调用按顺序——用 Agent Sequence\n- Agent 生成子 Agent 形成的树——用 Agent Tree\n- 每步在时间轴上花了多久——用 Trace Waterfall"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  HandoffSwimlanes,\n  type SwimLane,\n  type SwimTask,\n} from \"@danzatsu/agent-ui-blocks/handoff-swimlanes\";\n\nconst LANES: SwimLane[] = [\n  { id: \"you\", name: \"You\", kind: \"person\", role: \"Owner\" },\n  { id: \"planner\", name: \"Planner\", role: \"Splits the work\" },\n  { id: \"coder\", name: \"Coder\", role: \"Writes code\" },\n  { id: \"writer\", name: \"Writer\", role: \"Docs & changelog\" },\n  { id: \"vercel\", name: \"Vercel\", kind: \"tool\", role: \"Deploys\" },\n];\n\nconst TASKS: SwimTask[] = [\n  { id: \"start\", lane: \"you\", title: \"Ship the billing fix\", kind: \"start\", status: \"done\" },\n  {\n    id: \"plan\",\n    lane: \"planner\",\n    title: \"Split into tasks\",\n    status: \"done\",\n    duration: \"14s\",\n    detail: \"A rounding fix and a changelog entry for it.\",\n  },\n  {\n    id: \"fix\",\n    lane: \"coder\",\n    title: \"Fix invoice rounding\",\n    status: \"active\",\n    after: [\"plan\"],\n    detail: \"Rounds once per invoice instead of per line – PR #482.\",\n  },\n  {\n    id: \"notes\",\n    lane: \"writer\",\n    title: \"Draft the changelog\",\n    status: \"active\",\n    after: [\"plan\"],\n    detail: \"Invoice totals now match your line items to the cent.\",\n  },\n  {\n    id: \"approve\",\n    lane: \"you\",\n    title: \"Approve deploy\",\n    kind: \"gate\",\n    status: \"queued\",\n    after: [\"fix\", \"notes\"],\n    detail: \"PR #482 and the changelog go out together.\",\n  },\n  {\n    id: \"deploy\",\n    lane: \"vercel\",\n    title: \"Deploy to production\",\n    status: \"queued\",\n    after: [\"approve\"],\n  },\n  { id: \"end\", lane: \"you\", title: \"Shipped\", kind: \"end\", status: \"queued\" },\n];\n\n/** Two tasks after the same one run side by side; the gate waits for both. */\nexport default function Example() {\n  return <HandoffSwimlanes title=\"Ship the billing fix\" lanes={LANES} tasks={TASKS} />;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| lanes | `SwimLane[]` |  | 轨道。 |\n| tasks | `SwimTask[]` |  | 任务。 |\n| title | `string` | `\"Handoffs\"` | 标题文本。 |\n| onSelect | `(task: SwimTask \\| null) => void` |  | 选择 的处理函数。 |\n| onApprove | `(task: SwimTask) => void` |  | 批准 的处理函数。 |\n| onReject | `(task: SwimTask) => void` |  | 拒绝 的处理函数。 |\n| className | `string` |  | 额外类名。 |\n| SwimLane.id | `string` |  | id。 |\n| SwimLane.name | `string` |  | 名称。 |\n| SwimLane.kind | `\"person\" \\| \"agent\" \\| \"tool\"` |  | 类型。 |\n| SwimLane.role | `string` |  | 角色。 |\n| SwimLane.logo | `ReactNode` |  | 标识。 |\n| SwimLane.color | `string` |  | 颜色。 |\n| SwimLane.description | `string` |  | 说明。 |\n| SwimTask.id | `string` |  | id。 |\n| SwimTask.lane | `string` |  | 轨道。 |\n| SwimTask.title | `string` |  | 标题文本。 |\n| SwimTask.status | `\"queued\" \\| \"active\" \\| \"waiting\" \\| \"done\" \\| \"failed\" \\| \"skipped\"` |  | 状态。 |\n| SwimTask.kind | `\"task\" \\| \"gate\" \\| \"start\" \\| \"end\"` |  | 类型。 |\n| SwimTask.after | `string[]` |  | 之后。 |\n| SwimTask.duration | `string` |  | 时长。 |\n| SwimTask.detail | `string` |  | 细节。 |\n| Graph.tasks | `SwimTask[]` |  | 任务。 |\n| Graph.deps | `Map<string, string[]>` |  | 依赖。 |\n| Graph.children | `Map<string, string[]>` |  | 内部内容。 |\n| Graph.depth | `Map<string, number>` |  | 深度。 |\n| Graph.columns | `number` |  | 列。 |\n| NodeGeom.task | `SwimTask` |  | 任务。 |\n| NodeGeom.kind | `NodeKind` |  | 类型。 |\n| NodeGeom.status | `NodeStatus` |  | 状态。 |\n| NodeGeom.col | `number` |  | 列。 |\n| NodeGeom.lane | `number` |  | 轨道。 |\n| NodeGeom.x | `number` |  | x。 |\n| NodeGeom.y | `number` |  | y。 |\n| NodeGeom.w | `number` |  | w。 |\n| EdgeGeom.key | `string` |  | 键。 |\n| EdgeGeom.from | `NodeGeom` |  | 起点。 |\n| EdgeGeom.to | `NodeGeom` |  | 目标。 |\n| EdgeGeom.d | `string` |  | d。 |\n| EdgeGeom.head | `string` |  | 头部。 |\n| EdgeGeom.state | `EdgeState` |  | 状态。 |\n| DotGeom.key | `string` |  | 键。 |\n| DotGeom.from | `NodeGeom` |  | 起点。 |\n| DotGeom.x | `number` |  | x。 |\n| DotGeom.y | `number` |  | y。 |\n| DotGeom.state | `\"live\" \\| \"done\" \\| \"next\"` |  | 状态。 |\n| DotGeom.color | `string \\| undefined` |  | 颜色。 |\n| Layout.nodes | `Map<string, NodeGeom>` |  | 节点。 |\n| Layout.edges | `EdgeGeom[]` |  | 边。 |\n| Layout.dots | `DotGeom[]` |  | 圆点。 |\n| Layout.order | `NodeGeom[]` |  | 顺序。 |\n| Layout.width | `number` |  | 宽度。 |\n| Layout.height | `number` |  | 高度。 |\n| Layout.boxW | `number` |  | 盒子宽度。 |\n| Layout.fit | `number` |  | 适配。 |\n| Layout.label | `number` |  | 标签。 |\n| Layout.narrow | `boolean` |  | 是否窄。 |\n| OpenCard.kind | `\"task\" \\| \"lane\"` |  | 类型。 |\n| OpenCard.id | `string` |  | id。 |\n| OpenCard.el | `HTMLElement` |  | 元素。 |\n| OpenCard.kb | `boolean` |  | 是否有键盘。 |\n| CardProps.target | `OpenCard` |  | 目标。 |\n| CardProps.nodes | `Map<string, NodeGeom>` |  | 节点。 |\n| CardProps.edges | `EdgeGeom[]` |  | 边。 |\n| CardProps.lanes | `Map<string, SwimLane>` |  | 轨道。 |\n| CardProps.colors | `Map<string, string>` |  | 颜色。 |\n| CardProps.busyLanes | `Set<string>` |  | 繁忙轨道。 |\n| CardProps.boundsRef | `RefObject<HTMLElement \\| null>` |  | 边界 ref。 |\n| CardProps.clipRef | `RefObject<HTMLDivElement \\| null>` |  | 裁剪 ref。 |\n| CardProps.onClose | `(restore?: boolean) => void` |  | 关闭 的处理函数。 |\n| CardProps.onApprove | `(task: SwimTask) => void` |  | 批准 的处理函数。 |\n| CardProps.onReject | `(task: SwimTask) => void` |  | 拒绝 的处理函数。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: 关闭已打开的面板。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Close"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-hsc-ask"
+            },
+            {
+              "name": "ui-hsc-draw"
+            },
+            {
+              "name": "ui-hsc-fade"
+            },
+            {
+              "name": "ui-hsc-in"
+            },
+            {
+              "name": "ui-hsc-pixel"
+            },
+            {
+              "name": "ui-hsc-pop"
+            },
+            {
+              "name": "ui-hsc-pop-up"
+            },
+            {
+              "name": "ui-hsc-pulse"
+            },
+            {
+              "name": "ui-hsc-sheen"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-name",
+              "detail": "ui-hsc-pop-up"
+            },
+            {
+              "name": "ui-hsc-ask",
+              "detail": "2s ease-in-out infinite"
+            },
+            {
+              "name": "ui-hsc-draw",
+              "detail": "520ms var(--ui-hsc-ease) calc(120ms + var(--ui-hsc-i) * 70ms) backwards"
+            },
+            {
+              "name": "ui-hsc-fade",
+              "detail": "240ms ease calc(520ms + var(--ui-hsc-i) * 70ms) backwards"
+            },
+            {
+              "name": "ui-hsc-fade",
+              "detail": "240ms ease calc(80ms + var(--ui-hsc-i) * 70ms) backwards"
+            },
+            {
+              "name": "ui-hsc-in",
+              "detail": "360ms var(--ui-hsc-ease) calc(80ms + var(--ui-hsc-i) * 70ms) backwards"
+            },
+            {
+              "name": "ui-hsc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-hsc-pop",
+              "detail": "180ms var(--ui-hsc-ease) both"
+            },
+            {
+              "name": "ui-hsc-pulse",
+              "detail": "1.6s ease-in-out infinite"
+            },
+            {
+              "name": "ui-hsc-sheen",
+              "detail": "1.8s ease-in-out infinite"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "stroke",
+              "detail": "300ms ease"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

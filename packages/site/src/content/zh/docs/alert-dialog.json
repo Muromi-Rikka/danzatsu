@@ -1,0 +1,59 @@
+{
+  "slug": "alert-dialog",
+  "related": ["aspect-ratio", "avatar", "badge", "breadcrumb"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 破坏性或不可撤销的操作需要明确的确认\n- 按 Escape 或点击外部不应关闭该问题\n- 用户必须在两个明确结果之间做选择"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 用户只是在浏览内容、可随时关闭 – 用 Dialog\n- 简短说明能放进浮层 – 用 Popover\n- 操作可逆且无需确认 – 普通 Button 就够"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogHeader,\n  AlertDialogTitle,\n  AlertDialogTrigger,\n} from \"@danzatsu/agent-ui/alert-dialog\";\n\nexport default function Example() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger>Publish release</AlertDialogTrigger>\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogTitle>Publish this release?</AlertDialogTitle>\n          <AlertDialogDescription>\n            The release becomes available to every workspace immediately.\n          </AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Cancel</AlertDialogCancel>\n          <AlertDialogAction>Publish</AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| children | `ReactNode` |  | 确认框内容：触发器、遮罩与内容面板。 |\n| AlertDialogPortalProps.container | `ComponentProps<typeof UIAlertDialogContent>[\"container\"]` |  | 把弹层渲染到该元素内，而不是就地渲染。 |\n| AlertDialogPortalProps.inline | `boolean` |  | 为 true 时让确认框与遮罩留在页面原位置。 |\n| AlertDialogPortalProps.children | `ReactNode` |  | 由该默认值作用域包裹的触发器与内容。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms var(--ui-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "200ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "viewport",
+          "items": [
+            {
+              "name": "≥ 640px",
+              "detail": "@media (min-width: 640px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "slug": "agent-handoff",
+  "related": ["agent-workbench", "agent-cursors", "agent-overlap-map", "conflict-radar"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Several agents work on tasks one after another – research, analysis, writing, review – and people need to see what each one passed on\n- Debugging multi-agent pipelines: where did the context get lost?\n- Letting people push a task on to a later agent and watch it travel down the relay"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Agents working side by side at the same time – use Agent Lanes\n- Who started whom, as a hierarchy – use Agent Tree"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  AgentHandoff,\n  type Relay,\n  type RelayAgent,\n  type RelayItem,\n  type RelayTask,\n} from \"@danzatsu/agent-ui-blocks/agent-handoff\";\n\nconst AGENTS: RelayAgent[] = [\n  {\n    id: \"research\",\n    name: \"Researcher\",\n    model: \"Claude Opus 5.5\",\n    description: \"Finds the sources and the angle.\",\n    cost: 1.24,\n  },\n  {\n    id: \"writer\",\n    name: \"Writer\",\n    model: \"GPT-5\",\n    description: \"Turns the brief into a first draft.\",\n    cost: 0.57,\n  },\n];\n\nconst ITEMS: RelayItem[] = [\n  { id: \"good\", label: \"50 good replies\", kind: \"source\" },\n  { id: \"pol\", label: \"refund-policy.md\", kind: \"file\" },\n  {\n    id: \"edge\",\n    label: \"2 edge cases\",\n    kind: \"note\",\n    lost: true,\n    why: \"Cut when the replies were summarized – they were in the long tail.\",\n  },\n  { id: \"spec\", label: \"endpoints.yaml\", kind: \"file\" },\n  {\n    id: \"quotes\",\n    label: \"3 user quotes\",\n    kind: \"note\",\n    lost: true,\n    why: \"Over the Writer's 32k context budget – summarized away before the handoff.\",\n  },\n];\n\nconst RELAYS: Relay[] = [\n  {\n    id: \"macro-0\",\n    from: \"research\",\n    to: \"writer\",\n    task: \"Support macro for refunds\",\n    items: [\"good\", \"pol\", \"edge\"],\n  },\n  {\n    id: \"api-0\",\n    from: \"research\",\n    to: \"writer\",\n    task: \"API release notes\",\n    items: [\"spec\", \"quotes\"],\n  },\n];\n\nconst TASKS: RelayTask[] = [\n  {\n    id: \"macro\",\n    title: \"Support macro for refunds\",\n    status: \"done\",\n    agent: \"writer\",\n    note: \"2 items lost\",\n  },\n  {\n    id: \"api\",\n    title: \"API release notes\",\n    status: \"warning\",\n    agent: \"writer\",\n    note: \"1 item lost\",\n  },\n];\n\nexport default function Example() {\n  const [items, setItems] = useState<RelayItem[]>(ITEMS);\n  const [tasks, setTasks] = useState<RelayTask[]>(TASKS);\n\n  return (\n    <AgentHandoff\n      agents={AGENTS}\n      relays={RELAYS}\n      items={items}\n      tasks={tasks}\n      onRestore={(_relay, item) => {\n        setItems((list) =>\n          list.map((entry) =>\n            entry.id === item.id ? { ...entry, lost: false, why: undefined } : entry,\n          ),\n        );\n        setTasks((list) =>\n          list.map((task) =>\n            task.status === \"warning\" ? { ...task, status: \"done\", note: \"Looks good\" } : task,\n          ),\n        );\n      }}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| agents | `RelayAgent[]` |  | The agents. |\n| relays | `Relay[]` |  | The relays. |\n| items | `RelayItem[]` |  | The items. |\n| tasks | `RelayTask[]` |  | The tasks. |\n| onAssign | `(task: RelayTask, agent: RelayAgent) => void` |  | Handler for assign. |\n| onRestore | `(relay: Relay, item: RelayItem) => void` |  | Handler for restore. |\n| className | `string` |  | Extra class names. |\n| RelayAgent.id | `string` |  | The id. |\n| RelayAgent.name | `string` |  | The name. |\n| RelayAgent.model | `string` |  | The model. |\n| RelayAgent.avatar | `ReactNode` |  | The avatar. |\n| RelayAgent.description | `string` |  | The description. |\n| RelayAgent.cost | `number` |  | The cost. |\n| RelayAgent.status | `\"idle\" \\| \"working\"` |  | The status. |\n| RelayAgent.tools | `RelayTool[]` |  | The tools. |\n| RelayTool.name | `string` |  | The name. |\n| RelayTool.detail | `string` |  | The detail. |\n| RelayTool.logo | `ReactNode` |  | The logo. |\n| RelayItem.id | `string` |  | The id. |\n| RelayItem.label | `string` |  | The label. |\n| RelayItem.kind | `RelayItemKind` |  | The kind. |\n| RelayItem.lost | `boolean` |  | Whether lost. |\n| RelayItem.why | `string` |  | The why. |\n| Relay.id | `string` |  | The id. |\n| Relay.from | `string` |  | The from. |\n| Relay.to | `string` |  | The to. |\n| Relay.task | `string` |  | The task. |\n| Relay.items | `string[]` |  | The items. |\n| RelayTask.id | `string` |  | The id. |\n| RelayTask.title | `string` |  | Heading text. |\n| RelayTask.logo | `ReactNode` |  | The logo. |\n| RelayTask.status | `RelayTaskStatus` |  | The status. |\n| RelayTask.agent | `string` |  | The agent. |\n| RelayTask.note | `string` |  | The note. |\n| Segment.index | `number` |  | The index. |\n| Segment.a | `string` |  | The a. |\n| Segment.b | `string` |  | The b. |\n| Segment.lengthA | `number` |  | The length a. |\n| Segment.lengthB | `number` |  | The length b. |\n| Segment.ax | `number` |  | The ax. |\n| Segment.bx | `number` |  | The bx. |\n| Segment.bottom | `number` |  | The bottom. |\n| Segment.leftX | `number` |  | The left x. |\n| Segment.rightX | `number` |  | The right x. |\n| Segment.colTop | `number` |  | The col top. |\n| Segment.passed | `boolean` |  | Whether passed. |\n| DragState.relay | `Relay` |  | The relay. |\n| DragState.x | `number` |  | The x. |\n| DragState.y | `number` |  | The y. |\n| DragState.over | `number \\| null` |  | The over. |\n| Picked.relay | `Relay` |  | The relay. |\n| Picked.fromIndex | `number` |  | The from index. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Enter: Activates the focused element."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "button"
+            },
+            {
+              "name": "dialog"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Close"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-ahc-drop"
+            },
+            {
+              "name": "ui-ahc-fade"
+            },
+            {
+              "name": "ui-ahc-in"
+            },
+            {
+              "name": "ui-ahc-lift"
+            },
+            {
+              "name": "ui-ahc-peek"
+            },
+            {
+              "name": "ui-ahc-shine"
+            },
+            {
+              "name": "ui-ahc-spin"
+            },
+            {
+              "name": "ui-ahc-streak"
+            },
+            {
+              "name": "ui-ahc-strike"
+            },
+            {
+              "name": "ui-ahc-swap-in"
+            },
+            {
+              "name": "ui-ahc-swap-out"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-delay",
+              "detail": "120ms"
+            },
+            {
+              "name": "animation-delay",
+              "detail": "40ms"
+            },
+            {
+              "name": "animation-delay",
+              "detail": "80ms"
+            },
+            {
+              "name": "animation-delay",
+              "detail": "850ms"
+            },
+            {
+              "name": "ui-ahc-drop",
+              "detail": "420ms var(--ui-ahc-ease) both"
+            },
+            {
+              "name": "ui-ahc-fade",
+              "detail": "160ms ease both"
+            },
+            {
+              "name": "ui-ahc-in",
+              "detail": "260ms var(--ui-ahc-ease) both"
+            },
+            {
+              "name": "ui-ahc-lift",
+              "detail": "160ms var(--ui-ahc-ease) both"
+            },
+            {
+              "name": "ui-ahc-peek",
+              "detail": "240ms var(--ui-ahc-ease) both"
+            },
+            {
+              "name": "ui-ahc-shine",
+              "detail": "1500ms linear infinite"
+            },
+            {
+              "name": "ui-ahc-spin",
+              "detail": "900ms linear infinite"
+            },
+            {
+              "name": "ui-ahc-streak",
+              "detail": "1000ms cubic-bezier(0.45, 0, 0.55, 1) both"
+            },
+            {
+              "name": "ui-ahc-swap-in",
+              "detail": "380ms var(--ui-ahc-ease) both"
+            },
+            {
+              "name": "ui-ahc-swap-out",
+              "detail": "380ms var(--ui-ahc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "150ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "360ms var(--ui-ahc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "stroke",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "200ms var(--ui-ahc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation-duration: 1ms !important"
+            },
+            {
+              "name": "display: none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 200px",
+              "detail": "@container ui-ahc-agent (max-width: 200px)"
+            },
+            {
+              "name": "≤ 620px",
+              "detail": "@container ui-ahc (max-width: 620px)"
+            },
+            {
+              "name": "≤ 760px",
+              "detail": "@container ui-ahc (max-width: 760px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

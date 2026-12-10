@@ -1,0 +1,23 @@
+{
+  "extends": "../../tsconfig.angular.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "types": ["node", "vite/client"]
+  },
+  "include": [
+    "../../packages/agent-ui-angular/src/**/*.ts",
+    "../../packages/agent-ui-angular/examples/**/*.ts",
+    "../../packages/agent-ui-angular/pages/**/*.ts",
+    "../../packages/agent-ui-blocks-angular/src/**/*.ts",
+    "../../packages/agent-ui-blocks-angular/examples/**/*.ts",
+    "../../packages/agent-ui-blocks-angular/pages/**/*.ts",
+    "../../packages/site/src/angular-host.ts",
+    "../../packages/site/src/angular-page.tsx",
+    "../../packages/site/src/example-angular.tsx",
+    "../../packages/site/src/frameworks.ts",
+    "./test/angular.vrt.test.ts",
+    "./test/setup.angular.ts",
+    "./vitest.angular.config.ts"
+  ],
+  "exclude": []
+}

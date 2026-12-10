@@ -1,0 +1,21 @@
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@danzatsu/agent-ui-solid/accordion";
+
+export default function Example() {
+  return (
+    <Accordion type="single" collapsible>
+      <AccordionItem value="model">
+        <AccordionTrigger>Which model runs the agent?</AccordionTrigger>
+        <AccordionContent>Claude Sonnet, with Opus for the planning step.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="budget">
+        <AccordionTrigger>What is the run budget?</AccordionTrigger>
+        <AccordionContent>Four dollars per run, with a warning at eighty percent.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}

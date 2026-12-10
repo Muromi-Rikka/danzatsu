@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "customConditions": ["@danzatsu/source"],
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
+    "types": ["vite/client", "node"]
+  },
+  "include": ["test/solid.vrt.test.tsx", "test/setup.solid.ts", "vitest.solid.config.ts"]
+}

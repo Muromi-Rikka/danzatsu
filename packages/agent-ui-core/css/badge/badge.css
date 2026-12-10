@@ -1,0 +1,139 @@
+/* shadcn new-york-v4 badge, expressed in the shared palette. All values are
+   local so the file works on its own in a registry consumer. */
+.ui-badge {
+  --ui-background: var(--dz-surface, #ffffff);
+  --ui-foreground: var(--dz-ink, rgba(0, 0, 0, 0.88));
+  --ui-primary: var(--dz-primary, #18181b);
+  --ui-primary-foreground: var(--dz-on-primary, #fafafa);
+  --ui-secondary: var(--dz-subtle, #f4f4f5);
+  --ui-secondary-foreground: var(--dz-ink, #18181b);
+  --ui-muted: var(--dz-subtle, #f4f4f5);
+  --ui-muted-foreground: var(--dz-muted, rgba(0, 0, 0, 0.45));
+  --ui-accent: var(--dz-subtle, #f4f4f5);
+  --ui-accent-foreground: var(--dz-ink, #18181b);
+  --ui-destructive: var(--dz-danger, #e7000b);
+  --ui-border: var(--dz-border, #e5e5e5);
+  --ui-input: var(--dz-border, #e5e5e5);
+  --ui-ring: var(--dz-focus, rgba(0, 96, 226, 0.7));
+  --ui-overlay: var(--dz-overlay, rgba(0, 0, 0, 0.5));
+  --ui-radius: var(--dz-radius, 0.625rem);
+  --ui-shadow: var(--dz-shadow-popover, 0 8px 24px rgba(0, 0, 0, 0.12));
+  --ui-font: var(--dz-font, "Inter", ui-sans-serif, system-ui, sans-serif);
+  --ui-ease: var(--dz-ease, cubic-bezier(0.32, 0.72, 0.24, 1));
+
+  box-sizing: border-box;
+  display: inline-flex;
+  width: fit-content;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  padding: 2px 8px;
+  font-family: var(--ui-font);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--ui-foreground);
+  transition:
+    color 150ms var(--ui-ease),
+    box-shadow 150ms var(--ui-ease),
+    transform 150ms var(--ui-ease);
+}
+
+.ui-badge > svg {
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+}
+
+.ui-badge:focus-visible {
+  outline: none;
+  border-color: var(--ui-ring);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-ring) 50%, transparent);
+}
+
+.ui-badge[aria-invalid="true"] {
+  border-color: var(--ui-destructive);
+}
+
+.ui-badge[aria-invalid="true"]:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-destructive) 20%, transparent);
+}
+
+.ui-badge[data-variant="default"] {
+  background-color: var(--ui-primary);
+  color: var(--ui-primary-foreground);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.ui-badge[data-variant="default"]:is(a, button):hover {
+  background-color: color-mix(in oklab, var(--ui-primary) 90%, var(--ui-background));
+}
+
+.ui-badge[data-variant="secondary"] {
+  background-color: var(--ui-secondary);
+  color: var(--ui-secondary-foreground);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.ui-badge[data-variant="secondary"]:is(a, button):hover {
+  background-color: color-mix(in oklab, var(--ui-secondary) 90%, var(--ui-background));
+}
+
+.ui-badge[data-variant="destructive"] {
+  background-color: var(--ui-destructive);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.ui-badge[data-variant="destructive"]:is(a, button):hover {
+  background-color: color-mix(in oklab, var(--ui-destructive) 90%, var(--ui-background));
+}
+
+.ui-badge[data-variant="outline"] {
+  border-color: var(--ui-border);
+  color: var(--ui-foreground);
+}
+
+.ui-badge[data-variant="outline"]:is(a, button):hover {
+  background-color: var(--ui-accent);
+  color: var(--ui-accent-foreground);
+}
+
+.ui-badge[data-variant="ghost"] {
+  border-color: transparent;
+}
+
+.ui-badge[data-variant="ghost"]:is(a, button):hover {
+  background-color: var(--ui-accent);
+  color: var(--ui-accent-foreground);
+}
+
+.ui-badge[data-variant="link"] {
+  color: var(--ui-primary);
+  text-underline-offset: 4px;
+}
+
+.ui-badge[data-variant="link"]:is(a, button):hover {
+  text-decoration: underline;
+}
+
+.ui-badge[aria-invalid="true"]:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-destructive) 20%, transparent);
+}
+
+.ui-badge:is(a, button):active {
+  transform: scale(0.97);
+}
+
+:is(.dark, [data-theme="dark"]) .ui-badge[data-variant="destructive"] {
+  background-color: color-mix(in oklab, var(--ui-destructive) 60%, transparent);
+}
+
+:is(.dark, [data-theme="dark"]) .ui-badge[aria-invalid="true"]:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-destructive) 40%, transparent);
+}

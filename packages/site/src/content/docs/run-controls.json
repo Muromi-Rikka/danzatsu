@@ -1,0 +1,256 @@
+{
+  "slug": "run-controls",
+  "related": ["agent-monitor", "agent-inbox", "tool-call-card", "running-now"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Chat and agent products where answers take a while and people want to stop, redirect or queue the next ask\n- A streamed answer should survive a stop or a dropped connection and carry on where it left off"
+    },
+    {
+      "title": "When not to use",
+      "body": "- A long conversation history – this covers the current turn; pair it with your own message list\n- Steering a multi-step plan – Agent Steering shows the plan and where a note lands"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport { RunControls, type RunStatus } from \"@danzatsu/agent-ui-blocks/run-controls\";\n\nconst PROMPT = \"Plan four days in Lisbon in March – good food, one day trip, nothing too touristy.\";\n\nconst ANSWER = `Day 1 – Alfama and Graça. Start at the Miradouro da Senhora do Monte before the crowds, then walk down through Graça to a late lunch at a tasca near the Feira da Ladra.\n\nDay 2 – Campo de Ourique and the market. Coffee and a pastel at the old bakery on Rua Saraiva de Carvalho, then lunch at the market stalls and a slow afternoon in Estrela park.\n\nDay 3 – Day trip to Setúbal. Grilled cuttlefish by the harbour, a boat out to see the dolphins in the Sado estuary, back by train for dinner.\n\nDay 4 – Marvila and the river. Small breweries in old warehouses, the tile museum on the way, and sunset along the river at Cais do Sodré.`;\n\nconst CUT = ANSWER.indexOf(\"Day 3\");\nconst WORDS = ANSWER.match(/\\S+\\s*/g) ?? [];\nconst START = (ANSWER.slice(0, CUT).match(/\\S+\\s*/g) ?? []).length;\n\nexport default function Example() {\n  const [words, setWords] = useState(START);\n  const [status, setStatus] = useState<RunStatus>(\"error\");\n\n  useEffect(() => {\n    if (status !== \"running\") return undefined;\n    const timer = window.setTimeout(() => {\n      const next = Math.min(WORDS.length, words + 3);\n      setWords(next);\n      if (next >= WORDS.length) setStatus(\"done\");\n    }, 60);\n    return () => window.clearTimeout(timer);\n  }, [status, words]);\n\n  return (\n    <div style={{ width: \"100%\", maxWidth: 560 }}>\n      <RunControls\n        agent={{ id: \"travel\", name: \"Trip planner\" }}\n        prompt={PROMPT}\n        answer={WORDS.slice(0, words).join(\"\")}\n        status={status}\n        took={status === \"done\" ? 6.4 : undefined}\n        onResume={() => setStatus(\"running\")}\n        onRetry={() => {\n          setWords(START);\n          setStatus(\"running\");\n        }}\n        onStop={() => setStatus(\"stopped\")}\n        onDismiss={() => setStatus(\"idle\")}\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| agent | `{ id: string; name: string }` |  | The agent. |\n| prompt | `string` |  | The prompt. |\n| answer | `string` | `\"\"` | The answer. |\n| status | `RunStatus` | `\"idle\"` | The status. |\n| steers | `RunSteer[]` |  | The steers. |\n| queue | `RunQueueItem[]` |  | The queue. |\n| mode | `RunMode` |  | The mode. |\n| defaultMode | `RunMode` | `\"act\"` | Initial mode. |\n| onModeChange | `(mode: RunMode) => void` |  | Handler for mode change. |\n| permission | `RunPermission` |  | The permission. |\n| defaultPermission | `RunPermission` | `\"ask\"` | Initial permission. |\n| onPermissionChange | `(permission: RunPermission) => void` |  | Handler for permission change. |\n| context | `number` |  | The context. |\n| took | `number` |  | The took. |\n| onSend | `(text: string) => void` |  | Handler for send. |\n| onSteer | `(text: string) => void` |  | Handler for steer. |\n| onQueue | `(text: string) => void` |  | Handler for queue. |\n| onUnqueue | `(id: string) => void` |  | Handler for unqueue. |\n| onStop | `() => void` |  | Handler for stop. |\n| onResume | `() => void` |  | Handler for resume. |\n| onRetry | `() => void` |  | Handler for retry. |\n| onDismiss | `() => void` |  | Handler for dismiss. |\n| placeholder | `string` |  | The placeholder. |\n| className | `string` |  | Extra class names. |\n| RunSteer.at | `number` |  | The at. |\n| RunSteer.text | `string` |  | The text. |\n| RunQueueItem.id | `string` |  | The id. |\n| RunQueueItem.text | `string` |  | The text. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Enter: Activates the focused element.\n- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "presentation"
+            },
+            {
+              "name": "radio"
+            },
+            {
+              "name": "radiogroup"
+            },
+            {
+              "name": "region"
+            },
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Conversation"
+            },
+            {
+              "name": "Mode"
+            },
+            {
+              "name": "Queued messages"
+            },
+            {
+              "name": "Send (Enter)"
+            },
+            {
+              "name": "Stop the run (Esc)"
+            },
+            {
+              "name": "What the agent may do"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-rclc-caret"
+            },
+            {
+              "name": "ui-rclc-dot"
+            },
+            {
+              "name": "ui-rclc-drop"
+            },
+            {
+              "name": "ui-rclc-fade"
+            },
+            {
+              "name": "ui-rclc-menu"
+            },
+            {
+              "name": "ui-rclc-pixel"
+            },
+            {
+              "name": "ui-rclc-pop"
+            },
+            {
+              "name": "ui-rclc-rise"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-delay",
+              "detail": "0.15s"
+            },
+            {
+              "name": "animation-delay",
+              "detail": "0.3s"
+            },
+            {
+              "name": "ui-rclc-caret",
+              "detail": "1s ease-in-out infinite"
+            },
+            {
+              "name": "ui-rclc-dot",
+              "detail": "1.2s ease-in-out infinite"
+            },
+            {
+              "name": "ui-rclc-drop",
+              "detail": "560ms var(--ui-rclc-ease) both"
+            },
+            {
+              "name": "ui-rclc-fade",
+              "detail": "240ms ease both"
+            },
+            {
+              "name": "ui-rclc-menu",
+              "detail": "180ms var(--ui-rclc-ease) both"
+            },
+            {
+              "name": "ui-rclc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-rclc-pop",
+              "detail": "260ms var(--ui-rclc-ease) both"
+            },
+            {
+              "name": "ui-rclc-rise",
+              "detail": "360ms var(--ui-rclc-ease) both"
+            },
+            {
+              "name": "ui-rclc-rise",
+              "detail": "420ms var(--ui-rclc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "120ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "stroke",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "stroke-dasharray",
+              "detail": "400ms var(--ui-rclc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "160ms var(--ui-rclc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 420px",
+              "detail": "@container ui-rclc (max-width: 420px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover · coarse pointer",
+              "detail": "@media (hover: none) and (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

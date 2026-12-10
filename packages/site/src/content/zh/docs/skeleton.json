@@ -1,0 +1,53 @@
+{
+  "slug": "skeleton",
+  "related": ["slider", "switch", "table", "tabs"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 内容正在加载，且布局不应在内容到达时跳动\n- 卡片、表格行或头像需要按最终尺寸预留的占位块\n- 慢请求需要一个安静的脉冲，而不是转圈"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 等待不到一秒 – 一闪而过的骨架屏比什么都不显示更糟\n- 有明确进度的任务 – 用 Progress\n- 内容加载失败 – 用 Alert"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Skeleton } from \"@danzatsu/agent-ui/skeleton\";\n\nexport default function Example() {\n  return (\n    <div style={{ display: \"grid\", gap: 8, width: 240 }}>\n      <Skeleton style={{ height: 16 }} />\n      <Skeleton style={{ height: 16, width: \"70%\" }} />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-skeleton-pulse"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-skeleton-pulse",
+              "detail": "2s cubic-bezier(0.4, 0, 0.6, 1) infinite"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

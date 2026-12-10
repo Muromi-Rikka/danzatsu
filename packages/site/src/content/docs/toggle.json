@@ -1,0 +1,45 @@
+{
+  "slug": "toggle",
+  "related": ["toggle-group", "tooltip", "accordion", "alert"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A formatting state applied to the selected text, like bold or italic\n- A mode button that stays pressed after a click\n- A state that is cheap to toggle and easy to undo"
+    },
+    {
+      "title": "When not to use",
+      "body": "- A setting that applies immediately with a label – use Switch\n- One choice among several – use Toggle Group\n- An action that fires once – use Button"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Toggle } from \"@danzatsu/agent-ui/toggle\";\n\nexport default function Example() {\n  return (\n    <div style={{ display: \"flex\", gap: 8 }}>\n      <Toggle defaultPressed>Bold</Toggle>\n      <Toggle>Italic</Toggle>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| variant | `ToggleVariant` | `\"default\"` | The variant. |\n| size | `ToggleSize` | `\"default\"` | The size. |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |\n| children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "color",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

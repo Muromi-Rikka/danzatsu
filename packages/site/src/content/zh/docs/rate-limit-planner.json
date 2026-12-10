@@ -1,0 +1,213 @@
+{
+  "slug": "rate-limit-planner",
+  "related": ["handoff-swimlanes", "agent-timing", "agent-lanes", "trace-waterfall"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 针对一个 API 限额（每分钟 token）安排 Agent 运行、定时任务或批处理\n- 解释为什么运行撞上 429——哪些运行重叠、一天里何时超限\n- 运维或设置页，人们移动自己的作业，拖动时看到峰值变化"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 逐个请求的实时监控——用监控图表；这里规划一天\n- 同时有多个独立限额（按模型、按密钥）——每个限额一个规划器\n- 每天超过约十个运行——行会太长；先按 Agent 分组"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  planLoad,\n  RateLimitPlanner,\n  type PlannedRun,\n} from \"@danzatsu/agent-ui-blocks/rate-limit-planner\";\n\nconst START_HOUR = 6;\nconst NOW = 10 * 60 + 30;\n\nconst RUNS: PlannedRun[] = [\n  { id: \"triage\", name: \"Inbox triage\", at: 8 * 60, peak: 46_000, rise: 45, halfLife: 70 },\n  { id: \"research\", name: \"Lead research\", at: 11 * 60, peak: 82_000, rise: 60, halfLife: 90 },\n  { id: \"report\", name: \"Report writer\", at: 15 * 60 + 30, peak: 74_000, rise: 55, halfLife: 100 },\n  { id: \"review\", name: \"Code review\", at: 18 * 60 + 30, peak: 36_000, rise: 30, halfLife: 60 },\n  {\n    id: \"digest\",\n    name: \"Weekly digest\",\n    at: 19 * 60 + 30,\n    peak: 40_000,\n    rise: 40,\n    halfLife: 80,\n    days: \"weekend\",\n  },\n];\n\n/** Measured tokens per minute since 06:00, drifting a little above the plan. */\nconst ACTUAL = (() => {\n  const plan = planLoad(RUNS, START_HOUR);\n  return Array.from(\n    { length: NOW - START_HOUR * 60 },\n    (_, minute) => (plan.values[minute] ?? 0) * (1.12 + 0.04 * Math.sin(minute / 7)),\n  );\n})();\n\n/** The plan and the measurements share one chart; drag a run to move it. */\nexport default function Example() {\n  const [runs, setRuns] = useState<PlannedRun[]>(RUNS);\n  const [selected, setSelected] = useState(\"research\");\n\n  return (\n    <RateLimitPlanner\n      runs={runs}\n      onRunsChange={setRuns}\n      selected={selected}\n      onSelectedChange={setSelected}\n      limit={120_000}\n      startHour={START_HOUR}\n      now={NOW}\n      actual={ACTUAL}\n      checkpoint={{ at: 23 * 60, label: \"Nightly batch\" }}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| runs | `PlannedRun[]` |  | 运行。 |\n| defaultRuns | `PlannedRun[]` |  | 初始运行。 |\n| onRunsChange | `(runs: PlannedRun[]) => void` |  | 运行变更 的处理函数。 |\n| limit | `number` |  | 上限。 |\n| buffer | `number` |  | 缓冲。 |\n| startHour | `number` | `6` | 开始小时。 |\n| checkpoint | `{ at: number; label: string }` |  | 检查点。 |\n| now | `number` |  | 以毫秒计的时钟。 |\n| actual | `number[]` |  | 实际值。 |\n| today | `\"weekdays\" \\| \"weekend\"` | `\"weekdays\"` | 今天。 |\n| selected | `string` |  | 已选择。 |\n| onSelectedChange | `(id: string) => void` |  | 选择变更 的处理函数。 |\n| title | `string` | `\"Rate limit\"` | 标题文本。 |\n| className | `string` |  | 额外类名。 |\n| PlannedRun.id | `string` |  | id。 |\n| PlannedRun.name | `string` |  | 名称。 |\n| PlannedRun.at | `number` |  | 时间点。 |\n| PlannedRun.peak | `number` |  | 峰值。 |\n| PlannedRun.rise | `number` |  | 上升。 |\n| PlannedRun.halfLife | `number` |  | 半衰期。 |\n| PlannedRun.days | `\"daily\" \\| \"weekdays\" \\| \"weekend\"` |  | 天数。 |\n| PlannedRun.color | `string` |  | 颜色。 |\n| LoadPlan.values | `number[]` |  | 值。 |\n| LoadPlan.peak | `number` |  | 峰值。 |\n| LoadPlan.peakAt | `number` |  | 峰值位置。 |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "group"
+            },
+            {
+              "name": "slider"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"dialog\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Scheduled runs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-rlpc-bar-in"
+            },
+            {
+              "name": "ui-rlpc-pop"
+            },
+            {
+              "name": "ui-rlpc-row-in"
+            },
+            {
+              "name": "ui-rlpc-row-out"
+            },
+            {
+              "name": "ui-rlpc-sheen"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-rlpc-bar-in",
+              "detail": "520ms var(--ui-rlpc-ease) 120ms both"
+            },
+            {
+              "name": "ui-rlpc-pop",
+              "detail": "200ms var(--ui-rlpc-ease) both"
+            },
+            {
+              "name": "ui-rlpc-row-in",
+              "detail": "360ms var(--ui-rlpc-ease) both"
+            },
+            {
+              "name": "ui-rlpc-row-out",
+              "detail": "240ms var(--ui-rlpc-ease) both"
+            },
+            {
+              "name": "ui-rlpc-sheen",
+              "detail": "1500ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "left",
+              "detail": "200ms var(--ui-rlpc-ease)"
+            },
+            {
+              "name": "left",
+              "detail": "700ms var(--ui-rlpc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "stroke",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "width",
+              "detail": "200ms var(--ui-rlpc-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "700ms var(--ui-rlpc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 560px",
+              "detail": "@container ui-rlpc (max-width: 560px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover",
+              "detail": "@media (hover: none)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

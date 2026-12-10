@@ -1,0 +1,233 @@
+{
+  "slug": "memory-panel",
+  "related": ["token-flow", "tool-access-map", "reasoning-summary", "agent-ledger"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 跨聊天记住事情的助手与 Agent：人们在这里查看、纠正、删除被记住的内容\n- 设置页或聊天旁的侧栏，错误记忆一在答案里冒头就能修\n- 产品需要一个明确的个性化关闭开关，又不丢掉已保存的内容"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 一段对话里模型此刻装着什么——用 Context Window\n- 成百上千条、需要排序与批量操作——普通表格更合适\n- 与助手学到的东西无关的账户设置——普通设置列表更省"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { MemoryPanel, type Memory } from \"@danzatsu/agent-ui-blocks/memory-panel\";\n\nconst MEMORIES: Memory[] = [\n  {\n    id: \"ts\",\n    text: \"Prefers TypeScript examples over plain JavaScript\",\n    category: \"Preferences\",\n    source: \"From chat\",\n    date: \"Oct 12\",\n  },\n  {\n    id: \"short\",\n    text: \"Likes short answers first, details only when asked\",\n    category: \"Preferences\",\n    source: \"You added\",\n    date: \"Oct 2\",\n  },\n  {\n    id: \"inter\",\n    text: \"Designs with Inter and a 4px spacing grid\",\n    category: \"Preferences\",\n    source: \"From Figma\",\n    date: \"Oct 7\",\n  },\n  {\n    id: \"role\",\n    text: \"Product designer and front-end developer at a small studio\",\n    category: \"Work\",\n    source: \"From chat\",\n    date: \"Sep 28\",\n  },\n  {\n    id: \"stack\",\n    text: \"Ships with React, Vite and Tailwind; deploys on Vercel\",\n    category: \"Work\",\n    source: \"From chat\",\n    date: \"Oct 3\",\n  },\n  {\n    id: \"notes\",\n    text: \"Sends release notes to clients every Friday\",\n    category: \"Work\",\n    source: \"From chat\",\n    date: \"Oct 9\",\n  },\n  {\n    id: \"fintech\",\n    text: \"Redesigning the onboarding flow for a fintech client, due Oct 24\",\n    category: \"Projects\",\n    source: \"From chat\",\n    date: \"Oct 11\",\n  },\n  {\n    id: \"tokens\",\n    text: \"Keeps design tokens in one tokens.json shared with the code\",\n    category: \"Projects\",\n    source: \"From chat\",\n    date: \"Oct 5\",\n  },\n];\n\nexport default function Example() {\n  const [memories, setMemories] = useState<Memory[]>(MEMORIES);\n  const [enabled, setEnabled] = useState(true);\n\n  const patch = (id: string, change: Partial<Memory>) => {\n    setMemories((list) => list.map((entry) => (entry.id === id ? { ...entry, ...change } : entry)));\n  };\n\n  return (\n    <MemoryPanel\n      memories={memories}\n      onChange={setMemories}\n      onForget={(id) => setMemories((list) => list.filter((entry) => entry.id !== id))}\n      onRestore={(memory) => setMemories((list) => [...list, memory])}\n      onPause={(id, paused) => patch(id, { paused })}\n      onEdit={(id, text) => patch(id, { text })}\n      onAdd={(memory) => setMemories((list) => [...list, memory])}\n      enabled={enabled}\n      onEnabledChange={setEnabled}\n      maxHeight={420}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| memories | `Memory[]` |  | 记忆。 |\n| onChange | `(memories: Memory[]) => void` |  | 变更 的处理函数。 |\n| onAdd | `(memory: Memory) => void` |  | 添加 的处理函数。 |\n| onEdit | `(id: string, text: string) => void` |  | 编辑 的处理函数。 |\n| onPause | `(id: string, paused: boolean) => void` |  | 暂停 的处理函数。 |\n| onForget | `(id: string) => void` |  | 遗忘 的处理函数。 |\n| onRestore | `(memory: Memory) => void` |  | 恢复 的处理函数。 |\n| enabled | `boolean` |  | 是否已启用。 |\n| defaultEnabled | `boolean` | `true` | 初始启用状态。 |\n| onEnabledChange | `(enabled: boolean) => void` |  | 启用变更 的处理函数。 |\n| categories | `string[]` |  | 分类。 |\n| title | `string` | `\"Memory\"` | 标题文本。 |\n| maxHeight | `number` | `360` | 最大高度。 |\n| undoFor | `number` | `5000` | 可撤销时长。 |\n| addedSource | `string` | `\"You added\"` | 已添加来源。 |\n| action | `{ label: string; onClick: () => void }` |  | 动作。 |\n| className | `string` |  | 额外类名。 |\n| Memory.id | `string` |  | id。 |\n| Memory.text | `string` |  | 文本。 |\n| Memory.category | `string` |  | 分类。 |\n| Memory.source | `string` |  | 来源。 |\n| Memory.date | `string` |  | 日期。 |\n| Memory.paused | `boolean` |  | 是否已暂停。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: 关闭已打开的面板。\n- Enter: 激活当前聚焦的元素。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Category"
+            },
+            {
+              "name": "Category of the new memory"
+            },
+            {
+              "name": "Close search"
+            },
+            {
+              "name": "Edit memory"
+            },
+            {
+              "name": "New memory"
+            },
+            {
+              "name": "Search memories"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-mpc-in"
+            },
+            {
+              "name": "ui-mpc-swap-in"
+            },
+            {
+              "name": "ui-mpc-swap-out"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-mpc-in",
+              "detail": "260ms ease both"
+            },
+            {
+              "name": "ui-mpc-in",
+              "detail": "280ms var(--ui-mpc-ease) both"
+            },
+            {
+              "name": "ui-mpc-swap-in",
+              "detail": "300ms ease both"
+            },
+            {
+              "name": "ui-mpc-swap-in",
+              "detail": "320ms ease both"
+            },
+            {
+              "name": "ui-mpc-swap-out",
+              "detail": "220ms ease both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "90ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "90ms ease-out"
+            },
+            {
+              "name": "color",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "90ms ease"
+            },
+            {
+              "name": "filter",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "filter",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "320ms var(--ui-mpc-ease)"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "420ms var(--ui-mpc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "120ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "320ms ease 80ms"
+            },
+            {
+              "name": "transform",
+              "detail": "220ms var(--ui-mpc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "260ms var(--ui-mpc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "280ms var(--ui-mpc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 320px",
+              "detail": "@container (max-width: 320px)"
+            },
+            {
+              "name": "≤ 360px",
+              "detail": "@container (max-width: 360px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

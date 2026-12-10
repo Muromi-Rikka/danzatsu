@@ -1,0 +1,59 @@
+{
+  "slug": "alert-dialog",
+  "related": ["aspect-ratio", "avatar", "badge", "breadcrumb"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A destructive or irreversible action needs an explicit yes or no\n- Escape or an outside click must not dismiss the question\n- The user has to choose between two clear outcomes"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The user is browsing content and can dismiss freely – use Dialog\n- A short explanation fits in a popover – use Popover\n- The action is reversible and needs no confirmation – a plain Button is enough"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  AlertDialog,\n  AlertDialogAction,\n  AlertDialogCancel,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogFooter,\n  AlertDialogHeader,\n  AlertDialogTitle,\n  AlertDialogTrigger,\n} from \"@danzatsu/agent-ui/alert-dialog\";\n\nexport default function Example() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger>Publish release</AlertDialogTrigger>\n      <AlertDialogContent>\n        <AlertDialogHeader>\n          <AlertDialogTitle>Publish this release?</AlertDialogTitle>\n          <AlertDialogDescription>\n            The release becomes available to every workspace immediately.\n          </AlertDialogDescription>\n        </AlertDialogHeader>\n        <AlertDialogFooter>\n          <AlertDialogCancel>Cancel</AlertDialogCancel>\n          <AlertDialogAction>Publish</AlertDialogAction>\n        </AlertDialogFooter>\n      </AlertDialogContent>\n    </AlertDialog>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| children | `ReactNode` |  | Content inside. |\n| AlertDialogPortalProps.container | `ComponentProps<typeof UIAlertDialogContent>[\"container\"]` |  | The container. |\n| AlertDialogPortalProps.inline | `boolean` |  | Whether inline. |\n| AlertDialogPortalProps.children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms var(--ui-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "200ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "viewport",
+          "items": [
+            {
+              "name": "≥ 640px",
+              "detail": "@media (min-width: 640px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

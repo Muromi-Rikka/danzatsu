@@ -1,0 +1,181 @@
+{
+  "slug": "agent-overlap-map",
+  "related": ["conflict-radar", "flow-builder", "fallback-chain", "fan-out-grid"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Showing where the AI agents of several people collide – the same files, contradicting changes, the same work done twice\n- A team or workspace overview that says at a glance what needs a decision now and what is only a heads-up\n- Letting people open one conflict or one agent and see everything it's tangled up in"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Several people or agents editing one document live – use Agent Cursors\n- One agent handing work over to another – use Agent Handoff\n- Every agent's status in a fleet, without the conflicts between them – use Agent Fleet"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  AgentOverlapMap,\n  type OverlapConflict,\n  type OverlapPerson,\n} from \"@danzatsu/agent-ui-blocks/agent-overlap-map\";\n\nconst PEOPLE: OverlapPerson[] = [\n  { id: \"sam\", name: \"Sam Ortiz\", note: \"Moving checkout to the new API\" },\n  { id: \"priya\", name: \"Priya Nair\", note: \"Pricing page and plan limits\" },\n  { id: \"lena\", name: \"Lena Vogel\", note: \"Billing emails\" },\n  { id: \"marco\", name: \"Marco Rossi\", note: \"Invoice PDFs\" },\n];\n\nconst CONFLICTS: OverlapConflict[] = [\n  {\n    id: \"c1\",\n    label: \"Contradicts\",\n    title: \"Priya’s agent raises the Pro limit to 50 seats while Lena’s keeps 25 in the emails\",\n    severity: \"high\",\n    sides: [\n      { personId: \"priya\", agentName: \"Claude Code\" },\n      { personId: \"lena\", agentName: \"Codex\" },\n    ],\n  },\n  {\n    id: \"c2\",\n    label: \"Same files\",\n    title: \"Three agents are editing billing/invoice.ts at the same time\",\n    severity: \"high\",\n    sides: [\n      { personId: \"sam\", agentName: \"Codex\" },\n      { personId: \"lena\", agentName: \"Codex\" },\n      { personId: \"marco\", agentName: \"Gemini CLI\" },\n    ],\n  },\n  {\n    id: \"c3\",\n    label: \"Same work\",\n    title: \"Sam’s and Priya’s agents are both building the plan comparison table\",\n    severity: \"medium\",\n    sides: [\n      { personId: \"sam\", agentName: \"Claude Code\" },\n      { personId: \"priya\", agentName: \"Claude Code\" },\n    ],\n  },\n];\n\nexport default function Example() {\n  const [lit, setLit] = useState<string | null>(null);\n  const litConflict = CONFLICTS.find((conflict) => conflict.id === lit);\n\n  return (\n    <div style={{ display: \"grid\", gap: 14 }}>\n      <AgentOverlapMap\n        people={PEOPLE}\n        conflicts={CONFLICTS}\n        highlightedConflictId={lit}\n        onHighlightConflict={setLit}\n      />\n      <div style={{ display: \"grid\", gap: 6 }}>\n        {CONFLICTS.map((conflict) => (\n          <button\n            key={conflict.id}\n            type=\"button\"\n            onPointerEnter={() => setLit(conflict.id)}\n            onPointerLeave={() => setLit(null)}\n            onFocus={() => setLit(conflict.id)}\n            onBlur={() => setLit(null)}\n          >\n            {conflict.severity} · {conflict.title}\n          </button>\n        ))}\n      </div>\n      <p style={{ margin: 0 }}>\n        {litConflict\n          ? `Lit on the map: ${litConflict.label}`\n          : \"Point at a row to light its conflict on the map.\"}\n      </p>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| people | `OverlapPerson[]` |  | The people. |\n| conflicts | `OverlapConflict[]` |  | The conflicts. |\n| harnesses | `Record<string, OverlapHarness>` |  | The harnesses. |\n| selectedConflictId | `string \\| null` |  | The selected conflict id. |\n| selectedPersonId | `string \\| null` |  | The selected person id. |\n| highlightedConflictId | `string \\| null` |  | The highlighted conflict id. |\n| onSelectConflict | `(id: string \\| null) => void` |  | Handler for select conflict. |\n| onSelectPerson | `(id: string \\| null) => void` |  | Handler for select person. |\n| onHighlightConflict | `(id: string \\| null) => void` |  | Handler for highlight conflict. |\n| height | `number` |  | The height. |\n| title | `string` | `\"Agent overlaps\"` | Heading text. |\n| className | `string` |  | Extra class names. |\n| OverlapPerson.id | `string` |  | The id. |\n| OverlapPerson.name | `string` |  | The name. |\n| OverlapPerson.note | `string` |  | The note. |\n| OverlapSide.personId | `string` |  | The person id. |\n| OverlapSide.agentName | `string` |  | The agent name. |\n| OverlapSide.harness | `string` |  | The harness. |\n| OverlapConflict.id | `string` |  | The id. |\n| OverlapConflict.label | `string` |  | The label. |\n| OverlapConflict.title | `string` |  | Heading text. |\n| OverlapConflict.severity | `OverlapSeverity` |  | The severity. |\n| OverlapConflict.sides | `OverlapSide[]` |  | The sides. |\n| OverlapHarness.name | `string` |  | The name. |\n| OverlapHarness.logo | `ReactNode` |  | The logo. |\n| AgentEntry.key | `string` |  | The key. |\n| AgentEntry.person | `OverlapPerson` |  | The person. |\n| AgentEntry.agentName | `string` |  | The agent name. |\n| AgentEntry.harness | `OverlapHarness` |  | The harness. |\n| AgentEntry.conflicts | `OverlapConflict[]` |  | The conflicts. |\n| ConflictCardProps.conflict | `OverlapConflict` |  | The conflict. |\n| ConflictCardProps.top | `{ top: number; up: boolean }` |  | The top. |\n| ConflictCardProps.left | `number` |  | The left. |\n| ConflictCardProps.drawerStyle | `(left: number, top: number) => CSSProperties` |  | The drawer style. |\n| ConflictCardProps.people | `Map<string, OverlapPerson>` |  | The people. |\n| ConflictCardProps.harnesses | `Record<string, OverlapHarness>` |  | The harnesses. |\n| AgentCardProps.agent | `AgentEntry` |  | The agent. |\n| AgentCardProps.index | `number` |  | The index. |\n| AgentCardProps.total | `number` |  | The total. |\n| AgentCardProps.width | `number` |  | The width. |\n| AgentCardProps.narrow | `boolean` |  | Whether narrow. |\n| AgentCardProps.column | `number` |  | The column. |\n| AgentCardProps.mapHeight | `number` |  | The map height. |\n| AgentCardProps.drawerStyle | `(left: number, top: number) => CSSProperties` |  | The drawer style. |\n| AgentCardProps.side | `\"left\" \\| \"right\"` |  | The side. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Severity"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-aomc-draw"
+            },
+            {
+              "name": "ui-aomc-fade"
+            },
+            {
+              "name": "ui-aomc-in"
+            },
+            {
+              "name": "ui-aomc-in-end"
+            },
+            {
+              "name": "ui-aomc-pixel"
+            },
+            {
+              "name": "ui-aomc-pop"
+            },
+            {
+              "name": "ui-aomc-pop-up"
+            },
+            {
+              "name": "ui-aomc-pulse"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-name",
+              "detail": "ui-aomc-in-end"
+            },
+            {
+              "name": "animation-name",
+              "detail": "ui-aomc-pop-up"
+            },
+            {
+              "name": "ui-aomc-draw",
+              "detail": "720ms var(--ui-aomc-ease) 120ms backwards"
+            },
+            {
+              "name": "ui-aomc-fade",
+              "detail": "360ms ease backwards"
+            },
+            {
+              "name": "ui-aomc-fade",
+              "detail": "480ms ease 200ms backwards"
+            },
+            {
+              "name": "ui-aomc-in",
+              "detail": "360ms var(--ui-aomc-ease) backwards"
+            },
+            {
+              "name": "ui-aomc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-aomc-pop",
+              "detail": "200ms var(--ui-aomc-ease) both"
+            },
+            {
+              "name": "ui-aomc-pulse",
+              "detail": "2.4s ease-in-out infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "280ms ease"
+            },
+            {
+              "name": "stroke",
+              "detail": "280ms ease"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

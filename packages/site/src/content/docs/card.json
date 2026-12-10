@@ -1,0 +1,23 @@
+{
+  "slug": "card",
+  "related": ["carousel", "checkbox", "collapsible", "combobox"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Related content needs one surface: title, description, action and body\n- A dashboard or settings page groups sections into cards\n- A dense list needs the compact card size"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The content is one short sentence – a plain block is enough\n- A transient message – use Alert or Toast\n- Rows of comparable records – use Table"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Card,\n  CardAction,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from \"@danzatsu/agent-ui/card\";\n\nexport default function Example() {\n  return (\n    <Card style={{ maxWidth: 360 }}>\n      <CardHeader>\n        <CardTitle>Billing sync</CardTitle>\n        <CardDescription>Rate limit on Stripe after 1,284 invoices.</CardDescription>\n        <CardAction>Failed</CardAction>\n      </CardHeader>\n      <CardContent>\n        Invoices 1,001–1,284 synced. The remaining 96 stopped when the API returned 429.\n      </CardContent>\n      <CardFooter>Retried 2 times · 3m ago</CardFooter>\n    </Card>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| size | `CardSize` | `\"default\"` | The size. |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |"
+    }
+  ]
+}

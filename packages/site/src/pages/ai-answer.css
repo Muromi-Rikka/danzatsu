@@ -1,0 +1,7 @@
+.answer-demo {
+  grid-template-columns: minmax(0, 640px);
+  place-content: center;
+  width: 100%;
+  padding: 24px 0;
+  display: grid;
+}

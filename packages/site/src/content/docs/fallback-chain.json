@@ -1,0 +1,231 @@
+{
+  "slug": "fallback-chain",
+  "related": ["fan-out-grid", "model-router", "parallel-attempts", "guardrail-funnel"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A request can go to several models, providers or regions and people should see which one answered – and why the others didn't\n- Model routers, LLM gateways, retries across providers, uptime and incident views"
+    },
+    {
+      "title": "When not to use",
+      "body": "- When several models answer the same prompt at once and you compare them – use Parallel Attempts\n- When the full timeline of one run matters – use Trace Waterfall"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { FallbackChain, type FallbackAttempt } from \"@danzatsu/agent-ui-blocks/fallback-chain\";\n\nconst ClaudeLogo = () => (\n  <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.4\" />\n    <path d=\"M7 15c2-4 4-6 5-6s3 2 5 6\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.4\" />\n  </svg>\n);\n\nconst OpenAILogo = () => (\n  <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.4\" />\n    <circle cx=\"12\" cy=\"12\" r=\"3.5\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.4\" />\n  </svg>\n);\n\nconst GeminiLogo = () => (\n  <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <path d=\"M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z\" fill=\"currentColor\" />\n  </svg>\n);\n\nconst ATTEMPTS: FallbackAttempt[] = [\n  {\n    id: \"opus\",\n    model: \"Claude Opus 5.5\",\n    provider: \"AWS Bedrock\",\n    region: \"us-east-1\",\n    logo: <ClaudeLogo />,\n    status: \"failed\",\n    duration: 1600,\n    timeout: 5000,\n    cost: 0,\n    reason: \"Rate limited · 429\",\n    details: [\n      { label: \"Code\", value: \"429 · Too many requests\" },\n      { label: \"Price\", value: \"$5 / $25 per 1M\" },\n    ],\n  },\n  {\n    id: \"gpt\",\n    model: \"GPT-6 Sol\",\n    provider: \"Azure OpenAI\",\n    region: \"Sweden Central\",\n    logo: <OpenAILogo />,\n    status: \"failed\",\n    duration: 5000,\n    timeout: 5000,\n    cost: 0.0006,\n    reason: \"Timed out\",\n    details: [\n      { label: \"Tokens\", value: \"1,284 in · 0 out\" },\n      { label: \"Price\", value: \"$1.25 / $10 per 1M\" },\n    ],\n  },\n  {\n    id: \"gemini\",\n    model: \"Gemini 3.8 Pro\",\n    provider: \"Google Vertex\",\n    region: \"europe-west4\",\n    logo: <GeminiLogo />,\n    status: \"answered\",\n    duration: 1900,\n    timeout: 5000,\n    cost: 0.0021,\n    note: \"412 tokens\",\n    details: [\n      { label: \"Tokens\", value: \"1,284 in · 412 out\" },\n      { label: \"Price\", value: \"$1.25 / $5 per 1M\" },\n    ],\n  },\n  {\n    id: \"grok\",\n    model: \"Grok 4\",\n    provider: \"xAI\",\n    region: \"us-west\",\n    logo: <GeminiLogo />,\n    status: \"skipped\",\n    timeout: 5000,\n    details: [{ label: \"Price\", value: \"$3 / $15 per 1M\" }],\n  },\n  {\n    id: \"deepseek\",\n    model: \"DeepSeek V4\",\n    provider: \"DeepSeek Cloud\",\n    region: \"us-east-2\",\n    status: \"skipped\",\n    timeout: 5000,\n    details: [{ label: \"Price\", value: \"$0.7 / $2.2 per 1M\" }],\n  },\n  {\n    id: \"qwen\",\n    model: \"Qwen 4 Max\",\n    provider: \"Alibaba Cloud\",\n    region: \"cn-hangzhou\",\n    status: \"skipped\",\n    timeout: 5000,\n    details: [{ label: \"Price\", value: \"$0.6 / $2 per 1M\" }],\n  },\n];\n\nexport default function Example() {\n  return (\n    <div style={{ width: 620, maxWidth: \"100%\" }}>\n      <FallbackChain\n        title=\"Summarize support ticket\"\n        route=\"openrouter/auto\"\n        attempts={ATTEMPTS}\n        request={{\n          name: \"HubSpot · Ticket #4821\",\n          text: \"Summarize this ticket for the on-call engineer: what broke, who’s affected and what the customer already tried.\",\n          details: [\n            { label: \"Input\", value: \"1,284 tokens\" },\n            { label: \"Order\", value: \"Cheapest first, 5s each\" },\n          ],\n        }}\n        response={{\n          name: \"Slack · #support-escalations\",\n          text: \"Checkout fails for EU cards since 14:02 – about 40 merchants affected. Logs point to the new 3-D Secure step.\",\n          details: [{ label: \"Output\", value: \"412 tokens\" }],\n        }}\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| attempts | `FallbackAttempt[]` |  | The attempts. |\n| title | `string` | `\"Request\"` | Heading text. |\n| route | `string` |  | The route. |\n| request | `ChainEnd` |  | The request. |\n| response | `ChainEnd` |  | The response. |\n| now | `number` |  | Clock in milliseconds. |\n| onRetry | `() => void` |  | Handler for retry. |\n| className | `string` |  | Extra class names. |\n| ChainDetail.label | `string` |  | The label. |\n| ChainDetail.value | `string` |  | The value. |\n| FallbackAttempt.id | `string` |  | The id. |\n| FallbackAttempt.model | `string` |  | The model. |\n| FallbackAttempt.provider | `string` |  | The provider. |\n| FallbackAttempt.providerLogo | `ReactNode` |  | The provider logo. |\n| FallbackAttempt.region | `string` |  | The region. |\n| FallbackAttempt.logo | `ReactNode` |  | The logo. |\n| FallbackAttempt.status | `FallbackStatus` |  | The status. |\n| FallbackAttempt.startedAt | `number` |  | The started at. |\n| FallbackAttempt.duration | `number` |  | The duration. |\n| FallbackAttempt.timeout | `number` |  | The timeout. |\n| FallbackAttempt.cost | `number` |  | The cost. |\n| FallbackAttempt.reason | `string` |  | The reason. |\n| FallbackAttempt.note | `string` |  | The note. |\n| FallbackAttempt.details | `ChainDetail[]` |  | The details. |\n| ChainEnd.name | `string` |  | The name. |\n| ChainEnd.logo | `ReactNode` |  | The logo. |\n| ChainEnd.text | `string` |  | The text. |\n| ChainEnd.details | `ChainDetail[]` |  | The details. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "status"
+            },
+            {
+              "name": "tooltip"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Cost so far"
+            },
+            {
+              "name": "Models, in the order they're tried"
+            },
+            {
+              "name": "Time so far"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-fbkc-breathe"
+            },
+            {
+              "name": "ui-fbkc-draw"
+            },
+            {
+              "name": "ui-fbkc-fade"
+            },
+            {
+              "name": "ui-fbkc-shimmer"
+            },
+            {
+              "name": "ui-fbkc-swap"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-delay",
+              "detail": "300ms"
+            },
+            {
+              "name": "ui-fbkc-breathe",
+              "detail": "1200ms ease-in-out infinite alternate"
+            },
+            {
+              "name": "ui-fbkc-breathe",
+              "detail": "700ms ease-in-out infinite alternate"
+            },
+            {
+              "name": "ui-fbkc-draw",
+              "detail": "500ms var(--ui-fbkc-ease) both"
+            },
+            {
+              "name": "ui-fbkc-draw",
+              "detail": "600ms var(--ui-fbkc-ease) both"
+            },
+            {
+              "name": "ui-fbkc-fade",
+              "detail": "400ms ease 300ms both"
+            },
+            {
+              "name": "ui-fbkc-fade",
+              "detail": "500ms ease both"
+            },
+            {
+              "name": "ui-fbkc-shimmer",
+              "detail": "2600ms ease-in-out infinite"
+            },
+            {
+              "name": "ui-fbkc-swap",
+              "detail": "300ms var(--ui-fbkc-ease)"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "400ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "400ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "400ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease 140ms"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "400ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "200ms var(--ui-fbkc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "220ms var(--ui-fbkc-ease) 140ms"
+            },
+            {
+              "name": "transition-delay",
+              "detail": "500ms"
+            },
+            {
+              "name": "visibility",
+              "detail": "0s"
+            },
+            {
+              "name": "visibility",
+              "detail": "0s linear 200ms"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 520px",
+              "detail": "@container (max-width: 520px)"
+            },
+            {
+              "name": "≤ 680px",
+              "detail": "@container (max-width: 680px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

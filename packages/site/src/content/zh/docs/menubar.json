@@ -1,0 +1,41 @@
+{
+  "slug": "menubar",
+  "related": ["navigation-menu", "pagination", "popover", "progress"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 应用需要常驻的菜单条，例如文件、编辑和视图\n- 键盘用户应能用方向键在菜单之间移动\n- 命令按作用域分组，而不是按当前行分组"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 单个行需要自己的操作 – 用 DropdownMenu\n- 操作取决于右键位置 – 用 ContextMenu\n- 选项以标签页形式可见 – 用 Tabs"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Menubar,\n  MenubarContent,\n  MenubarItem,\n  MenubarMenu,\n  MenubarSeparator,\n  MenubarShortcut,\n  MenubarTrigger,\n} from \"@danzatsu/agent-ui/menubar\";\n\nexport default function Example() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>\n            New run\n            <MenubarShortcut>⌘N</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>Open…</MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>Export trace</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Undo</MenubarItem>\n          <MenubarItem>Redo</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| children | `ReactNode` |  | 菜单栏中的各个 MenubarMenu。 |\n| MenubarPortalProps.container | `ComponentProps<typeof UIMenuContent>[\"container\"]` |  | 把菜单弹层渲染到该元素内，而不是就地渲染。 |\n| MenubarPortalProps.children | `ReactNode` |  | 由该容器默认值作用域包裹的菜单。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "opacity",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

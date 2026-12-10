@@ -1,0 +1,194 @@
+{
+  "slug": "approval-card",
+  "related": ["approval-gates", "permission-request", "autonomy-dial", "decision-card"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Agent 即将做难以撤回的事——发邮件、删文件、花钱、部署——应先由人点头\n- 聊天或运行日志里的人在环工具调用，每个待批调用一张卡片\n- 没人回答时请求应自行过期"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 一次有很多待批请求、需要批量分诊——用 Agent Inbox\n- 无害且可撤回的动作——直接做，并给撤销\n- 用户自己触发的破坏性动作——普通确认框更合适"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  ApprovalCard,\n  type ApprovalDetail,\n  type ApprovalStatus,\n} from \"@danzatsu/agent-ui-blocks/approval-card\";\n\nconst FILES = [\n  \"exports-2023-01.csv\",\n  \"exports-2023-02.csv\",\n  \"exports-2023-03.csv\",\n  \"exports-2023-04.csv\",\n];\n\nconst RETAINED = FILES.slice(0, 2);\n\nfunction FileGlyph() {\n  return (\n    <svg\n      width=\"13\"\n      height=\"13\"\n      viewBox=\"0 0 16 16\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      strokeWidth=\"1.3\"\n      aria-hidden=\"true\"\n    >\n      <path d=\"M4 1.8h5l3 3v10.4H4z\" />\n      <path d=\"M9 1.8v3h3\" />\n    </svg>\n  );\n}\n\nexport default function Example() {\n  const [status, setStatus] = useState<ApprovalStatus>(\"pending\");\n  const [edited, setEdited] = useState(false);\n  const shown = edited ? RETAINED : FILES;\n  const details: ApprovalDetail[] = [\n    { label: \"Path\", value: \"/reports/2023\" },\n    { label: \"Files\", value: edited ? \"2 of 12 kept\" : \"12 files\" },\n  ];\n\n  return (\n    <ApprovalCard\n      title=\"Delete 12 files\"\n      description=\"Old exports in /reports/2023\"\n      risk=\"high\"\n      status={status}\n      actions=\"card\"\n      details={details}\n      onApprove={() => setStatus(\"approved\")}\n      onDeny={() => setStatus(\"denied\")}\n      onEdit={() => setEdited(true)}\n      preview={\n        <div style={{ display: \"grid\", gap: 4 }}>\n          {shown.map((file) => (\n            <span key={file} style={{ display: \"inline-flex\", alignItems: \"center\", gap: 6 }}>\n              <FileGlyph />\n              {file}\n            </span>\n          ))}\n          {edited ? null : (\n            <span style={{ display: \"inline-flex\", alignItems: \"center\", gap: 6 }}>\n              <FileGlyph />\n              +8 more\n            </span>\n          )}\n        </div>\n      }\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| title | `string` |  | 标题文本。 |\n| description | `ReactNode` |  | 说明。 |\n| risk | `ApprovalRisk` |  | 风险。 |\n| icon | `ReactNode` |  | 图标。 |\n| details | `ApprovalDetail[]` |  | 细节。 |\n| preview | `ReactNode` |  | 预览。 |\n| children | `ReactNode` |  | 内部内容。 |\n| status | `ApprovalStatus` |  | 状态。 |\n| defaultStatus | `ApprovalStatus` | `\"pending\"` | 初始状态。 |\n| onApprove | `(options: { always: boolean }) => void \\| Promise<void>` |  | 批准 的处理函数。 |\n| onDeny | `(options: { reason: ApprovalDenyReason }) => void` |  | 拒绝 的处理函数。 |\n| onEdit | `() => void` |  | 编辑 的处理函数。 |\n| expiresIn | `number` |  | 剩余有效期。 |\n| onExpire | `() => void` |  | 过期 的处理函数。 |\n| allowAlways | `boolean` | `true` | 是否始终允许。 |\n| alwaysLabel | `string` | `\"Always allow this action\"` | 始终标签。 |\n| approveLabel | `string` | `\"Approve\"` | 批准标签。 |\n| denyLabel | `string` | `\"Deny\"` | 拒绝标签。 |\n| editLabel | `string` | `\"Edit\"` | 编辑标签。 |\n| shortcuts | `boolean` | `true` | 是否显示快捷键。 |\n| label | `ReactNode` |  | 标签。 |\n| actions | `\"tray\" \\| \"card\"` | `\"tray\"` | 动作。 |\n| className | `string` |  | 额外类名。 |\n| ApprovalDetail.label | `string` |  | 标签。 |\n| ApprovalDetail.value | `ReactNode` |  | 值。 |\n| CountdownProps.seconds | `number` |  | 秒。 |\n| CountdownProps.paused | `boolean` |  | 是否已暂停。 |\n| CountdownProps.countdownId | `string` |  | 倒计时 id。 |\n| CountdownProps.onDone | `() => void` |  | 完成 的处理函数。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Enter: 激活当前聚焦的元素。\n- Escape: 关闭已打开的面板。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-keyshortcuts=\"Escape\""
+            },
+            {
+              "name": "aria-keyshortcuts=\"Meta+Enter Control+Enter\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-apc-draw"
+            },
+            {
+              "name": "ui-apc-in"
+            },
+            {
+              "name": "ui-apc-out"
+            },
+            {
+              "name": "ui-apc-pop"
+            },
+            {
+              "name": "ui-apc-spin"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-apc-draw",
+              "detail": "420ms var(--ui-apc-ease) 300ms forwards"
+            },
+            {
+              "name": "ui-apc-in",
+              "detail": "420ms var(--ui-apc-ease) 120ms both"
+            },
+            {
+              "name": "ui-apc-in",
+              "detail": "420ms var(--ui-apc-ease) 80ms both"
+            },
+            {
+              "name": "ui-apc-out",
+              "detail": "280ms var(--ui-apc-ease) both"
+            },
+            {
+              "name": "ui-apc-pop",
+              "detail": "460ms var(--ui-apc-ease) 140ms both"
+            },
+            {
+              "name": "ui-apc-spin",
+              "detail": "800ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "520ms var(--ui-apc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "160ms var(--ui-apc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "260ms var(--ui-apc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation-delay: 0ms !important"
+            },
+            {
+              "name": "animation-duration: 1ms !important"
+            },
+            {
+              "name": "animation: ui-apc-spin 1.6s linear infinite !important"
+            },
+            {
+              "name": "stroke-dashoffset: 0"
+            },
+            {
+              "name": "transition-duration: 1ms !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 340px",
+              "detail": "@container (max-width: 340px)"
+            },
+            {
+              "name": "≤ 400px",
+              "detail": "@container (max-width: 400px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover",
+              "detail": "@media (hover: none)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "badge",
+  "related": ["breadcrumb", "button", "calendar", "card"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A short status label sits next to a title: new, waiting, failed, done\n- A count belongs on a row or header, like 3 waiting\n- A category chip should read as a label, not as a button"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The marker opens something – use Button\n- The message needs more than a few words – use Alert\n- Only a dot carries the state – a colored dot with no text is enough"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Badge } from \"@danzatsu/agent-ui/badge\";\n\nexport default function Example() {\n  return <Badge>3 waiting</Badge>;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| variant | `BadgeVariant` | `\"default\"` | The variant. |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "color",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

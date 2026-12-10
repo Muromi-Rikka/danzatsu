@@ -1,0 +1,248 @@
+{
+  "slug": "agent-graph",
+  "related": ["agent-state-machine", "agent-sequence", "agent-metro-map", "agent-router"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 多 Agent 系统的实时总览：哪些 Agent 在跑、调用哪些工具与数据源、每条连接多忙\n- 一眼看出谁在等你、哪个调用失败、流量（与成本）往哪走\n- 日志或聊天旁的主视觉或状态视图——点节点看它做什么与最近调用"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 谁启动了谁，每个子 Agent 带状态与成本——用 Agent Tree\n- 要看事情按时间发生的顺序——用 Agent Lanes\n- 一个 Agent 的单个工具调用细节——用 Tool Call Card\n- 几十个 Agent 的图——轨道是为少数 Agent 与十来个工具设计的"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  AgentGraph,\n  type GraphCall,\n  type GraphCallStatus,\n  type GraphNode,\n} from \"@danzatsu/agent-ui-blocks/agent-graph\";\n\nconst NOW = Date.now();\n\nconst NODES: GraphNode[] = [\n  { id: \"you\", name: \"You\", kind: \"user\", doing: \"Asked for the pricing launch\" },\n  {\n    id: \"lead\",\n    name: \"Orchestrator\",\n    short: \"Lead\",\n    kind: \"agent\",\n    detail: \"Claude Opus 5.5\",\n    lead: true,\n  },\n  { id: \"research\", name: \"Researcher\", short: \"Research\", kind: \"agent\", detail: \"DeepSeek V4\" },\n  { id: \"writer\", name: \"Writer\", kind: \"agent\", detail: \"DeepSeek V4\" },\n  { id: \"web\", name: \"Web search\", short: \"Search\", kind: \"tool\", detail: \"Search API\" },\n  { id: \"notion\", name: \"Notion\", kind: \"tool\", detail: \"Launch workspace\" },\n  { id: \"slack\", name: \"Slack\", kind: \"tool\", detail: \"#launch\" },\n];\n\nconst EDGES: [string, string][] = [\n  [\"you\", \"lead\"],\n  [\"lead\", \"research\"],\n  [\"lead\", \"writer\"],\n  [\"research\", \"web\"],\n  [\"research\", \"notion\"],\n  [\"writer\", \"notion\"],\n  [\"writer\", \"slack\"],\n];\n\nconst SCRIPT: Omit<GraphCall, \"at\" | \"status\" | \"ms\">[] = [\n  { id: \"c1\", from: \"you\", to: \"lead\", label: \"Ship the new pricing page\" },\n  { id: \"c2\", from: \"lead\", to: \"research\", label: \"Compare competitor pricing\" },\n  { id: \"c3\", from: \"lead\", to: \"writer\", label: \"Write and announce the copy\" },\n  { id: \"c4\", from: \"research\", to: \"web\", label: \"pricing linear.app\" },\n  { id: \"c5\", from: \"research\", to: \"notion\", label: \"Save the comparison\" },\n  { id: \"c6\", from: \"writer\", to: \"notion\", label: \"Draft the plan copy\" },\n  { id: \"c7\", from: \"writer\", to: \"slack\", label: \"Post to #launch\" },\n];\n\nexport default function Example() {\n  const [shown, setShown] = useState(1);\n\n  useEffect(() => {\n    const timer = window.setInterval(\n      () => setShown((value) => (value >= SCRIPT.length ? 1 : value + 1)),\n      900,\n    );\n    return () => window.clearInterval(timer);\n  }, []);\n\n  const active = new Set<string>();\n  for (const call of SCRIPT.slice(0, shown)) {\n    active.add(call.from);\n    active.add(call.to);\n  }\n  const nodes: GraphNode[] = NODES.map((node) => {\n    if (node.kind === \"user\" || node.kind === \"tool\") return node;\n    if (!active.has(node.id))\n      return Object.assign({}, node, { status: \"idle\", doing: \"Waiting for a job\" });\n    return Object.assign({}, node, { status: \"working\", doing: SCRIPT[shown - 1]?.label ?? \"\" });\n  });\n\n  const calls: GraphCall[] = SCRIPT.slice(0, shown).map((call, index) => {\n    const status: GraphCallStatus = index === shown - 1 ? \"pending\" : \"ok\";\n    return Object.assign({}, call, { at: NOW + index * 900, status, ms: 800 });\n  });\n\n  return <AgentGraph nodes={nodes} calls={calls} edges={EDGES} now={NOW + shown * 900} />;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| nodes | `GraphNode[]` |  | 节点。 |\n| calls | `GraphCall[]` |  | 调用。 |\n| edges | `[string, string][]` |  | 边。 |\n| now | `number` |  | 以毫秒计的时钟。 |\n| heatWindow | `number` |  | 热度窗口。 |\n| onSelect | `(node: GraphNode \\| null) => void` |  | 选择 的处理函数。 |\n| height | `number` |  | 高度。 |\n| renderCost | `(amount: number) => string` |  | 格式化成本。 |\n| title | `string` | `\"Agent graph\"` | 标题文本。 |\n| className | `string` |  | 额外类名。 |\n| GraphNode.id | `string` |  | id。 |\n| GraphNode.name | `string` |  | 名称。 |\n| GraphNode.kind | `GraphKind` |  | 类型。 |\n| GraphNode.short | `string` |  | 短。 |\n| GraphNode.icon | `ReactNode` |  | 图标。 |\n| GraphNode.detail | `string` |  | 细节。 |\n| GraphNode.status | `GraphStatus` |  | 状态。 |\n| GraphNode.doing | `string` |  | 进行中。 |\n| GraphNode.cost | `number` |  | 成本。 |\n| GraphNode.lead | `boolean` |  | 是否有导语。 |\n| GraphCall.id | `string` |  | id。 |\n| GraphCall.from | `string` |  | 起点。 |\n| GraphCall.to | `string` |  | 目标。 |\n| GraphCall.at | `number` |  | 时间点。 |\n| GraphCall.status | `GraphCallStatus` |  | 状态。 |\n| GraphCall.label | `string` |  | 标签。 |\n| GraphCall.ms | `number` |  | 毫秒。 |\n| Point.x | `number` |  | x。 |\n| Point.y | `number` |  | y。 |\n| Placed.node | `GraphNode` |  | 节点。 |\n| Placed.x | `number` |  | x。 |\n| Placed.y | `number` |  | y。 |\n| Placed.d | `number` |  | d。 |\n| Placed.ring | `number` |  | 圆环。 |\n| Placed.above | `boolean` |  | 是否在上方。 |\n| Route.d | `string` |  | d。 |\n| Route.length | `number` |  | 长度。 |\n| Route.points | `Point[]` |  | 坐标点。 |\n| Pulse.key | `string` |  | 键。 |\n| Pulse.from | `string` |  | 起点。 |\n| Pulse.to | `string` |  | 目标。 |\n| Pulse.kind | `\"req\" \\| \"res\" \\| \"ask\" \\| \"askres\" \\| \"err\"` |  | 类型。 |\n| Pulse.start | `number` |  | 开始。 |\n| Pulse.dur | `number` |  | 时长。 |\n| Pulse.thenStatus | `GraphCallStatus` |  | 随后状态。 |\n| Pulse.el | `SVGGElement` |  | 元素。 |\n| Pulse.glow | `SVGPathElement` |  | 光晕。 |\n| Pulse.streak | `SVGPathElement` |  | 连续记录。 |\n| Pulse.gradient | `SVGLinearGradientElement` |  | 渐变。 |\n| Pulse.live | `boolean` |  | 是否实时。 |\n| Body.x | `number` |  | x。 |\n| Body.y | `number` |  | y。 |\n| Body.vx | `number` |  | vx。 |\n| Body.vy | `number` |  | vy。 |\n| Drawn.x | `number` |  | x。 |\n| Drawn.y | `number` |  | y。 |\n| Drawn.ring | `number` |  | 圆环。 |\n| Ripple.node | `string` |  | 节点。 |\n| Ripple.kind | `Pulse[\"kind\"]` |  | 类型。 |\n| Ripple.start | `number` |  | 开始。 |\n| Ripple.el | `SVGRectElement` |  | 元素。 |\n| Flash.el | `SVGPathElement` |  | 元素。 |\n| Flash.attr | `\"data-live\" \\| \"data-error\"` |  | 属性。 |\n| Flash.until | `number` |  | 截止时间。 |\n| Animation.bodies | `Map<string, Body>` |  | 正文。 |\n| Animation.drawn | `Map<string, Drawn>` |  | 已绘制。 |\n| Animation.rings | `Map<string, number>` |  | 圆环。 |\n| Animation.routes | `Map<string, Route>` |  | 路由。 |\n| Animation.pulses | `Pulse[]` |  | 脉冲。 |\n| Animation.ripples | `Ripple[]` |  | 涟漪。 |\n| Animation.flashes | `Flash[]` |  | 闪烁。 |\n| Animation.live | `Map<string, number>` |  | 实时。 |\n| Animation.readyAt | `number` |  | 就绪时间。 |\n| Animation.routeSig | `string` |  | 路由签名。 |\n| Layout.placed | `Map<string, Placed>` |  | 已放置。 |\n| Layout.midX | `number` |  | 中间 x。 |\n| Layout.cy | `number` |  | cy。 |\n| Layout.width | `number` |  | 宽度。 |\n| Layout.height | `number` |  | 高度。 |\n| Layout.rx | `number` |  | rx。 |\n| Layout.ry | `number` |  | ry。 |\n| Layout.ix | `number` |  | ix。 |\n| Layout.iy | `number` |  | iy。 |\n| Layout.lead | `GraphNode \\| null` |  | 导语。 |\n| Layout.agents | `GraphNode[]` |  | Agent。 |\n| Layout.outer | `GraphNode[]` |  | 外部。 |\n| Layout.drawer | `Map<string, number>` |  | 抽屉。 |\n| Layout.draw | `Map<string, number>` |  | 绘制。 |\n| Layout.narrow | `boolean` |  | 是否窄。 |\n| Plan.key | `string` |  | 键。 |\n| Plan.p | `Drawn` |  | p。 |\n| Plan.q | `Drawn` |  | q。 |\n| Plan.turn | `Turn` |  | 轮次。 |\n| Plan.op | `number` |  | op。 |\n| Plan.oq | `number` |  | oq。 |\n| BucketEnd.plan | `Plan` |  | 计划。 |\n| BucketEnd.end | `\"p\" \\| \"q\"` |  | 结束。 |\n| BucketEnd.order | `number` |  | 顺序。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: 关闭已打开的面板。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "group"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"dialog\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Close"
+            },
+            {
+              "name": "Latest calls"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-aggc-breathe"
+            },
+            {
+              "name": "ui-aggc-draw"
+            },
+            {
+              "name": "ui-aggc-fade-in"
+            },
+            {
+              "name": "ui-aggc-out"
+            },
+            {
+              "name": "ui-aggc-pop"
+            },
+            {
+              "name": "ui-aggc-retract"
+            },
+            {
+              "name": "ui-aggc-rise"
+            },
+            {
+              "name": "ui-aggc-shimmer"
+            },
+            {
+              "name": "ui-aggc-spin"
+            },
+            {
+              "name": "ui-aggc-turn"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-aggc-breathe",
+              "detail": "2600ms ease-in-out infinite"
+            },
+            {
+              "name": "ui-aggc-draw",
+              "detail": "560ms var(--ui-aggc-ease) backwards"
+            },
+            {
+              "name": "ui-aggc-fade-in",
+              "detail": "1200ms ease both"
+            },
+            {
+              "name": "ui-aggc-out",
+              "detail": "420ms var(--ui-aggc-ease) forwards"
+            },
+            {
+              "name": "ui-aggc-pop",
+              "detail": "360ms var(--ui-aggc-ease) both"
+            },
+            {
+              "name": "ui-aggc-pop",
+              "detail": "560ms var(--ui-aggc-ease) both"
+            },
+            {
+              "name": "ui-aggc-retract",
+              "detail": "420ms var(--ui-aggc-ease) forwards"
+            },
+            {
+              "name": "ui-aggc-rise",
+              "detail": "220ms var(--ui-aggc-ease) both"
+            },
+            {
+              "name": "ui-aggc-rise",
+              "detail": "260ms var(--ui-aggc-ease) both"
+            },
+            {
+              "name": "ui-aggc-rise",
+              "detail": "320ms var(--ui-aggc-ease) both"
+            },
+            {
+              "name": "ui-aggc-shimmer",
+              "detail": "2400ms ease-in-out infinite"
+            },
+            {
+              "name": "ui-aggc-spin",
+              "detail": "1200ms linear infinite"
+            },
+            {
+              "name": "ui-aggc-spin",
+              "detail": "900ms linear infinite"
+            },
+            {
+              "name": "ui-aggc-turn",
+              "detail": "1200ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "--ui-aggc-state",
+              "detail": "480ms ease"
+            },
+            {
+              "name": "--ui-aggc-state-bg",
+              "detail": "480ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "filter",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "300ms var(--ui-aggc-ease)"
+            },
+            {
+              "name": "left",
+              "detail": "300ms var(--ui-aggc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "320ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "400ms ease"
+            },
+            {
+              "name": "stroke",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "top",
+              "detail": "300ms var(--ui-aggc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "240ms var(--ui-aggc-ease)"
+            },
+            {
+              "name": "transition-duration",
+              "detail": "120ms, 120ms"
+            },
+            {
+              "name": "width",
+              "detail": "300ms var(--ui-aggc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "stroke-dasharray: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

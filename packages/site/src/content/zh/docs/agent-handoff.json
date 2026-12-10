@@ -1,0 +1,237 @@
+{
+  "slug": "agent-handoff",
+  "related": ["agent-workbench", "agent-cursors", "agent-overlap-map", "conflict-radar"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 多个 Agent 依次处理任务——研究、分析、写作、审核——人们需要看到每个交出了什么\n- 调试多 Agent 流水线：上下文在哪丢了？\n- 让人把任务推给后继 Agent，并看它沿传递链走下去"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Agent 同时并排工作——用 Agent Lanes\n- 谁启动了谁，作为层级——用 Agent Tree"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  AgentHandoff,\n  type Relay,\n  type RelayAgent,\n  type RelayItem,\n  type RelayTask,\n} from \"@danzatsu/agent-ui-blocks/agent-handoff\";\n\nconst AGENTS: RelayAgent[] = [\n  {\n    id: \"research\",\n    name: \"Researcher\",\n    model: \"Claude Opus 5.5\",\n    description: \"Finds the sources and the angle.\",\n    cost: 1.24,\n  },\n  {\n    id: \"writer\",\n    name: \"Writer\",\n    model: \"GPT-5\",\n    description: \"Turns the brief into a first draft.\",\n    cost: 0.57,\n  },\n];\n\nconst ITEMS: RelayItem[] = [\n  { id: \"good\", label: \"50 good replies\", kind: \"source\" },\n  { id: \"pol\", label: \"refund-policy.md\", kind: \"file\" },\n  {\n    id: \"edge\",\n    label: \"2 edge cases\",\n    kind: \"note\",\n    lost: true,\n    why: \"Cut when the replies were summarized – they were in the long tail.\",\n  },\n  { id: \"spec\", label: \"endpoints.yaml\", kind: \"file\" },\n  {\n    id: \"quotes\",\n    label: \"3 user quotes\",\n    kind: \"note\",\n    lost: true,\n    why: \"Over the Writer's 32k context budget – summarized away before the handoff.\",\n  },\n];\n\nconst RELAYS: Relay[] = [\n  {\n    id: \"macro-0\",\n    from: \"research\",\n    to: \"writer\",\n    task: \"Support macro for refunds\",\n    items: [\"good\", \"pol\", \"edge\"],\n  },\n  {\n    id: \"api-0\",\n    from: \"research\",\n    to: \"writer\",\n    task: \"API release notes\",\n    items: [\"spec\", \"quotes\"],\n  },\n];\n\nconst TASKS: RelayTask[] = [\n  {\n    id: \"macro\",\n    title: \"Support macro for refunds\",\n    status: \"done\",\n    agent: \"writer\",\n    note: \"2 items lost\",\n  },\n  {\n    id: \"api\",\n    title: \"API release notes\",\n    status: \"warning\",\n    agent: \"writer\",\n    note: \"1 item lost\",\n  },\n];\n\nexport default function Example() {\n  const [items, setItems] = useState<RelayItem[]>(ITEMS);\n  const [tasks, setTasks] = useState<RelayTask[]>(TASKS);\n\n  return (\n    <AgentHandoff\n      agents={AGENTS}\n      relays={RELAYS}\n      items={items}\n      tasks={tasks}\n      onRestore={(_relay, item) => {\n        setItems((list) =>\n          list.map((entry) =>\n            entry.id === item.id ? { ...entry, lost: false, why: undefined } : entry,\n          ),\n        );\n        setTasks((list) =>\n          list.map((task) =>\n            task.status === \"warning\" ? { ...task, status: \"done\", note: \"Looks good\" } : task,\n          ),\n        );\n      }}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| agents | `RelayAgent[]` |  | Agent。 |\n| relays | `Relay[]` |  | 中继。 |\n| items | `RelayItem[]` |  | 条目。 |\n| tasks | `RelayTask[]` |  | 任务。 |\n| onAssign | `(task: RelayTask, agent: RelayAgent) => void` |  | 指派 的处理函数。 |\n| onRestore | `(relay: Relay, item: RelayItem) => void` |  | 恢复 的处理函数。 |\n| className | `string` |  | 额外类名。 |\n| RelayAgent.id | `string` |  | id。 |\n| RelayAgent.name | `string` |  | 名称。 |\n| RelayAgent.model | `string` |  | 模型。 |\n| RelayAgent.avatar | `ReactNode` |  | 头像。 |\n| RelayAgent.description | `string` |  | 说明。 |\n| RelayAgent.cost | `number` |  | 成本。 |\n| RelayAgent.status | `\"idle\" \\| \"working\"` |  | 状态。 |\n| RelayAgent.tools | `RelayTool[]` |  | 工具。 |\n| RelayTool.name | `string` |  | 名称。 |\n| RelayTool.detail | `string` |  | 细节。 |\n| RelayTool.logo | `ReactNode` |  | 标识。 |\n| RelayItem.id | `string` |  | id。 |\n| RelayItem.label | `string` |  | 标签。 |\n| RelayItem.kind | `RelayItemKind` |  | 类型。 |\n| RelayItem.lost | `boolean` |  | 是否丢失。 |\n| RelayItem.why | `string` |  | 原因。 |\n| Relay.id | `string` |  | id。 |\n| Relay.from | `string` |  | 起点。 |\n| Relay.to | `string` |  | 目标。 |\n| Relay.task | `string` |  | 任务。 |\n| Relay.items | `string[]` |  | 条目。 |\n| RelayTask.id | `string` |  | id。 |\n| RelayTask.title | `string` |  | 标题文本。 |\n| RelayTask.logo | `ReactNode` |  | 标识。 |\n| RelayTask.status | `RelayTaskStatus` |  | 状态。 |\n| RelayTask.agent | `string` |  | Agent。 |\n| RelayTask.note | `string` |  | 备注。 |\n| Segment.index | `number` |  | 索引。 |\n| Segment.a | `string` |  | a。 |\n| Segment.b | `string` |  | b。 |\n| Segment.lengthA | `number` |  | 长度 a。 |\n| Segment.lengthB | `number` |  | 长度 b。 |\n| Segment.ax | `number` |  | ax。 |\n| Segment.bx | `number` |  | bx。 |\n| Segment.bottom | `number` |  | 底部。 |\n| Segment.leftX | `number` |  | 左侧 x。 |\n| Segment.rightX | `number` |  | 右侧 x。 |\n| Segment.colTop | `number` |  | 列顶部。 |\n| Segment.passed | `boolean` |  | 是否已通过。 |\n| DragState.relay | `Relay` |  | 中继。 |\n| DragState.x | `number` |  | x。 |\n| DragState.y | `number` |  | y。 |\n| DragState.over | `number \\| null` |  | 上方。 |\n| Picked.relay | `Relay` |  | 中继。 |\n| Picked.fromIndex | `number` |  | 起始索引。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Enter: 激活当前聚焦的元素。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "button"
+            },
+            {
+              "name": "dialog"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Close"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-ahc-drop"
+            },
+            {
+              "name": "ui-ahc-fade"
+            },
+            {
+              "name": "ui-ahc-in"
+            },
+            {
+              "name": "ui-ahc-lift"
+            },
+            {
+              "name": "ui-ahc-peek"
+            },
+            {
+              "name": "ui-ahc-shine"
+            },
+            {
+              "name": "ui-ahc-spin"
+            },
+            {
+              "name": "ui-ahc-streak"
+            },
+            {
+              "name": "ui-ahc-strike"
+            },
+            {
+              "name": "ui-ahc-swap-in"
+            },
+            {
+              "name": "ui-ahc-swap-out"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-delay",
+              "detail": "120ms"
+            },
+            {
+              "name": "animation-delay",
+              "detail": "40ms"
+            },
+            {
+              "name": "animation-delay",
+              "detail": "80ms"
+            },
+            {
+              "name": "animation-delay",
+              "detail": "850ms"
+            },
+            {
+              "name": "ui-ahc-drop",
+              "detail": "420ms var(--ui-ahc-ease) both"
+            },
+            {
+              "name": "ui-ahc-fade",
+              "detail": "160ms ease both"
+            },
+            {
+              "name": "ui-ahc-in",
+              "detail": "260ms var(--ui-ahc-ease) both"
+            },
+            {
+              "name": "ui-ahc-lift",
+              "detail": "160ms var(--ui-ahc-ease) both"
+            },
+            {
+              "name": "ui-ahc-peek",
+              "detail": "240ms var(--ui-ahc-ease) both"
+            },
+            {
+              "name": "ui-ahc-shine",
+              "detail": "1500ms linear infinite"
+            },
+            {
+              "name": "ui-ahc-spin",
+              "detail": "900ms linear infinite"
+            },
+            {
+              "name": "ui-ahc-streak",
+              "detail": "1000ms cubic-bezier(0.45, 0, 0.55, 1) both"
+            },
+            {
+              "name": "ui-ahc-swap-in",
+              "detail": "380ms var(--ui-ahc-ease) both"
+            },
+            {
+              "name": "ui-ahc-swap-out",
+              "detail": "380ms var(--ui-ahc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "150ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "360ms var(--ui-ahc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "stroke",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "200ms var(--ui-ahc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation-duration: 1ms !important"
+            },
+            {
+              "name": "display: none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 200px",
+              "detail": "@container ui-ahc-agent (max-width: 200px)"
+            },
+            {
+              "name": "≤ 620px",
+              "detail": "@container ui-ahc (max-width: 620px)"
+            },
+            {
+              "name": "≤ 760px",
+              "detail": "@container ui-ahc (max-width: 760px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

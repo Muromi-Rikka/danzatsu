@@ -1,0 +1,33 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/site/src/**",
+        "$TURBO_ROOT$/packages/agent-ui-solid/examples/**",
+        "$TURBO_ROOT$/packages/agent-ui-solid/pages/**",
+        "$TURBO_ROOT$/packages/agent-ui-blocks-solid/examples/**",
+        "$TURBO_ROOT$/packages/agent-ui-blocks-solid/pages/**",
+        "$TURBO_ROOT$/packages/agent-ui-angular/examples/**",
+        "$TURBO_ROOT$/packages/agent-ui-angular/pages/**",
+        "$TURBO_ROOT$/packages/agent-ui-blocks-angular/examples/**",
+        "$TURBO_ROOT$/packages/agent-ui-blocks-angular/pages/**"
+      ]
+    },
+    "typecheck": {
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/packages/site/src/**",
+        "$TURBO_ROOT$/packages/agent-ui-solid/examples/**",
+        "$TURBO_ROOT$/packages/agent-ui-solid/pages/**",
+        "$TURBO_ROOT$/packages/agent-ui-blocks-solid/examples/**",
+        "$TURBO_ROOT$/packages/agent-ui-blocks-solid/pages/**",
+        "$TURBO_ROOT$/packages/agent-ui-angular/examples/**",
+        "$TURBO_ROOT$/packages/agent-ui-angular/pages/**",
+        "$TURBO_ROOT$/packages/agent-ui-blocks-angular/examples/**",
+        "$TURBO_ROOT$/packages/agent-ui-blocks-angular/pages/**"
+      ]
+    }
+  }
+}

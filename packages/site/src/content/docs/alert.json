@@ -1,0 +1,36 @@
+{
+  "slug": "alert",
+  "related": ["alert-dialog", "aspect-ratio", "avatar", "badge"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A message must stay visible until the surrounding content changes\n- A destructive consequence needs emphasis without a modal\n- Static guidance belongs next to the form it describes"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The message disappears on its own – use Toast\n- The user must confirm or cancel – use Alert Dialog\n- A short status chip is enough – use Badge"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Alert, AlertDescription, AlertTitle } from \"@danzatsu/agent-ui/alert\";\n\nexport default function Example() {\n  return (\n    <Alert style={{ maxWidth: 400 }}>\n      <AlertTitle>Approval needed</AlertTitle>\n      <AlertDescription>\n        This run wants to deploy to production. Nothing changes until you approve it.\n      </AlertDescription>\n    </Alert>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| variant | `AlertVariant` | `\"default\"` | The variant. |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "alert"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

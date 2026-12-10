@@ -1,0 +1,50 @@
+{
+  "slug": "resizable",
+  "related": ["scroll-area", "select", "separator", "sheet"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 同一窗口里并排显示两个可调宽度的面板，如文件树与预览\n- 日志、终端等区域需要拖拽改变高度\n- 面板需要设最小尺寸，或折叠到只剩标题条"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 尺寸固定、无需用户调整 – 用普通网格或 flex 布局\n- 内容只是可滚动的长列表 – 用 ScrollArea\n- 需要整页分栏导航 – 用 Sidebar"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { ResizableHandle, ResizablePanel, ResizablePanelGroup } from \"@danzatsu/agent-ui/resizable\";\n\nconst panel = {\n  display: \"grid\",\n  placeItems: \"center\",\n  height: \"100%\",\n  background: \"#f4f4f5\",\n  color: \"#18181b\",\n  fontSize: 13,\n};\n\nexport default function Example() {\n  return (\n    <div style={{ width: \"100%\", maxWidth: 560, height: 240 }}>\n      <ResizablePanelGroup>\n        <ResizablePanel defaultSize={30}>\n          <div style={panel}>Files</div>\n        </ResizablePanel>\n        <ResizableHandle withHandle />\n        <ResizablePanel defaultSize={70}>\n          <div style={panel}>Preview</div>\n        </ResizablePanel>\n      </ResizablePanelGroup>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| direction | `ResizableDirection` | `\"horizontal\"` | 面板排列方向，渲染为 data-orientation：horizontal 并排，vertical 上下；默认 horizontal。 |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| children | `ReactNode` |  | 面板与分隔条，按排列顺序排列。 |\n| ResizablePanelProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| ResizablePanelProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| ResizablePanelProps.children | `ReactNode` |  | 面板内容。 |\n| ResizableHandleProps.withHandle | `boolean` |  | 为 true 时在分隔条中间绘制可拖拽的握把。 |\n| ResizableHandleProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| ResizableHandleProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| ResizableHandleProps.children | `ReactNode` |  | 分隔条内额外的内容，渲染在握把之后。 |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "aspect-ratio",
+  "related": ["avatar", "badge", "breadcrumb", "button"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- An image or video must keep its proportion while the container resizes\n- A media card needs a fixed 16:9 or 1:1 frame\n- A placeholder should reserve the final space before the asset loads"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Height should follow the content – a fixed ratio would crop or letterbox it\n- The box is already sized by a grid – an extra ratio fights the grid\n- A cropped avatar – use Avatar"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { AspectRatio } from \"@danzatsu/agent-ui/aspect-ratio\";\n\nexport default function Example() {\n  return (\n    <AspectRatio\n      ratio={16 / 9}\n      style={{\n        maxWidth: 360,\n        borderRadius: 8,\n        background: \"#f4f4f5\",\n        display: \"grid\",\n        placeItems: \"center\",\n      }}\n    >\n      <span style={{ fontSize: 14, color: \"rgba(0, 0, 0, 0.45)\" }}>16 : 9 preview</span>\n    </AspectRatio>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| ratio | `number` |  | The ratio. |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |"
+    }
+  ]
+}

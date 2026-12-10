@@ -1,0 +1,24 @@
+.pr-demo {
+  grid-template-columns: minmax(0, 420px);
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  display: grid;
+}
+
+.pr-demo__run {
+  justify-items: center;
+  animation: 0.32s cubic-bezier(0.32, 0.72, 0.24, 1) both pr-demo-in;
+  display: grid;
+}
+
+.pr-demo__run > * {
+  width: 100%;
+}
+
+@keyframes pr-demo-in {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}

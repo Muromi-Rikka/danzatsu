@@ -1,0 +1,88 @@
+{
+  "slug": "code-block",
+  "related": ["message-actions", "writing-assistant", "comment-thread", "comments-panel"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 展示有人会复制的代码：安装命令、配置文件、API 示例、Agent 写的片段\n- 工具输入输出、日志或 JSON 载荷，需要保留确切空格\n- 指向几行——`highlightLines` 标出它们，`showLineNumbers` 让人能引用行号"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 句子里的单个名称或值——用行内 `<code>`，快捷键用 Kbd chip\n- 只复制一次的密钥——带复制按钮的只读文本框更合适\n- 比较两个版本的代码——用 Inline Diff\n- 一次完整的工具调用及其参数与结果——用 Tool Call Card"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { CodeBlock } from \"@danzatsu/agent-ui-blocks/code-block\";\n\nconst CONFIG = `export default {\n  model: \"claude-opus\",\n  tools: [\"github\", \"linear\"],\n  // Review only, never push\n  approval: { required: true, timeout: \"2h\" },\n  maxSteps: 24,\n};\n`;\n\nexport default function Example() {\n  return (\n    <CodeBlock\n      language=\"ts\"\n      filename=\"agents/reviewer.ts\"\n      showLineNumbers\n      highlightLines={[5, 6]}\n      code={CONFIG}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| code | `string` |  | 代码。 |\n| language | `string` |  | 语言。 |\n| filename | `string` |  | 文件名。 |\n| showLineNumbers | `boolean` | `false` | 是否显示行号。 |\n| highlightLines | `number[]` |  | 高亮行。 |\n| wrap | `boolean` | `false` | 是否换行。 |\n| maxHeight | `number \\| string` |  | 最大高度。 |\n| copyable | `boolean` | `true` | 是否可复制。 |\n| onCopy | `(code: string) => void` |  | 复制 的处理函数。 |\n| className | `string` |  | 额外类名。 |\n| style | `CSSProperties` |  | 样式。 |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "0.18s ease"
+            },
+            {
+              "name": "color",
+              "detail": "0.18s ease"
+            },
+            {
+              "name": "filter",
+              "detail": "0.18s ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "0.18s ease"
+            },
+            {
+              "name": "transform",
+              "detail": "0.18s ease"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

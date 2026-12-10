@@ -1,0 +1,76 @@
+{
+  "slug": "drawer",
+  "related": ["dropdown-menu", "field", "hover-card", "input"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 底部面板应跟随拖拽并在不同高度间吸附\n- 移动端风格的详情需要握把和快速关闭\n- 列表或筛选面板适合滑动手势"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 固定宽度的设置面板就够 – 用 Sheet\n- 内容必须保持内联 – 用 Collapsible\n- 用户需要并排比较两个面板 – 对话框或页面布局更合适"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Drawer,\n  DrawerClose,\n  DrawerContent,\n  DrawerDescription,\n  DrawerFooter,\n  DrawerHeader,\n  DrawerTitle,\n  DrawerTrigger,\n} from \"@danzatsu/agent-ui/drawer\";\n\nexport default function Example() {\n  return (\n    <Drawer>\n      <DrawerTrigger>Open drawer</DrawerTrigger>\n      <DrawerContent>\n        <DrawerHeader>\n          <DrawerTitle>Recent runs</DrawerTitle>\n          <DrawerDescription>Swipe or drag the sheet to browse earlier runs.</DrawerDescription>\n        </DrawerHeader>\n        <DrawerFooter>\n          <DrawerClose>Close</DrawerClose>\n        </DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| side | `DrawerSide` | `\"bottom\"` | 抽屉滑入的边缘：bottom、top、left 或 right；默认 bottom。 |\n| children | `ReactNode` |  | 抽屉的触发器、遮罩与内容。 |\n| DrawerPortalProps.container | `ComponentProps<typeof UIDrawerContent>[\"container\"]` |  | 把抽屉弹层渲染到该元素内，而不是就地渲染。 |\n| DrawerPortalProps.children | `ReactNode` |  | 由该容器默认值作用域包裹的触发器与内容。 |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Resize"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "opacity",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms var(--ui-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "300ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "viewport",
+          "items": [
+            {
+              "name": "≥ 640px",
+              "detail": "@media (min-width: 640px)"
+            },
+            {
+              "name": "≥ 768px",
+              "detail": "@media (min-width: 768px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

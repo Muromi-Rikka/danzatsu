@@ -1,0 +1,158 @@
+{
+  "slug": "agent-lanes",
+  "related": ["trace-waterfall", "cost-waterfall", "diff-timeline", "plan-vs-actual"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A team of agents works in parallel and people want to see at a glance who is doing what, and since when\n- Multi-agent pipelines where work moves from one agent to the next (research → writing → review)\n- A control room for agents: spot the one that waits for a decision, or failed, without opening each run"
+    },
+    {
+      "title": "When not to use",
+      "body": "- A list of background tasks grouped by state – use Agent Inbox\n- The steps of one single run – use Agent Plan or Agent Steering\n- Scheduling future work on a calendar – the lanes show the last half hour, not the week ahead"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { AgentLanes, type LaneAgent, type LaneTask } from \"@danzatsu/agent-ui-blocks/agent-lanes\";\n\nconst MINUTE = 60_000;\nconst NOW = 18 * MINUTE;\n\nconst AGENTS: LaneAgent[] = [\n  { id: \"research\", name: \"Researcher\", model: \"Claude Opus 5.5\" },\n  { id: \"writer\", name: \"Writer\", model: \"DeepSeek V4\" },\n  { id: \"ops\", name: \"Ops\", model: \"Gemini 3.8 Flash\" },\n];\n\nconst BASE: LaneTask[] = [\n  {\n    id: \"r1\",\n    agentId: \"research\",\n    title: \"Competitor pricing\",\n    status: \"done\",\n    start: 0,\n    end: 12 * MINUTE,\n    relayTo: \"w1\",\n    summary: [\"Read 9 pricing pages\", \"Per-seat wins, two have a free tier\"],\n  },\n  {\n    id: \"w1\",\n    agentId: \"writer\",\n    title: \"Draft pricing page\",\n    status: \"running\",\n    start: 12 * MINUTE,\n    summary: [\"Outlined the page\", \"Writing the plan copy\"],\n  },\n  {\n    id: \"o1\",\n    agentId: \"ops\",\n    title: \"Rotate API keys\",\n    status: \"waiting\",\n    start: 6 * MINUTE,\n    ask: \"Rotate the production Stripe and OpenAI keys? Jobs reconnect in ~30 s.\",\n  },\n];\n\nexport default function Example() {\n  const [tasks, setTasks] = useState<LaneTask[]>(BASE);\n\n  return (\n    <AgentLanes\n      agents={AGENTS}\n      tasks={tasks}\n      now={NOW}\n      onApprove={(task) =>\n        setTasks((current) =>\n          current.map((item): LaneTask =>\n            item.id === task.id ? { ...item, status: \"running\" } : item,\n          ),\n        )\n      }\n      onReject={(task) =>\n        setTasks((current) =>\n          current.map((item): LaneTask =>\n            item.id === task.id ? { ...item, status: \"failed\", end: NOW } : item,\n          ),\n        )\n      }\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| agents | `LaneAgent[]` |  | The agents. |\n| tasks | `LaneTask[]` |  | The tasks. |\n| span | `number` |  | The span. |\n| now | `number` |  | Clock in milliseconds. |\n| onApprove | `(task: LaneTask) => void` |  | Handler for approve. |\n| onReject | `(task: LaneTask) => void` |  | Handler for reject. |\n| onOpen | `(task: LaneTask) => void` |  | Handler for open. |\n| title | `string` | `\"Agents\"` | Heading text. |\n| highlight | `string` |  | The highlight. |\n| className | `string` |  | Extra class names. |\n| LaneAgent.id | `string` |  | The id. |\n| LaneAgent.name | `string` |  | The name. |\n| LaneAgent.model | `string` |  | The model. |\n| LaneAgent.avatar | `ReactNode` |  | The avatar. |\n| LaneTask.id | `string` |  | The id. |\n| LaneTask.agentId | `string` |  | The agent id. |\n| LaneTask.title | `string` |  | Heading text. |\n| LaneTask.status | `LaneTaskStatus` |  | The status. |\n| LaneTask.start | `LaneTime` |  | The start. |\n| LaneTask.end | `LaneTime` |  | The end. |\n| LaneTask.relayTo | `string` |  | The relay to. |\n| LaneTask.ask | `string` |  | The ask. |\n| LaneTask.summary | `string[]` |  | The summary. |\n| LaneTask.tools | `ReactNode[]` |  | The tools. |\n| LaneOverride.status | `LaneTaskStatus` |  | The status. |\n| LaneOverride.end | `number` |  | The end. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "tooltip"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-alc-flow"
+            },
+            {
+              "name": "ui-alc-in"
+            },
+            {
+              "name": "ui-alc-in-up"
+            },
+            {
+              "name": "ui-alc-pulse"
+            },
+            {
+              "name": "ui-alc-shimmer"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-name",
+              "detail": "ui-alc-in-up"
+            },
+            {
+              "name": "ui-alc-flow",
+              "detail": "900ms linear infinite"
+            },
+            {
+              "name": "ui-alc-in",
+              "detail": "180ms ease both"
+            },
+            {
+              "name": "ui-alc-pulse",
+              "detail": "1600ms ease-in-out infinite"
+            },
+            {
+              "name": "ui-alc-shimmer",
+              "detail": "2200ms ease-in-out infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "grid-template-columns",
+              "detail": "320ms ease"
+            },
+            {
+              "name": "margin-left",
+              "detail": "320ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "260ms ease 80ms"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 520px",
+              "detail": "@container (max-width: 520px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

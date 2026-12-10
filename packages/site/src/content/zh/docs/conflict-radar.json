@@ -1,0 +1,232 @@
+{
+  "slug": "conflict-radar",
+  "related": ["flow-builder", "fallback-chain", "fan-out-grid", "model-router"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 多个编码 Agent 同时在同一仓库的各自分支工作，合并前需要看到哪里重叠\n- Agent 对同一件事给出了不同解法，得有人选一个"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Agent 尝试同一任务、最好的直接胜出——用 Parallel Attempts\n- 时间顺序很重要——用 Agent Lanes\n- 单个 Agent 的改动——用 Agent Ledger"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  ConflictRadar,\n  type WatchAgent,\n  type WatchFile,\n} from \"@danzatsu/agent-ui-blocks/conflict-radar\";\n\nconst AGENTS: WatchAgent[] = [\n  { id: \"fix\", name: \"Checkout\", model: \"Opus 5.5 · fix/flaky-checkout\", status: \"running\" },\n  { id: \"stripe\", name: \"Stripe v2\", model: \"GPT-5 · chore/stripe-v2\", status: \"running\" },\n  { id: \"retry\", name: \"Retries\", model: \"Grok 4 · feat/payment-retry\", status: \"running\" },\n];\n\nconst FILES: WatchFile[] = [\n  {\n    path: \"src/checkout/payment.ts\",\n    edits: [\n      {\n        agentId: \"fix\",\n        lines: [52, 68],\n        summary: \"Waits for the charge to settle before the receipt renders\",\n        active: true,\n      },\n      {\n        agentId: \"stripe\",\n        lines: [52, 80],\n        summary: \"Moves to PaymentIntents.confirm with an idempotency key\",\n        active: true,\n      },\n      {\n        agentId: \"retry\",\n        lines: [44, 58],\n        summary: \"Wraps the charge in three retries with backoff\",\n      },\n    ],\n  },\n  {\n    path: \"tests/checkout.spec.ts\",\n    edits: [\n      {\n        agentId: \"fix\",\n        lines: [20, 44],\n        summary: \"Waits for the payment before it looks for the receipt\",\n      },\n      {\n        agentId: \"retry\",\n        lines: [30, 52],\n        summary: \"Adds a case where the first two charges fail\",\n        active: true,\n      },\n    ],\n  },\n  {\n    path: \"src/lib/stripe.ts\",\n    edits: [{ agentId: \"stripe\", lines: [1, 120], summary: \"New Stripe SDK client\", active: true }],\n  },\n];\n\nexport default function Example() {\n  const [resolved, setResolved] = useState<Record<string, string>>({});\n\n  return (\n    <div style={{ display: \"grid\", gap: 10 }}>\n      <ConflictRadar\n        agents={AGENTS}\n        files={FILES}\n        resolved={resolved}\n        onResolve={(path, agentId) => setResolved((current) => ({ ...current, [path]: agentId }))}\n      />\n      <p style={{ margin: 0 }}>\n        {Object.keys(resolved).length} of {FILES.filter((file) => file.edits.length > 1).length}{\" \"}\n        overlapping files resolved by hand.\n      </p>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| agents | `WatchAgent[]` |  | Agent。 |\n| files | `WatchFile[]` |  | 文件。 |\n| title | `string` | `\"Parallel work\"` | 标题文本。 |\n| resolved | `Record<string, string>` |  | 已解决。 |\n| onResolve | `(path: string, agentId: string) => void` |  | 解决 的处理函数。 |\n| onMerge | `() => void` |  | 合并 的处理函数。 |\n| className | `string` |  | 额外类名。 |\n| WatchAgent.id | `string` |  | id。 |\n| WatchAgent.name | `string` |  | 名称。 |\n| WatchAgent.model | `string` |  | 模型。 |\n| WatchAgent.avatar | `ReactNode` |  | 头像。 |\n| WatchAgent.status | `\"running\" \\| \"done\"` |  | 状态。 |\n| WatchEdit.agentId | `string` |  | Agent id。 |\n| WatchEdit.lines | `[number, number]` |  | 行。 |\n| WatchEdit.summary | `string` |  | 摘要。 |\n| WatchEdit.active | `boolean` |  | 是否活跃。 |\n| WatchFile.path | `string` |  | 路径。 |\n| WatchFile.edits | `WatchEdit[]` |  | 编辑。 |\n| Span.agentId | `string` |  | Agent id。 |\n| Span.span | `[number, number] \\| null` |  | 跨度。 |\n| Span.summary | `string` |  | 摘要。 |\n| Span.active | `boolean` |  | 是否活跃。 |\n| CleanFile.path | `string` |  | 路径。 |\n| CleanFile.edits | `Span[]` |  | 编辑。 |\n| Overlap.agents | `string[]` |  | Agent。 |\n| Overlap.from | `number` |  | 起点。 |\n| Overlap.to | `number` |  | 目标。 |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "cell"
+            },
+            {
+              "name": "columnheader"
+            },
+            {
+              "name": "conflict"
+            },
+            {
+              "name": "edit"
+            },
+            {
+              "name": "kept"
+            },
+            {
+              "name": "radio"
+            },
+            {
+              "name": "radiogroup"
+            },
+            {
+              "name": "row"
+            },
+            {
+              "name": "table"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Files by agent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-crc-breathe"
+            },
+            {
+              "name": "ui-crc-draw"
+            },
+            {
+              "name": "ui-crc-grow"
+            },
+            {
+              "name": "ui-crc-rise"
+            },
+            {
+              "name": "ui-crc-run"
+            },
+            {
+              "name": "ui-crc-sheen"
+            },
+            {
+              "name": "ui-crc-swap"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-crc-breathe",
+              "detail": "1400ms ease-in-out infinite alternate"
+            },
+            {
+              "name": "ui-crc-draw",
+              "detail": "560ms var(--ui-crc-ease) both"
+            },
+            {
+              "name": "ui-crc-grow",
+              "detail": "520ms var(--ui-crc-ease) both"
+            },
+            {
+              "name": "ui-crc-rise",
+              "detail": "380ms var(--ui-crc-ease) both"
+            },
+            {
+              "name": "ui-crc-run",
+              "detail": "1600ms ease-in-out infinite alternate"
+            },
+            {
+              "name": "ui-crc-sheen",
+              "detail": "1300ms linear infinite"
+            },
+            {
+              "name": "ui-crc-swap",
+              "detail": "320ms var(--ui-crc-ease)"
+            },
+            {
+              "name": "ui-crc-swap",
+              "detail": "360ms var(--ui-crc-ease)"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "180ms var(--ui-crc-ease)"
+            },
+            {
+              "name": "transition-delay",
+              "detail": "80ms"
+            },
+            {
+              "name": "width",
+              "detail": "300ms var(--ui-crc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 72px",
+              "detail": "@container ui-crc-head (max-width: 72px)"
+            },
+            {
+              "name": "≤ 440px",
+              "detail": "@container ui-crc (max-width: 440px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

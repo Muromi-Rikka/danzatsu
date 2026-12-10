@@ -1,0 +1,128 @@
+{
+  "pages": {
+    "overview": {
+      "title": "Design System",
+      "lead": "The tokens and primitives behind every Danzatsu component."
+    },
+    "colors": {
+      "title": "Colors",
+      "lead": "Semantic colors and the nine palette hues, in light and dark."
+    },
+    "typography": {
+      "title": "Typography",
+      "lead": "The Inter stack, its monospace pair, and the sizes components use most."
+    },
+    "radius": {
+      "title": "Radius",
+      "lead": "Three corner sizes for cards, controls and popovers."
+    },
+    "shadows": {
+      "title": "Shadows",
+      "lead": "Card and popover elevation, drawn with a hairline edge."
+    },
+    "spacing": {
+      "title": "Spacing",
+      "lead": "The pixel steps that gaps and padding actually use across the library."
+    },
+    "motion": {
+      "title": "Motion",
+      "lead": "One easing curve, and the durations components settle on."
+    },
+    "focus": {
+      "title": "Focus",
+      "lead": "One keyboard ring: color, width, offset and how widely it is used."
+    },
+    "layers": {
+      "title": "Layers",
+      "lead": "The cascade layers in the order they are declared."
+    },
+    "iconography": {
+      "title": "Iconography",
+      "lead": "The site's own SVG icons; each component draws its own marks."
+    }
+  },
+  "headings": {
+    "text": "Text",
+    "surfaces": "Surfaces",
+    "borders": "Borders",
+    "action": "Action",
+    "status": "Status",
+    "palette": "Palette",
+    "easing": "Easing",
+    "durations": "Durations"
+  },
+  "notes": {
+    "spacing": "Values are counted from component CSS; the most common steps come first.",
+    "focusWidth": "A solid outline follows the control's own corners.",
+    "focusCoverage": "Components that declare a keyboard ring.",
+    "icons": "Every icon is inline SVG and needs no icon package."
+  },
+  "rows": {
+    "ink": "Ink",
+    "muted": "Muted",
+    "placeholder": "Placeholder",
+    "surface": "Surface",
+    "subtle": "Subtle",
+    "overlay": "Overlay",
+    "border": "Border",
+    "borderStrong": "Border Strong",
+    "primary": "Primary",
+    "onPrimary": "On Primary",
+    "focus": "Focus",
+    "danger": "Danger",
+    "dangerSoft": "Danger Soft",
+    "warning": "Warning",
+    "warningSoft": "Warning Soft",
+    "success": "Success",
+    "successSoft": "Success Soft",
+    "info": "Info",
+    "infoSoft": "Info Soft",
+    "blue": "Blue",
+    "green": "Green",
+    "amber": "Amber",
+    "orange": "Orange",
+    "red": "Red",
+    "pink": "Pink",
+    "purple": "Purple",
+    "teal": "Teal",
+    "cyan": "Cyan",
+    "font": "Font",
+    "fontMono": "Font mono",
+    "radiusSm": "Radius sm",
+    "radius": "Radius",
+    "radiusLg": "Radius lg",
+    "shadowCard": "Shadow card",
+    "shadowPopover": "Shadow popover",
+    "ease": "Ease",
+    "color": "Color",
+    "width": "Width",
+    "offset": "Offset",
+    "coverage": "Coverage",
+    "unlayered": "Unlayered"
+  },
+  "icons": {
+    "search": "Search",
+    "menu": "Menu",
+    "chevronDown": "Chevron Down",
+    "chevronRight": "Chevron Right",
+    "chevronLeft": "Chevron Left",
+    "bookmark": "Bookmark",
+    "arrowRight": "Arrow Right",
+    "sun": "Sun",
+    "moon": "Moon",
+    "monitor": "Monitor",
+    "copy": "Copy",
+    "check": "Check",
+    "github": "Github",
+    "panelLeftClose": "Panel Left Close",
+    "panelLeftOpen": "Panel Left Open",
+    "plus": "Plus",
+    "minus": "Minus",
+    "package": "Package",
+    "file": "File",
+    "grid": "Grid",
+    "code": "Code",
+    "reset": "Reset",
+    "eye": "Eye"
+  }
+}

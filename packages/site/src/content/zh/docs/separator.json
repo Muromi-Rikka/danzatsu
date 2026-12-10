@@ -1,0 +1,23 @@
+{
+  "slug": "separator",
+  "related": ["sheet", "sidebar", "skeleton", "slider"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 卡片或面板内的分区之间需要一条安静的分隔线\n- 工具栏的不同分组之间需要竖线\n- 分组只是视觉上的，不应被屏幕阅读器播报"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 仅靠间距已经足够清楚 – 多一条线只会增加噪音\n- 这是真正的区块边界 – 用标题或更大的间距\n- 表格需要行线 – 表格样式已经自带"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Separator } from \"@danzatsu/agent-ui/separator\";\n\nexport default function Example() {\n  return (\n    <div style={{ display: \"grid\", gap: 12, width: 240 }}>\n      <span>Summary</span>\n      <Separator />\n      <span>Details</span>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| orientation | `\"horizontal\" \\| \"vertical\"` |  | 分隔线方向，horizontal 或 vertical，透传给 ui-sdk。 |\n| decorative | `boolean` | `true` | 为 true 时对辅助技术隐藏，仅作视觉分隔；默认 true。 |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |"
+    }
+  ]
+}

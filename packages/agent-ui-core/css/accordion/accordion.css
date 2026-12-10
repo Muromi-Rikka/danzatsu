@@ -1,0 +1,109 @@
+/* shadcn new-york-v4 accordion, expressed in the shared palette. */
+.ui-accordion {
+  --ui-background: var(--dz-surface, #ffffff);
+  --ui-foreground: var(--dz-ink, rgba(0, 0, 0, 0.88));
+  --ui-primary: var(--dz-primary, #18181b);
+  --ui-primary-foreground: var(--dz-on-primary, #fafafa);
+  --ui-secondary: var(--dz-subtle, #f4f4f5);
+  --ui-secondary-foreground: var(--dz-ink, #18181b);
+  --ui-muted: var(--dz-subtle, #f4f4f5);
+  --ui-muted-foreground: var(--dz-muted, rgba(0, 0, 0, 0.45));
+  --ui-accent: var(--dz-subtle, #f4f4f5);
+  --ui-accent-foreground: var(--dz-ink, #18181b);
+  --ui-destructive: var(--dz-danger, #e7000b);
+  --ui-border: var(--dz-border, #e5e5e5);
+  --ui-input: var(--dz-border, #e5e5e5);
+  --ui-ring: var(--dz-focus, rgba(0, 96, 226, 0.7));
+  --ui-overlay: var(--dz-overlay, rgba(0, 0, 0, 0.5));
+  --ui-radius: var(--dz-radius, 0.625rem);
+  --ui-shadow: var(--dz-shadow-popover, 0 8px 24px rgba(0, 0, 0, 0.12));
+  --ui-font: var(--dz-font, "Inter", ui-sans-serif, system-ui, sans-serif);
+  --ui-ease: var(--dz-ease, cubic-bezier(0.32, 0.72, 0.24, 1));
+
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--ui-foreground);
+  font-family: var(--ui-font);
+}
+
+.ui-accordion__item {
+  border-bottom: 1px solid var(--ui-border);
+}
+
+.ui-accordion__item:last-child {
+  border-bottom: 0;
+}
+
+.ui-accordion__header {
+  display: flex;
+  margin: 0;
+}
+
+.ui-accordion__trigger {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 8px;
+  margin-inline: -8px;
+  border: 0;
+  border-radius: calc(var(--ui-radius) + 1px);
+  background: transparent;
+  color: var(--ui-foreground);
+  font-family: var(--ui-font);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 150ms var(--ui-ease),
+    background-color 150ms var(--ui-ease);
+}
+
+.ui-accordion__trigger:hover {
+  background-color: color-mix(in oklab, var(--ui-muted) 55%, transparent);
+}
+
+.ui-accordion__trigger::after {
+  content: "";
+  display: block;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: 5px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  opacity: 0.6;
+  transform: rotate(45deg);
+  transition: transform 200ms var(--ui-ease);
+}
+
+.ui-accordion__item[data-open] .ui-accordion__trigger::after {
+  transform: rotate(-135deg) translateY(-2px);
+}
+
+.ui-accordion__trigger:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-ring) 50%, transparent);
+}
+
+.ui-accordion__trigger[data-disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.ui-accordion__content {
+  overflow: hidden;
+  padding: 0 0 16px;
+  color: var(--ui-foreground);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.ui-accordion__content[data-starting-style],
+.ui-accordion__content[data-ending-style] {
+  opacity: 0;
+}

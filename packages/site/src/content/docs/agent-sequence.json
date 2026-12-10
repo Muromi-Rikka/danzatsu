@@ -1,0 +1,166 @@
+{
+  "slug": "agent-sequence",
+  "related": ["agent-metro-map", "agent-router", "agent-handoff", "agent-workbench"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Showing who talked to whom in one agent run – you, the agents and the tools they called, message by message\n- Debugging a multi-agent run: which call waited on which reply, what ran in parallel, where a retry happened and what failed\n- A live view of a run as it happens – every new message draws itself in"
+    },
+    {
+      "title": "When not to use",
+      "body": "- How long each step took on a time axis – use Trace Waterfall\n- Many agents over a long stretch of time, lane by lane – use Agent Lanes\n- The structure of a crew rather than its messages – use Agent Crew or Agent Tree"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  AgentSequence,\n  type SeqMessage,\n  type SeqParticipant,\n} from \"@danzatsu/agent-ui-blocks/agent-sequence\";\n\nconst PARTICIPANTS: SeqParticipant[] = [\n  { id: \"you\", name: \"You\", kind: \"person\", description: \"Asked for the fix\" },\n  {\n    id: \"lead\",\n    name: \"Lead\",\n    kind: \"agent\",\n    model: \"Claude Opus\",\n    description: \"Splits the fix into steps\",\n  },\n  {\n    id: \"research\",\n    name: \"Researcher\",\n    kind: \"agent\",\n    model: \"Qwen 4 Pro\",\n    description: \"Finds where empty carts crash checkout\",\n  },\n  {\n    id: \"coder\",\n    name: \"Coder\",\n    kind: \"agent\",\n    model: \"Qwen 4 Pro\",\n    description: \"Writes the patch and opens the PR\",\n  },\n  {\n    id: \"github\",\n    name: \"GitHub\",\n    kind: \"tool\",\n    description: \"MCP server – code search and pull requests\",\n  },\n];\n\nconst MESSAGES: SeqMessage[] = [\n  { id: \"m1\", from: \"you\", to: \"lead\", label: \"Fix the checkout crash\", at: 0 },\n  { id: \"m2\", from: \"lead\", to: \"research\", label: \"Find the cause\", at: 2000 },\n  { id: \"m3\", from: \"lead\", to: \"coder\", label: \"Prepare a branch\", at: 2000 },\n  { id: \"m4\", from: \"research\", to: \"github\", label: 'search_code(\"emptyCart\")', at: 4000 },\n  {\n    id: \"m5\",\n    from: \"github\",\n    to: \"research\",\n    label: \"3 matches\",\n    kind: \"reply\",\n    replyTo: \"m4\",\n    at: 5500,\n  },\n  {\n    id: \"m6\",\n    from: \"research\",\n    to: \"lead\",\n    label: \"Null total in cart.ts:42\",\n    kind: \"reply\",\n    replyTo: \"m2\",\n    at: 8000,\n  },\n  {\n    id: \"m7\",\n    from: \"lead\",\n    to: \"you\",\n    label: \"Fixed – PR #482 ready to merge\",\n    kind: \"reply\",\n    replyTo: \"m1\",\n    at: 12000,\n  },\n];\n\nexport default function Example() {\n  const [count, setCount] = useState(0);\n\n  useEffect(() => {\n    const timer = window.setTimeout(() => setCount(count >= MESSAGES.length ? 0 : count + 1), 1100);\n    return () => window.clearTimeout(timer);\n  }, [count]);\n\n  return (\n    <AgentSequence\n      title=\"Fix the checkout crash\"\n      participants={PARTICIPANTS}\n      messages={MESSAGES.slice(0, count)}\n      running={count < MESSAGES.length}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| participants | `SeqParticipant[]` |  | The participants. |\n| messages | `SeqMessage[]` |  | The messages. |\n| title | `string` |  | Heading text. |\n| running | `boolean` | `true` | Whether running. |\n| times | `boolean` |  | Whether times. |\n| onSelect | `(message: SeqMessage \\| null) => void` |  | Handler for select. |\n| renderTime | `(ms: number) => string` |  | Formats time. |\n| className | `string` |  | Extra class names. |\n| SeqParticipant.id | `string` |  | The id. |\n| SeqParticipant.name | `string` |  | The name. |\n| SeqParticipant.kind | `SeqKind` |  | The kind. |\n| SeqParticipant.logo | `ReactNode` |  | The logo. |\n| SeqParticipant.color | `string` |  | The color. |\n| SeqParticipant.model | `string` |  | The model. |\n| SeqParticipant.description | `string` |  | The description. |\n| SeqMessage.id | `string` |  | The id. |\n| SeqMessage.from | `string` |  | The from. |\n| SeqMessage.to | `string` |  | The to. |\n| SeqMessage.label | `string` |  | The label. |\n| SeqMessage.at | `number` |  | The at. |\n| SeqMessage.kind | `SeqMessageKind` |  | The kind. |\n| SeqMessage.replyTo | `string` |  | The reply to. |\n| SeqMessage.status | `SeqStatus` |  | The status. |\n| SeqMessage.frame | `string` |  | The frame. |\n| SeqMessage.detail | `string` |  | The detail. |\n| Row.message | `SeqMessage` |  | The message. |\n| Row.index | `number` |  | The index. |\n| Row.from | `number` |  | The from. |\n| Row.to | `number` |  | The to. |\n| Row.start | `number` |  | The start. |\n| Row.end | `number` |  | The end. |\n| Row.self | `boolean` |  | Whether self. |\n| Row.color | `string` |  | The color. |\n| Row.top | `number` |  | The top. |\n| Row.height | `number` |  | The height. |\n| OpenCard.kind | `\"message\" \\| \"participant\"` |  | The kind. |\n| OpenCard.id | `string` |  | The id. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel.\n- Enter: Activates the focused element."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"dialog\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Close"
+            },
+            {
+              "name": "Messages"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-asqc-grow"
+            },
+            {
+              "name": "ui-asqc-pixel"
+            },
+            {
+              "name": "ui-asqc-pop"
+            },
+            {
+              "name": "ui-asqc-sweep"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-asqc-grow",
+              "detail": "420ms var(--ui-asqc-ease) 380ms both"
+            },
+            {
+              "name": "ui-asqc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-asqc-pop",
+              "detail": "180ms var(--ui-asqc-ease) both"
+            },
+            {
+              "name": "ui-asqc-sweep",
+              "detail": "1.4s linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "360ms var(--ui-asqc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none"
+            },
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "viewport",
+          "items": [
+            {
+              "name": "≤ 480px",
+              "detail": "@media (max-width: 480px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover · coarse pointer",
+              "detail": "@media (hover: none) and (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

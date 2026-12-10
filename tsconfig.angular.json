@@ -1,0 +1,28 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "useDefineForClassFields": false,
+    "strict": true,
+    "noEmit": false,
+    "customConditions": ["@danzatsu/source"]
+  },
+  "angularCompilerOptions": {
+    "strictTemplates": false
+  },
+  "include": [
+    "packages/agent-ui-angular/src/**/*.ts",
+    "packages/agent-ui-angular/examples/**/*.ts",
+    "packages/agent-ui-angular/pages/**/*.ts",
+    "packages/agent-ui-blocks-angular/src/**/*.ts",
+    "packages/agent-ui-blocks-angular/examples/**/*.ts",
+    "packages/agent-ui-blocks-angular/pages/**/*.ts",
+    "packages/site/src/angular-host.ts",
+    "packages/site/src/angular-page.tsx",
+    "packages/site/src/example-angular.tsx",
+    "packages/site/src/frameworks.ts",
+    "apps/gallery/test/angular.vrt.test.ts",
+    "apps/gallery/test/setup.angular.ts",
+    "apps/gallery/vitest.angular.config.ts"
+  ],
+  "exclude": ["**/*.test.ts", "**/test-setup.ts"]
+}

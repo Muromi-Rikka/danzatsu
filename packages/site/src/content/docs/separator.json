@@ -1,0 +1,23 @@
+{
+  "slug": "separator",
+  "related": ["sheet", "sidebar", "skeleton", "slider"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Sections inside a card or panel need a quiet divider\n- A toolbar needs a vertical line between groups\n- Grouping is purely visual and should not be announced to screen readers"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Spacing alone reads clearly – an extra line adds noise\n- The boundary is a real section – use a heading or more space\n- A table needs row lines – the table styles own them"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Separator } from \"@danzatsu/agent-ui/separator\";\n\nexport default function Example() {\n  return (\n    <div style={{ display: \"grid\", gap: 12, width: 240 }}>\n      <span>Summary</span>\n      <Separator />\n      <span>Details</span>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| orientation | `\"horizontal\" \\| \"vertical\"` |  | The orientation. |\n| decorative | `boolean` | `true` | Whether decorative. |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |"
+    }
+  ]
+}

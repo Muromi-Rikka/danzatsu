@@ -1,0 +1,41 @@
+{
+  "slug": "accordion",
+  "related": ["alert", "alert-dialog", "aspect-ratio", "avatar"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 多个相关问题各自展开答案\n- 读者先扫标题，只打开关心的部分\n- 同一时间只应展开一个分区"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 分区是顶层导航 – 用 Tabs\n- 只需要一个简短的展开块 – 用 Collapsible"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Accordion,\n  AccordionContent,\n  AccordionItem,\n  AccordionTrigger,\n} from \"@danzatsu/agent-ui/accordion\";\n\nexport default function Example() {\n  return (\n    <Accordion type=\"single\" collapsible>\n      <AccordionItem value=\"model\">\n        <AccordionTrigger>Which model runs the agent?</AccordionTrigger>\n        <AccordionContent>Claude Sonnet, with Opus for the planning step.</AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"budget\">\n        <AccordionTrigger>What is the run budget?</AccordionTrigger>\n        <AccordionContent>Four dollars per run, with a warning at eighty percent.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| type | `AccordionType` |  | 一次展开一项（single）还是多项（multiple）。 |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| children | `ReactNode` |  | 各折叠项。 |\n| AccordionItemProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| AccordionItemProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| AccordionItemProps.children | `ReactNode` |  | 该项的触发器与内容。 |\n| AccordionTriggerProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| AccordionTriggerProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| AccordionTriggerProps.children | `ReactNode` |  | 触发器显示的文字。 |\n| AccordionContentProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| AccordionContentProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| AccordionContentProps.children | `ReactNode` |  | 展开后显示的内容。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "200ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

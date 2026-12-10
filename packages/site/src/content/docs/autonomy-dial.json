@@ -1,0 +1,143 @@
+{
+  "slug": "autonomy-dial",
+  "related": ["decision-card", "review-center", "inline-diff", "judge-bracket"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Settings of an agent product: how much the agent may do without asking\n- Onboarding of a new agent, where people decide how much to trust it before the first run\n- Anywhere a permission level is abstract – the list shows what the level actually means"
+    },
+    {
+      "title": "When not to use",
+      "body": "- One decision before one action – use Approval Card\n- Turning integrations on and off – a settings list is enough\n- Many independent permissions with no levels – a plain row of switches is clearer"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  asksFirst,\n  AutonomyDial,\n  type AgentAction,\n  type AutonomyLevel,\n} from \"@danzatsu/agent-ui-blocks/autonomy-dial\";\n\nconst ACTIONS: AgentAction[] = [\n  { id: \"read\", label: \"Read files and docs\", risk: \"safe\" },\n  { id: \"draft\", label: \"Draft emails\", risk: \"safe\" },\n  { id: \"send\", label: \"Send emails\", risk: \"risky\" },\n  { id: \"delete\", label: \"Delete files\", risk: \"destructive\" },\n  { id: \"spend\", label: \"Spend money\", risk: \"destructive\" },\n];\n\nconst SEND = ACTIONS.find((action) => action.id === \"send\") ?? ACTIONS[0]!;\n\nexport default function Example() {\n  const [level, setLevel] = useState<AutonomyLevel>(1);\n  const [pinned, setPinned] = useState<string[]>([\"spend\"]);\n  const [outcome, setOutcome] = useState<string | null>(null);\n  const asks = asksFirst(SEND, level, pinned);\n\n  return (\n    <div style={{ display: \"grid\", gap: 12 }}>\n      <AutonomyDial\n        title=\"Sales agent\"\n        actions={ACTIONS}\n        level={level}\n        onLevelChange={setLevel}\n        pinned={pinned}\n        onPinnedChange={setPinned}\n      />\n      <div style={{ display: \"grid\", gap: 6 }}>\n        <span>\n          Run-time check · “Send emails”: {asks ? \"asks you first\" : \"runs straight away\"}\n        </span>\n        <button\n          type=\"button\"\n          onClick={() =>\n            setOutcome(asks ? \"Paused – waiting for your approval.\" : \"Ran – no approval needed.\")\n          }\n        >\n          Run “Send emails”\n        </button>\n        {outcome ? <span>{outcome}</span> : null}\n      </div>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| actions | `AgentAction[]` |  | The actions. |\n| level | `AutonomyLevel` |  | The level. |\n| defaultLevel | `AutonomyLevel` | `1` | Initial level. |\n| onLevelChange | `(level: AutonomyLevel) => void` |  | Handler for level change. |\n| pinned | `string[]` |  | The pinned. |\n| defaultPinned | `string[]` |  | Initial pinned. |\n| onPinnedChange | `(pinned: string[]) => void` |  | Handler for pinned change. |\n| title | `string` | `\"Agent permissions\"` | Heading text. |\n| subtitle | `string` | `\"What it may do without asking you\"` | The subtitle. |\n| className | `string` |  | Extra class names. |\n| AgentAction.id | `string` |  | The id. |\n| AgentAction.label | `string` |  | The label. |\n| AgentAction.detail | `string` |  | The detail. |\n| AgentAction.risk | `AgentActionRisk` |  | The risk. |\n| AgentAction.icon | `ReactNode` |  | The icon. |\n| ActionRowProps.action | `KeyedAction` |  | The action. |\n| ActionRowProps.asks | `boolean` |  | Whether asks. |\n| ActionRowProps.locked | `boolean` |  | Whether locked. |\n| ActionRowProps.rowRef | `(key: string, node: HTMLLIElement \\| null) => void` |  | The row ref. |\n| ActionRowProps.onLock | `(id: string) => void` |  | Handler for lock. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Autonomy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-adlc-roll-down"
+            },
+            {
+              "name": "ui-adlc-roll-up"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-adlc-roll-down",
+              "detail": "360ms var(--ui-adlc-ease) both"
+            },
+            {
+              "name": "ui-adlc-roll-up",
+              "detail": "360ms var(--ui-adlc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 340px",
+              "detail": "@container (max-width: 340px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            },
+            {
+              "name": "no hover",
+              "detail": "@media (hover: none)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

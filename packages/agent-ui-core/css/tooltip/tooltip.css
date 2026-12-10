@@ -1,0 +1,64 @@
+/* shadcn new-york-v4 tooltip, expressed in the shared palette. All values are
+   local so the file works on its own in a registry consumer. */
+.ui-tooltip__content {
+  --ui-background: var(--dz-surface, #ffffff);
+  --ui-foreground: var(--dz-ink, rgba(0, 0, 0, 0.88));
+  --ui-primary: var(--dz-primary, #18181b);
+  --ui-primary-foreground: var(--dz-on-primary, #fafafa);
+  --ui-secondary: var(--dz-subtle, #f4f4f5);
+  --ui-secondary-foreground: var(--dz-ink, #18181b);
+  --ui-muted: var(--dz-subtle, #f4f4f5);
+  --ui-muted-foreground: var(--dz-muted, rgba(0, 0, 0, 0.45));
+  --ui-accent: var(--dz-subtle, #f4f4f5);
+  --ui-accent-foreground: var(--dz-ink, #18181b);
+  --ui-destructive: var(--dz-danger, #e7000b);
+  --ui-border: var(--dz-border, #e5e5e5);
+  --ui-input: var(--dz-border, #e5e5e5);
+  --ui-ring: var(--dz-focus, rgba(0, 96, 226, 0.7));
+  --ui-overlay: var(--dz-overlay, rgba(0, 0, 0, 0.5));
+  --ui-radius: var(--dz-radius, 0.625rem);
+  --ui-shadow: var(--dz-shadow-popover, 0 8px 24px rgba(0, 0, 0, 0.12));
+  --ui-font: var(--dz-font, "Inter", ui-sans-serif, system-ui, sans-serif);
+  --ui-ease: var(--dz-ease, cubic-bezier(0.32, 0.72, 0.24, 1));
+
+  box-sizing: border-box;
+  z-index: 50;
+  width: fit-content;
+  max-width: 320px;
+  border-radius: calc(var(--ui-radius) + 1px);
+  background-color: var(--ui-foreground);
+  padding: 6px 12px;
+  color: var(--ui-background);
+  font-family: var(--ui-font);
+  font-size: 12px;
+  line-height: 16px;
+  text-wrap: balance;
+  box-shadow: var(--ui-shadow);
+  transform-origin: var(--transform-origin, 50% 50%);
+  transition:
+    opacity 150ms var(--ui-ease),
+    transform 150ms var(--ui-ease);
+}
+
+.ui-tooltip__content[data-starting-style],
+.ui-tooltip__content[data-ending-style] {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.ui-tooltip__arrow {
+  position: absolute;
+  z-index: 50;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background-color: var(--ui-foreground);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.ui-tooltip__trigger:disabled,
+.ui-tooltip__trigger[data-disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}

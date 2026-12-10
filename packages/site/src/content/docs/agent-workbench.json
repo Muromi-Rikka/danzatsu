@@ -1,0 +1,182 @@
+{
+  "slug": "agent-workbench",
+  "related": ["agent-cursors", "agent-overlap-map", "conflict-radar", "flow-builder"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Showing one agent at work on one request: who asked, what it reads, which tools it calls and what it does right now\n- An assistant that works across a person's apps – mail, calendar, files – where people should see what it touches\n- A live view next to a chat, or a still picture of how an agent is wired up"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Many agents handing work to each other – use Agent Crew or Agent Tree\n- What an agent remembers and every tool it can reach – use Memory Graph\n- Each tool call with its input and output – use Tool Call Card"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport { AgentWorkbench, type WorkbenchStep } from \"@danzatsu/agent-ui-blocks/agent-workbench\";\n\nconst STEPS: WorkbenchStep[] = [\n  { id: \"s1\", label: \"Reading Ryan's request\", at: \"user\" },\n  { id: \"s2\", label: \"Reading budget-q4.xlsx\", at: \"files\" },\n  { id: \"s3\", label: \"Checking Marc's calendar next week\", at: \"calendar\" },\n  { id: \"s4\", label: \"Booking Tue 10:30 – 11:00\", at: \"calendar\" },\n  { id: \"s5\", label: \"Sharing budget-q4.xlsx with Marc\", at: \"drive\" },\n  { id: \"s6\", label: \"Sending the invite to Marc\", at: \"gmail\" },\n];\n\nconst READING = [\"\", \"budget\", \"\", \"\", \"\", \"\"];\n\nconst FILES = [\n  {\n    id: \"budget\",\n    name: \"budget-q4.xlsx\",\n    meta: \"48 KB\",\n    details: [\n      { label: \"Type\", value: \"Excel spreadsheet\" },\n      { label: \"Added by\", value: \"Ryan Brooks\" },\n    ],\n  },\n  { id: \"brief\", name: \"kickoff-brief.docx\", meta: \"6 pages\" },\n];\n\nconst TOOLS = [\n  {\n    id: \"gmail\",\n    name: \"Gmail\",\n    scope: \"Read & send · ryan@lumen.co\",\n    last: \"Sent the weekly digest\",\n    when: \"2h ago\",\n  },\n  {\n    id: \"calendar\",\n    name: \"Google Calendar\",\n    scope: \"Read & book · Work\",\n    last: \"Moved the design review\",\n    when: \"Yesterday\",\n  },\n  {\n    id: \"drive\",\n    name: \"Google Drive\",\n    scope: \"Read & share · Finance\",\n    last: \"Found the Q3 report\",\n    when: \"Mon\",\n  },\n];\n\nconst AGENT = {\n  id: \"assistant\",\n  name: \"Assistant\",\n  subtitle: \"Works in your Google account\",\n  details: [\n    { label: \"Model\", value: \"Kimi K2.5\" },\n    { label: \"Started\", value: \"9:41 AM\" },\n  ],\n};\n\nexport default function Example() {\n  const [count, setCount] = useState(1);\n\n  useEffect(() => {\n    const timer = window.setTimeout(() => setCount(count > STEPS.length ? 1 : count + 1), 1800);\n    return () => window.clearTimeout(timer);\n  }, [count]);\n\n  const steps = STEPS.slice(0, Math.min(count, STEPS.length)).map((step, index) =>\n    Object.assign({}, step, { running: index === count - 1 }),\n  );\n\n  return (\n    <AgentWorkbench\n      title=\"Agent workbench\"\n      user={{\n        name: \"Ryan Brooks\",\n        message: \"Find 30 minutes with Marc next week and send him the Q4 budget before we meet.\",\n      }}\n      agent={AGENT}\n      steps={steps}\n      reading={count <= STEPS.length ? READING[count - 1] || undefined : undefined}\n      done={count > STEPS.length}\n      files={FILES}\n      tools={TOOLS}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| user | `WorkbenchUser` |  | The user. |\n| agent | `WorkbenchAgent` |  | The agent. |\n| tools | `WorkbenchTool[]` |  | The tools. |\n| files | `WorkbenchFile[]` |  | The files. |\n| steps | `WorkbenchStep[]` |  | The steps. |\n| reading | `string` |  | The reading. |\n| done | `boolean` | `false` | Whether done. |\n| title | `string` |  | Heading text. |\n| className | `string` |  | Extra class names. |\n| WorkbenchDetail.label | `string` |  | The label. |\n| WorkbenchDetail.value | `string` |  | The value. |\n| WorkbenchTool.id | `string` |  | The id. |\n| WorkbenchTool.name | `string` |  | The name. |\n| WorkbenchTool.logo | `ReactNode` |  | The logo. |\n| WorkbenchTool.scope | `string` |  | The scope. |\n| WorkbenchTool.last | `string` |  | The last. |\n| WorkbenchTool.when | `string` |  | The when. |\n| WorkbenchTool.running | `boolean` |  | Whether running. |\n| WorkbenchTool.details | `WorkbenchDetail[]` |  | The details. |\n| WorkbenchFile.id | `string` |  | The id. |\n| WorkbenchFile.name | `string` |  | The name. |\n| WorkbenchFile.logo | `ReactNode` |  | The logo. |\n| WorkbenchFile.meta | `string` |  | The meta. |\n| WorkbenchFile.details | `WorkbenchDetail[]` |  | The details. |\n| WorkbenchStep.id | `string` |  | The id. |\n| WorkbenchStep.label | `string` |  | The label. |\n| WorkbenchStep.at | `string` |  | The at. |\n| WorkbenchStep.icon | `ReactNode` |  | The icon. |\n| WorkbenchStep.running | `boolean` |  | Whether running. |\n| WorkbenchStep.state | `\"done\" \\| \"running\" \\| \"failed\"` |  | The state. |\n| WorkbenchUser.name | `string` |  | The name. |\n| WorkbenchUser.message | `string` |  | The message. |\n| WorkbenchUser.photo | `string` |  | The photo. |\n| WorkbenchUser.avatar | `ReactNode` |  | The avatar. |\n| WorkbenchAgent.id | `string` |  | The id. |\n| WorkbenchAgent.name | `string` |  | The name. |\n| WorkbenchAgent.subtitle | `string` |  | The subtitle. |\n| WorkbenchAgent.details | `WorkbenchDetail[]` |  | The details. |\n| Wire.d | `string` |  | The d. |\n| Wire.length | `number` |  | The length. |\n| Wire.on | `boolean` |  | Whether on. |\n| Port.id | `string` |  | The id. |\n| Port.x | `number` |  | The x. |\n| Port.y | `number` |  | The y. |\n| Port.on | `boolean` |  | Whether on. |\n| Geometry.width | `number` |  | The width. |\n| Geometry.height | `number` |  | The height. |\n| Geometry.wires | `Wire[]` |  | The wires. |\n| Geometry.ports | `Port[]` |  | The ports. |\n| Box.left | `number` |  | The left. |\n| Box.top | `number` |  | The top. |\n| Box.right | `number` |  | The right. |\n| Box.bottom | `number` |  | The bottom. |\n| Box.width | `number` |  | The width. |\n| Box.height | `number` |  | The height. |\n| Box.cx | `number` |  | The cx. |\n| Box.cy | `number` |  | The cy. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "region"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "What it does"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-awbc-in"
+            },
+            {
+              "name": "ui-awbc-pixel"
+            },
+            {
+              "name": "ui-awbc-pop"
+            },
+            {
+              "name": "ui-awbc-pop-out"
+            },
+            {
+              "name": "ui-awbc-shine"
+            },
+            {
+              "name": "ui-awbc-spin"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-awbc-in",
+              "detail": "320ms var(--ui-awbc-ease) both"
+            },
+            {
+              "name": "ui-awbc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-awbc-pop",
+              "detail": "180ms var(--ui-awbc-ease) both"
+            },
+            {
+              "name": "ui-awbc-pop-out",
+              "detail": "130ms ease-in both"
+            },
+            {
+              "name": "ui-awbc-shine",
+              "detail": "2s linear infinite"
+            },
+            {
+              "name": "ui-awbc-spin",
+              "detail": "800ms linear infinite"
+            },
+            {
+              "name": "ui-awbc-spin",
+              "detail": "900ms linear infinite"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "stroke",
+              "detail": "300ms ease"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "-webkit-text-fill-color: currentColor"
+            },
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "background: none"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 720px",
+              "detail": "@container (max-width: 720px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

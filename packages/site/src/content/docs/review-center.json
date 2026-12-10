@@ -1,0 +1,339 @@
+{
+  "slug": "review-center",
+  "related": ["inline-diff", "judge-bracket", "delegate-board", "agent-queue"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Human in the loop at volume: a person signs off what agents produced – code changes, migrations, plans, contract edits, refunds, payments – one item after another\n- Code review for agents: a multi-file change as file rows with +/- counts and a unified diff with line numbers, the risky lines flagged with the agent's own note\n- When the reviewer has to see why the agent wants something and where it is unsure, not only what it wants\n- Review queues with a service level: oldest items and items close to their deadline need to stand out"
+    },
+    {
+      "title": "When not to use",
+      "body": "- A board of background tasks with their status – use Agent Inbox\n- A handful of yes/no questions answered in passing – use Agent Inbox\n- One action that waits for a go, with a countdown – use Approval Card\n- An agent asking for access to a tool or scope – use Permission Request\n- An agent stuck on a decision that lays out its options and their consequences – use Decision Tree"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  ReviewCenter,\n  type ReviewItem,\n  type ReviewResult,\n} from \"@danzatsu/agent-ui-blocks/review-center\";\n\nconst NOW = Date.now();\n\nconst ITEMS: ReviewItem[] = [\n  {\n    id: \"refund-4821\",\n    title: \"Refund order #4821 for Maya Chen\",\n    agent: \"Support agent\",\n    model: \"Claude Sonnet 5.5\",\n    type: \"Refund\",\n    risk: \"medium\",\n    confidence: 0.62,\n    createdAt: NOW - 9 * 60_000,\n    reasoning: \"The blender arrived cracked – damaged items are covered within 30 days.\",\n    fields: [\n      { label: \"Amount\", value: [{ text: \"$184.00\", note: \"Includes express shipping.\" }] },\n      { label: \"Order\", value: \"#4821\" },\n    ],\n    bodyLabel: \"Reply to Maya\",\n    body: \"Hi Maya, I'm sorry your blender arrived cracked. A full refund is on its way.\",\n  },\n  {\n    id: \"redline-72\",\n    title: \"Redline §7.2 Limitation of liability\",\n    agent: \"Legal agent\",\n    model: \"Claude Opus 5\",\n    type: \"Contract clause\",\n    risk: \"high\",\n    confidence: 0.58,\n    createdAt: NOW - 18 * 60_000,\n    reasoning: \"The liability cap moved from 12 to 24 months of fees – worth a second read.\",\n    fields: [\n      { label: \"Counterparty\", value: \"Northwind Logistics\" },\n      { label: \"Change\", value: [{ text: \"24 months of fees\", note: \"Twice the previous cap.\" }] },\n    ],\n    bodyLabel: \"Proposed language\",\n    body: \"Each party's aggregate liability shall not exceed the fees paid in the preceding twenty-four months.\",\n  },\n];\n\nconst REASONS = [\"Wrong amount\", \"Wrong tone\", \"Against policy\", \"Other\"];\n\nfunction said(item: ReviewItem, result: ReviewResult): string {\n  const verb = result.decision === \"approved\" ? \"Approved\" : \"Rejected\";\n  return result.reason ? `${verb} ${item.title} – ${result.reason}.` : `${verb} ${item.title}.`;\n}\n\nexport default function Example() {\n  const [line, setLine] = useState(\"Two items wait for your call.\");\n\n  return (\n    <div style={{ display: \"grid\", gap: 12 }}>\n      <span>{line}</span>\n      <ReviewCenter\n        items={ITEMS}\n        reasons={REASONS}\n        onDecide={(item, result) => setLine(said(item, result))}\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| items | `ReviewItem[]` |  | The items. |\n| onDecide | `(item: ReviewItem, result: ReviewResult) => void` |  | Handler for decide. |\n| onUndo | `(item: ReviewItem, result: ReviewResult) => void` |  | Handler for undo. |\n| onSkip | `(item: ReviewItem) => void` |  | Handler for skip. |\n| reviewed | `number` | `0` | The reviewed. |\n| total | `number` |  | The total. |\n| sla | `number` | `1_800_000` | The sla. |\n| now | `number` |  | Clock in milliseconds. |\n| lowConfidence | `number` | `0.7` | The low confidence. |\n| reasons | `string[]` |  | The reasons. |\n| order | `ReviewOrder` | `\"risk\"` | The order. |\n| filter | `ReviewFilter` |  | The filter. |\n| defaultFilter | `ReviewFilter` | `\"all\"` | Initial filter. |\n| onFilterChange | `(filter: ReviewFilter) => void` |  | Handler for filter change. |\n| ref | `Ref<ReviewCenterHandle>` |  | The ref. |\n| title | `string` | `\"Review center\"` | Heading text. |\n| className | `string` |  | Extra class names. |\n| ReviewSpan.text | `string` |  | The text. |\n| ReviewSpan.note | `string` |  | The note. |\n| ReviewSpan.source | `string` |  | The source. |\n| ReviewField.label | `string` |  | The label. |\n| ReviewField.value | `ReviewText` |  | The value. |\n| ReviewFile.path | `string` |  | The path. |\n| ReviewFile.added | `number` |  | The added. |\n| ReviewFile.removed | `number` |  | The removed. |\n| ReviewFile.diff | `string` |  | The diff. |\n| ReviewFile.start | `number` |  | The start. |\n| ReviewFile.flags | `ReviewSpan[]` |  | The flags. |\n| ReviewStep.title | `string` |  | Heading text. |\n| ReviewStep.tool | `string` |  | The tool. |\n| ReviewStep.icon | `ReactNode` |  | The icon. |\n| ReviewStep.detail | `string` |  | The detail. |\n| ReviewStep.flag | `boolean` |  | Whether flag. |\n| ReviewItem.id | `string` |  | The id. |\n| ReviewItem.title | `string` |  | Heading text. |\n| ReviewItem.agent | `string` |  | The agent. |\n| ReviewItem.model | `string` |  | The model. |\n| ReviewItem.icon | `ReactNode` |  | The icon. |\n| ReviewItem.type | `string` |  | The type. |\n| ReviewItem.risk | `ReviewRisk` |  | The risk. |\n| ReviewItem.confidence | `number` |  | The confidence. |\n| ReviewItem.createdAt | `number` |  | The created at. |\n| ReviewItem.reasoning | `string` |  | The reasoning. |\n| ReviewItem.fields | `ReviewField[]` |  | The fields. |\n| ReviewItem.body | `ReviewText` |  | The body. |\n| ReviewItem.bodyLabel | `string` |  | The body label. |\n| ReviewItem.format | `\"text\" \\| \"code\"` |  | The format. |\n| ReviewItem.sources | `string[]` |  | The sources. |\n| ReviewItem.files | `ReviewFile[]` |  | The files. |\n| ReviewItem.steps | `ReviewStep[]` |  | The steps. |\n| ReviewResult.decision | `\"approved\" \\| \"rejected\"` |  | The decision. |\n| ReviewResult.reason | `string` |  | The reason. |\n| ReviewResult.text | `string` |  | The text. |\n| ReviewResult.fields | `ReviewField[]` |  | The fields. |\n| ReviewCenterHandle.approve | `() => void` |  | The approve. |\n| ReviewCenterHandle.reject | `(reason?: string) => void` |  | The reject. |\n| ReviewCenterHandle.edit | `() => void` |  | The edit. |\n| ReviewCenterHandle.setDraft | `(text: string) => void` |  | The set draft. |\n| ReviewCenterHandle.save | `() => void` |  | The save. |\n| ReviewCenterHandle.cancel | `() => void` |  | The cancel. |\n| ReviewCenterHandle.skip | `() => void` |  | The skip. |\n| ReviewCenterHandle.next | `() => void` |  | The next. |\n| ReviewCenterHandle.previous | `() => void` |  | The previous. |\n| ReviewCenterHandle.undo | `() => void` |  | The undo. |\n| ReviewCenterHandle.peek | `(index: number \\| null) => void` |  | The peek. |\n| ReviewCenterHandle.select | `(id: string) => void` |  | The select. |\n| DiffLine.kind | `DiffKind \\| \"hunk\"` |  | The kind. |\n| DiffLine.number | `number` |  | The number. |\n| DiffLine.text | `string` |  | The text. |\n| Tip.key | `string` |  | The key. |\n| Tip.note | `string` |  | The note. |\n| Tip.source | `string` |  | The source. |\n| Tip.left | `number` |  | The left. |\n| Tip.top | `number` |  | The top. |\n| Tip.bottom | `number` |  | The bottom. |\n| Tip.x | `number` |  | The x. |\n| Tip.side | `\"above\" \\| \"below\"` |  | The side. |\n| DecisionRecord.item | `ReviewItem` |  | The item. |\n| DecisionRecord.result | `ReviewResult` |  | The result. |\n| DiffFilesProps.files | `ReviewFile[]` |  | The files. |\n| DiffFilesProps.itemId | `string` |  | The item id. |\n| DiffFilesProps.tipKey | `string \\| null` |  | The tip key. |\n| DiffFilesProps.onOpen | `(key: string, span: ReviewSpan, node: HTMLElement) => void` |  | Handler for open. |\n| DiffFilesProps.onClose | `() => void` |  | Handler for close. |\n| DiffFilesProps.register | `(key: string, node: HTMLElement \\| null) => void` |  | The register. |\n| DiffFilesProps.describedBy | `string` |  | The described by. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "tooltip"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-atomic=\"true\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-keyshortcuts=\"A\""
+            },
+            {
+              "name": "aria-keyshortcuts=\"E\""
+            },
+            {
+              "name": "aria-keyshortcuts=\"R\""
+            },
+            {
+              "name": "aria-keyshortcuts=\"S\""
+            },
+            {
+              "name": "aria-keyshortcuts=\"Z\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Cancel"
+            },
+            {
+              "name": "Filter the queue"
+            },
+            {
+              "name": "Queue"
+            },
+            {
+              "name": "Sources"
+            },
+            {
+              "name": "Why reject it?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-rvcc-arrive"
+            },
+            {
+              "name": "ui-rvcc-away"
+            },
+            {
+              "name": "ui-rvcc-chip-in"
+            },
+            {
+              "name": "ui-rvcc-chip-out"
+            },
+            {
+              "name": "ui-rvcc-close"
+            },
+            {
+              "name": "ui-rvcc-fade"
+            },
+            {
+              "name": "ui-rvcc-glow"
+            },
+            {
+              "name": "ui-rvcc-in"
+            },
+            {
+              "name": "ui-rvcc-in-up"
+            },
+            {
+              "name": "ui-rvcc-open"
+            },
+            {
+              "name": "ui-rvcc-row-in"
+            },
+            {
+              "name": "ui-rvcc-swap"
+            },
+            {
+              "name": "ui-rvcc-sweep"
+            },
+            {
+              "name": "ui-rvcc-tick"
+            },
+            {
+              "name": "ui-rvcc-tip"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-delay",
+              "detail": "calc(var(--d) + 120ms)"
+            },
+            {
+              "name": "animation-delay",
+              "detail": "calc(var(--d) + 180ms)"
+            },
+            {
+              "name": "ui-rvcc-arrive",
+              "detail": "2600ms ease-out backwards"
+            },
+            {
+              "name": "ui-rvcc-away",
+              "detail": "240ms var(--ui-rvcc-ease) var(--d) forwards"
+            },
+            {
+              "name": "ui-rvcc-chip-in",
+              "detail": "360ms var(--ui-rvcc-ease) both"
+            },
+            {
+              "name": "ui-rvcc-chip-out",
+              "detail": "300ms ease 5700ms forwards"
+            },
+            {
+              "name": "ui-rvcc-close",
+              "detail": "300ms var(--ui-rvcc-ease) var(--d) forwards"
+            },
+            {
+              "name": "ui-rvcc-fade",
+              "detail": "160ms ease var(--d) backwards"
+            },
+            {
+              "name": "ui-rvcc-fade",
+              "detail": "240ms ease backwards"
+            },
+            {
+              "name": "ui-rvcc-fade",
+              "detail": "300ms ease 300ms backwards"
+            },
+            {
+              "name": "ui-rvcc-glow",
+              "detail": "1100ms ease-in-out infinite alternate"
+            },
+            {
+              "name": "ui-rvcc-in",
+              "detail": "280ms var(--ui-rvcc-ease) backwards"
+            },
+            {
+              "name": "ui-rvcc-in",
+              "detail": "320ms var(--ui-rvcc-ease) calc(var(--d) + 90ms) backwards"
+            },
+            {
+              "name": "ui-rvcc-in",
+              "detail": "360ms var(--ui-rvcc-ease) 120ms backwards"
+            },
+            {
+              "name": "ui-rvcc-in",
+              "detail": "420ms var(--ui-rvcc-ease) calc(120ms + var(--i, 0) * 40ms) backwards"
+            },
+            {
+              "name": "ui-rvcc-in-up",
+              "detail": "280ms var(--ui-rvcc-ease) backwards"
+            },
+            {
+              "name": "ui-rvcc-open",
+              "detail": "520ms var(--ui-rvcc-ease) var(--d) backwards"
+            },
+            {
+              "name": "ui-rvcc-row-in",
+              "detail": "460ms var(--ui-rvcc-ease) var(--d) backwards"
+            },
+            {
+              "name": "ui-rvcc-swap",
+              "detail": "220ms var(--ui-rvcc-ease) both"
+            },
+            {
+              "name": "ui-rvcc-sweep",
+              "detail": "1800ms linear infinite"
+            },
+            {
+              "name": "ui-rvcc-tick",
+              "detail": "420ms var(--ui-rvcc-ease) both"
+            },
+            {
+              "name": "ui-rvcc-tip",
+              "detail": "200ms var(--ui-rvcc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "420ms var(--ui-rvcc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "transition-delay",
+              "detail": "var(--d)"
+            },
+            {
+              "name": "width",
+              "detail": "700ms var(--ui-rvcc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 360px",
+              "detail": "@container ui-rvcc (max-width: 360px)"
+            },
+            {
+              "name": "≤ 420px",
+              "detail": "@container ui-rvcc (max-width: 420px)"
+            },
+            {
+              "name": "≤ 639px",
+              "detail": "@container ui-rvcc (max-width: 639px)"
+            },
+            {
+              "name": "≤ 740px",
+              "detail": "@container ui-rvcc (max-width: 740px)"
+            },
+            {
+              "name": "≤ 820px",
+              "detail": "@container ui-rvcc (max-width: 820px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

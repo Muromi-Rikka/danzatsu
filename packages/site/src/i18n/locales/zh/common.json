@@ -1,0 +1,151 @@
+{
+  "skip": "跳到内容",
+  "primary": "主导航",
+  "menu": {
+    "open": "打开菜单",
+    "close": "关闭菜单",
+    "label": "菜单"
+  },
+  "library": "组件库",
+  "more": "更多",
+  "docs": "文档",
+  "allComponents": "全部组件",
+  "browseLibrary": "浏览组件库",
+  "browseShort": "浏览组件",
+  "home": "Danzatsu 首页",
+  "theme": "主题",
+  "themes": {
+    "light": "浅色",
+    "dark": "深色",
+    "system": "跟随系统"
+  },
+  "language": "语言",
+  "languageNames": {
+    "en": "English",
+    "zh": "中文"
+  },
+  "switchToZh": "切换到中文",
+  "switchToEn": "切换到英文",
+  "componentsCount": "{{count}} 个组件",
+  "groupsCount": "{{count}} 个分组",
+  "counts": "{{components}} 个组件 · {{groups}} 个分组",
+  "groups": {
+    "ui": "UI 基础组件",
+    "run": "运行 · 监控 · 流式",
+    "hierarchy": "层级 · 树",
+    "time": "时间",
+    "human": "人工介入",
+    "context": "上下文 · 成本 · 记忆",
+    "canvas": "画布 · 流程 · 协作",
+    "chat": "对话 · 编写 · 回答"
+  },
+  "sidebar": {
+    "open": "打开侧边栏",
+    "show": "展开侧边栏",
+    "hide": "收起侧边栏",
+    "library": "组件库",
+    "docs": "文档",
+    "designSystem": "设计系统",
+    "expand": "展开 {{title}}",
+    "collapse": "收起 {{title}}"
+  },
+  "search": {
+    "components": "搜索组件",
+    "placeholder": "搜索…",
+    "results": "搜索结果",
+    "empty": "没有匹配的组件。"
+  },
+  "libraryPage": {
+    "title": "面向 AI 产品的 Agent 就绪 UI —— 一组件一文件，零依赖。",
+    "sections": "组件库分区",
+    "section": "分区",
+    "pick": "选择分区",
+    "all": "全部",
+    "clearTitle": "清除侧边栏搜索",
+    "clearSuffix": "清除",
+    "heading": "组件",
+    "clear": "清除搜索",
+    "empty": "没有匹配“{{query}}”的组件。"
+  },
+  "card": {
+    "save": "收藏 {{title}}",
+    "copyImport": "复制 {{title}} 的导入语句"
+  },
+  "homePage": {
+    "count": "{{count}} 个组件",
+    "inGroups": "分属",
+    "groups": "{{count}} 个分组",
+    "title": "可逐层检视的 Agent UI 组件。",
+    "sub": "{{count}} 个 React 组件，覆盖 Agent 运行、工具、成本、审批与对话——每个都有实时预览，源码一点即得。",
+    "browse": "浏览组件",
+    "designSystem": "设计系统",
+    "lead1": "Agent 优先，",
+    "lead2": "应用其余部分同样适用",
+    "filter": "筛选组件库",
+    "explore": "浏览全部组件",
+    "tokens": "组件背后的设计令牌",
+    "tokensSub": "颜色、字体与动效都来自组件自带的同一份 CSS。",
+    "openDesignSystem": "打开设计系统"
+  },
+  "footer": {
+    "tagline": "面向 AI 产品的 Agent 就绪 UI。",
+    "site": "站点",
+    "home": "首页",
+    "components": "组件库",
+    "docs": "文档",
+    "designSystem": "设计系统",
+    "library": "组件库",
+    "project": "项目",
+    "license": "MIT 许可",
+    "credit": "© 2026 Danzatsu · {{count}} 个组件 · React 19"
+  },
+  "prompt": {
+    "openTool": "复制提示词并在 {{tool}} 中打开",
+    "copiedOpening": "已复制 – 正在打开…",
+    "copySource": "复制源码",
+    "menu": "复制提示词并在其中打开",
+    "withUsage": "将 Danzatsu 的“{{title}}”组件加入我的 React 项目。\n\n它是什么：{{description}}\n\n1. 添加依赖——@danzatsu/agent-ui（47 个基础组件）与 @danzatsu/agent-ui-blocks（81 个复合组件）都已发布到 npm：安装导入语句所在的包。\n\n2. 导入：\n   {{importLine}}\n\n3. 像这样使用，并按我的应用调整内容：\n\n{{usage}}\n\n4. 保持它的样式与动效不变——它自带 CSS 并支持深色模式。\n\n文档：{{origin}}{{path}}",
+    "withoutUsage": "将 Danzatsu 的“{{title}}”组件加入我的 React 项目。\n\n它是什么：{{description}}\n\n1. 添加依赖——@danzatsu/agent-ui（47 个基础组件）与 @danzatsu/agent-ui-blocks（81 个复合组件）都已发布到 npm：安装导入语句所在的包。\n\n2. 导入：\n   {{importLine}}\n\n3. 保持它的样式与动效不变——它自带 CSS 并支持深色模式。\n\n文档：{{origin}}{{path}}"
+  },
+  "hero": {
+    "component": "组件",
+    "fill": "宽 填充"
+  },
+  "themeSwitch": {
+    "label": "主题",
+    "light": "浅色主题",
+    "dark": "深色主题"
+  },
+  "designSystem": {
+    "missing": "未找到页面",
+    "missingLead": "没有名为“{{slug}}”的设计系统页面。",
+    "back": "返回设计系统"
+  },
+  "pageNames": {
+    "components": "组件库",
+    "pageNotFound": "未找到页面",
+    "componentNotFound": "未找到组件"
+  },
+  "bare": {
+    "pending": "待补——暂无页面。"
+  },
+  "titles": {
+    "home": "Danzatsu · 面向 AI 产品的 Agent 就绪 React UI",
+    "library": "组件库 · Danzatsu",
+    "component": "{{title}} · React 组件 · Danzatsu",
+    "designSystem": "设计系统 · Danzatsu",
+    "designSystemPage": "{{title}} · 设计系统 · Danzatsu",
+    "docs": "文档 · Danzatsu",
+    "docsPage": "{{title}} · 文档 · Danzatsu",
+    "missingComponent": "未找到组件 · Danzatsu",
+    "missingPage": "未找到页面 · Danzatsu"
+  },
+  "copy": {
+    "button": "复制",
+    "done": "已复制"
+  },
+  "code": {
+    "showLess": "收起",
+    "showAll": "展开全部 {{count}} 行"
+  }
+}

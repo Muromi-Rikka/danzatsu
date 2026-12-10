@@ -1,0 +1,159 @@
+/* shadcn new-york-v4 carousel, expressed in the shared palette. */
+.ui-carousel {
+  --ui-background: var(--dz-surface, #ffffff);
+  --ui-foreground: var(--dz-ink, rgba(0, 0, 0, 0.88));
+  --ui-primary: var(--dz-primary, #18181b);
+  --ui-primary-foreground: var(--dz-on-primary, #fafafa);
+  --ui-secondary: var(--dz-subtle, #f4f4f5);
+  --ui-secondary-foreground: var(--dz-ink, #18181b);
+  --ui-muted: var(--dz-subtle, #f4f4f5);
+  --ui-muted-foreground: var(--dz-muted, rgba(0, 0, 0, 0.45));
+  --ui-accent: var(--dz-subtle, #f4f4f5);
+  --ui-accent-foreground: var(--dz-ink, #18181b);
+  --ui-destructive: var(--dz-danger, #e7000b);
+  --ui-border: var(--dz-border, #e5e5e5);
+  --ui-input: var(--dz-border, #e5e5e5);
+  --ui-ring: var(--dz-focus, rgba(0, 96, 226, 0.7));
+  --ui-overlay: var(--dz-overlay, rgba(0, 0, 0, 0.5));
+  --ui-radius: var(--dz-radius, 0.625rem);
+  --ui-shadow: var(--dz-shadow-popover, 0 8px 24px rgba(0, 0, 0, 0.12));
+  --ui-font: var(--dz-font, "Inter", ui-sans-serif, system-ui, sans-serif);
+  --ui-ease: var(--dz-ease, cubic-bezier(0.32, 0.72, 0.24, 1));
+
+  position: relative;
+  box-sizing: border-box;
+  color: var(--ui-foreground);
+  font-family: var(--ui-font);
+}
+
+.ui-carousel__viewport {
+  position: relative;
+  box-sizing: border-box;
+  overflow: hidden;
+  /* ui-sdk switches this viewport to `overflow-x: auto` for drag scrolling;
+     the native scrollbar would sit inside the carousel, so drop it while the
+     track stays scrollable by wheel, touch and keyboard. */
+  scrollbar-width: none;
+}
+
+.ui-carousel__viewport::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.ui-carousel__content {
+  box-sizing: border-box;
+  display: flex;
+  gap: 16px;
+  touch-action: pan-y pinch-zoom;
+}
+
+.ui-carousel[data-orientation="vertical"] .ui-carousel__content {
+  flex-direction: column;
+  touch-action: pan-x pinch-zoom;
+}
+
+.ui-carousel__item {
+  box-sizing: border-box;
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.ui-carousel__previous,
+.ui-carousel__next {
+  position: absolute;
+  top: 50%;
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--ui-border);
+  border-radius: 9999px;
+  background-color: var(--ui-background);
+  color: var(--ui-foreground);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.1),
+    0 6px 16px -10px rgba(0, 0, 0, 0.2);
+  transform: translateY(-50%);
+  z-index: 2;
+  transition:
+    background-color 150ms var(--ui-ease),
+    color 150ms var(--ui-ease),
+    box-shadow 150ms var(--ui-ease);
+}
+
+.ui-carousel__previous {
+  left: 8px;
+}
+
+.ui-carousel__next {
+  right: 8px;
+}
+
+.ui-carousel__previous:not(:has(svg))::before,
+.ui-carousel__next:not(:has(svg))::before {
+  content: "";
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-left: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+}
+
+.ui-carousel__previous:not(:has(svg))::before {
+  margin-left: 3px;
+  transform: rotate(45deg);
+}
+
+.ui-carousel__next:not(:has(svg))::before {
+  margin-right: 3px;
+  transform: rotate(-135deg);
+}
+
+.ui-carousel[data-orientation="vertical"] .ui-carousel__previous,
+.ui-carousel[data-orientation="vertical"] .ui-carousel__next {
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+}
+
+.ui-carousel[data-orientation="vertical"] .ui-carousel__previous {
+  top: 8px;
+}
+
+.ui-carousel[data-orientation="vertical"] .ui-carousel__next {
+  top: auto;
+  bottom: 8px;
+}
+
+.ui-carousel__previous:hover:not([data-disabled]),
+.ui-carousel__next:hover:not([data-disabled]) {
+  background-color: var(--ui-accent);
+  color: var(--ui-accent-foreground);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 4px 12px -6px rgba(0, 0, 0, 0.16);
+}
+
+.ui-carousel__previous:focus-visible,
+.ui-carousel__next:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-ring) 50%, transparent);
+}
+
+.ui-carousel__previous[data-disabled],
+.ui-carousel__next[data-disabled],
+.ui-carousel__previous[aria-disabled="true"],
+.ui-carousel__next[aria-disabled="true"] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.ui-carousel__previous svg,
+.ui-carousel__next svg {
+  width: 16px;
+  height: 16px;
+}

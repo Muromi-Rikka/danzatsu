@@ -1,0 +1,301 @@
+{
+  "slug": "message-actions",
+  "related": ["writing-assistant", "comment-thread", "comments-panel", "thinking-loader"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Under every assistant message in a chat – copy, try again, rate and listen without leaving the conversation\n- Wherever a model can answer more than once and people should be able to flip between the answers\n- When you collect feedback on answers and want a reason, not just a thumb"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Under the user's own messages – edit and delete fit there better than regenerate and rating\n- For a long list of actions – keep it to the four; put the rest in a menu\n- When the answer is still streaming – show a stop button instead and bring the bar in once it is done"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useRef, useState } from \"react\";\nimport { MessageActions, MessageText } from \"@danzatsu/agent-ui-blocks/message-actions\";\n\nconst VERSIONS = [\n  \"Version 2.4 adds shared workspaces, cuts sync time in half and fixes the export bug on Windows.\",\n  \"Shared workspaces arrive in 2.4, sync is twice as fast, and exports on Windows work again.\",\n  \"In short: teams can now share a workspace, syncing takes half as long and Windows exports are fixed.\",\n];\n\nexport default function Example() {\n  const [version, setVersion] = useState(0);\n  const [count, setCount] = useState(1);\n  const [writing, setWriting] = useState(false);\n  const timer = useRef<number | null>(null);\n\n  useEffect(\n    () => () => {\n      if (timer.current !== null) window.clearTimeout(timer.current);\n    },\n    [],\n  );\n\n  const regenerate = () => {\n    if (writing) return;\n    setWriting(true);\n    timer.current = window.setTimeout(() => {\n      timer.current = null;\n      setWriting(false);\n      const next = Math.min(VERSIONS.length, count + 1);\n      setCount(next);\n      setVersion(next - 1);\n    }, 1200);\n  };\n\n  return (\n    <div style={{ display: \"grid\", gap: 12, width: \"100%\", maxWidth: 520 }}>\n      <MessageText version={version}>{VERSIONS[version]}</MessageText>\n      <MessageActions\n        text={VERSIONS[version]}\n        versions={count}\n        version={version}\n        onVersionChange={setVersion}\n        onRegenerate={regenerate}\n        regenerating={writing}\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| text | `string` |  | The text. |\n| actions | `MessageActionKey[]` |  | The actions. |\n| versions | `number \\| string[]` |  | The versions. |\n| version | `number` |  | The version. |\n| defaultVersion | `number` |  | Initial version. |\n| onVersionChange | `(index: number) => void` |  | Handler for version change. |\n| onCopy | `(text?: string) => void` |  | Handler for copy. |\n| onRegenerate | `() => void` |  | Handler for regenerate. |\n| regenerating | `boolean` | `false` | Whether regenerating. |\n| onFeedback | `(kind: \"up\" \\| \"down\" \\| null, reason?: string) => void` |  | Handler for feedback. |\n| reasons | `string[]` |  | The reasons. |\n| onSpeak | `(playing: boolean) => void` |  | Handler for speak. |\n| speaking | `boolean` |  | Whether speaking. |\n| speakDuration | `number` |  | The speak duration. |\n| quiet | `boolean` | `true` | Whether quiet. |\n| label | `string` | `\"Message actions\"` | The label. |\n| className | `string` |  | Extra class names. |\n| MessageTextProps.version | `number` |  | The version. |\n| MessageTextProps.children | `ReactNode` |  | Content inside. |\n| MessageTextProps.className | `string` |  | Extra class names. |\n| SwapProps.id | `string` |  | The id. |\n| SwapProps.children | `ReactNode` |  | Content inside. |\n| SwapProps.className | `string` |  | Extra class names. |\n| ItemProps.keyName | `string` |  | The key name. |\n| ItemProps.tip | `string` |  | The tip. |\n| ItemProps.labelText | `string` |  | The label text. |\n| ItemProps.pressed | `boolean` |  | Whether pressed. |\n| ItemProps.expanded | `boolean` |  | Whether expanded. |\n| ItemProps.controls | `string` |  | The controls. |\n| ItemProps.flash | `boolean` |  | Whether flash. |\n| ItemProps.onClick | `() => void` |  | Handler for click. |\n| ItemProps.refEl | `Ref<HTMLButtonElement>` |  | The ref el. |\n| ItemProps.extra | `Record<string, string \\| undefined>` |  | The extra. |\n| ItemProps.children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel.\n- Enter: Activates the focused element."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Close feedback"
+            },
+            {
+              "name": "Next version"
+            },
+            {
+              "name": "Previous version"
+            },
+            {
+              "name": "Versions"
+            },
+            {
+              "name": "What went wrong, in your words"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-mac-eq"
+            },
+            {
+              "name": "ui-mac-in"
+            },
+            {
+              "name": "ui-mac-out"
+            },
+            {
+              "name": "ui-mac-pop"
+            },
+            {
+              "name": "ui-mac-spin"
+            },
+            {
+              "name": "ui-mac-text-in"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-delay",
+              "detail": "-140ms"
+            },
+            {
+              "name": "animation-delay",
+              "detail": "-300ms"
+            },
+            {
+              "name": "animation-delay",
+              "detail": "-520ms"
+            },
+            {
+              "name": "animation-duration",
+              "detail": "1000ms"
+            },
+            {
+              "name": "animation-duration",
+              "detail": "760ms"
+            },
+            {
+              "name": "animation-duration",
+              "detail": "820ms"
+            },
+            {
+              "name": "ui-mac-eq",
+              "detail": "900ms ease-in-out infinite"
+            },
+            {
+              "name": "ui-mac-in",
+              "detail": "300ms ease both"
+            },
+            {
+              "name": "ui-mac-out",
+              "detail": "220ms ease both"
+            },
+            {
+              "name": "ui-mac-out",
+              "detail": "260ms ease both"
+            },
+            {
+              "name": "ui-mac-pop",
+              "detail": "420ms var(--ui-mac-ease)"
+            },
+            {
+              "name": "ui-mac-spin",
+              "detail": "640ms var(--ui-mac-ease)"
+            },
+            {
+              "name": "ui-mac-spin",
+              "detail": "900ms linear infinite"
+            },
+            {
+              "name": "ui-mac-text-in",
+              "detail": "420ms ease both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "filter",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "grid-template-columns",
+              "detail": "420ms var(--ui-mac-ease)"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "420ms var(--ui-mac-ease)"
+            },
+            {
+              "name": "height",
+              "detail": "360ms var(--ui-mac-ease, var(--dz-ease, cubic-bezier(0.22, 1, 0.36, 1)))"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "320ms ease 100ms"
+            },
+            {
+              "name": "opacity",
+              "detail": "320ms ease 80ms"
+            },
+            {
+              "name": "transform",
+              "detail": "160ms var(--ui-mac-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "200ms var(--ui-mac-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "300ms var(--ui-mac-ease)"
+            },
+            {
+              "name": "transition-delay",
+              "detail": "0ms"
+            },
+            {
+              "name": "transition-delay",
+              "detail": "380ms"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "i: nth-child(even) { transform: scaleY(0.5)"
+            },
+            {
+              "name": "i: nth-child(odd) { transform: scaleY(0.8)"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 320px",
+              "detail": "@container (max-width: 320px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            },
+            {
+              "name": "hover",
+              "detail": "@media (hover: hover)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

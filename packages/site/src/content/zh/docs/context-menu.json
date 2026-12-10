@@ -1,0 +1,41 @@
+{
+  "slug": "context-menu",
+  "related": ["date-picker", "dialog", "drawer", "dropdown-menu"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 画布、文件或列表行需要在右键时提供操作\n- 操作只作用于指针下的区域\n- 触屏设备长按应提供同样的菜单"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 操作属于页面工具栏 – 用 DropdownMenu\n- 用户需要常驻的命令条 – 用 Menubar\n- 右键要打开表单 – 改用 Dialog"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  ContextMenu,\n  ContextMenuContent,\n  ContextMenuItem,\n  ContextMenuLabel,\n  ContextMenuSeparator,\n  ContextMenuTrigger,\n} from \"@danzatsu/agent-ui/context-menu\";\n\nexport default function Example() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger>\n        <div\n          style={{\n            border: \"1px dashed rgba(0, 0, 0, 0.24)\",\n            borderRadius: 8,\n            padding: \"18px 20px\",\n          }}\n        >\n          Right-click this area\n        </div>\n      </ContextMenuTrigger>\n      <ContextMenuContent>\n        <ContextMenuLabel>trace.json</ContextMenuLabel>\n        <ContextMenuItem>Open</ContextMenuItem>\n        <ContextMenuItem>Copy path</ContextMenuItem>\n        <ContextMenuSeparator />\n        <ContextMenuItem>Reveal in folder</ContextMenuItem>\n      </ContextMenuContent>\n    </ContextMenu>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| children | `ReactNode` |  | 右键菜单的触发区域与菜单内容。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "opacity",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

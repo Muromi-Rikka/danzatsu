@@ -1,0 +1,44 @@
+{
+  "slug": "command",
+  "related": ["context-menu", "date-picker", "dialog", "drawer"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- The user runs an action by name, like a command palette\n- A search field should filter grouped actions and their shortcuts\n- Results need an empty state and keyboard highlight"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The list saves a choice as a value – use Select or Combobox\n- The actions are always visible buttons – use Button"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Command,\n  CommandEmpty,\n  CommandGroup,\n  CommandInput,\n  CommandItem,\n  CommandList,\n  CommandShortcut,\n} from \"@danzatsu/agent-ui/command\";\n\nexport default function Example() {\n  return (\n    <Command>\n      <CommandInput aria-label=\"Command search\" placeholder=\"Type a command or search\" />\n      <CommandList>\n        <CommandGroup>\n          <CommandItem value=\"install\">\n            Install dependencies\n            <CommandShortcut>⌘I</CommandShortcut>\n          </CommandItem>\n          <CommandItem value=\"build\">\n            Build the project\n            <CommandShortcut>⌘B</CommandShortcut>\n          </CommandItem>\n        </CommandGroup>\n        <CommandEmpty>No commands found.</CommandEmpty>\n      </CommandList>\n    </Command>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |\n| children | `ReactNode` |  | Content inside. |\n| CommandInputProps.unstyled | `boolean` |  | Whether unstyled. |\n| CommandInputProps.className | `string` |  | Extra class names. |\n| CommandListProps.unstyled | `boolean` |  | Whether unstyled. |\n| CommandListProps.className | `string` |  | Extra class names. |\n| CommandListProps.children | `ReactNode` |  | Content inside. |\n| CommandEmptyProps.unstyled | `boolean` |  | Whether unstyled. |\n| CommandEmptyProps.className | `string` |  | Extra class names. |\n| CommandEmptyProps.children | `ReactNode` |  | Content inside. |\n| CommandGroupProps.unstyled | `boolean` |  | Whether unstyled. |\n| CommandGroupProps.className | `string` |  | Extra class names. |\n| CommandGroupProps.children | `ReactNode` |  | Content inside. |\n| CommandItemProps.unstyled | `boolean` |  | Whether unstyled. |\n| CommandItemProps.className | `string` |  | Extra class names. |\n| CommandItemProps.children | `ReactNode` |  | Content inside. |\n| CommandShortcutProps.unstyled | `boolean` |  | Whether unstyled. |\n| CommandShortcutProps.className | `string` |  | Extra class names. |\n| CommandShortcutProps.children | `ReactNode` |  | Content inside. |\n| CommandSeparatorProps.unstyled | `boolean` |  | Whether unstyled. |\n| CommandSeparatorProps.className | `string` |  | Extra class names. |\n| CommandDialogProps.title | `string` |  | Heading text. |\n| CommandDialogProps.description | `string` |  | The description. |\n| CommandDialogProps.unstyled | `boolean` |  | Whether unstyled. |\n| CommandDialogProps.className | `string` |  | Extra class names. |\n| CommandDialogProps.showCloseButton | `boolean` |  | Whether show close button. |\n| CommandDialogProps.children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Close"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

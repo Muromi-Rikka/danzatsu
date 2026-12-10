@@ -1,0 +1,45 @@
+{
+  "slug": "checkbox",
+  "related": ["collapsible", "combobox", "command", "context-menu"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 表单或设置列表里一个或多个彼此独立的开关项\n- 勾选后立即生效、没有保存按钮的条目\n- 值只有“是”或“否”两种情况"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 多个选项互斥 – 用 Radio Group\n- 拨动后立即生效的即时设置 – 用 Switch\n- 属于工具栏状态的选择 – 用 Toggle"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Checkbox } from \"@danzatsu/agent-ui/checkbox\";\n\nexport default function Example() {\n  return (\n    <div style={{ display: \"grid\", gap: 10, width: 320 }}>\n      <div style={{ display: \"flex\", alignItems: \"center\", gap: 10 }}>\n        <Checkbox defaultChecked aria-label=\"Stream tokens as they arrive\" />\n        <span>Stream tokens as they arrive</span>\n      </div>\n      <div style={{ display: \"flex\", alignItems: \"center\", gap: 10 }}>\n        <Checkbox aria-label=\"Ask before running a tool\" />\n        <span>Ask before running a tool</span>\n      </div>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| indicatorClassName | `string` |  | 与勾选标记基础类合并的类名，永远不会被替换。 |\n| children | `ReactNode` |  | 渲染在勾选标记内的自定义内容。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "border-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

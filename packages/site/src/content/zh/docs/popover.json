@@ -1,0 +1,41 @@
+{
+  "slug": "popover",
+  "related": ["progress", "radio-group", "resizable", "scroll-area"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 一小段详情应出现在触发元素旁边\n- 面板里可能包含用户可操作的链接或控件\n- 内容需要留在调用方 DOM 树中以便布局或截图捕获"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 面板只是文字提示 – 用 Tooltip\n- 用户必须先回答才能继续 – 用 Dialog\n- 悬停时需要丰富的个人资料预览 – 用 HoverCard"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Popover,\n  PopoverContent,\n  PopoverDescription,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n} from \"@danzatsu/agent-ui/popover\";\n\nexport default function Example() {\n  return (\n    <Popover>\n      <PopoverTrigger>Show details</PopoverTrigger>\n      <PopoverContent>\n        <PopoverHeader>\n          <PopoverTitle>Run 142</PopoverTitle>\n          <PopoverDescription>Started 4 minutes ago by Mira.</PopoverDescription>\n        </PopoverHeader>\n      </PopoverContent>\n    </Popover>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| children | `ReactNode` |  | 浮层内容：触发器、锚点与内容面板。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "opacity",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

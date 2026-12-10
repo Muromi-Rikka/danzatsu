@@ -1,0 +1,564 @@
+{
+  "agent-monitor": {
+    "a-run-that-waits-for-your-approval": "暂停等待你的审批",
+    "a-finished-run-with-its-outcome": "已结束的运行及其结果"
+  },
+  "agent-inbox": {
+    "wired-to-your-task-queue": "从你的任务队列拉取",
+    "as-a-list-in-a-side-panel": "渲染在侧边面板中"
+  },
+  "tool-call-card": {
+    "a-single-call-with-your-own-icon": "一次调用，自定义前置图标",
+    "failed-call-with-retry-group-open-by-default": "失败时展开重试分组"
+  },
+  "running-now": {
+    "in-a-sidebar-opening-to-the-right": "从右侧滑出的侧边面板",
+    "other-words": "自定义文案替换默认值"
+  },
+  "agent-trail": {
+    "stream-steps-from-the-agent": "步骤随发生逐步到达",
+    "pink-like-a-brand-color": "强调色取品牌色",
+    "without-the-header-all-steps-open": "无表头，全部步骤展开"
+  },
+  "agent-plan": {
+    "stream-step-updates-while-it-runs": "运行中步骤状态变化",
+    "uncontrolled-just-read-the-result": "状态交由外部管理，只读结果"
+  },
+  "agent-steering": {
+    "apply-a-note-right-away": "输入后立即生效",
+    "a-note-that-changes-the-step": "一条改变步骤的引导"
+  },
+  "away-summary": {
+    "retry-that-takes-a-while": "带计时器的慢重试",
+    "since-a-time-folded-at-first": "时间范围，初始折叠"
+  },
+  "response-stream": {
+    "failed-with-what-went-wrong": "带诊断细节的错误",
+    "a-steer-and-a-queued-message": "一条引导加一条排队消息"
+  },
+  "run-controls": {
+    "lost-connection": "运行中断开连接",
+    "chat-only": "纯文本对话，不带工具"
+  },
+  "agent-tree": {
+    "fold-finished-branches": "已结束分支收起",
+    "credits-instead-of-dollars": "成本以额度计"
+  },
+  "agent-fleet": {
+    "open-the-agent-that-needs-you": "打开等待你的 Agent",
+    "all-folded-at-first": "每行初始收起",
+    "credits-instead-of-dollars": "价格以额度显示"
+  },
+  "agent-crew": {
+    "stream-handoffs-from-your-orchestrator": "由编排器推送的交接",
+    "switch-between-projects": "切换项目上下文",
+    "steer-the-agents": "在运行中改变方向",
+    "details-on-a-click": "点击后展开细节"
+  },
+  "agent-org-chart": {
+    "an-escalation": "沿链路升级",
+    "sub-agents-and-escalating-past-a-lead": "下属越过负责人升级"
+  },
+  "root-cause-tree": {
+    "read-only": "静态树，无控制项",
+    "live-as-the-agent-checks": "检查进行时实时更新"
+  },
+  "decision-tree": {
+    "without-other": "不提供自由输入选项",
+    "the-agent-answers-your-instruction": "Agent 回应你的提示词",
+    "drive-it-from-outside": "由外部操作驱动"
+  },
+  "agent-checkpoints": {
+    "read-only-history": "历史状态，不可编辑",
+    "rewind-in-your-data": "从已存数据恢复"
+  },
+  "agent-timing": {
+    "follow-a-live-run": "观察进行中的运行",
+    "a-finished-run": "已完成运行的时间轴"
+  },
+  "agent-lanes": {
+    "a-hand-off-between-agents": "工作在不同 Agent 间流转",
+    "a-longer-window": "更长的时间范围"
+  },
+  "trace-waterfall": {
+    "your-own-clock": "由宿主提供时间",
+    "fold-finished-branches": "收起已完成的片段",
+    "open-a-span-from-outside": "外部触发展开片段",
+    "credits-instead-of-dollars": "token 成本以额度计"
+  },
+  "cost-waterfall": {
+    "open-in-the-tokens-view": "切换到 token 视图",
+    "long-runs-scroll": "滚动查看更长的运行",
+    "fold-finished-sub-agents": "嵌套子 Agent 收起",
+    "credits-instead-of-dollars": "预算以额度衡量"
+  },
+  "diff-timeline": {
+    "a-finished-run": "已完成运行的差异摘要",
+    "replay-at-a-moment": "拖动到某一时刻"
+  },
+  "plan-vs-actual": {
+    "live-pass-the-elapsed-time-every-second": "运行时每秒刷新已用时间",
+    "your-own-time-format": "自定义时长格式"
+  },
+  "scheduled-runs": {
+    "sort-in-on-its-own": "排序由内部完成",
+    "a-whole-week-four-sessions-a-day": "整周日程，每天四场",
+    "save-the-plan": "持久化日程",
+    "only-the-plan-without-the-component": "只要日程逻辑，不要界面"
+  },
+  "rate-limit-planner": {
+    "with-today-s-measured-load": "载入真实流量数据",
+    "uncontrolled-with-a-tighter-safety-buffer": "不受控，留更小安全余量",
+    "compare-your-measurements-with-the-plan": "实测用量对照预测"
+  },
+  "handoff-swimlanes": {
+    "parallel-work": "并发任务并列展示",
+    "approve-right-in-the-diagram": "在图内完成审批",
+    "follow-what-s-opened": "选中项跟随展开的轨道"
+  },
+  "approval-card": {
+    "controlled-with-a-custom-preview-and-edit": "受控状态，预览与编辑操作",
+    "deploy-with-a-countdown-no-always-option": "上线倒计时，不提供长期授权"
+  },
+  "approval-gates": {
+    "a-request-with-arguments-to-edit": "审批前可编辑参数",
+    "decided-elsewhere": "结果在别处决定"
+  },
+  "permission-request": {
+    "keep-the-grant-and-check-it-at-run-time": "保存授权，执行时校验",
+    "only-short-grants": "仅限短时授权"
+  },
+  "autonomy-dial": {
+    "check-an-action-at-run-time": "执行前校验权限",
+    "uncontrolled": "旋钮状态不受控"
+  },
+  "decision-card": {
+    "an-approval": "是与否的请求",
+    "a-pick-with-preview-tiles": "以预览块呈现选项",
+    "bring-it-up-from-elsewhere": "从其他视图唤起"
+  },
+  "review-center": {
+    "your-own-rejection-reasons": "自定义拒绝理由",
+    "a-tighter-service-level": "更严格的响应时限",
+    "a-code-change": "等待签核的补丁",
+    "a-plan": "待评审的方案",
+    "drive-it-from-outside": "由外部控制决定"
+  },
+  "inline-diff": {
+    "pre-computed-changes-from-your-model": "模型直接给出完成的改动",
+    "your-own-buttons-and-the-diff-helper": "自定义操作配合差异工具"
+  },
+  "judge-bracket": {
+    "live-as-the-judge-works": "评定过程中实时更新",
+    "read-only": "已完成的对比，无控制项"
+  },
+  "delegate-board": {
+    "suggest-a-hand-off": "提议继续向下交接",
+    "uncontrolled": "看板状态不受控"
+  },
+  "agent-queue": {
+    "a-rate-limit": "被请求配额限流",
+    "pause-and-the-number-of-workers": "暂停并调整工作进程数",
+    "actions-on-a-job": "每个作业的操作按钮",
+    "only-the-recent-jobs": "仅显示近期条目"
+  },
+  "agent-recap": {
+    "retry-that-takes-a-while": "回顾中的长时间重试",
+    "no-replay": "移除重放控制"
+  },
+  "context-window": {
+    "wired-to-your-session": "绑定到实时会话",
+    "warn-earlier-coarser-field": "更早、更粗粒度的预警"
+  },
+  "context-map": {
+    "before-and-after-a-compaction": "压缩前后的两个状态",
+    "while-compacting": "压缩过程中显示",
+    "open-a-part": "展开其中一部分"
+  },
+  "context-compaction": {
+    "compacting": "正在写入摘要",
+    "a-summary-loaded-later": "摘要稍后加载"
+  },
+  "memory-graph": {
+    "show-what-the-agent-is-doing": "叠加实时活动",
+    "learn-something-new": "新增一条事实",
+    "switch-off-forget-add": "开关、删除与新增入口",
+    "artifacts-get-their-app-s-logo": "每个产物保留自身图标"
+  },
+  "memory-panel": {
+    "wired-to-your-api": "由宿主 API 提供数据",
+    "fixed-groups-longer-undo-a-tray-action": "固定分组、更长撤销、托盘操作"
+  },
+  "token-flow": {
+    "streaming-a-run": "实时 token 计费",
+    "sources-with-faces-logos-and-files": "来源混合头像、标识与文件",
+    "your-own-costs": "价格来自你的表"
+  },
+  "tool-access-map": {
+    "read-only": "只查看，不可编辑",
+    "follow-the-agent-you-pick-elsewhere": "选中项来自其他位置",
+    "replay-into-your-data": "回放到已存数据"
+  },
+  "reasoning-summary": {
+    "while-it-reasons": "推理过程中逐步展示",
+    "model-details": "展开模型元数据",
+    "sources": "列出引用材料",
+    "kinds-of-your-own": "自定义推理分类"
+  },
+  "agent-ledger": {
+    "undo-kept-in-your-state": "回退状态由宿主保存",
+    "logos-for-the-systems": "条目旁的来源系统标识"
+  },
+  "commit-trail": {
+    "an-agent-committing-live": "Agent 实时写入提交",
+    "switch-branches": "切换跟踪的分支",
+    "every-merge-open-scrolling-past-480px": "超过 480px 时合并全部展开"
+  },
+  "repo-map": {
+    "follow-your-agents-tool-calls": "按 Agent 追踪工具调用",
+    "group-deeper-folders": "更深层文件夹单独分组"
+  },
+  "agent-findings": {
+    "open-a-finding-in-your-review-tool": "跳转到审阅工具",
+    "show-a-short-feed-with-your-own-clock": "紧凑列表，时间戳由宿主提供"
+  },
+  "agent-graph": {
+    "stream-calls-from-your-agent-runtime": "调用由运行时推送",
+    "an-agent-that-waits-for-you": "节点暂停等待输入",
+    "open-your-own-panel-instead-of-the-card": "以自定义面板替代卡片"
+  },
+  "agent-state-machine": {
+    "live": "状态迁移实时更新",
+    "approve-where-the-agent-waits": "在暂停点审批",
+    "place-the-states-yourself": "手动摆放状态位置"
+  },
+  "agent-sequence": {
+    "stream-messages-from-your-orchestrator": "消息由编排器流入",
+    "parallel-work-and-retries-in-frames": "并行工作与重试的画框",
+    "what-the-cards-show": "卡片内容选项",
+    "react-to-a-selected-message": "选中消息触发回调"
+  },
+  "agent-metro-map": {
+    "live": "线路实时更新",
+    "where-agents-hand-work-over": "Agent 之间的换乘点",
+    "approve-on-the-map": "在地图上审批"
+  },
+  "agent-router": {
+    "stream-decisions-from-your-router": "路由决定流入",
+    "let-people-send-a-request-elsewhere": "把请求转交别处"
+  },
+  "agent-handoff": {
+    "restore-an-item-that-got-lost": "找回丢失的条目",
+    "move-a-task-down-the-relay": "把任务向下游推进"
+  },
+  "agent-workbench": {
+    "play-a-run": "拖动查看运行过程",
+    "info-cards": "运行旁的元数据卡片",
+    "finish": "完成后的收尾状态",
+    "what-a-tool-did": "查看工具结果"
+  },
+  "agent-cursors": {
+    "an-agent-typing-a-suggestion": "Agent 内联起草文本",
+    "a-rewrite-remove-and-insert-at-once": "同时删除与插入",
+    "an-image-that-loads-then-gets-resized": "图片加载后重新排版",
+    "code-and-comment-pins": "代码与评论上的固定点",
+    "tables-and-tabs": "表格与选项卡条",
+    "a-window-onto-a-long-document": "长文档的视口",
+    "follow-one-agent": "只跟踪单个 Agent"
+  },
+  "agent-overlap-map": {
+    "link-it-to-a-list": "绑定到列表视图",
+    "open-a-conflict-from-outside": "外部触发打开冲突",
+    "open-a-person-s-agent": "打开某个人的 Agent"
+  },
+  "conflict-radar": {
+    "pick-a-way-through-each-conflict": "逐个解决每处冲突",
+    "merge-once-everything-is-settled": "全部清理后再合并"
+  },
+  "flow-builder": {
+    "your-own-step-menu": "自定义步骤插入菜单",
+    "starting-empty": "从空白画布开始"
+  },
+  "fallback-chain": {
+    "show-why-each-model-failed": "展示每个模型失败的原因",
+    "retry-the-whole-route": "重启整条链路"
+  },
+  "fan-out-grid": {
+    "open-a-task-s-run": "打开某个任务的执行",
+    "credits-instead-of-dollars": "金额以额度计"
+  },
+  "model-router": {
+    "deploy": "上线一个模型",
+    "follow-every-change": "跟踪每次修订",
+    "your-own-colors": "自定义品牌色"
+  },
+  "parallel-attempts": {
+    "your-own-pick": "自己选出胜出者",
+    "model-logos": "尝试上的提供方标识"
+  },
+  "guardrail-funnel": {
+    "what-a-stage-caught": "在某一阶段被拦下",
+    "where-requests-come-from": "请求的来源分布",
+    "stepping-in": "人工介入点",
+    "range-and-live": "时间窗加实时模式"
+  },
+  "deep-research-progress": {
+    "reading-a-source": "正在扫描一个来源",
+    "finished": "已完成的研究报告"
+  },
+  "collaboration-stream": {
+    "a-composer-under-the-stream": "消息下方的输入框",
+    "a-question-for-you": "直接向你提问",
+    "attachments-that-open": "可打开的附件",
+    "details-behind-a-message": "展开消息查看细节",
+    "company-logos-in-the-text": "文本内联的公司标识",
+    "pick-one-agent-from-outside": "从外部选择 Agent"
+  },
+  "voice-session": {
+    "an-agent-turn-while-it-speaks-with-where-the-time-went": "发言轮次与延迟拆分",
+    "cut-off-by-the-person": "被用户打断"
+  },
+  "message-actions": {
+    "spinning-while-a-new-version-is-written": "重写回复时显示加载",
+    "real-read-aloud-with-the-web-speech-api": "用语音 API 朗读"
+  },
+  "writing-assistant": {
+    "wire-it-to-your-own-model": "接入自定义模型",
+    "start-with-suggestions": "以写作提示开场"
+  },
+  "comment-thread": {
+    "let-the-assistant-answer-in-the-thread": "助手在评论串内回复",
+    "close-a-resolved-thread": "标记评论串已解决"
+  },
+  "comments-panel": {
+    "run-an-edit-suggestion": "执行一条编辑建议",
+    "close-the-panel-when-done": "完成后自动收起面板"
+  },
+  "thinking-loader": {
+    "phases-from-your-stream-events": "阶段由事件驱动",
+    "plain-small-inside-a-message": "消息内的紧凑样式"
+  },
+  "thinking-state": {
+    "sources-with-icons": "带图标的来源",
+    "faster-looping-preview": "更快的循环预览"
+  },
+  "model-usage": {
+    "tasks-below-the-bars": "条形图下的任务拆分",
+    "one-measure-your-own-period": "单一指标，自定义周期",
+    "colors-and-task-kinds-of-your-own": "自定义颜色与任务类型"
+  },
+  "cited-answer": {
+    "from-your-model-s-citations": "由模型引用生成",
+    "start-with-a-source-open-track-what-people-check": "首条来源展开，记录点击"
+  },
+  "model-picker": {
+    "wired-to-your-chat-settings": "绑定到对话设置",
+    "composer-at-the-bottom-with-a-router-option": "底部输入框带路由选项"
+  },
+  "ai-answer": {
+    "stream-an-answer-from-your-model": "回答由模型流式输出",
+    "offer-follow-up-questions": "推荐后续问题"
+  },
+  "prompt-library": {
+    "controlled-with-descriptions": "受控状态，带条目说明",
+    "into-the-composer-with-your-own-labels": "以自定义标签插入输入框"
+  },
+  "chat-composer": {
+    "your-own-models": "模型列表由你提供",
+    "react-to-the-plus-menu": "加号菜单回调",
+    "start-with-approvals-handled-by-the-agent": "审批由 Agent 代你处理",
+    "your-own-folders-and-apps-in-the-last-row": "自定义文件夹与应用行"
+  },
+  "code-block": {
+    "a-config-with-marked-lines": "配置中标记高亮行",
+    "a-long-line-that-scrolls": "超长行横向滚动"
+  },
+  "accordion": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "alert-dialog": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "alert": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "aspect-ratio": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "avatar": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "badge": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "breadcrumb": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "button": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "calendar": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "card": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "carousel": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "checkbox": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "collapsible": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "combobox": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "command": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "context-menu": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "date-picker": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "dialog": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "drawer": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "dropdown-menu": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "field": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "hover-card": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "input-otp": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "input": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "label": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "menubar": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "navigation-menu": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "pagination": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "popover": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "progress": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "radio-group": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "resizable": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "scroll-area": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "select": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "separator": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "sheet": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "sidebar": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "skeleton": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "slider": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "switch": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "table": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "tabs": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "textarea": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "toast": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "toggle-group": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "toggle": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  },
+  "tooltip": {
+    "default": "默认用法",
+    "states": "变体与尺寸"
+  }
+}

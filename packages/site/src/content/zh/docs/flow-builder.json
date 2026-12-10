@@ -1,0 +1,291 @@
+{
+  "slug": "flow-builder",
+  "related": ["fallback-chain", "fan-out-grid", "model-router", "parallel-attempts"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 自动化与 Agent 产品里，人们把触发之后发生的事拼起来——入职、路由、跟进\n- 按条件分支的流程，就地搭建与测试，放在设置页、侧栏或对话框里"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 任意节点都能连任意节点的自由图——这里是自上而下、带分叉的流程；用画布库\n- 运行前审阅 Agent 自己的计划——Agent Plan 就是干这个的\n- 观看已经发生的运行——用 Trace Waterfall 与 Agent Sequence"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  FlowBuilder,\n  type FlowStep,\n  type FlowTemplate,\n} from \"@danzatsu/agent-ui-blocks/flow-builder\";\n\nconst START: FlowStep[] = [\n  { id: \"t\", kind: \"trigger\", icon: \"schedule\", title: \"Every Monday\", detail: \"9:00\" },\n];\n\nconst TEMPLATES: FlowTemplate[] = [\n  { kind: \"agent\", title: \"Summarize the week\", detail: \"Agent\" },\n  { kind: \"action\", icon: \"slack\", title: \"Post to #team\", detail: \"Slack\" },\n  { kind: \"branch\", title: \"Anything urgent?\", paths: [\"Urgent\", \"Quiet week\"] },\n];\n\nexport default function Example() {\n  const [steps, setSteps] = useState<FlowStep[]>(START);\n  return (\n    <div style={{ width: 560, maxWidth: \"100%\" }}>\n      <FlowBuilder\n        name=\"Weekly digest\"\n        steps={steps}\n        templates={TEMPLATES}\n        onStepsChange={setSteps}\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| name | `string` | `\"Untitled workflow\"` | 名称。 |\n| steps | `FlowStep[]` |  | 步骤。 |\n| defaultSteps | `FlowStep[]` |  | 初始步骤。 |\n| onStepsChange | `(steps: FlowStep[]) => void` |  | 步骤变更 的处理函数。 |\n| templates | `FlowTemplate[]` |  | 模板。 |\n| triggers | `FlowTemplate[]` |  | 触发器。 |\n| status | `Record<string, FlowStatus>` |  | 状态。 |\n| selected | `string \\| null` |  | 已选择。 |\n| defaultSelected | `string \\| null` | `null` | 初始选择状态。 |\n| onSelect | `(id: string \\| null) => void` |  | 选择 的处理函数。 |\n| onRun | `() => void` |  | 运行 的处理函数。 |\n| onStop | `() => void` |  | 停止 的处理函数。 |\n| height | `number` | `420` | 高度。 |\n| className | `string` |  | 额外类名。 |\n| FlowPath.id | `string` |  | id。 |\n| FlowPath.title | `string` |  | 标题文本。 |\n| FlowPath.steps | `FlowStep[]` |  | 步骤。 |\n| FlowStep.id | `string` |  | id。 |\n| FlowStep.kind | `FlowKind` |  | 类型。 |\n| FlowStep.title | `string` |  | 标题文本。 |\n| FlowStep.detail | `string` |  | 细节。 |\n| FlowStep.note | `string` |  | 备注。 |\n| FlowStep.icon | `string` |  | 图标。 |\n| FlowStep.paths | `FlowPath[]` |  | 路径。 |\n| FlowTemplate.kind | `FlowKind` |  | 类型。 |\n| FlowTemplate.title | `string` |  | 标题文本。 |\n| FlowTemplate.detail | `string` |  | 细节。 |\n| FlowTemplate.icon | `string` |  | 图标。 |\n| FlowTemplate.paths | `string[]` |  | 路径。 |\n| Stamp.start | `number` |  | 开始。 |\n| Stamp.end | `number` |  | 结束。 |\n| MenuState.pathId | `string \\| null` |  | 路径 id。 |\n| MenuState.afterId | `string \\| null` |  | 之后的 id。 |\n| MenuState.triggers | `boolean` |  | 是否触发。 |\n| MenuState.label | `string` |  | 标签。 |\n| MenuState.left | `number` |  | 左侧。 |\n| MenuState.top | `number` |  | 顶部。 |\n| MenuState.up | `boolean` |  | 是否在上方。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- ArrowUp: 向上移动选择。\n- ArrowDown: 向下移动选择。\n- Home: 跳到第一项。\n- End: 跳到最后一项。\n- Escape: 关闭已打开的面板。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "menu"
+            },
+            {
+              "name": "menuitem"
+            },
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"menu\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-flbc-draw"
+            },
+            {
+              "name": "ui-flbc-fade"
+            },
+            {
+              "name": "ui-flbc-gf-color"
+            },
+            {
+              "name": "ui-flbc-gf-light"
+            },
+            {
+              "name": "ui-flbc-got"
+            },
+            {
+              "name": "ui-flbc-in"
+            },
+            {
+              "name": "ui-flbc-menu"
+            },
+            {
+              "name": "ui-flbc-pixel"
+            },
+            {
+              "name": "ui-flbc-pop"
+            },
+            {
+              "name": "ui-flbc-run"
+            },
+            {
+              "name": "ui-flbc-shine"
+            },
+            {
+              "name": "ui-flbc-sweep"
+            },
+            {
+              "name": "ui-flbc-tag"
+            },
+            {
+              "name": "ui-flbc-turn"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-flbc-draw",
+              "detail": "300ms var(--ui-flbc-ease) calc(var(--ui-flbc-i, 0) * 45ms + 120ms) both"
+            },
+            {
+              "name": "ui-flbc-draw",
+              "detail": "420ms var(--ui-flbc-ease) calc(var(--ui-flbc-i, 0) * 45ms + 120ms) both"
+            },
+            {
+              "name": "ui-flbc-fade",
+              "detail": "200ms ease both"
+            },
+            {
+              "name": "ui-flbc-fade",
+              "detail": "240ms ease both"
+            },
+            {
+              "name": "ui-flbc-gf-color",
+              "detail": "950ms ease-in-out both"
+            },
+            {
+              "name": "ui-flbc-gf-light",
+              "detail": "950ms ease-in-out both"
+            },
+            {
+              "name": "ui-flbc-got",
+              "detail": "950ms cubic-bezier(0.22, 1, 0.36, 1) both"
+            },
+            {
+              "name": "ui-flbc-in",
+              "detail": "420ms var(--ui-flbc-ease) calc(var(--ui-flbc-i, 0) * 45ms) both"
+            },
+            {
+              "name": "ui-flbc-menu",
+              "detail": "180ms var(--ui-flbc-ease) both"
+            },
+            {
+              "name": "ui-flbc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-flbc-pop",
+              "detail": "220ms var(--ui-flbc-ease) both"
+            },
+            {
+              "name": "ui-flbc-pop",
+              "detail": "300ms var(--ui-flbc-ease) 200ms both"
+            },
+            {
+              "name": "ui-flbc-pop",
+              "detail": "300ms var(--ui-flbc-ease) calc(var(--ui-flbc-i, 0) * 45ms + 200ms) both"
+            },
+            {
+              "name": "ui-flbc-pop",
+              "detail": "300ms var(--ui-flbc-ease) calc(var(--ui-flbc-i, 0) * 45ms + 80ms) both"
+            },
+            {
+              "name": "ui-flbc-run",
+              "detail": "1s cubic-bezier(0.45, 0, 0.55, 1) infinite"
+            },
+            {
+              "name": "ui-flbc-shine",
+              "detail": "2s linear infinite"
+            },
+            {
+              "name": "ui-flbc-sweep",
+              "detail": "1.1s ease-in-out infinite"
+            },
+            {
+              "name": "ui-flbc-tag",
+              "detail": "320ms var(--ui-flbc-ease) both"
+            },
+            {
+              "name": "ui-flbc-turn",
+              "detail": "700ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "120ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "border-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "160ms var(--ui-flbc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "200ms var(--ui-flbc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "600ms var(--ui-flbc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 480px",
+              "detail": "@container ui-flbc (max-width: 480px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover · coarse pointer",
+              "detail": "@media (hover: none) and (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "slug": "trace-waterfall",
+  "related": ["cost-waterfall", "diff-timeline", "plan-vs-actual", "scheduled-runs"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Debugging an agent run: how long each step took, where the time and the money went, which call is slow\n- A run view next to a chat or a log – every LLM call, tool call and sub-agent as a bar on one timeline\n- Live runs, where you want to watch spans start, grow and finish while the agent works"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Who started whom, at a glance – use Agent Tree\n- Several agents side by side over the last half hour – use Agent Lanes\n- One agent's plan as a checklist – use Agent Plan"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  TraceWaterfall,\n  type TraceSpan,\n  type TraceSpanKind,\n} from \"@danzatsu/agent-ui-blocks/trace-waterfall\";\n\ninterface Raw {\n  id: string;\n  parent?: string;\n  name: string;\n  kind: TraceSpanKind;\n  at: number;\n  end: number;\n  detail?: string;\n  model?: string;\n  tokensIn?: number;\n  tokensOut?: number;\n  cost?: number;\n  input: string;\n  output: string;\n  error?: string;\n  fails?: boolean;\n}\n\nconst RAW: Raw[] = [\n  {\n    id: \"root\",\n    name: \"Orchestrator\",\n    kind: \"agent\",\n    at: 0,\n    end: 13_600,\n    model: \"Claude Opus 5.5\",\n    input: \"Launch the new pricing page by Friday\",\n    output: \"Pricing page is live behind a flag – PR #482 open\",\n  },\n  {\n    id: \"plan\",\n    parent: \"root\",\n    name: \"Plan the launch\",\n    kind: \"llm\",\n    at: 150,\n    end: 1_300,\n    model: \"Claude Opus 5.5\",\n    tokensIn: 3_240,\n    tokensOut: 880,\n    cost: 0.115,\n    input: \"Split the launch into research, copy and build\",\n    output: \"3 sub-agents: Researcher, Writer, Coder\",\n  },\n  {\n    id: \"research\",\n    parent: \"root\",\n    name: \"Researcher\",\n    kind: \"subagent\",\n    at: 1_350,\n    end: 6_300,\n    model: \"DeepSeek V4\",\n    input: \"Compare the pricing of five competitors\",\n    output: \"Most charge per seat; two have a free tier\",\n  },\n  {\n    id: \"s1\",\n    parent: \"research\",\n    name: \"web_search\",\n    kind: \"tool\",\n    at: 1_500,\n    end: 2_400,\n    detail: \"Linear pricing\",\n    cost: 0.005,\n    input: \"linear.app pricing per seat 2026\",\n    output: \"8 results – linear.app/pricing first\",\n  },\n  {\n    id: \"sum\",\n    parent: \"research\",\n    name: \"Summarize findings\",\n    kind: \"llm\",\n    at: 4_650,\n    end: 6_200,\n    model: \"Gemini 3.8 Flash\",\n    tokensIn: 41_200,\n    tokensOut: 1_350,\n    cost: 0.018,\n    input: \"5 pricing pages and 120 reviews\",\n    output: \"Per seat wins; keep a free tier\",\n  },\n  {\n    id: \"writer\",\n    parent: \"root\",\n    name: \"Writer\",\n    kind: \"subagent\",\n    at: 1_900,\n    end: 8_100,\n    model: \"DeepSeek V4\",\n    input: \"Write the copy for the three plans\",\n    output: \"Copy for Free, Pro and Team – saved in Notion\",\n  },\n  {\n    id: \"draft\",\n    parent: \"writer\",\n    name: \"Draft plan copy\",\n    kind: \"llm\",\n    at: 3_000,\n    end: 6_900,\n    model: \"DeepSeek V4\",\n    tokensIn: 9_800,\n    tokensOut: 4_100,\n    cost: 0.091,\n    input: \"Voice guide, research summary, 3 frames\",\n    output: \"Free: Start for free · Pro: For growing teams\",\n  },\n  {\n    id: \"coder\",\n    parent: \"root\",\n    name: \"Coder\",\n    kind: \"subagent\",\n    at: 2_600,\n    end: 12_400,\n    model: \"GPT-6 Sol\",\n    input: \"Build the page and wire up checkout\",\n    output: \"PR #482 – pricing page and checkout tests green\",\n  },\n  {\n    id: \"code\",\n    parent: \"coder\",\n    name: \"Write pricing page\",\n    kind: \"llm\",\n    at: 3_100,\n    end: 6_400,\n    model: \"GPT-6 Sol\",\n    tokensIn: 18_400,\n    tokensOut: 6_200,\n    cost: 0.162,\n    input: \"Figma frames, plan copy, the /pricing route\",\n    output: \"pricing/page.tsx, PlanCard.tsx, 3 more files\",\n  },\n  {\n    id: \"tests\",\n    parent: \"coder\",\n    name: \"Run checkout tests\",\n    kind: \"tool\",\n    at: 7_100,\n    end: 8_500,\n    detail: \"GitHub\",\n    fails: true,\n    input: \"pnpm test checkout\",\n    output: \"14 of 14 passed\",\n    error: \"2 of 14 checkout tests fail – coupons aren't applied\",\n  },\n  {\n    id: \"pr\",\n    parent: \"coder\",\n    name: \"Open pull request\",\n    kind: \"tool\",\n    at: 11_300,\n    end: 12_200,\n    detail: \"#482\",\n    input: \"feat/pricing-page → main\",\n    output: \"PR #482 opened, 2 reviewers asked\",\n  },\n  {\n    id: \"crm\",\n    parent: \"root\",\n    name: \"Update plans\",\n    kind: \"tool\",\n    at: 12_450,\n    end: 13_000,\n    detail: \"HubSpot\",\n    input: \"Products: Free, Pro, Team\",\n    output: \"3 products updated\",\n  },\n];\n\n/** A span appears once its start is reached and closes when its end is passed. */\nfunction build(position: number): TraceSpan {\n  const make = (node: Raw): TraceSpan => {\n    const done = position >= node.end;\n    const children = RAW.filter((child) => child.parent === node.id && position >= child.at);\n    return {\n      id: node.id,\n      name: node.name,\n      kind: node.kind,\n      status: done ? (node.fails ? \"failed\" : \"done\") : \"running\",\n      start: node.at,\n      end: done ? node.end : undefined,\n      detail: node.detail,\n      model: node.model,\n      tokensIn: node.tokensIn,\n      tokensOut: node.tokensOut,\n      cost: node.cost,\n      input: node.input,\n      output: done ? node.output : undefined,\n      error: done ? node.error : undefined,\n      children: children.length > 0 ? children.map(make) : undefined,\n    };\n  };\n  const root = RAW[0];\n  if (root === undefined) throw new Error(\"trace example needs a root span\");\n  return make(root);\n}\n\n/** The clock comes from outside – here a replay scrubber supplies the position. */\nexport default function Example() {\n  const [position, setPosition] = useState(4_800);\n\n  return (\n    <div style={{ display: \"grid\", gap: 12, width: \"100%\", maxWidth: 720 }}>\n      <TraceWaterfall root={build(position)} now={position} />\n      <label style={{ display: \"grid\", gap: 4, padding: \"0 4px\" }}>\n        <span>{`Replay position · ${(position / 1000).toFixed(1)}s of 13.6s`}</span>\n        <input\n          type=\"range\"\n          min={0}\n          max={13_600}\n          step={100}\n          value={position}\n          onChange={(event) => setPosition(Number(event.target.value))}\n        />\n      </label>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| root | `TraceSpan` |  | The root. |\n| now | `number` |  | Clock in milliseconds. |\n| startedAt | `number` |  | The started at. |\n| collapsed | `string[]` |  | The collapsed. |\n| defaultCollapsed | `string[]` |  | Initial collapsed. |\n| onCollapsedChange | `(collapsed: string[]) => void` |  | Handler for collapsed change. |\n| openId | `string \\| null` |  | The open id. |\n| defaultOpenId | `string \\| null` | `null` | Initial open id. |\n| onOpenChange | `(id: string \\| null, span?: TraceSpan) => void` |  | Handler for open change. |\n| markSlowest | `boolean` | `true` | Whether mark slowest. |\n| minRange | `number` |  | The min range. |\n| renderCost | `(amount: number) => string` |  | Formats cost. |\n| title | `string` | `\"Trace\"` | Heading text. |\n| className | `string` |  | Extra class names. |\n| TraceSpan.id | `string` |  | The id. |\n| TraceSpan.name | `string` |  | The name. |\n| TraceSpan.kind | `TraceSpanKind` |  | The kind. |\n| TraceSpan.status | `TraceSpanStatus` |  | The status. |\n| TraceSpan.start | `number` |  | The start. |\n| TraceSpan.end | `number` |  | The end. |\n| TraceSpan.detail | `string` |  | The detail. |\n| TraceSpan.icon | `ReactNode` |  | The icon. |\n| TraceSpan.model | `string` |  | The model. |\n| TraceSpan.tokensIn | `number` |  | The tokens in. |\n| TraceSpan.tokensOut | `number` |  | The tokens out. |\n| TraceSpan.cost | `number` |  | The cost. |\n| TraceSpan.input | `string` |  | The input. |\n| TraceSpan.output | `string` |  | The output. |\n| TraceSpan.error | `string` |  | The error. |\n| TraceSpan.children | `TraceSpan[]` |  | Content inside. |\n| ListedRow.span | `TraceSpan` |  | The span. |\n| ListedRow.depth | `number` |  | The depth. |\n| ListedRow.parentId | `string` |  | The parent id. |\n| ListedRow.hidden | `boolean` |  | Whether hidden. |\n| LeavingRow.row | `ListedRow` |  | The row. |\n| LeavingRow.index | `number` |  | The index. |\n| LeavingRow.delay | `number` |  | The delay. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "tree"
+            },
+            {
+              "name": "treeitem"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Close details"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-trwc-close"
+            },
+            {
+              "name": "ui-trwc-fade"
+            },
+            {
+              "name": "ui-trwc-glow"
+            },
+            {
+              "name": "ui-trwc-grow"
+            },
+            {
+              "name": "ui-trwc-leave"
+            },
+            {
+              "name": "ui-trwc-open"
+            },
+            {
+              "name": "ui-trwc-pop"
+            },
+            {
+              "name": "ui-trwc-pulse"
+            },
+            {
+              "name": "ui-trwc-row"
+            },
+            {
+              "name": "ui-trwc-shine"
+            },
+            {
+              "name": "ui-trwc-spin"
+            },
+            {
+              "name": "ui-trwc-sweep"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-trwc-close",
+              "detail": "160ms ease forwards"
+            },
+            {
+              "name": "ui-trwc-fade",
+              "detail": "420ms ease both"
+            },
+            {
+              "name": "ui-trwc-glow",
+              "detail": "1100ms ease-in-out infinite alternate"
+            },
+            {
+              "name": "ui-trwc-grow",
+              "detail": "560ms var(--ui-trwc-ease) backwards"
+            },
+            {
+              "name": "ui-trwc-leave",
+              "detail": "280ms var(--ui-trwc-ease) both"
+            },
+            {
+              "name": "ui-trwc-open",
+              "detail": "220ms var(--ui-trwc-ease) both"
+            },
+            {
+              "name": "ui-trwc-pop",
+              "detail": "220ms var(--ui-trwc-ease) both"
+            },
+            {
+              "name": "ui-trwc-pop",
+              "detail": "260ms var(--ui-trwc-ease) both"
+            },
+            {
+              "name": "ui-trwc-pulse",
+              "detail": "1400ms ease-in-out infinite"
+            },
+            {
+              "name": "ui-trwc-row",
+              "detail": "420ms var(--ui-trwc-ease) backwards"
+            },
+            {
+              "name": "ui-trwc-shine",
+              "detail": "1100ms linear infinite"
+            },
+            {
+              "name": "ui-trwc-spin",
+              "detail": "900ms linear infinite"
+            },
+            {
+              "name": "ui-trwc-sweep",
+              "detail": "1500ms linear infinite"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "360ms var(--ui-trwc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "260ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "420ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "200ms var(--ui-trwc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "240ms var(--ui-trwc-ease)"
+            },
+            {
+              "name": "transition-delay",
+              "detail": "140ms"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 360px",
+              "detail": "@container ui-trwc (max-width: 360px)"
+            },
+            {
+              "name": "≤ 400px",
+              "detail": "@container ui-trwc (max-width: 400px)"
+            },
+            {
+              "name": "≤ 560px",
+              "detail": "@container ui-trwc (max-width: 560px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

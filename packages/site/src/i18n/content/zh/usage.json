@@ -1,0 +1,514 @@
+{
+  "agent-monitor": {
+    "when": "- 在仪表盘卡片或侧栏里始终盯着一个 Agent：当前步骤、计时与至今的花费\n- Agent 碰真实系统前必须先问一句——部署、退款、发布：卡片显示确切命令，键盘上按 Allow 或 Decline\n- 需要知道时间花在哪个工具上：时间条与图标不用打开日志就能回答",
+    "whenNot": "- 需要每次工具调用的完整输入与输出——用 Trace Waterfall\n- 同时有多个 Agent 在跑——用 Agent Lanes 或 Agent Tree\n- 只需要一行「思考中」——一个会闪的标签就够了"
+  },
+  "agent-inbox": {
+    "when": "- 多个后台任务同时运行，人们回来查看哪些完成、哪些失败、哪些在等自己\n- 首页把许多运行的审批收进一块平静的面板，而不是每个 Agent 弹一个框\n- 导入、同步、评测这类作业队列：每个作业需要一句说明、一段历史与一个下一步",
+    "whenNot": "- 聊天流程里的单个审批——用 Approval Card\n- 一次运行的步骤清单——用 Agent Plan；单个调用用 Tool Call Card\n- 成百上千的作业——面板适合几十个；更大的队列放进表格里分页或搜索"
+  },
+  "tool-call-card": {
+    "when": "- Agent 聊天或运行日志里的工具与函数调用：调了什么、传了什么、回来了什么\n- 每轮调用多个工具时把它们分组，答案才不会被卡片淹没\n- 面向开发者的视图，需要复制确切参数或结果来排查",
+    "whenNot": "- 没有工具调用的纯推理——用 Thinking State 或 Thinking Loader\n- 从不关心 JSON 的终端用户——一行状态加日志就够了\n- 兆字节级的载荷——先裁剪或分页；卡片会把整段字符串渲染出来"
+  },
+  "running-now": {
+    "when": "- 应用顶栏或侧栏应始终说明 Agent 在后台做什么，以及是否有事在等你\n- 从任何位置暂停、恢复或打开一个任务，不必跳到完整任务列表",
+    "whenNot": "- 带筛选的完整任务列表——用 Agent Inbox\n- 一次运行的逐步过程——用 Agent Monitor 或 Trace Waterfall\n- 带上下文的一个决定——用 Approval Gates 或 Agent Inbox"
+  },
+  "agent-trail": {
+    "when": "- 运行期间显示 Agent 在任务里的位置：已完成、正在做、接下来\n- 聊天回答、侧栏或任务卡片要展示步骤，但不需要完整 trace\n- 计划里有需要审批的一步——合并、发送、付款——让人提前看到停点",
+    "whenNot": "- 运行前审阅或编辑计划——用 Agent Plan\n- 每次调用的耗时与成本——用 Trace Waterfall 或 Cost Waterfall\n- 某一步等待时的决定本身——用 Approval Card 或 Decision Card"
+  },
+  "agent-plan": {
+    "when": "- Agent 即将连续做几件事，人们应先同意计划\n- 长或贵的运行，顺序错了或多一步都会浪费真实时间\n- 执行中的同一份计划：哪步在跑、每步花了多久、在哪失败",
+    "whenNot": "- 只需要一个是或否的动作——用 Approval Card\n- 没有可编辑步骤的模型推理——用 Thinking State\n- 用户自己的上手清单——一个进度列表更轻"
+  },
+  "agent-steering": {
+    "when": "- Agent 要跑一阵，人们发现该改的地方，却不想停掉它\n- 长运行里，在下一步纠正比从头重跑便宜\n- 事后要看清哪条指令改了哪一步",
+    "whenNot": "- 运行开始前审阅计划——用 Agent Plan\n- 一眼看许多后台运行——用 Agent Inbox\n- Agent 行动前的一个是或否——用 Approval Card"
+  },
+  "away-summary": {
+    "when": "- 回到一个一直在工作的 Agent 聊天；卡片就落在你离开的线程位置\n- 一段简短回顾：先需要你、再失败、再完成，每项带一个动作\n- 线程应保持是线程——点「知道了」把卡片折成一行分隔",
+    "whenNot": "- 带图表与待办面板的整夜回顾——用 Agent Recap\n- 许多 Agent 的每条消息与请求集中在一处——用 Agent Inbox\n- 详细批准一次运行的某一步——用 Approval Gates"
+  },
+  "response-stream": {
+    "when": "- Agent 聊天里，答案本身呈现每种状态：书写、停止、失败、完成\n- 人们要停止答案、从确切词处继续，或出错后不重头再试\n- 它书写时收到的消息：即时注入会当场改变答案，排队的那条成为下一个答案",
+    "whenNot": "- 带模型、模式与权限的完整输入区——用 Chat Composer\n- 只看答案之前的思考——用 Thinking State"
+  },
+  "run-controls": {
+    "when": "- 聊天与 Agent 产品里答案要等一会，人们想停止、改向或排下一条问题\n- 流式答案应在停止或连接中断后保留，并从原处继续",
+    "whenNot": "- 很长的对话历史——这里只管当前轮；配自己的消息列表\n- 调整多步计划——Agent Steering 展示计划与备注落在哪一步"
+  },
+  "agent-tree": {
+    "when": "- 由一个主 Agent 把工作分给子 Agent、子 Agent 再自己分活的多 Agent 运行\n- 一眼看出哪条分支还在跑、哪条在等你、哪条最花钱\n- 聊天或日志旁的运行总览——点卡片打开该 Agent 做过什么",
+    "whenNot": "- 要看事情按时间发生的顺序——用 Agent Lanes\n- 只看一个 Agent 自己的步骤——用 Agent Monitor\n- 按调用而不是按分支看成本——用 Cost Waterfall"
+  },
+  "agent-fleet": {
+    "when": "- 多个 Agent 同时工作——一次发布、客服队列、一次上线——每个还带自己的子 Agent\n- 一眼看出谁需要你、谁失败了、整个集群花了多少，而不用把每棵树都展开\n- 仪表盘上的集群总览：一棵树展开，其余折成一张卡片",
+    "whenNot": "- 一次运行只有一个主 Agent——用 Agent Tree\n- 要看事情按时间发生的顺序——用 Agent Lanes\n- 要自己把任务派给 Agent——用 Delegate Board"
+  },
+  "agent-crew": {
+    "when": "- 多 Agent 运行里每个 Agent 都应留在视野内：谁在工作、谁在休息、谁把什么交给谁\n- 仪表盘或侧栏逐 Agent 展示：在做什么、上下文有多满、上一次被交了什么\n- 从一处看多个项目的团队——切换项目，在需要你的 Agent 处介入",
+    "whenNot": "- Agent 来来去去，每张卡片带成本、时间与审批——用 Agent Tree\n- 一个 Agent 的步骤——用 Agent Trail\n- Agent 之间的完整对话——用 Collaboration Stream"
+  },
+  "agent-org-chart": {
+    "when": "- 展示团队里谁拥有哪些 Agent，人与 AI Agent 并肩工作\n- 让升级路径可见：哪个 Agent 在等，在等谁\n- Agent 平台的总览页：管理跨度、子 Agent、正在做的事",
+    "whenNot": "- 一次运行里 Agent 之间如何调用——用 Agent Tree 或 Agent Graph\n- 带实时状态与控制的 Agent 列表——用 Agent Fleet\n- 批准 Agent 的请求——用 Approval Gates；这里只显示它提过请求"
+  },
+  "root-cause-tree": {
+    "when": "- 展示 Agent 如何排查一次失败：每个假设、排除了哪些、哪个才是原因\n- Agent 运行的复盘：故障在顶上，向下追到真正坏掉的地方，每层都有证据\n- 原因会组合的地方——一个就够的 OR，只有几个同时成立才坏的 AND",
+    "whenNot": "- 运行里谁启动了谁——用 Agent Tree\n- 把运行倒回更早的时间点——用 Agent Checkpoints\n- 只有发现、没有原因的平铺列表——用 Agent Findings"
+  },
+  "decision-tree": {
+    "when": "- Agent 碰到不该独自决定的分叉：它问怎么走，并展示每条路会改变什么\n- 没什么可看、主要看后果的后端操作：数据清理、退款、灰度、升级\n- Agent 有偏好但由人决定：它的选择被标出，其余路线仍一键可达",
+    "whenNot": "- 审阅已完成的工作——diff、邮件、退款——逐项过：用 Review Center\n- 只需一个带倒计时的是或否——用 Approval Card\n- 几个各有两个答案的快速问题——用 Decision Card\n- Agent 申请工具或范围权限——用 Permission Request"
+  },
+  "agent-checkpoints": {
+    "when": "- 长的 Agent 运行，走错一步不该毁掉整次——回到上一个好检查点再试\n- 让人看到什么都没丢：被倒回的尝试仍以淡出状态可见，也能再回去\n- 编码 Agent、研究 Agent，任何一步步保存状态的运行",
+    "whenNot": "- 计划里尚未发生的步骤——用 Agent Plan\n- 每步相对计划花了多久——用 Plan vs Actual\n- 多个 Agent 同时工作——用 Agent Fleet"
+  },
+  "agent-timing": {
+    "when": "- 一次 Agent 运行里，每个 Agent 何时工作、工作了多久、在哪里等待很重要\n- 找出运行在哪里丢时间——长工具调用、闲置的 Agent、运行在等你\n- 多 Agent 运行在聊天或日志旁的实时视图",
+    "whenNot": "- 谁按顺序对谁说了什么——用 Agent Sequence\n- 一条 trace 里相互嵌套的 span——用 Trace Waterfall\n- 多个 Agent 各自处理不同任务，并排工作——用 Agent Lanes"
+  },
+  "agent-lanes": {
+    "when": "- 一队 Agent 并行工作，人们想一眼看出谁在做什么、从何时开始\n- 多 Agent 流水线，工作从一个 Agent 交到下一个（研究 → 写作 → 审核）\n- Agent 控制室：不用逐个打开运行，就能发现哪个在等决定、哪个失败了",
+    "whenNot": "- 按状态分组的后台任务列表——用 Agent Inbox\n- 一次单运行的步骤——用 Agent Plan 或 Agent Steering\n- 在日历上安排未来的工作——泳道展示最近半小时，不是下周"
+  },
+  "trace-waterfall": {
+    "when": "- 调试一次 Agent 运行：每步花了多久、时间与钱花在哪、哪个调用慢\n- 聊天或日志旁的运行视图：每次 LLM 调用、工具调用与子 Agent 都是同一条时间线上的条\n- 实时运行：想看 span 在 Agent 工作时开始、变长、结束",
+    "whenNot": "- 一眼看出谁启动了谁——用 Agent Tree\n- 最近半小时里多个 Agent 并排——用 Agent Lanes\n- 一个 Agent 的计划清单——用 Agent Plan"
+  },
+  "cost-waterfall": {
+    "when": "- 展示一次 Agent 运行花了多少、哪些步骤花掉的——放在聊天旁、运行日志里或账单页上\n- 找出最贵的一步：条形逐步累加到总额，最长的那几条就是钱去的地方\n- 实时运行：新步骤出现、总额随 Agent 工作而上升",
+    "whenNot": "- 每步何时运行、花了多久——用 Trace Waterfall\n- 一眼看出谁启动了谁——用 Agent Tree\n- 按天或按周看预算或配额——用 Model Usage"
+  },
+  "diff-timeline": {
+    "when": "- 展示编码 Agent 对一个 pull request 做了什么——工作时实时显示，或事后回放\n- 审阅界面里人们想知道大改动发生在何时、动了哪些文件",
+    "whenNot": "- 成百上千次编辑或文件——行会细得看不清；先按文件夹分组\n- 比较多个 Agent——这里只展示一次运行"
+  },
+  "plan-vs-actual": {
+    "when": "- 展示 Agent 的运行是否守住计划，以及若不是，是哪一步拖晚了\n- 步骤之间相互等待的计划，一步超时会把后面全部推后\n- 运行还在进行时，给人一个诚实的预计完成时间",
+    "whenNot": "- 每次调用的时间与钱去了哪——用 Trace Waterfall\n- 运行前审阅或编辑计划——用 Agent Plan\n- 多个 Agent 并排工作——用 Agent Lanes"
+  },
+  "scheduled-runs": {
+    "when": "- Agent 按每个会话的用量限额运行——编码 Agent、API 配额、限流工具——而一周的工作要排进去\n- 展示排队的任务会在何时运行，以及哪些需要不止一个会话\n- 一个积压队列自动排进日历，旁边还有手工预订的运行",
+    "whenNot": "- 任务从一个 Agent 交到另一个——用 Agent Handoff\n- 有 worker 空闲就立刻跑、不分会话的队列——用 Agent Queue\n- 单次运行的时间与金钱成本——用 Trace Waterfall"
+  },
+  "rate-limit-planner": {
+    "when": "- 针对一个 API 限额（每分钟 token）安排 Agent 运行、定时任务或批处理\n- 解释为什么运行撞上 429——哪些运行重叠、一天里何时超限\n- 运维或设置页，人们移动自己的作业，拖动时看到峰值变化",
+    "whenNot": "- 逐个请求的实时监控——用监控图表；这里规划一天\n- 同时有多个独立限额（按模型、按密钥）——每个限额一个规划器\n- 每天超过约十个运行——行会太长；先按 Agent 分组"
+  },
+  "handoff-swimlanes": {
+    "when": "- 展示多 Agent 运行里谁做什么，以及工作何时在 Agent、工具与人之间转手\n- 运行中间有审批：有人得看到什么在等自己，并就地批准\n- 把固定流程——发布、入职、审核——画成人们从 BPMN 就熟悉的图",
+    "whenNot": "- 一次运行的每条消息与工具调用按顺序——用 Agent Sequence\n- Agent 生成子 Agent 形成的树——用 Agent Tree\n- 每步在时间轴上花了多久——用 Trace Waterfall"
+  },
+  "approval-card": {
+    "when": "- Agent 即将做难以撤回的事——发邮件、删文件、花钱、部署——应先由人点头\n- 聊天或运行日志里的人在环工具调用，每个待批调用一张卡片\n- 没人回答时请求应自行过期",
+    "whenNot": "- 一次有很多待批请求、需要批量分诊——用 Agent Inbox\n- 无害且可撤回的动作——直接做，并给撤销\n- 用户自己触发的破坏性动作——普通确认框更合适"
+  },
+  "approval-gates": {
+    "when": "- Agent 运行的人在环：每次工具调用、文件改动、子 Agent 或消息发出前都需要一个人\n- 运行在审批处暂停：谁在问、到底要做什么、为什么，diff 或参数就在卡片上\n- 连续审阅多个请求，事后还能看到哪些被批准、修改或拒绝",
+    "whenNot": "- 设定 Agent 能独自做多少——用 Autonomy Dial\n- 不停下运行地调整它——用 Agent Steering\n- 许多 Agent 的每条消息与请求集中一处——用 Agent Inbox"
+  },
+  "permission-request": {
+    "when": "- Agent 碰到尚未获准的动作，申请这一项权利——推主分支、发邮件、花钱\n- 只授予一段时间的访问，而不是永久：仅一次、一小时或始终\n- 人应先看到会发生什么——哪些文件、收件人或金额——再点头",
+    "whenNot": "- 事先设定 Agent 大致的自主程度——用 Autonomy Dial\n- 结果完成后、发出前审阅——用 Approval Card 或 Agent Inbox\n- 第一次连接工具（OAuth）——那是提供方的授权页"
+  },
+  "autonomy-dial": {
+    "when": "- Agent 产品的设置页：Agent 不问就做可以到什么程度\n- 新 Agent 上岗，人们决定第一次运行前信任它多少\n- 权限等级过于抽象的地方——列表展示该等级实际意味着什么",
+    "whenNot": "- 一个动作前的一个决定——用 Approval Card\n- 打开或关闭集成——一个设置列表就够\n- 许多彼此独立、没有等级的权限——一排普通开关更清楚"
+  },
+  "decision-card": {
+    "when": "- 聊天里的 Agent 继续之前需要你给一个答案：选哪项、批不批、哪个变体\n- 多个任务同时等你：一张卡片带分页器，就在你输入的位置\n- 想用键盘作答，而不离开聊天",
+    "whenNot": "- 跨 Agent 的许多待决事项按列表处理——用 Agent Inbox\n- 批准工具调用、文件改动或消息，带 diff 或参数——用 Approval Gates\n- 边运行边调整——用 Agent Steering"
+  },
+  "review-center": {
+    "when": "- 大量的人在环：一个人逐项签下 Agent 的产出——代码改动、迁移、计划、合同修改、退款、付款\n- Agent 的代码审阅：多文件改动按文件行展示 +/- 数，统一 diff 带行号，风险行标出 Agent 自己的说明\n- 审阅者需要看到 Agent 为什么想要、哪里没把握，而不只是它要什么\n- 有服务时限的审阅队列：最旧的、临近截止的项要跳出来",
+    "whenNot": "- 带状态的后台任务面板——用 Agent Inbox\n- 几个顺手答掉的是非问题——用 Agent Inbox\n- 一个带倒计时、等待放行的动作——用 Approval Card\n- Agent 申请工具或范围权限——用 Permission Request\n- Agent 卡在一个需要列出选项与后果的决定上——用 Decision Tree"
+  },
+  "inline-diff": {
+    "when": "- AI 改写了文字——邮件、段落、产品描述——而每一处编辑都应被批准\n- 「改短点」「修语气」「修语法」这类动作，多数编辑小而分散在文中\n- Agent 流程里的审阅步骤，结果只应在明确同意后改变",
+    "whenNot": "- 代码或按行的文本——用带行号栏的行 diff\n- 几乎每个词都变的整段重写——把新版本与旧版本并排\n- 编辑器里的实时输入建议——这里审阅的是已完成的建议，不是文本框"
+  },
+  "judge-bracket": {
+    "when": "- LLM 当裁判：多个模型、提示或温度回答同一任务，裁判每次两两选出最好\n- 展示生成的答案为什么胜出——每场对局两边答案并排，加上分数与裁判理由\n- 编码 Agent 的 best-of-n：同一个 bug 的多个修法，按是否解决根因、是否通过测试、改动是否小来评",
+    "whenNot": "- 多个尝试同时跑，但没有裁判比较——用 Parallel Attempts\n- 依次换模型直到一个能用——用 Fallback Chain\n- 一眼比较多格工作——用 Fan Out Grid"
+  },
+  "delegate-board": {
+    "when": "- 人们把任务交给一队 Agent，并想看到谁空闲、各自忙多久\n- 在 Agent 之间重新分配：把排队任务挪给更有空的人\n- 自动路由建议发生前先展示（suggestion 属性）\n- 权衡时间与金钱：快而贵的模型，或慢而省的模型（每个 Agent 的 rate）",
+    "whenNot": "- 按时间观察 Agent 此刻在做什么——用 Agent Lanes\n- 批准单个结果——用 Approval Card 或 Agent Inbox\n- 在项目工具里给人分配任务——这里讲的是 Agent、模型与队列"
+  },
+  "agent-queue": {
+    "when": "- Agent 产品里的作业队列：多少任务在等、哪个 worker 跑什么、积压移动多快\n- 实时观察背压：提供方限流、worker 暂停、队列堆积再排空\n- Agent 旁的运维视图：暂停队列、增减 worker，或把作业提到最前",
+    "whenNot": "- 多个 Agent 随时间并排——用 Agent Lanes\n- 手工把工作交给特定 Agent——用 Delegate Board\n- 带结果的后台任务列表——用 Agent Inbox\n- 一次运行的时间与钱花在哪——用 Trace Waterfall"
+  },
+  "agent-recap": {
+    "when": "- 人们回到一直在工作的 Agent 时第一眼看到的东西——早上、会后、周末后\n- 一段回顾：需要决定的少数几件在最前，并能就地决定\n- 证明 Agent 很忙，又不用读每一步",
+    "whenNot": "- 当下 Agent 在做什么的实时流——用 Agent Monitor 或 Agent Lanes\n- 带撤销的完整变更日志——用 Agent Ledger\n- 脱离整夜上下文的单个决定——用 Agent Inbox"
+  },
+  "context-window": {
+    "when": "- 聊天与 Agent 产品里，人应看到模型此刻装着什么，以及答案为何变慢、变贵或开始忘事\n- 放在输入区旁或会话面板里，在窗口塞满前清理：丢掉文件、压缩对话\n- 解释一次请求的调试与管理视图：系统提示、工具、文件与历史各占多少",
+    "whenNot": "- 按月看账单与套餐用量——用 Model Usage\n- 只是一句「已用 72%」——单条进度条更省\n- 超过约六个部分——把小项合并，色块要让人分得清"
+  },
+  "context-map": {
+    "when": "- 展示什么填满了 Agent 的上下文窗口，以及为什么快满了\n- 调试长会话：哪些文件、轮次或工具结果占了空间\n- 让压缩可见——旧轮次被挤进一段摘要",
+    "whenNot": "- 只要一个填充比例——用 Context Window 或 Model Usage\n- 一次运行的时间与钱去了哪——用 Trace Waterfall\n- Agent 跨会话记住了什么——用 Memory Panel"
+  },
+  "context-compaction": {
+    "when": "- 展示长运行中什么填满上下文，以及压缩时发生了什么\n- 让自动压缩可见：哪些条目进了摘要、省下了多少\n- Agent 聊天或编码 Agent 日志旁的侧栏",
+    "whenNot": "- 按类别看上下文构成，并可移除文件与工具——用 Context Window\n- 一次运行的 token 与成本如何逐步累加——用 Cost Waterfall\n- Agent 跨运行记住什么——用 Memory Panel"
+  },
+  "memory-graph": {
+    "when": "- 展示助手或 Agent 对用户及其工作知道什么，以及每条的来源——文件、聊天、邮件\n- 展示 Agent 能触达哪些工具、能用它们做什么、此刻在用哪个\n- 让人管理这些：关掉一条记忆或一个工具、忘掉记忆、放入文件或连接工具",
+    "whenNot": "- 带分类与撤销的平铺可编辑记忆列表——用 Memory Panel\n- 一次运行的上下文窗口构成——用 Context Map\n- 一次运行里 Agent 碰过的每个工具及其调用——用 Tool Access Map"
+  },
+  "memory-panel": {
+    "when": "- 跨聊天记住事情的助手与 Agent：人们在这里查看、纠正、删除被记住的内容\n- 设置页或聊天旁的侧栏，错误记忆一在答案里冒头就能修\n- 产品需要一个明确的个性化关闭开关，又不丢掉已保存的内容",
+    "whenNot": "- 一段对话里模型此刻装着什么——用 Context Window\n- 成百上千条、需要排序与批量操作——普通表格更合适\n- 与助手学到的东西无关的账户设置——普通设置列表更省"
+  },
+  "token-flow": {
+    "when": "- 展示一次 Agent 运行的 token 与钱去了哪——从填进提示的内容，经各模型，到产出\n- 让浪费可见：重试与取消的调用占了多少，哪些来源与模型供给了它们\n- 运行 trace 旁的成本面板，或运行后的报告",
+    "whenNot": "- 成本按顺序逐步累加——用 Cost Waterfall\n- 此刻一个上下文窗口的构成——用 Context Window 或 Context Compaction\n- 按模型看数天或数周的用量——用 Model Usage"
+  },
+  "tool-access-map": {
+    "when": "- 一眼看出这次运行里 Agent 能触达哪些工具、实际用了哪些，以及此刻在调哪个\n- 调试一次工具调用：读它的输入输出，再用相同或改过的输入单独重放\n- 多个 Agent 各有自己的工具集——用顶部标签切换",
+    "whenNot": "- 谁启动了谁——用 Agent Tree\n- 把 Agent 互调与工具调用看成一张网络——用 Agent Graph\n- 聊天里一次调用及其参数与结果——用 Tool Call Card"
+  },
+  "reasoning-summary": {
+    "when": "- 展示 Agent 为一个答案思考了多久，以及时间花在什么上——搜索、分析、编码、测试\n- 展示哪些模型参与了一个答案、各自想得多深、做了什么、花了多少\n- 答案上方或下方的小卡片，说明它从哪来，步骤与来源一键可达",
+    "whenNot": "- 答案流式输出时的实时「思考中」行——用 Thinking State\n- 一次运行的每个 span 及其嵌套与耗时——用 Trace Waterfall\n- 一次运行的钱逐步去了哪——用 Cost Waterfall"
+  },
+  "agent-ledger": {
+    "when": "- Agent 在真实系统里工作——代码、支付、CRM、文档、聊天——人需要看到它改了什么并能撤回\n- 运行旁的审计轨迹，每次改动都有前后对照\n- 任何需要诚实说明撤销后果的地方：撤销会连带什么，什么无法撤回",
+    "whenNot": "- 改动发生前先批准——用 Approval Card 或 Review Center\n- 一次运行的时间去了哪——用 Trace Waterfall\n- Agent 无法独自做的一个决定——用 Decision Tree"
+  },
+  "commit-trail": {
+    "when": "- 人与 Agent 都会提交的分支历史——一眼看出谁写了什么\n- 侧栏或 PR 页展示最近提交，已合并分支折起来，需要时再展开\n- 实时：Agent 在你眼前提交——标记在顶部转动，直到提交落地",
+    "whenNot": "- 改动本身、逐行查看——用 Inline Diff 或 Diff Timeline\n- Agent 经历的步骤而不是它提交了什么——用 Agent Trail\n- 带许多并行线与交叉合并的完整分支图——这里只展示一个分支及其合入的分支"
+  },
+  "repo-map": {
+    "when": "- 编码 Agent 在同一个代码库工作——每个 Agent 在哪些文件里、改了什么、哪里互相妨碍\n- 一眼看一次运行的足迹：地图随每个 Agent 工作填入它的颜色\n- 在改动相撞前发现两个 Agent 在编辑同一个文件",
+    "whenNot": "- 一个 Agent 的上下文窗口构成——用 Context Map\n- 一个分支的提交按顺序——用 Commit Trail\n- 以代码行呈现改动——用 Diff Timeline 这类 diff 视图"
+  },
+  "agent-findings": {
+    "when": "- 多个 Agent 并行检查、审计或验证，人们想跟上进展又不被细节淹没\n- 安全审查、代码审计、测试运行、数据检查——任何边跑边冒发现的场景",
+    "whenNot": "- 谁启动了谁很重要——用 Agent Tree\n- 时间顺序很重要——用 Agent Lanes 或 Trace Waterfall"
+  },
+  "agent-graph": {
+    "when": "- 多 Agent 系统的实时总览：哪些 Agent 在跑、调用哪些工具与数据源、每条连接多忙\n- 一眼看出谁在等你、哪个调用失败、流量（与成本）往哪走\n- 日志或聊天旁的主视觉或状态视图——点节点看它做什么与最近调用",
+    "whenNot": "- 谁启动了谁，每个子 Agent 带状态与成本——用 Agent Tree\n- 要看事情按时间发生的顺序——用 Agent Lanes\n- 一个 Agent 的单个工具调用细节——用 Tool Call Card\n- 几十个 Agent 的图——轨道是为少数 Agent 与十来个工具设计的"
+  },
+  "agent-state-machine": {
+    "when": "- 展示 Agent 此刻在做什么，以及它能处的每个状态——画成人们从 UML 就认识的图\n- 看一次运行怎么走的：走过哪些路径、回环了几次、时间花在哪\n- 运行在等人时，由人就地批准，就在 Agent 等待的位置",
+    "whenNot": "- 每条消息与工具调用按顺序——用 Agent Sequence\n- 多个 Agent 互相交接工作——用 Handoff Swimlanes\n- 每步在时间轴上花了多久——用 Trace Waterfall"
+  },
+  "agent-sequence": {
+    "when": "- 展示一次 Agent 运行里谁对谁说了什么——你、各个 Agent 与它们调用的工具，逐条消息\n- 调试多 Agent 运行：哪个调用等了哪条回复、什么并行发生、哪里重试、哪里失败\n- 运行的实时视图——每条新消息自己画进来",
+    "whenNot": "- 每步在时间轴上花了多久——用 Trace Waterfall\n- 多个 Agent 在长时间段里按泳道展开——用 Agent Lanes\n- 团队的结构而不是它的消息——用 Agent Crew 或 Agent Tree"
+  },
+  "agent-metro-map": {
+    "when": "- 展示多个 Agent 同时工作的一次运行——谁在哪、工作在哪里交汇、前面还有什么\n- 把发布、上线或入职画成一眼能读的路线，像地铁图\n- 运行中有需要人批准的一站，就标在地图上",
+    "whenNot": "- 一个 Agent 的状态以及它在状态间移动了多频繁——用 Agent State Machine\n- 谁在何时做什么，按泳道——用 Handoff Swimlanes\n- 每条消息与工具调用按顺序——用 Agent Sequence"
+  },
+  "agent-router": {
+    "when": "- 客服收件箱、帮助台或任何由 Agent 决定每个请求交给哪个 Agent——或哪个人——的队列\n- 展示路由确实发生以及为什么：置信度、每个 Agent 的分数与理由，一键可达\n- 实时：请求进来、路由器读它们、在你眼前转交",
+    "whenNot": "- 主 Agent 把一项任务分给子 Agent——用 Agent Crew 或 Agent Tree\n- 一次运行，逐条消息——用 Agent Sequence\n- 请求本身，要阅读与回答——用 Agent Inbox\n- 任务从一个 Agent 传到另一个——用 Agent Handoff"
+  },
+  "agent-handoff": {
+    "when": "- 多个 Agent 依次处理任务——研究、分析、写作、审核——人们需要看到每个交出了什么\n- 调试多 Agent 流水线：上下文在哪丢了？\n- 让人把任务推给后继 Agent，并看它沿传递链走下去",
+    "whenNot": "- Agent 同时并排工作——用 Agent Lanes\n- 谁启动了谁，作为层级——用 Agent Tree"
+  },
+  "agent-workbench": {
+    "when": "- 展示一个 Agent 在一个请求上的工作：谁提的、它读什么、调哪些工具、此刻在做什么\n- 跨用户应用工作的助手——邮件、日历、文件——人们应看到它碰了什么\n- 聊天旁的实时视图，或 Agent 如何接线的静态画面",
+    "whenNot": "- 多个 Agent 互相交接工作——用 Agent Crew 或 Agent Tree\n- Agent 记得什么、能触达哪些工具——用 Memory Graph\n- 每次工具调用及其输入输出——用 Tool Call Card"
+  },
+  "agent-cursors": {
+    "when": "- Agent 在你眼前写或改文档、简报或规格——文字、图片、代码与评论——你想看到谁在哪\n- 多个 Agent 同时处理一段文字：每次改动都以该 Agent 的颜色作为建议保留，直到你接受\n- 让 Agent 的工作像与队友协作——人们从 Figma 或 Google Docs 就认识的指针",
+    "whenNot": "- 一个 Agent 改写一条回复——用 Writing Assistant 或 Inline Diff\n- 代码或文件的改动——用 Inline Diff\n- 谁启动了哪个 Agent——用 Agent Tree"
+  },
+  "agent-overlap-map": {
+    "when": "- 展示几个人的 AI Agent 在哪里相撞——同样的文件、互相矛盾的改动、重复做的工作\n- 团队或工作区总览，一眼说明哪些现在需要决定、哪些只是提醒\n- 让人打开一个冲突或一个 Agent，看它牵涉的全部内容",
+    "whenNot": "- 多个人或 Agent 同时编辑一份文档——用 Agent Cursors\n- 一个 Agent 把工作交给另一个——用 Agent Handoff\n- 只看每个 Agent 在集群里的状态、不看彼此冲突——用 Agent Fleet"
+  },
+  "conflict-radar": {
+    "when": "- 多个编码 Agent 同时在同一仓库的各自分支工作，合并前需要看到哪里重叠\n- Agent 对同一件事给出了不同解法，得有人选一个",
+    "whenNot": "- Agent 尝试同一任务、最好的直接胜出——用 Parallel Attempts\n- 时间顺序很重要——用 Agent Lanes\n- 单个 Agent 的改动——用 Agent Ledger"
+  },
+  "flow-builder": {
+    "when": "- 自动化与 Agent 产品里，人们把触发之后发生的事拼起来——入职、路由、跟进\n- 按条件分支的流程，就地搭建与测试，放在设置页、侧栏或对话框里",
+    "whenNot": "- 任意节点都能连任意节点的自由图——这里是自上而下、带分叉的流程；用画布库\n- 运行前审阅 Agent 自己的计划——Agent Plan 就是干这个的\n- 观看已经发生的运行——用 Trace Waterfall 与 Agent Sequence"
+  },
+  "fallback-chain": {
+    "when": "- 一个请求可以去多个模型、提供方或区域，人们应看到哪个回答了，以及其余为什么没有\n- 模型路由、LLM 网关、跨提供方重试、可用性与事故视图",
+    "whenNot": "- 多个模型同时对同一提示作答、你来比较——用 Parallel Attempts\n- 一次运行的完整时间线很重要——用 Trace Waterfall"
+  },
+  "fan-out-grid": {
+    "when": "- Agent 把一项工作分给许多 worker——补全线索、翻译页面、标注工单、跑评测——你想看它逐格填满\n- 数百个任务的批处理，重试与失败比任何单步都重要\n- 运行日志旁的实时总览：进度、成本、还剩多久",
+    "whenNot": "- 少量 Agent 以及谁启动了谁——用 Agent Tree\n- 一次运行的时间逐步去了哪——用 Trace Waterfall\n- 多个 Agent 随时间并排——用 Agent Lanes"
+  },
+  "model-router": {
+    "when": "- 展示 AI 网关如何把流量分给各模型，并让人为它选策略\n- 部署前比较更省或更强的分流相对现行策略的成本\n- 设置一个在别的模型失败时接手的备用模型",
+    "whenNot": "- 一段时间里每个模型用了多少——用 Model Usage\n- 为聊天挑一个模型——用 Model Picker\n- 请求路由给 Agent 而不是模型——用 Agent Router"
+  },
+  "parallel-attempts": {
+    "when": "- Agent 同时用几种方式试同一任务——不同模型、提示或思路——最好的结果胜出\n- Best-of-N 运行：想看它们赛跑、比较分数，并由你决定用哪个\n- 代码修复、草稿或计划，并行尝试便宜、打分也容易",
+    "whenNot": "- 一次运行的时间去了哪——用 Trace Waterfall\n- 许多小任务分给 worker——用 Fan Out Grid\n- Agent 无法独自做的一个决定——用 Decision Tree"
+  },
+  "guardrail-funnel": {
+    "when": "- 展示 Agent 流量经过的确定性检查——输入、PII、工具调用、输出——以及每道拦下了什么\n- 面向客户 Agent 的信任页或管理视图：脱敏、拒绝、驳回了多少，附真实例子\n- Agent 处于高负载或被探测时，实时观察护栏",
+    "whenNot": "- 请人批准一个动作——用 Approval Card 或 Permission Request\n- Agent 到底能用哪些工具——用 Tool Access Map\n- Agent 能独自做多少——用 Autonomy Dial"
+  },
+  "deep-research-progress": {
+    "when": "- 深度研究或分析 Agent 在工作——它读了什么、在写什么、进展到哪\n- 让长运行值得等待：每个来源与引用实时出现，人还能调整某一节\n- 研究、尽调、市场分析或销售情报产品，把网页变成报告",
+    "whenNot": "- 带来源的完成答案——用 Cited Answer\n- 一个 Agent 的步骤与工具总体——用 Agent Monitor 或 Agent Workbench\n- 带待批步骤的计划——用 Agent Plan"
+  },
+  "collaboration-stream": {
+    "when": "- 展示一次运行的 Agent 之间说了什么——不只是谁启动了谁，还有实际消息、交接与提问\n- 多 Agent 运行里你可以介入：给你的问题会被标出，你从输入区回答或用 @ 点名某个 Agent\n- 实时运行：Agent 工作时消息进来，流跟随最新一条",
+    "whenNot": "- 一眼看出谁启动了谁——用 Agent Tree\n- 每个 Agent 随时间做了什么、并排——用 Agent Lanes\n- 一个人与一个助手的聊天——用 Chat Composer 配自己的消息列表\n- 跨多个运行等待某人的请求——用 Agent Inbox"
+  },
+  "voice-session": {
+    "when": "- 与 Agent 的实时语音通话——客服热线、电话 Agent、应用里的语音助手\n- 展示谁在说话、Agent 多久回应、它逐字说了什么\n- 按轮观察语音到语音的延迟相对预算——时间去了哪、整通电话的 P50",
+    "whenNot": "- 文字聊天——答案用 Response Stream，输入用 Chat Composer\n- 同时监控许多通话——这里只展示一通"
+  },
+  "message-actions": {
+    "when": "- 每条助手消息下方——复制、重试、评分、朗读，都不离开对话\n- 模型可以对同一问题回答多次、人应能在多个答案间切换的地方\n- 收集答案反馈时想要理由，而不只是一个赞或踩",
+    "whenNot": "- 用户自己的消息下方——编辑与删除比重新生成和评分更合适\n- 一长串动作——留四个就够，其余收进菜单\n- 答案还在流式输出——先显示停止按钮，完成后才把动作条带进来"
+  },
+  "writing-assistant": {
+    "when": "- 编辑器、CRM 或侧栏里的小型 AI 助手——改写、缩短、翻译或起草\n- 落地页需要一个能真的试用的助手，包括语音输入",
+    "whenNot": "- 带文件、工具与模型设置的长对话——用 Chat Composer\n- 不能把语音交给浏览器语音服务时——设 `speech=\"simulate\"` 或隐藏麦克风"
+  },
+  "comment-thread": {
+    "when": "- 附着在选区、单元格或一行文字上的单条对话\n- 展示助手在有人要求改动之后做了什么",
+    "whenNot": "- 许多评论组成的流——用 Comments Panel\n- 没有附着在选区上的动态或通知——用信息流或收件箱更合适"
+  },
+  "comments-panel": {
+    "when": "- 文档、设计或记录旁的评论侧栏\n- 与能应用建议改动的助手协作，用 `/edit` 提交",
+    "whenNot": "- 带嵌套回复的长讨论——单条对话用 Comment Thread\n- 许多不相关记录上的评论一次呈现——收件箱列表更好读"
+  },
+  "thinking-loader": {
+    "when": "- 从发出提示到第一个流式 token 之间的等待——一行说明模型在做什么\n- 有真实标签的 Agent 与流水线步骤：搜索、阅读、运行工具、写作\n- 聊天气泡里或按钮旁，放整块面板会太重",
+    "whenNot": "- 人应看到来源与每一步——用 Thinking State\n- 没有阶段的页面或数据加载——骨架屏或普通转圈更平静\n- 半秒以内的等待——加载器只会闪一下"
+  },
+  "thinking-state": {
+    "when": "- 展示 AI 助手在工作时做什么：搜索、阅读、起草\n- 长任务里，可见的步骤轨迹建立信任，也让人愿意等",
+    "whenNot": "- 一秒以内的短等待——简单转圈或微光就够\n- 能测出确切进度——用带百分比的进度条"
+  },
+  "model-usage": {
+    "when": "- 展示一段时间里各家 AI 公司的模型用了多少——token、成本或请求——以及在其各模型间如何分布\n- 并排跑多个提供方的团队的用量或账单页\n- 展示用量花在了什么上——搜索、分析、编码、测试——跨所有模型，或只看一家",
+    "whenNot": "- 按天看用量随时间的变化——用时序图表\n- 套餐限额与剩余额度——用你自己的配额页\n- 一次运行的钱逐步去了哪——用 Cost Waterfall"
+  },
+  "cited-answer": {
+    "when": "- 搜索、研究与客服答案，人们要在信任前核对哪句话来自哪个来源\n- 你的 RAG 流水线产出的完成答案已知道每条断言背后的段落——预览恰好展示那段\n- 与 AI Answer 搭配：答案完成、重点是核对而不是看它流式输出时用这个",
+    "whenNot": "- 仍在流式输出、带追问与反馈的答案——用 AI Answer\n- 没有来源的闲聊——普通消息更轻\n- 带几十个来源的长报告——来源托盘适合一小把 chip"
+  },
+  "model-picker": {
+    "when": "- 聊天输入区工具栏里的模型切换——人们决定快、省或强的位置\n- 产品只有几个在速度、质量与价格上有差异的模型，还有随模型走的设置：思考、投入、联网搜索\n- 人应在发送前看到选择花多少——托盘显示首 token 时间与价格",
+    "whenNot": "- 来自多个提供方的几十个模型——用可搜索的下拉框，让人打字找\n- 列出每个参数的设置页——这个菜单只放人们在消息之间会改的两三样\n- 普通二选一——一个双按钮开关更省"
+  },
+  "ai-answer": {
+    "when": "- 助手搜索了你的文档、网页或已连接工具，答案应展示每条断言的来源\n- 研究、客服或知识库产品，人们行动前需要核对来源",
+    "whenNot": "- 没有来源的闲聊——普通消息气泡更轻\n- 长文档或代码——答案是为几段文字与列表设计的"
+  },
+  "prompt-library": {
+    "when": "- AI 产品里人们复用同样的提示、只改几个字——摘要、发布说明、外联、调试\n- 聊天输入区旁，挑选已保存的提示、填空并发送\n- 团队提示库，模板固定、每次只用改几个词",
+    "whenNot": "- 自由写作——没有重复时普通输入区更快\n- 变量很多的长模板——超过约六个字段，带标签的表单比一句话更好读\n- 选择命令或动作——用命令面板"
+  },
+  "chat-composer": {
+    "when": "- AI 助手或能操作已连接工具的 Agent 的主输入区\n- 运行前用户需要授予额外权限的流程",
+    "whenNot": "- 人与人之间的普通聊天——一个带发送按钮的文本框就够\n- 约 280px 以下的极窄空间，工具栏标签会变得太小"
+  },
+  "code-block": {
+    "when": "- 展示有人会复制的代码：安装命令、配置文件、API 示例、Agent 写的片段\n- 工具输入输出、日志或 JSON 载荷，需要保留确切空格\n- 指向几行——`highlightLines` 标出它们，`showLineNumbers` 让人能引用行号",
+    "whenNot": "- 句子里的单个名称或值——用行内 `<code>`，快捷键用 Kbd chip\n- 只复制一次的密钥——带复制按钮的只读文本框更合适\n- 比较两个版本的代码——用 Inline Diff\n- 一次完整的工具调用及其参数与结果——用 Tool Call Card"
+  },
+  "accordion": {
+    "when": "- 多个相关问题各自展开答案\n- 读者先扫标题，只打开关心的部分\n- 同一时间只应展开一个分区",
+    "whenNot": "- 分区是顶层导航 – 用 Tabs\n- 只需要一个简短的展开块 – 用 Collapsible"
+  },
+  "alert-dialog": {
+    "when": "- 破坏性或不可撤销的操作需要明确的确认\n- 按 Escape 或点击外部不应关闭该问题\n- 用户必须在两个明确结果之间做选择",
+    "whenNot": "- 用户只是在浏览内容、可随时关闭 – 用 Dialog\n- 简短说明能放进浮层 – 用 Popover\n- 操作可逆且无需确认 – 普通 Button 就够"
+  },
+  "alert": {
+    "when": "- 消息需要在周围内容变化前一直可见\n- 破坏性后果需要强调，但不需要弹窗\n- 静态指引应紧挨着它描述的表单",
+    "whenNot": "- 消息会自动消失 – 用 Toast\n- 需要用户确认或取消 – 用 Alert Dialog\n- 一个短状态标签就够 – 用 Badge"
+  },
+  "aspect-ratio": {
+    "when": "- 图片或视频在容器缩放时必须保持比例\n- 媒体卡片需要固定的 16:9 或 1:1 画框\n- 资源加载前，占位内容应预留最终空间",
+    "whenNot": "- 高度应随内容变化 – 固定比例会裁切或留黑边\n- 盒子已由网格决定尺寸 – 额外的比例会和网格冲突\n- 需要裁切的头像 – 用 Avatar"
+  },
+  "avatar": {
+    "when": "- 人员或 agent 需要一个紧凑的视觉身份\n- 多个参与者应以叠放分组呈现\n- 在线状态或数字可以以角标形式放在头像上",
+    "whenNot": "- 重点是名字 – 先显示名字\n- 公司标志属于品牌位，不应放进个人头像\n- 大型个人资料头部 – 用更大的图片并在旁边放名字"
+  },
+  "badge": {
+    "when": "- 标题旁需要一个简短状态标签：新建、等待、失败、完成\n- 行或页头需要一个计数，例如 3 个等待中\n- 一个分类标签，需要看起来像标签而不是按钮",
+    "whenNot": "- 标签点击后会打开内容 – 用 Button\n- 信息超过几个词 – 用 Alert\n- 只要一个色点表达状态 – 纯色点就足够"
+  },
+  "breadcrumb": {
+    "when": "- 层级超过一级时，需要可见的路径\n- 当前页必须清楚，同时上级页保持为链接\n- 路径很长时应收起中间项",
+    "whenNot": "- 没有层级的单层应用 – 标题就够\n- 平级页面之间的导航 – 用 Tabs 或菜单\n- 只有一个返回操作 – 一个链接更清楚"
+  },
+  "button": {
+    "when": "- 触发一次操作：运行任务、打开面板、提交更改。\n- 需要主次层级时，用 variant 区分主操作、次操作与危险操作。\n- 需要紧凑工具栏或图标按钮时，用 size 控制高度与内边距。",
+    "whenNot": "- 跳转到另一个页面时，用链接而不是按钮。\n- 需要持续开/关状态时，用 Toggle 或 Switch，而不是按钮。\n- 操作只在悬停时出现且不承载主要意图时，考虑纯图标 affordance。"
+  },
+  "calendar": {
+    "when": "- 从月视图里选择一个或多个日期\n- 范围需要跨天显示可见的起止\n- 禁用、不可用或非本月日期需要保持可见",
+    "whenNot": "- 用户只需要输入日期 – DatePicker 或 Input 更快\n- 选择的是月份而不是某一天 – 用 Select"
+  },
+  "card": {
+    "when": "- 相关内容需要同一个表面：标题、描述、操作和正文\n- 仪表盘或设置页把各个区块收进卡片\n- 密集列表需要更紧凑的卡片尺寸",
+    "whenNot": "- 内容只有一句短话 – 普通区块就够\n- 一条短暂消息 – 用 Alert 或 Toast\n- 成行可对比的记录 – 用 Table"
+  },
+  "carousel": {
+    "when": "- 几张幻灯片共用一个框架，用箭头或按键翻页\n- 一次展示运行中的一个步骤\n- 纵向空间比横向更紧张",
+    "whenNot": "- 所有条目必须同时可见 – 用网格\n- 内容是长信息流 – 用滚动列表"
+  },
+  "checkbox": {
+    "when": "- 表单或设置列表里一个或多个彼此独立的开关项\n- 勾选后立即生效、没有保存按钮的条目\n- 值只有“是”或“否”两种情况",
+    "whenNot": "- 多个选项互斥 – 用 Radio Group\n- 拨动后立即生效的即时设置 – 用 Switch\n- 属于工具栏状态的选择 – 用 Toggle"
+  },
+  "collapsible": {
+    "when": "- 一个可选内容块隐藏在一个触发器后面\n- 一行需要就地展开细节，而不是打开完整对话框\n- 触发器与它揭示的内容排在一起",
+    "whenNot": "- 多个同级分区各自独立展开 – 用 Accordion\n- 内容必须始终可见 – 不要加触发器"
+  },
+  "combobox": {
+    "when": "- 选项很多，输入过滤能明显减少查找\n- 选择对象是人、国家或其他大集合\n- 需要从同一份清单里选择多个值",
+    "whenNot": "- 选项很少且固定 – 用 Select\n- 值是没有清单的自由文本 – 用 Input"
+  },
+  "command": {
+    "when": "- 用户按名称执行操作，类似命令面板\n- 搜索框需要过滤分组操作及其快捷键\n- 结果需要空状态与键盘高亮",
+    "whenNot": "- 清单会把选择保存为值 – 用 Select 或 Combobox\n- 操作是始终可见的按钮 – 用 Button"
+  },
+  "context-menu": {
+    "when": "- 画布、文件或列表行需要在右键时提供操作\n- 操作只作用于指针下的区域\n- 触屏设备长按应提供同样的菜单",
+    "whenNot": "- 操作属于页面工具栏 – 用 DropdownMenu\n- 用户需要常驻的命令条 – 用 Menubar\n- 右键要打开表单 – 改用 Dialog"
+  },
+  "date-picker": {
+    "when": "- 日期可以输入，也可以从弹层日历里选择\n- 起止日期作为一个范围一起选择\n- 表单需要紧凑字段，而不是整块日历",
+    "whenNot": "- 日历应始终可见 – 用 Calendar\n- 只需要“最近 7 天”这类相对时间 – 用预设或 Select"
+  },
+  "dialog": {
+    "when": "- 需要用户集中注意力完成一件事，然后才能继续\n- 表单或短编辑应在页面变暗时保持上下文\n- 确认信息超过一行能承载的细节",
+    "whenNot": "- 消息紧急且会阻塞流程 – 用 AlertDialog\n- 简单选项就放在触发按钮旁 – 用 Popover\n- 内容需要在操作期间一直可见 – 保持内联展示"
+  },
+  "drawer": {
+    "when": "- 底部面板应跟随拖拽并在不同高度间吸附\n- 移动端风格的详情需要握把和快速关闭\n- 列表或筛选面板适合滑动手势",
+    "whenNot": "- 固定宽度的设置面板就够 – 用 Sheet\n- 内容必须保持内联 – 用 Collapsible\n- 用户需要并排比较两个面板 – 对话框或页面布局更合适"
+  },
+  "dropdown-menu": {
+    "when": "- 行或卡片需要把一组操作收在一个触发按钮后\n- 选项包含可勾选的开关、单选或破坏性操作\n- 用户选完一项后菜单应自动关闭",
+    "whenNot": "- 选项很少且应始终可见 – 用 ToggleGroup 或 Button\n- 菜单属于整个文档的命令栏 – 用 Menubar\n- 操作作用于右键区域 – 用 ContextMenu"
+  },
+  "field": {
+    "when": "- 控件需要可见标签、提示与就地错误信息\n- 多个字段叠加成一组表单\n- 标题与说明放在控件旁边的横向字段",
+    "whenNot": "- 单个控件已由可见文字命名 – 普通 label 就够\n- 只需要给外层表面造型 – 用 Card\n- 值是一个命令而不是设置 – 用 Button"
+  },
+  "hover-card": {
+    "when": "- 人员或实体需要悬停时的紧凑资料预览\n- 预览包含姓名、角色和一两条细节\n- 卡片打开时触发元素仍可正常使用",
+    "whenNot": "- 面板需要点击后才保持打开 – 用 Popover\n- 只是单行提示 – 用 Tooltip\n- 用户必须先操作才能继续 – 用 Dialog"
+  },
+  "input-otp": {
+    "when": "- 通过邮件或短信发送的短验证码\n- 定长验证码，每个字符占一个槽位\n- 用户会整段粘贴而不是逐位输入的验证码",
+    "whenNot": "- 密码或任意文本 – 用 Input\n- 超过约八个字符的验证码 – 用 Input\n- 需要多行的自由文本 – 用 Textarea"
+  },
+  "input": {
+    "when": "- 单行文本：搜索词、名称或筛选条件\n- 表单字段需要原生的粘贴、自动填充和键盘行为\n- 字段需要清除按钮，或需要与标签和表单联动",
+    "whenNot": "- 多行文本 – 用 Textarea\n- 固定的若干选项 – 用 Select 或 Radio Group\n- 带格式的富文本 – 普通输入框承载不了"
+  },
+  "label": {
+    "when": "- 每个表单控件都需要可见的名称，点击名称即聚焦字段\n- 必填或可选的说明应跟名称放在一起\n- 禁用字段的名称也应同样变淡",
+    "whenNot": "- 这段文字是标题而不是控件名称 – 用标题元素\n- 用提示气泡解释控件 – 用 Tooltip\n- 占位符已经命名搜索框 – 加标签更好，但不是必需"
+  },
+  "menubar": {
+    "when": "- 应用需要常驻的菜单条，例如文件、编辑和视图\n- 键盘用户应能用方向键在菜单之间移动\n- 命令按作用域分组，而不是按当前行分组",
+    "whenNot": "- 单个行需要自己的操作 – 用 DropdownMenu\n- 操作取决于右键位置 – 用 ContextMenu\n- 选项以标签页形式可见 – 用 Tabs"
+  },
+  "navigation-menu": {
+    "when": "- 站点页头需要共享视口的下拉目的地\n- 链接按产品区域分组，并在悬停时打开\n- 顶层链接中需要标记当前页面",
+    "whenNot": "- 目的地是操作而不是页面 – 用 DropdownMenu\n- 清单短且扁平 – 用 Breadcrumb 或普通链接"
+  },
+  "pagination": {
+    "when": "- 长结果集被分页，读者可以在页之间跳转\n- 上一页、下一页加几个页码已经足够\n- 当前页需要向辅助技术标记",
+    "whenNot": "- 列表连续加载 – 用无限滚动配加载更多按钮\n- 只有两三条内容 – 全部显示即可"
+  },
+  "popover": {
+    "when": "- 一小段详情应出现在触发元素旁边\n- 面板里可能包含用户可操作的链接或控件\n- 内容需要留在调用方 DOM 树中以便布局或截图捕获",
+    "whenNot": "- 面板只是文字提示 – 用 Tooltip\n- 用户必须先回答才能继续 – 用 Dialog\n- 悬停时需要丰富的个人资料预览 – 用 HoverCard"
+  },
+  "progress": {
+    "when": "- 可以衡量完成度的长任务，例如上传或索引\n- 耗时较久、需要让人看到仍在推进的工作\n- 时长未知，用不确定动画如实表达",
+    "whenNot": "- 瞬间完成的任务 – 不需要进度条\n- 需要从进度条上取消或重试 – 搭配 Button\n- 精确数字比动态更重要 – 直接显示文本"
+  },
+  "radio-group": {
+    "when": "- 需要同时可见的互斥选项\n- 两到五个选项，例如审批策略或套餐\n- 该区域只有一个选择项",
+    "whenNot": "- 选项太多会让页面拥挤 – 用 Select\n- 只有“是”或“否” – 用 Checkbox 或 Switch\n- 允许同时选中多项 – 用 Checkbox"
+  },
+  "resizable": {
+    "when": "- 同一窗口里并排显示两个可调宽度的面板，如文件树与预览\n- 日志、终端等区域需要拖拽改变高度\n- 面板需要设最小尺寸，或折叠到只剩标题条",
+    "whenNot": "- 尺寸固定、无需用户调整 – 用普通网格或 flex 布局\n- 内容只是可滚动的长列表 – 用 ScrollArea\n- 需要整页分栏导航 – 用 Sidebar"
+  },
+  "scroll-area": {
+    "when": "- 侧栏、弹层或面板里的长列表需要独立滚动\n- 聊天记录或运行日志需要固定高度并自动保持最新\n- 希望滚动条样式与应用一致，而不是浏览器默认外观",
+    "whenNot": "- 内容很短，不会溢出 – 直接用普通容器\n- 整页滚动即可 – 让页面自己滚动\n- 只是一段截断的文本 – 用省略号或展开按钮"
+  },
+  "select": {
+    "when": "- 选项是一份封闭清单，保存的值就是其中之一\n- 清单需要分组或占位文字，例如模型、推理强度\n- 表单空间紧张，需要看起来像原生控件的触发器",
+    "whenNot": "- 选项很多，需要输入搜索 – 用 Combobox\n- 只有两三个选项 – 分段控件或单选按钮可能更易读"
+  },
+  "separator": {
+    "when": "- 卡片或面板内的分区之间需要一条安静的分隔线\n- 工具栏的不同分组之间需要竖线\n- 分组只是视觉上的，不应被屏幕阅读器播报",
+    "whenNot": "- 仅靠间距已经足够清楚 – 多一条线只会增加噪音\n- 这是真正的区块边界 – 用标题或更大的间距\n- 表格需要行线 – 表格样式已经自带"
+  },
+  "sheet": {
+    "when": "- 次要设置或导航应从屏幕边缘滑入覆盖页面\n- 面板需要比对话框更高的空间，同时保留背后的页面\n- 移动端友好的面板需要支持 Escape 或滑动关闭",
+    "whenNot": "- 内容只是简短的确认 – 用 AlertDialog\n- 面板本应内联在页面中 – 用 Card 或侧栏\n- 面板应跟随指针像底部抽屉 – 用 Drawer"
+  },
+  "sidebar": {
+    "when": "- 应用需要常驻导航，与主内容并排显示\n- 菜单可以折叠成图标，或滑出屏幕以腾出空间\n- 小屏幕上同一套导航要变成抽屉",
+    "whenNot": "- 只有一两个链接 – 一排普通按钮就够\n- 面板里没有导航，只有内容 – 用 Card 或 Resizable\n- 临时弹出的菜单 – 用 Dropdown Menu 或 Popover"
+  },
+  "skeleton": {
+    "when": "- 内容正在加载，且布局不应在内容到达时跳动\n- 卡片、表格行或头像需要按最终尺寸预留的占位块\n- 慢请求需要一个安静的脉冲，而不是转圈",
+    "whenNot": "- 等待不到一秒 – 一闪而过的骨架屏比什么都不显示更糟\n- 有明确进度的任务 – 用 Progress\n- 内容加载失败 – 用 Alert"
+  },
+  "slider": {
+    "when": "- 只需大致数值，拖动比输入更自然的场景\n- 需要连续更新的值，例如上下文预算\n- 用两个手柄选择区间，例如窗口大小",
+    "whenNot": "- 必须精确输入或校验的数字 – 用 Input\n- 只有少量离散选项 – 用 Radio Group\n- 保存后才生效的值 – 用 Input"
+  },
+  "switch": {
+    "when": "- 无需保存、拨动立即生效的开关设置\n- 打开或关闭通知、流式输出、权限\n- 同一行同时展示名称与当前状态",
+    "whenNot": "- 保存后才生效的值 – 用 Checkbox\n- 三种以上状态 – 用 Radio Group 或 Select\n- 设置的是工具栏中的格式或模式状态 – 用 Toggle"
+  },
+  "table": {
+    "when": "- 可对比的记录行需要对齐列和表头\n- 页脚需要对行求和或汇总\n- 密集数据应在自己的容器内滚动",
+    "whenNot": "- 只有两三个值 – 定义列表或卡片更易读\n- 树形或层级数据 – 用树组件\n- 带复杂控件的可编辑单元格 – 那是网格的职责"
+  },
+  "tabs": {
+    "when": "- 同一对象的不同分区在原地切换，不离开页面\n- 两到五个短标签共用一个面板区域\n- line 变体适合放在页面标题下方",
+    "whenNot": "- 多个分区需要同时展开 – 用 Accordion\n- 目的地超过五六个 – 用 NavigationMenu"
+  },
+  "textarea": {
+    "when": "- 多行指令、笔记或提示词\n- 字段应随文字增长，或在超过最大高度后滚动\n- 表单需要标签旁的一段长回答",
+    "whenNot": "- 一行就够 – 用 Input\n- 带格式的富文本编辑器 – Textarea 只承载纯文本\n- 从列表里选一个值 – 用 Select"
+  },
+  "toast": {
+    "when": "- 后台任务完成或失败，而用户正在别处操作\n- 结果只是短暂的：已保存、已发送、正在重试、触发限流\n- 某个操作需要简短确认，又不该阻塞页面",
+    "whenNot": "- 消息必须先读才能继续 – 用 Alert Dialog\n- 消息属于页面上某条记录 – 用行内状态或 Badge\n- 需要在原处修正的错误 – 显示在字段旁边"
+  },
+  "toggle-group": {
+    "when": "- 多个相关的切换项共用一个 Tab 停靠点与方向键\n- 一个或多个按钮保持按下的格式工具栏\n- 由两到五个短标签组成的视图切换",
+    "whenNot": "- 彼此独立、各自生效的设置 – 用 Checkbox\n- 只执行一次且不保留状态的命令 – 用 Button\n- 选项太多、需要搜索 – 用 Select"
+  },
+  "toggle": {
+    "when": "- 应用到所选文本的格式状态，例如加粗、斜体\n- 点击后保持按下的模式按钮\n- 可以随时撤销的轻量状态",
+    "whenNot": "- 带标签、立即生效的设置 – 用 Switch\n- 多个选项里只选一个 – 用 Toggle Group\n- 只执行一次的动作 – 用 Button"
+  },
+  "tooltip": {
+    "when": "- 控件需要在悬停或键盘聚焦时给出简短说明\n- 图标承载的含义无法从形状直接看出\n- 提示只是纯文本，不需要任何交互",
+    "whenNot": "- 面板里有链接或控件 – 用 Popover\n- 文本较长或需要结构 – 用 HoverCard\n- 信息必须始终可见 – 直接内联展示"
+  }
+}

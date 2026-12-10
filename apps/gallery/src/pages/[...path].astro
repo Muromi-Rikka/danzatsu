@@ -1,0 +1,20 @@
+---
+import SiteLayout from "@danzatsu/site/astro/SiteLayout";
+import SiteIsland from "@danzatsu/site/astro/SiteIsland";
+import { APP_ROUTES, type AppRoute } from "@danzatsu/site/routes";
+
+export function getStaticPaths() {
+  return APP_ROUTES.filter((route) => route.locale === "en" && route.path !== "/").map(
+    (route) => ({
+      params: { path: route.path.replace(/^\/+/, "") },
+      props: { route },
+    }),
+  );
+}
+
+const { route } = Astro.props as { route: AppRoute };
+---
+
+<SiteLayout locale="en" title={route.title}>
+  <SiteIsland client:only="react" locale="en" />
+</SiteLayout>

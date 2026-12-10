@@ -1,0 +1,222 @@
+{
+  "slug": "writing-assistant",
+  "related": ["comment-thread", "comments-panel", "thinking-loader", "thinking-state"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A small AI helper inside an editor, CRM or sidebar – rewrite, shorten, translate or draft\n- Landing pages that should show an assistant you can actually try, including voice input"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Long conversations with files, tools and model settings – use Chat Composer\n- When you can't send voice to the browser's speech service – set `speech=\"simulate\"` or hide the mic"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { WritingAssistant } from \"@danzatsu/agent-ui-blocks/writing-assistant\";\n\nexport default function Example() {\n  return (\n    <div style={{ display: \"grid\", width: \"100%\", maxWidth: 640 }}>\n      <WritingAssistant\n        name=\"Quill\"\n        tagline=\"A stand-in for your writing endpoint.\"\n        respond={async (message) => {\n          const { promise, resolve } = Promise.withResolvers<void>();\n          window.setTimeout(resolve, 700);\n          await promise;\n          return `Quill drafted a revision of “${message}”: shorter opening, one clear ask, and a friendlier closing line.`;\n        }}\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| name | `string` | `\"Quill\"` | The name. |\n| tagline | `string` | `\"Your writing companion.\"` | The tagline. |\n| greeting | `string` | `\"What should we write?\"` | The greeting. |\n| suggestions | `string[]` |  | The suggestions. |\n| placeholder | `string` | `\"Ask anything…\"` | The placeholder. |\n| respond | `(message: string) => string \\| Promise<string>` |  | The respond. |\n| speech | `\"auto\" \\| \"simulate\"` | `\"auto\"` | The speech. |\n| dictation | `string` |  | The dictation. |\n| className | `string` |  | Extra class names. |\n| AssistantMessage.id | `number` |  | The id. |\n| AssistantMessage.role | `\"user\" \\| \"assistant\"` |  | The role. |\n| AssistantMessage.text | `string` |  | The text. |\n| RecognitionLike.lang | `string` |  | The lang. |\n| RecognitionLike.interimResults | `boolean` |  | Whether interim results. |\n| RecognitionLike.continuous | `boolean` |  | Whether continuous. |\n| RecognitionLike.onresult | `\\| ((event: { resultIndex: number; results: ArrayLike<{ isFinal: boolean; 0: { transcript: string } }>; }) => void) \\| null` |  | The onresult. |\n| RecognitionLike.onerror | `((event: { error: string }) => void) \\| null` |  | The onerror. |\n| RecognitionLike.onend | `(() => void) \\| null` |  | The onend. |\n| TypingState.id | `number` |  | The id. |\n| TypingState.words | `number` |  | The words. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Enter: Activates the focused element."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Message"
+            },
+            {
+              "name": "New chat"
+            },
+            {
+              "name": "Send"
+            },
+            {
+              "name": "Writing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-wac-drift-a"
+            },
+            {
+              "name": "ui-wac-drift-b"
+            },
+            {
+              "name": "ui-wac-drift-c"
+            },
+            {
+              "name": "ui-wac-in"
+            },
+            {
+              "name": "ui-wac-pop"
+            },
+            {
+              "name": "ui-wac-ring"
+            },
+            {
+              "name": "ui-wac-sweep"
+            },
+            {
+              "name": "ui-wac-wave"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-delay",
+              "detail": "-0.35s"
+            },
+            {
+              "name": "animation-delay",
+              "detail": "-0.7s"
+            },
+            {
+              "name": "animation-duration",
+              "detail": "5.5s"
+            },
+            {
+              "name": "animation-duration",
+              "detail": "7s"
+            },
+            {
+              "name": "animation-name",
+              "detail": "ui-wac-drift-b"
+            },
+            {
+              "name": "animation-name",
+              "detail": "ui-wac-drift-c"
+            },
+            {
+              "name": "ui-wac-drift-a",
+              "detail": "6s ease-in-out infinite alternate"
+            },
+            {
+              "name": "ui-wac-in",
+              "detail": "320ms var(--ui-wac-ease) both"
+            },
+            {
+              "name": "ui-wac-in",
+              "detail": "380ms var(--ui-wac-ease) both"
+            },
+            {
+              "name": "ui-wac-pop",
+              "detail": "280ms var(--ui-wac-ease) both"
+            },
+            {
+              "name": "ui-wac-ring",
+              "detail": "1.6s ease-out infinite"
+            },
+            {
+              "name": "ui-wac-sweep",
+              "detail": "1.3s linear infinite"
+            },
+            {
+              "name": "ui-wac-wave",
+              "detail": "1.1s ease-in-out infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "600ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "160ms var(--ui-wac-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "320ms var(--ui-wac-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "shimmer: :after { animation: none"
+            },
+            {
+              "name": "transform: scaleY(0.7)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 330px",
+              "detail": "@container (max-width: 330px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

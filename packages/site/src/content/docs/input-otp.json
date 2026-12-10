@@ -1,0 +1,82 @@
+{
+  "slug": "input-otp",
+  "related": ["label", "menubar", "navigation-menu", "pagination"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A short verification code sent by email or SMS\n- A fixed length code where each character gets its own slot\n- A code people paste as a whole instead of typing it"
+    },
+    {
+      "title": "When not to use",
+      "body": "- A password or arbitrary text – use Input\n- Codes longer than about eight characters – use Input\n- Free form text that needs several lines – use Textarea"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  InputOTP,\n  InputOTPGroup,\n  InputOTPSeparator,\n  InputOTPSlot,\n} from \"@danzatsu/agent-ui/input-otp\";\n\nexport default function Example() {\n  return (\n    <InputOTP maxLength={6} aria-label=\"Verification code\">\n      <InputOTPGroup>\n        <InputOTPSlot index={0} />\n        <InputOTPSlot index={1} />\n        <InputOTPSlot index={2} />\n      </InputOTPGroup>\n      <InputOTPSeparator />\n      <InputOTPGroup>\n        <InputOTPSlot index={3} />\n        <InputOTPSlot index={4} />\n        <InputOTPSlot index={5} />\n      </InputOTPGroup>\n    </InputOTP>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |\n| children | `ReactNode` |  | Content inside. |\n| InputOTPGroupProps.unstyled | `boolean` |  | Whether unstyled. |\n| InputOTPGroupProps.className | `string` |  | Extra class names. |\n| InputOTPGroupProps.children | `ReactNode` |  | Content inside. |\n| InputOTPSlotProps.unstyled | `boolean` |  | Whether unstyled. |\n| InputOTPSlotProps.className | `string` |  | Extra class names. |\n| InputOTPSlotProps.children | `ReactNode` |  | Content inside. |\n| InputOTPSeparatorProps.unstyled | `boolean` |  | Whether unstyled. |\n| InputOTPSeparatorProps.className | `string` |  | Extra class names. |\n| InputOTPSeparatorProps.children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "separator"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-input-otp-caret-blink"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-input-otp-caret-blink",
+              "detail": "1000ms step-end infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "border-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none"
+            },
+            {
+              "name": "opacity: 1"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

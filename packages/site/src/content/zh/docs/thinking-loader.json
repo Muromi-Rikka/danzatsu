@@ -1,0 +1,140 @@
+{
+  "slug": "thinking-loader",
+  "related": ["thinking-state", "model-usage", "cited-answer", "model-picker"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 从发出提示到第一个流式 token 之间的等待——一行说明模型在做什么\n- 有真实标签的 Agent 与流水线步骤：搜索、阅读、运行工具、写作\n- 聊天气泡里或按钮旁，放整块面板会太重"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 人应看到来源与每一步——用 Thinking State\n- 没有阶段的页面或数据加载——骨架屏或普通转圈更平静\n- 半秒以内的等待——加载器只会闪一下"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport { ThinkingLoader } from \"@danzatsu/agent-ui-blocks/thinking-loader\";\n\nconst PHASES = [\"Thinking\", \"Searching the web\", \"Reading 12 sources\", \"Writing response\"];\n\nexport default function Example() {\n  const [phase, setPhase] = useState(0);\n  const [done, setDone] = useState(false);\n\n  useEffect(() => {\n    if (done) {\n      const reset = window.setTimeout(() => {\n        setPhase(0);\n        setDone(false);\n      }, 3200);\n      return () => window.clearTimeout(reset);\n    }\n    const next = window.setTimeout(() => {\n      if (phase < PHASES.length - 1) setPhase(phase + 1);\n      else setDone(true);\n    }, 1400);\n    return () => window.clearTimeout(next);\n  }, [phase, done]);\n\n  return (\n    <div style={{ display: \"grid\", gap: 12, width: \"100%\", maxWidth: 420 }}>\n      <ThinkingLoader phases={PHASES} phase={phase} done={done} doneLabel=\"Thought for 6s\" />\n      <p>\n        {done\n          ? \"Stream finished — the pill settles on the total.\"\n          : `Stream event: phase ${phase}.`}\n      </p>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| phases | `string[]` |  | 阶段。 |\n| interval | `number` | `2200` | 间隔。 |\n| phase | `number` |  | 阶段。 |\n| loop | `boolean` | `false` | 是否循环。 |\n| done | `boolean` | `false` | 是否完成。 |\n| doneLabel | `string \\| ((seconds: number) => string)` |  | 完成标签。 |\n| size | `\"sm\" \\| \"md\"` | `\"md\"` | 尺寸。 |\n| variant | `\"pill\" \\| \"plain\"` | `\"pill\"` | 变体。 |\n| className | `string` |  | 额外类名。 |\n| RollState.key | `number` |  | 键。 |\n| RollState.text | `string` |  | 文本。 |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-tlc-draw"
+            },
+            {
+              "name": "ui-tlc-in"
+            },
+            {
+              "name": "ui-tlc-out"
+            },
+            {
+              "name": "ui-tlc-ray"
+            },
+            {
+              "name": "ui-tlc-sweep"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-tlc-draw",
+              "detail": "360ms var(--ui-tlc-ease) 120ms forwards"
+            },
+            {
+              "name": "ui-tlc-in",
+              "detail": "460ms var(--ui-tlc-ease) both"
+            },
+            {
+              "name": "ui-tlc-out",
+              "detail": "320ms var(--ui-tlc-ease) both"
+            },
+            {
+              "name": "ui-tlc-ray",
+              "detail": "800ms linear infinite"
+            },
+            {
+              "name": "ui-tlc-sweep",
+              "detail": "1.6s linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "420ms var(--ui-tlc-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "460ms var(--ui-tlc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation-delay: 0ms !important"
+            },
+            {
+              "name": "animation-duration: 1ms !important"
+            },
+            {
+              "name": "animation-iteration-count: 1 !important"
+            },
+            {
+              "name": "opacity: 0.6"
+            },
+            {
+              "name": "shine: :after { display: none"
+            },
+            {
+              "name": "stroke-dashoffset: 0"
+            },
+            {
+              "name": "transition-duration: 1ms !important"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

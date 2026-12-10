@@ -1,0 +1,102 @@
+/* shadcn new-york-v4 card, expressed in the shared palette. All values are
+   local so the file works on its own in a registry consumer. */
+.ui-card {
+  --ui-background: var(--dz-surface, #ffffff);
+  --ui-foreground: var(--dz-ink, rgba(0, 0, 0, 0.88));
+  --ui-primary: var(--dz-primary, #18181b);
+  --ui-primary-foreground: var(--dz-on-primary, #fafafa);
+  --ui-secondary: var(--dz-subtle, #f4f4f5);
+  --ui-secondary-foreground: var(--dz-ink, #18181b);
+  --ui-muted: var(--dz-subtle, #f4f4f5);
+  --ui-muted-foreground: var(--dz-muted, rgba(0, 0, 0, 0.45));
+  --ui-accent: var(--dz-subtle, #f4f4f5);
+  --ui-accent-foreground: var(--dz-ink, #18181b);
+  --ui-destructive: var(--dz-danger, #e7000b);
+  --ui-border: var(--dz-border, #e5e5e5);
+  --ui-input: var(--dz-border, #e5e5e5);
+  --ui-ring: var(--dz-focus, rgba(0, 96, 226, 0.7));
+  --ui-overlay: var(--dz-overlay, rgba(0, 0, 0, 0.5));
+  --ui-radius: var(--dz-radius, 0.625rem);
+  --ui-shadow: var(--dz-shadow-popover, 0 8px 24px rgba(0, 0, 0, 0.12));
+  --ui-font: var(--dz-font, "Inter", ui-sans-serif, system-ui, sans-serif);
+  --ui-ease: var(--dz-ease, cubic-bezier(0.32, 0.72, 0.24, 1));
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  border: 1px solid transparent;
+  border-radius: calc(var(--ui-radius) + 5px);
+  background-color: var(--ui-background);
+  padding: 24px 0;
+  font-family: var(--ui-font);
+  color: var(--ui-foreground);
+  box-shadow: var(
+    --dz-shadow-card,
+    0 0 0 0.5px rgba(0, 0, 0, 0.06),
+    0 1px 1px -1px rgba(0, 0, 0, 0.1),
+    0 1px 2px 0 rgba(0, 0, 0, 0.05)
+  );
+}
+
+.ui-card[data-size="sm"] {
+  gap: 16px;
+  padding: 16px 0;
+}
+
+.ui-card__header {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto auto;
+  grid-auto-rows: min-content;
+  align-items: start;
+  gap: 8px;
+  padding: 0 24px;
+}
+
+.ui-card[data-size="sm"] .ui-card__header {
+  padding: 0 16px;
+}
+
+.ui-card__header:has(.ui-card__action) {
+  grid-template-columns: 1fr auto;
+}
+
+.ui-card__title {
+  font-size: 16px;
+  line-height: 1;
+  font-weight: 600;
+}
+
+.ui-card__description {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ui-muted-foreground);
+}
+
+.ui-card__action {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+  justify-self: end;
+}
+
+.ui-card__content {
+  box-sizing: border-box;
+  padding: 0 24px;
+}
+
+.ui-card[data-size="sm"] .ui-card__content {
+  padding: 0 16px;
+}
+
+.ui-card__footer {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+}
+
+.ui-card[data-size="sm"] .ui-card__footer {
+  padding: 0 16px;
+}

@@ -1,0 +1,259 @@
+{
+  "slug": "inline-diff",
+  "related": ["judge-bracket", "delegate-board", "agent-queue", "agent-recap"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- AI 改写了文字——邮件、段落、产品描述——而每一处编辑都应被批准\n- 「改短点」「修语气」「修语法」这类动作，多数编辑小而分散在文中\n- Agent 流程里的审阅步骤，结果只应在明确同意后改变"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 代码或按行的文本——用带行号栏的行 diff\n- 几乎每个词都变的整段重写——把新版本与旧版本并排\n- 编辑器里的实时输入建议——这里审阅的是已完成的建议，不是文本框"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useRef, useState } from \"react\";\nimport {\n  InlineDiff,\n  type DiffSegment,\n  type InlineDiffHandle,\n} from \"@danzatsu/agent-ui-blocks/inline-diff\";\n\nconst CHANGES: DiffSegment[] = [\n  { type: \"equal\", text: \"Our plan is \" },\n  { type: \"change\", remove: \"very \", insert: \"\" },\n  { type: \"equal\", text: \"flexible and \" },\n  { type: \"change\", remove: \"cheap\", insert: \"affordable\" },\n  { type: \"equal\", text: \".\" },\n];\n\nexport default function Example() {\n  const diff = useRef<InlineDiffHandle>(null);\n  const [text, setText] = useState(\"Two edits are waiting for your call.\");\n\n  return (\n    <div style={{ display: \"grid\", gap: 12 }}>\n      <InlineDiff\n        ref={diff}\n        changes={CHANGES}\n        label=\"Suggested by AI · Make it shorter\"\n        onChange={setText}\n        onDone={setText}\n      />\n      <div style={{ display: \"grid\", gap: 6 }}>\n        <span>{text}</span>\n        <button\n          type=\"button\"\n          onClick={() => {\n            setText(\"Two edits are waiting for your call.\");\n            diff.current?.reset();\n          }}\n        >\n          Start over\n        </button>\n      </div>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| original | `string` | `\"\"` | 原始。 |\n| suggested | `string` | `\"\"` | 建议。 |\n| changes | `DiffSegment[]` |  | 变更。 |\n| onChange | `(text: string) => void` |  | 变更 的处理函数。 |\n| onDone | `(text: string) => void` |  | 完成 的处理函数。 |\n| label | `string` |  | 标签。 |\n| ref | `Ref<InlineDiffHandle>` |  | ref。 |\n| className | `string` |  | 额外类名。 |\n| InlineDiffHandle.highlight | `(index: number \\| null) => void` |  | 高亮。 |\n| InlineDiffHandle.accept | `(index: number) => void` |  | 接受。 |\n| InlineDiffHandle.reject | `(index: number) => void` |  | 拒绝。 |\n| InlineDiffHandle.acceptAll | `() => void` |  | 全部接受。 |\n| InlineDiffHandle.rejectAll | `() => void` |  | 全部拒绝。 |\n| InlineDiffHandle.undo | `() => void` |  | 撤销。 |\n| InlineDiffHandle.reset | `() => void` |  | 重置。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: 关闭已打开的面板。\n- ArrowLeft: 向左移动选择。\n- ArrowRight: 向右移动选择。\n- Enter: 激活当前聚焦的元素。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Accept suggestion"
+            },
+            {
+              "name": "Next suggestion"
+            },
+            {
+              "name": "Previous suggestion"
+            },
+            {
+              "name": "Reject suggestion"
+            },
+            {
+              "name": "Review suggestion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-dfc-draw"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-dfc-draw",
+              "detail": "420ms var(--ui-dfc-ease) 220ms forwards"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "360ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "360ms ease"
+            },
+            {
+              "name": "filter",
+              "detail": "260ms ease"
+            },
+            {
+              "name": "filter",
+              "detail": "320ms ease 80ms"
+            },
+            {
+              "name": "font-size",
+              "detail": "460ms var(--ui-dfc-ease)"
+            },
+            {
+              "name": "left",
+              "detail": "90ms ease-out"
+            },
+            {
+              "name": "margin",
+              "detail": "460ms var(--ui-dfc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "260ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "320ms ease 80ms"
+            },
+            {
+              "name": "padding",
+              "detail": "460ms var(--ui-dfc-ease)"
+            },
+            {
+              "name": "text-decoration-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "top",
+              "detail": "90ms ease-out"
+            },
+            {
+              "name": "transform",
+              "detail": "160ms var(--ui-dfc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "240ms var(--ui-dfc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "280ms var(--ui-dfc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "420ms var(--ui-dfc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "460ms var(--ui-dfc-ease) 80ms"
+            },
+            {
+              "name": "transition-property",
+              "detail": "opacity, transform, visibility"
+            },
+            {
+              "name": "visibility",
+              "detail": "0s"
+            },
+            {
+              "name": "visibility",
+              "detail": "0s 240ms"
+            },
+            {
+              "name": "visibility",
+              "detail": "0s 420ms"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation-delay: 0ms !important"
+            },
+            {
+              "name": "animation-duration: 1ms !important"
+            },
+            {
+              "name": "filter: none"
+            },
+            {
+              "name": "transform: none"
+            },
+            {
+              "name": "transition-delay: 0ms !important"
+            },
+            {
+              "name": "transition-duration: 1ms !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 360px",
+              "detail": "@container ui-dfc-card (max-width: 360px)"
+            },
+            {
+              "name": "≤ 400px",
+              "detail": "@container ui-dfc-card (max-width: 400px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover · coarse pointer",
+              "detail": "@media (hover: none) and (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

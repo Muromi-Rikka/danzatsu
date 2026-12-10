@@ -1,0 +1,41 @@
+{
+  "slug": "hover-card",
+  "related": ["input", "input-otp", "label", "menubar"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 人员或实体需要悬停时的紧凑资料预览\n- 预览包含姓名、角色和一两条细节\n- 卡片打开时触发元素仍可正常使用"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 面板需要点击后才保持打开 – 用 Popover\n- 只是单行提示 – 用 Tooltip\n- 用户必须先操作才能继续 – 用 Dialog"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { HoverCard, HoverCardContent, HoverCardTrigger } from \"@danzatsu/agent-ui/hover-card\";\n\nexport default function Example() {\n  return (\n    <HoverCard>\n      <HoverCardTrigger>@mira</HoverCardTrigger>\n      <HoverCardContent>\n        <strong>Mira Chen</strong>\n        <p style={{ margin: \"4px 0 0\", opacity: 0.7 }}>\n          Reviewing agent runs for the platform team.\n        </p>\n      </HoverCardContent>\n    </HoverCard>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| children | `ReactNode` |  | 悬停卡片的触发器与内容面板。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "opacity",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

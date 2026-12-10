@@ -1,0 +1,54 @@
+{
+  "slug": "select",
+  "related": ["separator", "sheet", "sidebar", "skeleton"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 选项是一份封闭清单，保存的值就是其中之一\n- 清单需要分组或占位文字，例如模型、推理强度\n- 表单空间紧张，需要看起来像原生控件的触发器"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 选项很多，需要输入搜索 – 用 Combobox\n- 只有两三个选项 – 分段控件或单选按钮可能更易读"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n} from \"@danzatsu/agent-ui/select\";\n\nexport default function Example() {\n  return (\n    <Select>\n      <SelectTrigger aria-label=\"Model\">\n        <SelectValue placeholder=\"Pick a model\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"sonnet\">Claude Sonnet</SelectItem>\n        <SelectItem value=\"opus\">Claude Opus</SelectItem>\n        <SelectItem value=\"haiku\">Claude Haiku</SelectItem>\n      </SelectContent>\n    </Select>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| multiple | `false` |  | 仅支持单选；多选形态不在本组件范围内。 |\n| value | `string \\| null` |  | 受控时选中的值；null 表示未选择。 |\n| defaultValue | `string \\| null` |  | 非受控时的初始选中值。 |\n| onValueChange | `(value: string \\| null, details: ChangeDetails<SelectValueChangeReason>) => void` |  | 用户、表单重置或控制器改变选中值时调用。 |\n| items | `ListData` |  | 弹层列出的选项及其标签。 |\n| open | `boolean` |  | 受控时弹层是否打开。 |\n| defaultOpen | `boolean` |  | 初始时弹层是否打开。 |\n| onOpenChange | `(open: boolean, details: ChangeDetails) => void` |  | 弹层打开或关闭时调用。 |\n| disabled | `boolean` |  | 禁止交互。 |\n| required | `boolean` |  | 表单提交前必须有值。 |\n| name | `string` |  | 提交时使用的字段名。 |\n| container | `Element \\| DocumentFragment \\| null` |  | 把弹层渲染到这个元素内。 |\n| children | `ReactNode` |  | 触发器、值与弹层内容。 |\n| SelectTriggerProps.size | `SelectTriggerSize` |  | 触发按钮的高度，渲染为 data-size：default 或 sm；默认 default。 |\n| SelectTriggerProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SelectTriggerProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SelectTriggerProps.children | `ReactNode` |  | 触发按钮的内容，通常是 SelectValue。 |\n| SelectValueProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SelectValueProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SelectValueProps.children | `ReactNode` |  | 自定义显示内容；省略时显示当前选中项的标签或占位文字。 |\n| SelectContentProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SelectContentProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SelectContentProps.children | `ReactNode` |  | 下拉面板中的选项与分组。 |\n| SelectGroupProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SelectGroupProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SelectGroupProps.children | `ReactNode` |  | 同一分组内的选项。 |\n| SelectLabelProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SelectLabelProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SelectLabelProps.children | `ReactNode` |  | 分组标题。 |\n| SelectItemProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SelectItemProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SelectItemProps.children | `ReactNode` |  | 选项显示的文字。 |\n| SelectSeparatorProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SelectSeparatorProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "border-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

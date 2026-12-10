@@ -1,0 +1,246 @@
+{
+  "slug": "memory-graph",
+  "related": ["memory-panel", "token-flow", "tool-access-map", "reasoning-summary"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Showing what an assistant or agent knows about the user and their work, and where each piece came from – the file, the chat, the email\n- Showing which tools an agent can reach, what it may do with them, and which one it uses right now\n- Letting people manage that: switch a memory or a tool off, forget a memory, drop in a file or connect a tool"
+    },
+    {
+      "title": "When not to use",
+      "body": "- A flat, editable list of memories with categories and undo – use Memory Panel\n- What fills one run's context window – use Context Map\n- Every tool an agent touched in one run, with its calls – use Tool Access Map"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport { MemoryGraph, type Memory, type MemoryTool } from \"@danzatsu/agent-ui-blocks/memory-graph\";\n\nconst MINUTE = 60_000;\nconst NOW = Date.now();\n\nconst Mark = ({ color }: { color: string }) => (\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <circle cx=\"12\" cy=\"12\" r=\"9\" fill={color} />\n  </svg>\n);\n\nconst AGENT = {\n  id: \"assistant\",\n  name: \"Assistant\",\n  subtitle: \"Personal assistant\",\n  logo: <Mark color=\"#7c3aed\" />,\n};\n\nconst MEMORIES: Memory[] = [\n  {\n    id: \"f1\",\n    tag: \"Preference\",\n    text: \"Prefers short answers\",\n    artifact: { name: \"Chat · Feedback\", kind: \"chat\" },\n    source: \"You asked for it twice\",\n    learned: NOW - 9 * MINUTE,\n    uses: 63,\n  },\n  {\n    id: \"y1\",\n    tag: \"About you\",\n    text: \"Product designer at Lumen\",\n    artifact: { name: \"maya-cv.pdf\" },\n    source: \"From your profile\",\n    learned: NOW - 12 * MINUTE,\n    uses: 41,\n  },\n  {\n    id: \"p1\",\n    tag: \"Project\",\n    text: \"Redesign ships Dec 4\",\n    artifact: { name: \"kickoff-notes.docx\" },\n    via: \"notion\",\n    source: \"From the kickoff notes\",\n    learned: NOW - 6 * MINUTE,\n    uses: 17,\n  },\n  {\n    id: \"p5\",\n    tag: \"Project\",\n    text: \"Q4 design budget €48k\",\n    artifact: { name: \"budget-q4.xlsx\" },\n    related: [\"p1\"],\n    source: \"From the budget sheet\",\n    learned: NOW - 2 * MINUTE,\n    uses: 5,\n  },\n];\n\nconst TOOLS: MemoryTool[] = [\n  {\n    id: \"github\",\n    name: \"GitHub\",\n    logo: <Mark color=\"#24292f\" />,\n    access: \"Read & write\",\n    scope: \"lumen/web\",\n    note: \"Opened PR #482\",\n    used: NOW - 42 * MINUTE,\n    calls: 318,\n  },\n  {\n    id: \"linear\",\n    name: \"Linear\",\n    logo: <Mark color=\"#5E6AD2\" />,\n    access: \"Read\",\n    scope: \"Redesign\",\n    note: \"Listed the redesign issues\",\n    used: NOW - 180 * MINUTE,\n    calls: 96,\n  },\n  {\n    id: \"notion\",\n    name: \"Notion\",\n    logo: <Mark color=\"#111\" />,\n    access: \"Read\",\n    scope: \"Design wiki\",\n    note: \"Read the standup notes\",\n    used: NOW - 1560 * MINUTE,\n    calls: 71,\n  },\n  {\n    id: \"figma\",\n    name: \"Figma\",\n    logo: <Mark color=\"#0ACF83\" />,\n    access: \"Read\",\n    scope: \"Lumen files\",\n    note: \"Looked at the latest drafts\",\n    used: NOW - 300 * MINUTE,\n    calls: 44,\n  },\n];\n\nconst BEATS: Array<{ using: string[]; recalling: string[] }> = [\n  { using: [\"github\"], recalling: [] },\n  { using: [\"linear\"], recalling: [\"f1\"] },\n  { using: [\"figma\"], recalling: [\"p1\"] },\n  { using: [], recalling: [\"p1\", \"p5\"] },\n];\n\nexport default function Example() {\n  const [beat, setBeat] = useState(0);\n\n  useEffect(() => {\n    const timer = window.setInterval(() => setBeat((value) => (value + 1) % BEATS.length), 1400);\n    return () => window.clearInterval(timer);\n  }, []);\n\n  const current = BEATS[beat] ?? { using: [], recalling: [] };\n\n  return (\n    <MemoryGraph\n      title=\"What Assistant knows and can reach\"\n      agent={AGENT}\n      memories={MEMORIES}\n      tools={TOOLS}\n      using={current.using}\n      recalling={current.recalling}\n      now={NOW}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| agent | `MemoryGraphAgent` |  | The agent. |\n| memories | `Memory[]` |  | The memories. |\n| tools | `MemoryTool[]` |  | The tools. |\n| using | `string[]` |  | The using. |\n| recalling | `string[]` |  | The recalling. |\n| onToggle | `(kind: \"memory\" \\| \"tool\", id: string, enabled: boolean) => void` |  | Handler for toggle. |\n| onForget | `(memory: Memory) => void` |  | Handler for forget. |\n| catalog | `MemoryTool[]` |  | The catalog. |\n| onAddTool | `(tool: MemoryTool) => void` |  | Handler for add tool. |\n| onAddFiles | `(files: File[]) => void` |  | Handler for add files. |\n| onSelect | `(memory: Memory \\| null) => void` |  | Handler for select. |\n| title | `string` |  | Heading text. |\n| now | `number` |  | Clock in milliseconds. |\n| renderDate | `(ms: number) => string` |  | Formats date. |\n| className | `string` |  | Extra class names. |\n| MemoryArtifact.name | `string` |  | The name. |\n| MemoryArtifact.kind | `MemoryArtifactKind` |  | The kind. |\n| MemoryArtifact.logo | `ReactNode` |  | The logo. |\n| MemoryArtifact.href | `string` |  | The href. |\n| Memory.id | `string` |  | The id. |\n| Memory.text | `string` |  | The text. |\n| Memory.source | `string` |  | The source. |\n| Memory.tag | `string` |  | The tag. |\n| Memory.artifact | `MemoryArtifact` |  | The artifact. |\n| Memory.via | `string` |  | The via. |\n| Memory.replaces | `string` |  | The replaces. |\n| Memory.outdated | `boolean` |  | Whether outdated. |\n| Memory.related | `string[]` |  | The related. |\n| Memory.learned | `number` |  | The learned. |\n| Memory.uses | `number` |  | The uses. |\n| Memory.disabled | `boolean` |  | Whether disabled. |\n| MemoryTool.id | `string` |  | The id. |\n| MemoryTool.name | `string` |  | The name. |\n| MemoryTool.logo | `ReactNode` |  | The logo. |\n| MemoryTool.access | `string` |  | The access. |\n| MemoryTool.scope | `string` |  | The scope. |\n| MemoryTool.note | `string` |  | The note. |\n| MemoryTool.used | `number` |  | The used. |\n| MemoryTool.calls | `number` |  | The calls. |\n| MemoryTool.disabled | `boolean` |  | Whether disabled. |\n| MemoryGraphAgent.id | `string` |  | The id. |\n| MemoryGraphAgent.name | `string` |  | The name. |\n| MemoryGraphAgent.subtitle | `string` |  | The subtitle. |\n| MemoryGraphAgent.logo | `ReactNode` |  | The logo. |\n| Flight.key | `string` |  | The key. |\n| Flight.d | `string` |  | The d. |\n| Flight.to | `string` |  | The to. |\n| Flight.id | `string` |  | The id. |\n| Flight.learning | `boolean` |  | Whether learning. |\n| Entry.key | `string` |  | The key. |\n| Entry.side | `Side` |  | The side. |\n| Entry.node | `\"memory\" \\| \"tool\" \\| \"more\"` |  | The node. |\n| Entry.slot | `number` |  | The slot. |\n| Entry.memory | `Memory` |  | The memory. |\n| Entry.tool | `MemoryTool` |  | The tool. |\n| Entry.more | `number` |  | The more. |\n| Entry.left | `number` |  | The left. |\n| Entry.top | `number` |  | The top. |\n| Entry.width | `number` |  | The width. |\n| Entry.edge | `\"left\" \\| \"right\" \\| \"top\" \\| \"bottom\"` |  | The edge. |\n| Entry.from | `[number, number]` |  | The from. |\n| Entry.d | `string` |  | The d. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- ArrowLeft: Moves selection left.\n- ArrowRight: Moves selection right.\n- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"dialog\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Close"
+            },
+            {
+              "name": "Memory"
+            },
+            {
+              "name": "More"
+            },
+            {
+              "name": "Tools"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-mgc-card"
+            },
+            {
+              "name": "ui-mgc-card-up"
+            },
+            {
+              "name": "ui-mgc-fade"
+            },
+            {
+              "name": "ui-mgc-flow"
+            },
+            {
+              "name": "ui-mgc-gf-color"
+            },
+            {
+              "name": "ui-mgc-gf-light"
+            },
+            {
+              "name": "ui-mgc-got"
+            },
+            {
+              "name": "ui-mgc-pixel"
+            },
+            {
+              "name": "ui-mgc-shine"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-name",
+              "detail": "ui-mgc-card-up"
+            },
+            {
+              "name": "ui-mgc-card",
+              "detail": "180ms var(--ui-mgc-ease) both"
+            },
+            {
+              "name": "ui-mgc-fade",
+              "detail": "200ms ease both"
+            },
+            {
+              "name": "ui-mgc-fade",
+              "detail": "220ms ease 80ms both"
+            },
+            {
+              "name": "ui-mgc-flow",
+              "detail": "700ms linear infinite"
+            },
+            {
+              "name": "ui-mgc-gf-color",
+              "detail": "950ms ease-in-out both"
+            },
+            {
+              "name": "ui-mgc-gf-light",
+              "detail": "950ms ease-in-out both"
+            },
+            {
+              "name": "ui-mgc-got",
+              "detail": "950ms cubic-bezier(0.22, 1, 0.36, 1) both"
+            },
+            {
+              "name": "ui-mgc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-mgc-shine",
+              "detail": "2s linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "360ms var(--ui-mgc-ease)"
+            },
+            {
+              "name": "outline-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "stroke",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "200ms var(--ui-mgc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "420ms var(--ui-mgc-ease)"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "-webkit-text-fill-color: currentColor"
+            },
+            {
+              "name": "animation: none"
+            },
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "background: none"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover · coarse pointer",
+              "detail": "@media (hover: none) and (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

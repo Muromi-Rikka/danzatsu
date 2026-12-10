@@ -1,0 +1,180 @@
+{
+  "slug": "fan-out-grid",
+  "related": ["model-router", "parallel-attempts", "guardrail-funnel", "deep-research-progress"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- An agent fans one job out to many workers – enriching leads, translating pages, labelling tickets, running evals – and you want to watch it fill in\n- Batch runs with hundreds of tasks, where retries and failures matter more than any single step\n- A live overview next to a run's log: how far it is, what it costs, how long is left"
+    },
+    {
+      "title": "When not to use",
+      "body": "- A handful of agents and who started whom – use Agent Tree\n- Where the time of one run goes, step by step – use Trace Waterfall\n- Several agents side by side over time – use Agent Lanes"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { FanoutGrid, type FanoutTask } from \"@danzatsu/agent-ui-blocks/fan-out-grid\";\n\nconst TASKS: FanoutTask[] = [\n  {\n    id: \"t1\",\n    label: \"northwind.io\",\n    status: \"done\",\n    worker: \"w3\",\n    start: 120,\n    end: 2800,\n    cost: 0.004,\n    attempts: 1,\n    result: \"VP Sales · 240 employees\",\n  },\n  {\n    id: \"t2\",\n    label: \"lumen.ai\",\n    status: \"done\",\n    worker: \"w7\",\n    start: 180,\n    end: 3400,\n    cost: 0.006,\n    attempts: 1,\n    result: \"Head of Growth · 80 employees\",\n  },\n  {\n    id: \"t3\",\n    label: \"harbor.dev\",\n    status: \"done\",\n    worker: \"w2\",\n    start: 260,\n    end: 3900,\n    cost: 0.005,\n    attempts: 2,\n    result: \"CTO · 45 employees\",\n  },\n  {\n    id: \"t4\",\n    label: \"atlas.co\",\n    status: \"retrying\",\n    worker: \"w9\",\n    start: 600,\n    attempts: 2,\n    cost: 0.003,\n    error: \"Read timed out\",\n  },\n  { id: \"t5\", label: \"summit.com\", status: \"running\", worker: \"w4\", start: 900, cost: 0.002 },\n  {\n    id: \"t6\",\n    label: \"quartz.io\",\n    status: \"failed\",\n    worker: \"w1\",\n    start: 1100,\n    end: 2600,\n    attempts: 2,\n    cost: 0.002,\n    error: \"404 · no about page\",\n  },\n  { id: \"t7\", label: \"river.ai\", status: \"queued\" },\n  { id: \"t8\", label: \"vertex.com\", status: \"queued\" },\n];\n\nexport default function Example() {\n  const [picked, setPicked] = useState<FanoutTask | null>(null);\n  return (\n    <div style={{ display: \"grid\", gap: 12, width: 640, maxWidth: \"100%\" }}>\n      <FanoutGrid\n        tasks={TASKS}\n        job=\"Enrich 240 leads\"\n        workers={8}\n        now={2000}\n        onSelect={setPicked}\n      />\n      <p style={{ margin: 0, padding: \"0 4px\" }}>\n        {picked\n          ? `Run ${picked.id} · ${picked.label} · ${picked.status}${\n              picked.result ? ` · ${picked.result}` : picked.error ? ` · ${picked.error}` : \"\"\n            }`\n          : \"Pick a task to open its run.\"}\n      </p>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| tasks | `FanoutTask[]` |  | The tasks. |\n| job | `string` |  | The job. |\n| workers | `number` |  | The workers. |\n| now | `number` | `0` | Clock in milliseconds. |\n| onRetry | `(ids: string[]) => void` |  | Handler for retry. |\n| onSelect | `(task: FanoutTask \\| null) => void` |  | Handler for select. |\n| renderCost | `(amount: number) => string` |  | Formats cost. |\n| title | `string` | `\"Fan-out\"` | Heading text. |\n| icon | `ReactNode` |  | The icon. |\n| className | `string` |  | Extra class names. |\n| FanoutTask.id | `string` |  | The id. |\n| FanoutTask.label | `string` |  | The label. |\n| FanoutTask.status | `FanoutStatus` |  | The status. |\n| FanoutTask.worker | `string` |  | The worker. |\n| FanoutTask.start | `number` |  | The start. |\n| FanoutTask.end | `number` |  | The end. |\n| FanoutTask.cost | `number` |  | The cost. |\n| FanoutTask.attempts | `number` |  | The attempts. |\n| FanoutTask.result | `string` |  | The result. |\n| FanoutTask.error | `string` |  | The error. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Enter: Activates the focused element.\n- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "tooltip"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-atomic=\"true\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Show only"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-fogc-breathe"
+            },
+            {
+              "name": "ui-fogc-cell-in"
+            },
+            {
+              "name": "ui-fogc-cell-sweep"
+            },
+            {
+              "name": "ui-fogc-in"
+            },
+            {
+              "name": "ui-fogc-pop"
+            },
+            {
+              "name": "ui-fogc-tip"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-fogc-breathe",
+              "detail": "1100ms ease-in-out infinite alternate"
+            },
+            {
+              "name": "ui-fogc-cell-in",
+              "detail": "420ms var(--ui-fogc-ease) calc(var(--d, 0) * 2ms) backwards"
+            },
+            {
+              "name": "ui-fogc-cell-sweep",
+              "detail": "1300ms linear calc(var(--i, 0) * -97ms) infinite"
+            },
+            {
+              "name": "ui-fogc-in",
+              "detail": "260ms var(--ui-fogc-ease) both"
+            },
+            {
+              "name": "ui-fogc-pop",
+              "detail": "420ms var(--ui-fogc-ease)"
+            },
+            {
+              "name": "ui-fogc-tip",
+              "detail": "160ms var(--ui-fogc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "360ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "160ms ease"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 520px",
+              "detail": "@container ui-fogc (max-width: 520px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

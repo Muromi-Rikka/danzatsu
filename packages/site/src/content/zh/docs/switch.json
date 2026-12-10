@@ -1,0 +1,45 @@
+{
+  "slug": "switch",
+  "related": ["table", "tabs", "textarea", "toast"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 无需保存、拨动立即生效的开关设置\n- 打开或关闭通知、流式输出、权限\n- 同一行同时展示名称与当前状态"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 保存后才生效的值 – 用 Checkbox\n- 三种以上状态 – 用 Radio Group 或 Select\n- 设置的是工具栏中的格式或模式状态 – 用 Toggle"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Switch } from \"@danzatsu/agent-ui/switch\";\n\nexport default function Example() {\n  return (\n    <div style={{ display: \"grid\", gap: 12, width: 320 }}>\n      <div\n        style={{\n          display: \"flex\",\n          alignItems: \"center\",\n          justifyContent: \"space-between\",\n          gap: 12,\n        }}\n      >\n        <span>Notify me when a run finishes</span>\n        <Switch defaultCheckedaria-label=\"Notify me when a run finishes\" />\n      </div>\n      <div\n        style={{\n          display: \"flex\",\n          alignItems: \"center\",\n          justifyContent: \"space-between\",\n          gap: 12,\n        }}\n      >\n        <span>Stream intermediate output</span>\n        <Switch aria-label=\"Stream intermediate output\" />\n      </div>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| size | `SwitchSize` | `\"default\"` | 控件高度，渲染为 data-size：default 或 sm；默认 default。 |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| children | `ReactNode` |  | 渲染在滑块内的自定义内容。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+/* shadcn new-york-v4 toggle, expressed in the shared palette. All values are
+   local so the file works on its own in a registry consumer. */
+.ui-toggle {
+  --ui-background: var(--dz-surface, #ffffff);
+  --ui-foreground: var(--dz-ink, rgba(0, 0, 0, 0.88));
+  --ui-primary: var(--dz-primary, #18181b);
+  --ui-primary-foreground: var(--dz-on-primary, #fafafa);
+  --ui-secondary: var(--dz-subtle, #f4f4f5);
+  --ui-secondary-foreground: var(--dz-ink, #18181b);
+  --ui-muted: var(--dz-subtle, #f4f4f5);
+  --ui-muted-foreground: var(--dz-muted, rgba(0, 0, 0, 0.45));
+  --ui-accent: var(--dz-subtle, #f4f4f5);
+  --ui-accent-foreground: var(--dz-ink, #18181b);
+  --ui-destructive: var(--dz-danger, #e7000b);
+  --ui-border: var(--dz-border, #e5e5e5);
+  --ui-input: var(--dz-border, #e5e5e5);
+  --ui-ring: var(--dz-focus, rgba(0, 96, 226, 0.7));
+  --ui-overlay: var(--dz-overlay, rgba(0, 0, 0, 0.5));
+  --ui-radius: var(--dz-radius, 0.625rem);
+  --ui-shadow: var(--dz-shadow-popover, 0 8px 24px rgba(0, 0, 0, 0.12));
+  --ui-font: var(--dz-font, "Inter", ui-sans-serif, system-ui, sans-serif);
+  --ui-ease: var(--dz-ease, cubic-bezier(0.32, 0.72, 0.24, 1));
+
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  min-width: 36px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: calc(var(--ui-radius) + 1px);
+  background-color: transparent;
+  color: var(--ui-foreground);
+  font-family: var(--ui-font);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition:
+    color 150ms var(--ui-ease),
+    background-color 150ms var(--ui-ease),
+    box-shadow 150ms var(--ui-ease),
+    transform 150ms var(--ui-ease);
+}
+
+.ui-toggle:hover {
+  background-color: var(--ui-muted);
+  color: var(--ui-muted-foreground);
+}
+
+.ui-toggle[data-pressed] {
+  background-color: var(--ui-accent);
+  color: var(--ui-accent-foreground);
+}
+
+.ui-toggle[data-variant="outline"] {
+  border-color: var(--ui-input);
+  background-color: transparent;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.05),
+    inset 0 0 0 0.5px var(--ui-border);
+}
+
+.ui-toggle[data-variant="outline"]:hover {
+  background-color: var(--ui-accent);
+  color: var(--ui-accent-foreground);
+}
+
+.ui-toggle[data-variant="outline"][data-pressed] {
+  background-color: var(--ui-accent);
+  color: var(--ui-accent-foreground);
+}
+
+.ui-toggle[data-size="sm"] {
+  height: 32px;
+  min-width: 32px;
+  padding: 0 6px;
+}
+
+.ui-toggle[data-size="lg"] {
+  height: 40px;
+  min-width: 40px;
+  padding: 0 10px;
+}
+
+.ui-toggle:focus-visible {
+  outline: none;
+  border-color: var(--ui-ring);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-ring) 50%, transparent);
+}
+
+.ui-toggle:not([data-disabled]):active {
+  transform: scale(0.97);
+}
+
+.ui-toggle[aria-invalid="true"] {
+  border-color: var(--ui-destructive);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-destructive) 20%, transparent);
+}
+
+.ui-toggle:disabled,
+.ui-toggle[data-disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.ui-toggle svg {
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.ui-toggle svg:not([class*="size-"]) {
+  width: 16px;
+  height: 16px;
+}
+
+:is(.dark, [data-theme="dark"]) .ui-toggle[aria-invalid="true"] {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--ui-destructive) 40%, transparent);
+}

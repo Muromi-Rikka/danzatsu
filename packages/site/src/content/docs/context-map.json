@@ -1,0 +1,191 @@
+{
+  "slug": "context-map",
+  "related": ["context-compaction", "memory-graph", "memory-panel", "token-flow"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Showing what fills an agent's context window – and why it's running out\n- Debugging long sessions: which files, turns or tool results take the room\n- Making compaction visible – old turns squeezing into a summary"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Just a fill level – use Context Window or Model Usage\n- Where the time and money of a run go – use Trace Waterfall\n- What the agent remembers across sessions – use Memory Panel"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  ContextMap,\n  type ContextBlock,\n  type ContextCompactionState,\n} from \"@danzatsu/agent-ui-blocks/context-map\";\n\nconst BEFORE: ContextBlock[] = [\n  {\n    id: \"system\",\n    label: \"System prompt\",\n    kind: \"system\",\n    tokens: 6200,\n    detail: \"Coding agent instructions and repo rules\",\n  },\n  {\n    id: \"tools\",\n    label: \"Tool definitions\",\n    kind: \"tools\",\n    tokens: 14_800,\n    items: [{ label: \"GitHub\" }, { label: \"Terminal\" }, { label: \"Search\" }],\n  },\n  {\n    id: \"memory\",\n    label: \"Project memory\",\n    kind: \"memory\",\n    tokens: 9400,\n    detail: \"Notes from earlier sessions in this repo\",\n  },\n  {\n    id: \"spec\",\n    label: \"checkout.spec.ts\",\n    kind: \"file\",\n    tokens: 8200,\n    detail: \"Read at 0:09\",\n  },\n  {\n    id: \"payment\",\n    label: \"payment.ts\",\n    kind: \"file\",\n    tokens: 17_600,\n    detail: \"Read at 0:24\",\n  },\n  {\n    id: \"chat\",\n    label: \"Chat\",\n    kind: \"chat\",\n    tokens: 123_000,\n    detail: \"41 turns with you and the agent\",\n  },\n  {\n    id: \"run1\",\n    label: \"Test run · 20×\",\n    kind: \"result\",\n    tokens: 22_400,\n    detail: \"18 passed, 2 failed\",\n  },\n  {\n    id: \"search\",\n    label: \"Search results\",\n    kind: \"result\",\n    tokens: 15_600,\n    detail: '\"confirmPayment\" in 14 files',\n  },\n  {\n    id: \"run2\",\n    label: \"Test run · 20×\",\n    kind: \"result\",\n    tokens: 21_200,\n    detail: \"20 passed\",\n  },\n];\n\nconst AFTER: ContextBlock[] = [\n  ...BEFORE.slice(0, 5),\n  {\n    id: \"summary\",\n    label: \"Summary\",\n    kind: \"summary\",\n    tokens: 8600,\n    detail: \"The chat and old tool results, squeezed\",\n  },\n  {\n    id: \"chat2\",\n    label: \"Chat\",\n    kind: \"chat\",\n    tokens: 5400,\n    detail: \"Since the summary\",\n  },\n];\n\nconst COMPACTION: ContextCompactionState = {\n  before: BEFORE,\n  summarized: [\"chat\", \"run1\", \"run2\"],\n  dropped: [\"search\"],\n  summary: \"summary\",\n};\n\nexport default function Example() {\n  return <ContextMap blocks={AFTER} limit={200_000} compaction={COMPACTION} />;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| blocks | `ContextBlock[]` |  | The blocks. |\n| limit | `number` |  | The limit. |\n| model | `string` |  | The model. |\n| modelIcon | `ReactNode` |  | The model icon. |\n| agents | `ContextAgent[]` |  | The agents. |\n| agent | `string` |  | The agent. |\n| onAgentChange | `(id: string) => void` |  | Handler for agent change. |\n| compaction | `ContextCompactionState \\| null` |  | The compaction. |\n| view | `\"before\" \\| \"after\"` |  | The view. |\n| onViewChange | `(view: \"before\" \\| \"after\") => void` |  | Handler for view change. |\n| status | `string` |  | The status. |\n| onSelect | `(block: ContextBlock \\| null) => void` |  | Handler for select. |\n| title | `string` | `\"Context\"` | Heading text. |\n| className | `string` |  | Extra class names. |\n| ContextBlockItem.label | `string` |  | The label. |\n| ContextBlockItem.icon | `ReactNode` |  | The icon. |\n| ContextBlock.id | `string` |  | The id. |\n| ContextBlock.label | `string` |  | The label. |\n| ContextBlock.kind | `ContextBlockKind` |  | The kind. |\n| ContextBlock.tokens | `number` |  | The tokens. |\n| ContextBlock.detail | `string` |  | The detail. |\n| ContextBlock.icon | `ReactNode` |  | The icon. |\n| ContextBlock.items | `ContextBlockItem[]` |  | The items. |\n| ContextCompactionState.before | `ContextBlock[]` |  | The before. |\n| ContextCompactionState.summarized | `string[]` |  | The summarized. |\n| ContextCompactionState.dropped | `string[]` |  | The dropped. |\n| ContextCompactionState.summary | `string` |  | The summary. |\n| ContextAgent.id | `string` |  | The id. |\n| ContextAgent.name | `string` |  | The name. |\n| ContextAgent.limit | `number` |  | The limit. |\n| ContextAgent.limitLabel | `string` |  | The limit label. |\n| ContextAgent.model | `string` |  | The model. |\n| ContextAgent.icon | `ReactNode` |  | The icon. |\n| Box.x | `number` |  | The x. |\n| Box.y | `number` |  | The y. |\n| Box.w | `number` |  | The w. |\n| Box.h | `number` |  | The h. |\n| RollNode.k | `string` |  | The k. |\n| RollNode.node | `ReactNode` |  | The node. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "list"
+            },
+            {
+              "name": "listitem"
+            },
+            {
+              "name": "tooltip"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Compaction"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-cmpc-fade"
+            },
+            {
+              "name": "ui-cmpc-in"
+            },
+            {
+              "name": "ui-cmpc-roll-in"
+            },
+            {
+              "name": "ui-cmpc-roll-out"
+            },
+            {
+              "name": "ui-cmpc-shine"
+            },
+            {
+              "name": "ui-cmpc-spin"
+            },
+            {
+              "name": "ui-cmpc-tip"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-cmpc-fade",
+              "detail": "240ms ease both"
+            },
+            {
+              "name": "ui-cmpc-fade",
+              "detail": "280ms ease both"
+            },
+            {
+              "name": "ui-cmpc-roll-in",
+              "detail": "340ms var(--ui-cmpc-ease) both"
+            },
+            {
+              "name": "ui-cmpc-roll-out",
+              "detail": "300ms var(--ui-cmpc-ease) both"
+            },
+            {
+              "name": "ui-cmpc-shine",
+              "detail": "1100ms linear infinite"
+            },
+            {
+              "name": "ui-cmpc-spin",
+              "detail": "800ms steps(8) infinite"
+            },
+            {
+              "name": "ui-cmpc-tip",
+              "detail": "160ms var(--ui-cmpc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "180ms var(--ui-cmpc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 480px",
+              "detail": "@container ui-cmpc (max-width: 480px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

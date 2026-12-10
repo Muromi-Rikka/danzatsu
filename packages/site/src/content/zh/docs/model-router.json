@@ -1,0 +1,200 @@
+{
+  "slug": "model-router",
+  "related": [
+    "parallel-attempts",
+    "guardrail-funnel",
+    "deep-research-progress",
+    "collaboration-stream"
+  ],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 展示 AI 网关如何把流量分给各模型，并让人为它选策略\n- 部署前比较更省或更强的分流相对现行策略的成本\n- 设置一个在别的模型失败时接手的备用模型"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 一段时间里每个模型用了多少——用 Model Usage\n- 为聊天挑一个模型——用 Model Picker\n- 请求路由给 Agent 而不是模型——用 Agent Router"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  ModelRouter,\n  type RouterModel,\n  type RouterPolicy,\n  type RouterStrategy,\n} from \"@danzatsu/agent-ui-blocks/model-router\";\n\nconst Glyph = ({ tone }: { tone: number }) => (\n  <svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <circle cx=\"12\" cy=\"12\" r={5 + tone} fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.4\" />\n  </svg>\n);\n\nconst MODELS: RouterModel[] = [\n  {\n    id: \"opus\",\n    name: \"Claude Opus 5.5\",\n    provider: \"Anthropic\",\n    logo: <Glyph tone={3} />,\n    p95: 2.16,\n    cost: 0.0126,\n  },\n  {\n    id: \"gpt\",\n    name: \"GPT-5.5\",\n    provider: \"OpenAI\",\n    logo: <Glyph tone={2} />,\n    p95: 1.34,\n    cost: 0.0048,\n  },\n  {\n    id: \"flash\",\n    name: \"Gemini 3.8 Flash\",\n    provider: \"Google\",\n    logo: <Glyph tone={1} />,\n    p95: 0.64,\n    cost: 0.0007,\n  },\n  {\n    id: \"grok\",\n    name: \"Grok 5 Fast\",\n    provider: \"xAI\",\n    logo: <Glyph tone={0} />,\n    p95: 1.09,\n    cost: 0.0019,\n  },\n  {\n    id: \"deepseek\",\n    name: \"DeepSeek V4\",\n    provider: \"DeepSeek\",\n    logo: <Glyph tone={5} />,\n    p95: 1.9,\n    cost: 0.0054,\n  },\n  {\n    id: \"qwen\",\n    name: \"Qwen 4 Max\",\n    provider: \"Alibaba Cloud\",\n    logo: <Glyph tone={4} />,\n    p95: 2.1,\n    cost: 0.0061,\n  },\n  {\n    id: \"kimi\",\n    name: \"Kimi K3\",\n    provider: \"Moonshot\",\n    logo: <Glyph tone={3} />,\n    p95: 1.7,\n    cost: 0.0052,\n  },\n  {\n    id: \"llama\",\n    name: \"Llama 5 405B\",\n    provider: \"Self-hosted\",\n    logo: <Glyph tone={2} />,\n    p95: 1.2,\n    cost: 0.0011,\n  },\n  {\n    id: \"mistral\",\n    name: \"Mistral Large 3\",\n    provider: \"Mistral\",\n    logo: <Glyph tone={1} />,\n    p95: 1.5,\n    cost: 0.0038,\n  },\n  {\n    id: \"glm\",\n    name: \"GLM-5\",\n    provider: \"Zhipu\",\n    logo: <Glyph tone={0} />,\n    p95: 1.4,\n    cost: 0.0029,\n  },\n];\n\nconst STRATEGIES: RouterStrategy[] = [\n  {\n    id: \"cost\",\n    label: \"Cost\",\n    shares: {\n      opus: 3,\n      gpt: 9,\n      flash: 26,\n      grok: 8,\n      deepseek: 9,\n      qwen: 6,\n      kimi: 5,\n      llama: 20,\n      mistral: 9,\n      glm: 5,\n    },\n  },\n  {\n    id: \"balanced\",\n    label: \"Balanced\",\n    shares: {\n      opus: 12,\n      gpt: 16,\n      flash: 18,\n      grok: 7,\n      deepseek: 11,\n      qwen: 8,\n      kimi: 6,\n      llama: 8,\n      mistral: 8,\n      glm: 6,\n    },\n  },\n  {\n    id: \"quality\",\n    label: \"Quality\",\n    shares: {\n      opus: 30,\n      gpt: 18,\n      flash: 5,\n      grok: 7,\n      deepseek: 14,\n      qwen: 8,\n      kimi: 7,\n      llama: 4,\n      mistral: 4,\n      glm: 3,\n    },\n  },\n];\n\nconst LIVE: RouterPolicy = {\n  strategy: \"balanced\",\n  fallback: { enabled: true, from: \"opus\", to: \"gpt\" },\n};\n\nconst deploy = async (): Promise<void> => {\n  const { promise, resolve } = Promise.withResolvers<void>();\n  window.setTimeout(resolve, 400);\n  await promise;\n};\n\nexport default function Example() {\n  return (\n    <div style={{ width: 660, maxWidth: \"100%\" }}>\n      <ModelRouter\n        models={MODELS}\n        strategies={STRATEGIES}\n        live={LIVE}\n        version={14}\n        environment=\"chat-prod\"\n        onDeploy={deploy}\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| models | `RouterModel[]` |  | 模型。 |\n| strategies | `RouterStrategy[]` |  | 策略。 |\n| live | `RouterPolicy` |  | 实时。 |\n| version | `number` | `1` | 版本。 |\n| environment | `string` |  | 环境。 |\n| onDeploy | `(policy: RouterPolicy) => void \\| Promise<void>` |  | 部署 的处理函数。 |\n| onChange | `(policy: RouterPolicy) => void` |  | 变更 的处理函数。 |\n| title | `string` | `\"Model router\"` | 标题文本。 |\n| className | `string` |  | 额外类名。 |\n| RouterModel.id | `string` |  | id。 |\n| RouterModel.name | `string` |  | 名称。 |\n| RouterModel.provider | `string` |  | 提供方。 |\n| RouterModel.logo | `ReactNode` |  | 标识。 |\n| RouterModel.color | `string` |  | 颜色。 |\n| RouterModel.p95 | `number` |  | P95 分位。 |\n| RouterModel.cost | `number` |  | 成本。 |\n| RouterStrategy.id | `string` |  | id。 |\n| RouterStrategy.label | `string` |  | 标签。 |\n| RouterStrategy.shares | `Record<string, number>` |  | 占比。 |\n| RouterPolicy.strategy | `string` |  | 策略。 |\n| RouterPolicy.fallback | `{ enabled: boolean; from: string; to: string }` |  | 回退。 |\n| RollProps.text | `string` |  | 文本。 |\n| RollItem.text | `string` |  | 文本。 |\n| RollItem.k | `number` |  | k。 |\n| RollItem.out | `boolean` |  | 是否在外。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- ArrowRight: 向右移动选择。\n- ArrowDown: 向下移动选择。\n- ArrowLeft: 向左移动选择。\n- ArrowUp: 向上移动选择。\n- Home: 跳到第一项。\n- End: 跳到最后一项。\n- Escape: 关闭已打开的面板。\n- Enter: 激活当前聚焦的元素。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "menu"
+            },
+            {
+              "name": "menuitemradio"
+            },
+            {
+              "name": "radio"
+            },
+            {
+              "name": "radiogroup"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"menu\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Fallback"
+            },
+            {
+              "name": "Strategy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-mrc-menu"
+            },
+            {
+              "name": "ui-mrc-pulse"
+            },
+            {
+              "name": "ui-mrc-roll-in"
+            },
+            {
+              "name": "ui-mrc-roll-out"
+            },
+            {
+              "name": "ui-mrc-spin"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-mrc-menu",
+              "detail": "160ms var(--ui-mrc-ease) both"
+            },
+            {
+              "name": "ui-mrc-pulse",
+              "detail": "900ms ease-in-out infinite"
+            },
+            {
+              "name": "ui-mrc-roll-in",
+              "detail": "460ms var(--ui-mrc-morph) both"
+            },
+            {
+              "name": "ui-mrc-roll-out",
+              "detail": "460ms var(--ui-mrc-morph) both"
+            },
+            {
+              "name": "ui-mrc-spin",
+              "detail": "800ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "stroke-width",
+              "detail": "700ms var(--ui-mrc-morph)"
+            },
+            {
+              "name": "transform",
+              "detail": "220ms var(--ui-mrc-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "700ms var(--ui-mrc-morph)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 380px",
+              "detail": "@container (max-width: 380px)"
+            },
+            {
+              "name": "≤ 440px",
+              "detail": "@container (max-width: 440px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

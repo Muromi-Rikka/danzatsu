@@ -1,0 +1,16 @@
+---
+import SiteLayout from "@danzatsu/site/astro/SiteLayout";
+import common from "@danzatsu/site/locales/en/common.json";
+import "../compare.css";
+---
+
+<SiteLayout locale="en" title={common.titles.missingPage}>
+  <div class="site compare-site">
+    <main class="compare-main">
+      <h1 class="doc__title">{common.titles.missingPage}</h1>
+      <p class="doc__lead">
+        <a class="doc__link" href="/components">Back to the components</a>
+      </p>
+    </main>
+  </div>
+</SiteLayout>

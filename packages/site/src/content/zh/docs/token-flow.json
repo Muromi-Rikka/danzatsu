@@ -1,0 +1,165 @@
+{
+  "slug": "token-flow",
+  "related": ["tool-access-map", "reasoning-summary", "agent-ledger", "commit-trail"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 展示一次 Agent 运行的 token 与钱去了哪——从填进提示的内容，经各模型，到产出\n- 让浪费可见：重试与取消的调用占了多少，哪些来源与模型供给了它们\n- 运行 trace 旁的成本面板，或运行后的报告"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 成本按顺序逐步累加——用 Cost Waterfall\n- 此刻一个上下文窗口的构成——用 Context Window 或 Context Compaction\n- 按模型看数天或数周的用量——用 Model Usage"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  TokenFlow,\n  type TokenLink,\n  type TokenModel,\n  type TokenOutcome,\n  type TokenSource,\n} from \"@danzatsu/agent-ui-blocks/token-flow\";\n\nconst Mark = ({ color }: { color: string }) => (\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <circle cx=\"12\" cy=\"12\" r=\"8\" fill={color} />\n  </svg>\n);\n\nconst AVATAR =\n  \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' fill='%23c98f6b'/%3E%3Ccircle cx='15' cy='11.5' r='5.2' fill='%236b5b4d'/%3E%3Cpath d='M4.5 30c0-6.6 4.7-10.4 10.5-10.4S25.5 23.4 25.5 30z' fill='%236b5b4d'/%3E%3C/svg%3E\";\n\nconst SOURCES: TokenSource[] = [\n  { id: \"system\", label: \"System prompt\", kind: \"system\" },\n  { id: \"user\", label: \"You\", kind: \"user\", avatar: AVATAR },\n  { id: \"agent\", label: \"Agent turns\", kind: \"agent\" },\n  {\n    id: \"tools\",\n    label: \"Tool results\",\n    kind: \"tool\",\n    apps: [\n      { name: \"GitHub\", icon: <Mark color=\"#24292f\" /> },\n      { name: \"Linear\", icon: <Mark color=\"#5E6AD2\" /> },\n      { name: \"Notion\", icon: <Mark color=\"#111\" /> },\n    ],\n    total: 9,\n  },\n  { id: \"files\", label: \"Files\", kind: \"file\", file: \"pdf\" },\n  { id: \"memory\", label: \"Memory\", kind: \"memory\" },\n];\n\nconst MODELS: TokenModel[] = [\n  { id: \"sonnet\", label: \"Mistral Large 3\", logo: <Mark color=\"#D97757\" />, price: 6 },\n  { id: \"gpt\", label: \"Kimi K3\", logo: <Mark color=\"#10A37F\" />, price: 5 },\n  { id: \"flash\", label: \"Gemini 3.8 Flash\", logo: <Mark color=\"#4285F4\" />, price: 0.6 },\n];\n\nconst OUTCOMES: TokenOutcome[] = [\n  { id: \"done\", label: \"Answer delivered\", tone: \"delivered\" },\n  { id: \"retry\", label: \"Retried\", tone: \"retried\" },\n  { id: \"waste\", label: \"Cancelled\", tone: \"wasted\" },\n];\n\ninterface DemoLink extends TokenLink {\n  from0: number;\n  to0: number;\n}\n\nconst LINKS: DemoLink[] = [\n  { from: \"system\", to: \"sonnet\", tokens: 9000, from0: 0, to0: 0.08 },\n  { from: \"system\", to: \"gpt\", tokens: 3000, from0: 0.1, to0: 0.16 },\n  { from: \"system\", to: \"flash\", tokens: 2000, from0: 0.18, to0: 0.22 },\n  { from: \"user\", to: \"sonnet\", tokens: 4200, from0: 0, to0: 0.06 },\n  { from: \"user\", to: \"gpt\", tokens: 1200, from0: 0.1, to0: 0.14 },\n  { from: \"user\", to: \"flash\", tokens: 600, from0: 0.18, to0: 0.2 },\n  { from: \"tools\", to: \"sonnet\", tokens: 104_000, from0: 0.08, to0: 0.9 },\n  { from: \"tools\", to: \"gpt\", tokens: 46_000, from0: 0.16, to0: 0.75 },\n  { from: \"tools\", to: \"flash\", tokens: 32_000, from0: 0.22, to0: 0.7 },\n  { from: \"files\", to: \"sonnet\", tokens: 62_000, from0: 0.05, to0: 0.6 },\n  { from: \"files\", to: \"flash\", tokens: 34_000, from0: 0.2, to0: 0.55 },\n  { from: \"agent\", to: \"sonnet\", tokens: 11_000, from0: 0.1, to0: 0.95 },\n  { from: \"agent\", to: \"flash\", tokens: 4000, from0: 0.3, to0: 0.7 },\n  { from: \"memory\", to: \"sonnet\", tokens: 14_000, from0: 0.02, to0: 0.3 },\n  { from: \"memory\", to: \"gpt\", tokens: 8000, from0: 0.12, to0: 0.35 },\n  { from: \"sonnet\", to: \"done\", tokens: 159_000, from0: 0.3, to0: 1 },\n  { from: \"sonnet\", to: \"retry\", tokens: 33_200, from0: 0.15, to0: 0.55 },\n  { from: \"sonnet\", to: \"waste\", tokens: 12_000, from0: 0.6, to0: 0.8 },\n  { from: \"gpt\", to: \"done\", tokens: 31_200, from0: 0.4, to0: 0.95 },\n  { from: \"gpt\", to: \"retry\", tokens: 18_000, from0: 0.2, to0: 0.6 },\n  { from: \"gpt\", to: \"waste\", tokens: 9000, from0: 0.65, to0: 0.85 },\n  { from: \"flash\", to: \"done\", tokens: 56_600, from0: 0.35, to0: 0.9 },\n  { from: \"flash\", to: \"retry\", tokens: 6000, from0: 0.3, to0: 0.5 },\n  { from: \"flash\", to: \"waste\", tokens: 10_000, from0: 0.7, to0: 0.88 },\n];\n\nconst STEPS = 22;\n\nconst interpolated = (progress: number): TokenLink[] =>\n  LINKS.map((link) => {\n    const ratio = Math.min(1, Math.max(0, (progress - link.from0) / (link.to0 - link.from0)));\n    return {\n      from: link.from,\n      to: link.to,\n      tokens: Math.round(link.tokens * (1 - (1 - ratio) ** 2)),\n    };\n  });\n\nexport default function Example() {\n  const [step, setStep] = useState(0);\n\n  useEffect(() => {\n    const delay = step === 0 ? 700 : step >= STEPS ? 4200 : 700;\n    const timer = window.setTimeout(\n      () => setStep((value) => (value >= STEPS ? 0 : value + 1)),\n      delay,\n    );\n    return () => window.clearTimeout(timer);\n  }, [step]);\n\n  return (\n    <TokenFlow\n      title=\"Answer a refund question\"\n      streaming={step < STEPS}\n      height={449}\n      sources={SOURCES}\n      models={MODELS}\n      outcomes={OUTCOMES}\n      links={interpolated(step / STEPS)}\n      previous={{ tokens: 381_000, cost: 1.82 }}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| sources | `TokenSource[]` |  | 来源。 |\n| models | `TokenModel[]` |  | 模型。 |\n| outcomes | `TokenOutcome[]` |  | 结果。 |\n| links | `TokenLink[]` |  | 链接。 |\n| previous | `{ tokens?: number; cost?: number }` |  | 上一个。 |\n| unit | `TokenUnit` |  | 单位。 |\n| defaultUnit | `TokenUnit` | `\"tokens\"` | 初始单位。 |\n| onUnitChange | `(unit: TokenUnit) => void` |  | 单位变更 的处理函数。 |\n| streaming | `boolean` | `false` | 是否流式。 |\n| title | `string` | `\"Token flow\"` | 标题文本。 |\n| height | `number` | `400` | 高度。 |\n| className | `string` |  | 额外类名。 |\n| TokenApp.name | `string` |  | 名称。 |\n| TokenApp.path | `string` |  | 路径。 |\n| TokenApp.icon | `ReactNode` |  | 图标。 |\n| TokenApp.color | `string` |  | 颜色。 |\n| TokenApp.tile | `string` |  | 卡片块。 |\n| TokenSource.id | `string` |  | id。 |\n| TokenSource.label | `string` |  | 标签。 |\n| TokenSource.kind | `TokenSourceKind` |  | 类型。 |\n| TokenSource.color | `string` |  | 颜色。 |\n| TokenSource.avatar | `string` |  | 头像。 |\n| TokenSource.apps | `TokenApp[]` |  | 应用。 |\n| TokenSource.total | `number` |  | 总计。 |\n| TokenSource.file | `string` |  | 文件。 |\n| TokenModel.id | `string` |  | id。 |\n| TokenModel.label | `string` |  | 标签。 |\n| TokenModel.logo | `ReactNode` |  | 标识。 |\n| TokenModel.price | `number` |  | 价格。 |\n| TokenModel.color | `string` |  | 颜色。 |\n| TokenOutcome.id | `string` |  | id。 |\n| TokenOutcome.label | `string` |  | 标签。 |\n| TokenOutcome.tone | `TokenOutcomeTone` |  | 语气。 |\n| TokenOutcome.color | `string` |  | 颜色。 |\n| TokenLink.from | `string` |  | 起点。 |\n| TokenLink.to | `string` |  | 目标。 |\n| TokenLink.tokens | `number` |  | token。 |\n| TokenLink.cost | `number` |  | 成本。 |\n| Card.key | `string` |  | 键。 |\n| Card.id | `string` |  | id。 |\n| Card.col | `0 \\| 1 \\| 2` |  | 列。 |\n| Card.index | `number` |  | 索引。 |\n| Card.label | `string` |  | 标签。 |\n| Card.color | `string` |  | 颜色。 |\n| Card.price | `number` |  | 价格。 |\n| Card.source | `TokenSource` |  | 来源。 |\n| Card.model | `TokenModel` |  | 模型。 |\n| Card.outcome | `TokenOutcome` |  | 结果。 |\n| Card.kind | `TokenSourceKind` |  | 类型。 |\n| Card.tone | `TokenOutcomeTone` |  | 语气。 |\n| Flow.key | `string` |  | 键。 |\n| Flow.a | `Card` |  | a。 |\n| Flow.b | `Card` |  | b。 |\n| Flow.tokens | `number` |  | token。 |\n| Flow.cost | `number` |  | 成本。 |\n| Built.cards | `Card[]` |  | 卡片。 |\n| Built.flows | `Flow[]` |  | 流程。 |\n| Built.byKey | `Map<string, Card>` |  | 按键。 |\n| Box.x | `number` |  | x。 |\n| Box.y | `number` |  | y。 |\n| Box.w | `number` |  | w。 |\n| Box.h | `number` |  | h。 |\n| Index.incoming | `Map<string, Flow[]>` |  | 传入。 |\n| Index.outgoing | `Map<string, Flow[]>` |  | 发出。 |\n| Layout.width | `number` |  | 宽度。 |\n| Layout.height | `number` |  | 高度。 |\n| Layout.inner | `number` |  | 内部。 |\n| Layout.compact | `boolean` |  | 是否紧凑。 |\n| Layout.slim | `[boolean, boolean, boolean]` |  | 细。 |\n| Layout.sideW | `number` |  | 侧边宽度。 |\n| Layout.midW | `number` |  | 中间宽度。 |\n| Layout.xs | `[number, number, number]` |  | xs。 |\n| Layout.boxes | `Map<string, Box>` |  | 盒子。 |\n| Layout.scale | `number` |  | 缩放。 |\n| Observed.tok | `number` |  | token。 |\n| Observed.usd | `number` |  | 美元。 |\n| View.shownTok | `number` |  | 已显示 token。 |\n| View.shownUsd | `number` |  | 已显示美元。 |\n| Anim.at | `number` |  | 时间点。 |\n| Anim.links | `Map<string, Observed>` |  | 链接。 |\n| Anim.shown | `Map<string, Observed>` |  | 已显示。 |\n| Anim.total | `Observed` |  | 总计。 |\n| Anim.mix | `number` |  | 组合。 |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Show"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-tflc-draw"
+            },
+            {
+              "name": "ui-tflc-fade"
+            },
+            {
+              "name": "ui-tflc-open"
+            },
+            {
+              "name": "ui-tflc-pixel"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-tflc-draw",
+              "detail": "1100ms var(--ui-tflc-ease) both"
+            },
+            {
+              "name": "ui-tflc-fade",
+              "detail": "140ms ease both"
+            },
+            {
+              "name": "ui-tflc-fade",
+              "detail": "160ms ease both"
+            },
+            {
+              "name": "ui-tflc-fade",
+              "detail": "240ms ease both"
+            },
+            {
+              "name": "ui-tflc-open",
+              "detail": "180ms var(--ui-tflc-ease) both"
+            },
+            {
+              "name": "ui-tflc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "fill-opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "flex-grow",
+              "detail": "500ms var(--ui-tflc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "width",
+              "detail": "400ms var(--ui-tflc-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "500ms var(--ui-tflc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 420px",
+              "detail": "@container ui-tflc (max-width: 420px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

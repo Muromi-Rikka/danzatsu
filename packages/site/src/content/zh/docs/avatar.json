@@ -1,0 +1,23 @@
+{
+  "slug": "avatar",
+  "related": ["badge", "breadcrumb", "button", "calendar"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 人员或 agent 需要一个紧凑的视觉身份\n- 多个参与者应以叠放分组呈现\n- 在线状态或数字可以以角标形式放在头像上"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 重点是名字 – 先显示名字\n- 公司标志属于品牌位，不应放进个人头像\n- 大型个人资料头部 – 用更大的图片并在旁边放名字"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Avatar, AvatarFallback } from \"@danzatsu/agent-ui/avatar\";\n\nexport default function Example() {\n  return (\n    <Avatar aria-label=\"Ada Lovelace\">\n      <AvatarFallback>AL</AvatarFallback>\n    </Avatar>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| size | `AvatarSize` | `\"default\"` | 控制直径，渲染为 data-size：default、sm 或 lg；默认 default。 |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |"
+    }
+  ]
+}

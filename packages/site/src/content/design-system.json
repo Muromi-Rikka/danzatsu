@@ -1,0 +1,1104 @@
+{
+  "pages": [
+    {
+      "key": "overview",
+      "path": "/design-system",
+      "title": "Design System",
+      "lead": "The tokens and primitives behind every Danzatsu component.",
+      "counts": {
+        "cards": 9
+      },
+      "data": {
+        "cards": [
+          {
+            "key": "colors",
+            "path": "/design-system/colors",
+            "title": "Colors",
+            "count": 28
+          },
+          {
+            "key": "typography",
+            "path": "/design-system/typography",
+            "title": "Typography",
+            "count": 7
+          },
+          {
+            "key": "radius",
+            "path": "/design-system/radius",
+            "title": "Radius",
+            "count": 3
+          },
+          {
+            "key": "shadows",
+            "path": "/design-system/shadows",
+            "title": "Shadows",
+            "count": 2
+          },
+          {
+            "key": "spacing",
+            "path": "/design-system/spacing",
+            "title": "Spacing",
+            "count": 12
+          },
+          {
+            "key": "motion",
+            "path": "/design-system/motion",
+            "title": "Motion",
+            "count": 11
+          },
+          {
+            "key": "focus",
+            "path": "/design-system/focus",
+            "title": "Focus",
+            "count": 4
+          },
+          {
+            "key": "layers",
+            "path": "/design-system/layers",
+            "title": "Layers",
+            "count": 2
+          },
+          {
+            "key": "iconography",
+            "path": "/design-system/iconography",
+            "title": "Iconography",
+            "count": 23
+          }
+        ]
+      }
+    },
+    {
+      "key": "colors",
+      "path": "/design-system/colors",
+      "title": "Colors",
+      "lead": "Semantic colors and the nine palette hues, in light and dark.",
+      "counts": {
+        "sections": 6,
+        "rows": 28
+      },
+      "data": {
+        "sections": [
+          {
+            "heading": "Text",
+            "rows": [
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "text",
+                  "light": "rgba(0, 0, 0, 0.88)",
+                  "dark": "rgba(255, 255, 255, 0.9)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Ink",
+                "token": "--dz-ink",
+                "light": "rgba(0, 0, 0, 0.88)",
+                "dark": "rgba(255, 255, 255, 0.9)"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "text",
+                  "light": "rgba(0, 0, 0, 0.45)",
+                  "dark": "rgba(255, 255, 255, 0.46)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Muted",
+                "token": "--dz-muted",
+                "light": "rgba(0, 0, 0, 0.45)",
+                "dark": "rgba(255, 255, 255, 0.46)"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "text",
+                  "light": "rgba(0, 0, 0, 0.3)",
+                  "dark": "rgba(255, 255, 255, 0.3)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Placeholder",
+                "token": "--dz-placeholder",
+                "light": "rgba(0, 0, 0, 0.3)",
+                "dark": "rgba(255, 255, 255, 0.3)"
+              }
+            ]
+          },
+          {
+            "heading": "Surfaces",
+            "rows": [
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#ffffff",
+                  "dark": "#1c1c1e",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Surface",
+                "token": "--dz-surface",
+                "light": "#ffffff",
+                "dark": "#1c1c1e"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "rgba(0, 0, 0, 0.03)",
+                  "dark": "rgba(255, 255, 255, 0.04)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Subtle",
+                "token": "--dz-subtle",
+                "light": "rgba(0, 0, 0, 0.03)",
+                "dark": "rgba(255, 255, 255, 0.04)"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#ffffff",
+                  "dark": "#1f1f22",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Overlay",
+                "token": "--dz-overlay",
+                "light": "#ffffff",
+                "dark": "#1f1f22"
+              }
+            ]
+          },
+          {
+            "heading": "Borders",
+            "rows": [
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "edge",
+                  "light": "rgba(0, 0, 0, 0.08)",
+                  "dark": "rgba(255, 255, 255, 0.14)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Border",
+                "token": "--dz-border",
+                "light": "rgba(0, 0, 0, 0.08)",
+                "dark": "rgba(255, 255, 255, 0.14)"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "edge",
+                  "light": "rgba(0, 0, 0, 0.13)",
+                  "dark": "rgba(255, 255, 255, 0.2)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Border Strong",
+                "token": "--dz-border-strong",
+                "light": "rgba(0, 0, 0, 0.13)",
+                "dark": "rgba(255, 255, 255, 0.2)"
+              }
+            ]
+          },
+          {
+            "heading": "Action",
+            "rows": [
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "text",
+                  "light": "rgba(0, 0, 0, 0.88)",
+                  "dark": "rgba(255, 255, 255, 0.9)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Primary",
+                "token": "--dz-primary",
+                "light": "rgba(0, 0, 0, 0.88)",
+                "dark": "rgba(255, 255, 255, 0.9)"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "on",
+                  "light": "#ffffff",
+                  "dark": "#161618",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "On Primary",
+                "token": "--dz-on-primary",
+                "light": "#ffffff",
+                "dark": "#161618"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "text",
+                  "light": "rgba(0, 96, 226, 0.7)",
+                  "dark": "rgba(77, 141, 255, 0.8)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Focus",
+                "token": "--dz-focus",
+                "light": "rgba(0, 96, 226, 0.7)",
+                "dark": "rgba(77, 141, 255, 0.8)"
+              }
+            ]
+          },
+          {
+            "heading": "Status",
+            "rows": [
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#c4320a",
+                  "dark": "#ff8a7a",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Danger",
+                "token": "--dz-danger",
+                "light": "#c4320a",
+                "dark": "#ff8a7a"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "rgba(240, 68, 56, 0.1)",
+                  "dark": "rgba(255, 107, 95, 0.14)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Danger Soft",
+                "token": "--dz-danger-soft",
+                "light": "rgba(240, 68, 56, 0.1)",
+                "dark": "rgba(255, 107, 95, 0.14)"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#b25e00",
+                  "dark": "#ffb35c",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Warning",
+                "token": "--dz-warning",
+                "light": "#b25e00",
+                "dark": "#ffb35c"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "rgba(242, 138, 46, 0.12)",
+                  "dark": "rgba(242, 161, 92, 0.14)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Warning Soft",
+                "token": "--dz-warning-soft",
+                "light": "rgba(242, 138, 46, 0.12)",
+                "dark": "rgba(242, 161, 92, 0.14)"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#1e8a4f",
+                  "dark": "#7dcf9f",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Success",
+                "token": "--dz-success",
+                "light": "#1e8a4f",
+                "dark": "#7dcf9f"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "rgba(95, 200, 138, 0.14)",
+                  "dark": "rgba(125, 207, 159, 0.14)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Success Soft",
+                "token": "--dz-success-soft",
+                "light": "rgba(95, 200, 138, 0.14)",
+                "dark": "rgba(125, 207, 159, 0.14)"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#0070d6",
+                  "dark": "#4fb0fe",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Info",
+                "token": "--dz-info",
+                "light": "#0070d6",
+                "dark": "#4fb0fe"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "rgba(1, 144, 254, 0.1)",
+                  "dark": "rgba(79, 176, 254, 0.14)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Info Soft",
+                "token": "--dz-info-soft",
+                "light": "rgba(1, 144, 254, 0.1)",
+                "dark": "rgba(79, 176, 254, 0.14)"
+              }
+            ]
+          },
+          {
+            "heading": "Palette",
+            "rows": [
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#0190fe",
+                  "dark": "#4fb0fe",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Blue",
+                "token": "--dz-blue",
+                "light": "#0190fe",
+                "dark": "#4fb0fe"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#5fc88a",
+                  "dark": "#7dcf9f",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Green",
+                "token": "--dz-green",
+                "light": "#5fc88a",
+                "dark": "#7dcf9f"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#e8b000",
+                  "dark": "#e6c24d",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Amber",
+                "token": "--dz-amber",
+                "light": "#e8b000",
+                "dark": "#e6c24d"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#f28a2e",
+                  "dark": "#f2a15c",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Orange",
+                "token": "--dz-orange",
+                "light": "#f28a2e",
+                "dark": "#f2a15c"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#f04438",
+                  "dark": "#ff6b5f",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Red",
+                "token": "--dz-red",
+                "light": "#f04438",
+                "dark": "#ff6b5f"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#ee3e9e",
+                  "dark": "#f06db5",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Pink",
+                "token": "--dz-pink",
+                "light": "#ee3e9e",
+                "dark": "#f06db5"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#a651f0",
+                  "dark": "#b98af0",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Purple",
+                "token": "--dz-purple",
+                "light": "#a651f0",
+                "dark": "#b98af0"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#13b3a0",
+                  "dark": "#4fc3b4",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Teal",
+                "token": "--dz-teal",
+                "light": "#13b3a0",
+                "dark": "#4fc3b4"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#14b3f0",
+                  "dark": "#5cc6ee",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Cyan",
+                "token": "--dz-cyan",
+                "light": "#14b3f0",
+                "dark": "#5cc6ee"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "typography",
+      "path": "/design-system/typography",
+      "title": "Typography",
+      "lead": "The Inter stack, its monospace pair, and the sizes components use most.",
+      "counts": {
+        "sections": 1,
+        "rows": 7
+      },
+      "data": {
+        "sections": [
+          {
+            "rows": [
+              {
+                "preview": {
+                  "type": "type",
+                  "family": "\"Inter\", \"InterVariable\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+                  "text": "Ag"
+                },
+                "name": "Font",
+                "token": "--dz-font",
+                "value": "\"Inter\", \"InterVariable\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+              },
+              {
+                "preview": {
+                  "type": "type",
+                  "family": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+                  "text": "0x",
+                  "mono": true
+                },
+                "name": "Font mono",
+                "token": "--dz-font-mono",
+                "value": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+              },
+              {
+                "preview": {
+                  "type": "type",
+                  "text": "Ag",
+                  "size": "24px"
+                },
+                "name": "24px",
+                "value": "24px"
+              },
+              {
+                "preview": {
+                  "type": "type",
+                  "text": "Ag",
+                  "size": "22px"
+                },
+                "name": "22px",
+                "value": "22px"
+              },
+              {
+                "preview": {
+                  "type": "type",
+                  "text": "Ag",
+                  "size": "20px"
+                },
+                "name": "20px",
+                "value": "20px"
+              },
+              {
+                "preview": {
+                  "type": "type",
+                  "text": "Ag",
+                  "size": "19px"
+                },
+                "name": "19px",
+                "value": "19px"
+              },
+              {
+                "preview": {
+                  "type": "type",
+                  "text": "Ag",
+                  "size": "18px"
+                },
+                "name": "18px",
+                "value": "18px"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "radius",
+      "path": "/design-system/radius",
+      "title": "Radius",
+      "lead": "Three corner sizes for cards, controls and popovers.",
+      "counts": {
+        "sections": 1,
+        "rows": 3
+      },
+      "data": {
+        "sections": [
+          {
+            "rows": [
+              {
+                "preview": {
+                  "type": "corner",
+                  "radius": "5px"
+                },
+                "name": "Radius sm",
+                "token": "--dz-radius-sm",
+                "value": "5px"
+              },
+              {
+                "preview": {
+                  "type": "corner",
+                  "radius": "7px"
+                },
+                "name": "Radius",
+                "token": "--dz-radius",
+                "value": "7px"
+              },
+              {
+                "preview": {
+                  "type": "corner",
+                  "radius": "10px"
+                },
+                "name": "Radius lg",
+                "token": "--dz-radius-lg",
+                "value": "10px"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "shadows",
+      "path": "/design-system/shadows",
+      "title": "Shadows",
+      "lead": "Card and popover elevation, drawn with a hairline edge.",
+      "counts": {
+        "sections": 1,
+        "rows": 2
+      },
+      "data": {
+        "sections": [
+          {
+            "rows": [
+              {
+                "preview": {
+                  "type": "lift",
+                  "light": "0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+                  "dark": "0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.4)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Shadow card",
+                "token": "--dz-shadow-card",
+                "light": "0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+                "dark": "0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.4)"
+              },
+              {
+                "preview": {
+                  "type": "lift",
+                  "light": "0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 8px 24px -6px rgba(0, 0, 0, 0.14), 0 2px 6px -2px rgba(0, 0, 0, 0.06)",
+                  "dark": "0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 12px 32px -8px rgba(0, 0, 0, 0.6)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "Shadow popover",
+                "token": "--dz-shadow-popover",
+                "light": "0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 8px 24px -6px rgba(0, 0, 0, 0.14), 0 2px 6px -2px rgba(0, 0, 0, 0.06)",
+                "dark": "0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 12px 32px -8px rgba(0, 0, 0, 0.6)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "spacing",
+      "path": "/design-system/spacing",
+      "title": "Spacing",
+      "lead": "The pixel steps that gaps and padding actually use across the library.",
+      "counts": {
+        "sections": 1,
+        "rows": 12
+      },
+      "data": {
+        "sections": [
+          {
+            "note": "Values are counted from component CSS; the most common steps come first.",
+            "rows": [
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 12
+                },
+                "name": "8px",
+                "value": "8px"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 9
+                },
+                "name": "6px",
+                "value": "6px"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 6
+                },
+                "name": "4px",
+                "value": "4px"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 15
+                },
+                "name": "10px",
+                "value": "10px"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 18
+                },
+                "name": "12px",
+                "value": "12px"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 3
+                },
+                "name": "2px",
+                "value": "2px"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 24
+                },
+                "name": "16px",
+                "value": "16px"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 21
+                },
+                "name": "14px",
+                "value": "14px"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 7.5
+                },
+                "name": "5px",
+                "value": "5px"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 10.5
+                },
+                "name": "7px",
+                "value": "7px"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 1.5
+                },
+                "name": "1px",
+                "value": "1px"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 4.5
+                },
+                "name": "3px",
+                "value": "3px"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "motion",
+      "path": "/design-system/motion",
+      "title": "Motion",
+      "lead": "One easing curve, and the durations components settle on.",
+      "counts": {
+        "sections": 2,
+        "rows": 11
+      },
+      "data": {
+        "sections": [
+          {
+            "heading": "Easing",
+            "rows": [
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 40
+                },
+                "name": "Ease",
+                "token": "--dz-ease",
+                "value": "cubic-bezier(0.22, 1, 0.36, 1)"
+              }
+            ]
+          },
+          {
+            "heading": "Durations",
+            "rows": [
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 30
+                },
+                "name": "160ms",
+                "value": "160ms"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 30
+                },
+                "name": "200ms",
+                "value": "200ms"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 30
+                },
+                "name": "300ms",
+                "value": "300ms"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 30
+                },
+                "name": "140ms",
+                "value": "140ms"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 30
+                },
+                "name": "240ms",
+                "value": "240ms"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 30
+                },
+                "name": "150ms",
+                "value": "150ms"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 30
+                },
+                "name": "220ms",
+                "value": "220ms"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 30
+                },
+                "name": "420ms",
+                "value": "420ms"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 30
+                },
+                "name": "320ms",
+                "value": "320ms"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 30
+                },
+                "name": "260ms",
+                "value": "260ms"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "focus",
+      "path": "/design-system/focus",
+      "title": "Focus",
+      "lead": "One keyboard ring: color, width, offset and how widely it is used.",
+      "counts": {
+        "sections": 1,
+        "rows": 4
+      },
+      "data": {
+        "sections": [
+          {
+            "rows": [
+              {
+                "preview": {
+                  "type": "ring"
+                },
+                "name": "Color",
+                "token": "--dz-focus",
+                "light": "rgba(0, 96, 226, 0.7)",
+                "dark": "rgba(77, 141, 255, 0.8)"
+              },
+              {
+                "preview": {
+                  "type": "ring"
+                },
+                "name": "Width",
+                "note": "A solid outline follows the control's own corners.",
+                "value": "2px solid rgba(0, 96, 226, 0.7)"
+              },
+              {
+                "preview": {
+                  "type": "ring"
+                },
+                "name": "Offset",
+                "value": "2px"
+              },
+              {
+                "preview": {
+                  "type": "ring"
+                },
+                "name": "Coverage",
+                "note": "Components that declare a keyboard ring.",
+                "value": "305 rules"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "layers",
+      "path": "/design-system/layers",
+      "title": "Layers",
+      "lead": "The cascade layers in the order they are declared.",
+      "counts": {
+        "sections": 1,
+        "rows": 2
+      },
+      "data": {
+        "sections": [
+          {
+            "rows": [
+              {
+                "preview": {
+                  "type": "stack",
+                  "depth": 2
+                },
+                "name": "ui-sdk",
+                "value": "ui-sdk"
+              },
+              {
+                "preview": {
+                  "type": "stack",
+                  "depth": 1
+                },
+                "name": "Unlayered",
+                "value": "Unlayered"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "iconography",
+      "path": "/design-system/iconography",
+      "title": "Iconography",
+      "lead": "The site's own SVG icons; each component draws its own marks.",
+      "counts": {
+        "sections": 1,
+        "rows": 0,
+        "icons": 23
+      },
+      "data": {
+        "sections": [
+          {
+            "note": "Every icon is inline SVG and needs no icon package."
+          }
+        ],
+        "icons": [
+          {
+            "name": "SearchIcon",
+            "title": "Search"
+          },
+          {
+            "name": "MenuIcon",
+            "title": "Menu"
+          },
+          {
+            "name": "ChevronDownIcon",
+            "title": "Chevron Down"
+          },
+          {
+            "name": "ChevronRightIcon",
+            "title": "Chevron Right"
+          },
+          {
+            "name": "ChevronLeftIcon",
+            "title": "Chevron Left"
+          },
+          {
+            "name": "BookmarkIcon",
+            "title": "Bookmark"
+          },
+          {
+            "name": "ArrowRightIcon",
+            "title": "Arrow Right"
+          },
+          {
+            "name": "SunIcon",
+            "title": "Sun"
+          },
+          {
+            "name": "MoonIcon",
+            "title": "Moon"
+          },
+          {
+            "name": "MonitorIcon",
+            "title": "Monitor"
+          },
+          {
+            "name": "CopyIcon",
+            "title": "Copy"
+          },
+          {
+            "name": "CheckIcon",
+            "title": "Check"
+          },
+          {
+            "name": "GithubIcon",
+            "title": "Github"
+          },
+          {
+            "name": "PanelLeftCloseIcon",
+            "title": "Panel Left Close"
+          },
+          {
+            "name": "PanelLeftOpenIcon",
+            "title": "Panel Left Open"
+          },
+          {
+            "name": "PlusIcon",
+            "title": "Plus"
+          },
+          {
+            "name": "MinusIcon",
+            "title": "Minus"
+          },
+          {
+            "name": "PackageIcon",
+            "title": "Package"
+          },
+          {
+            "name": "FileIcon",
+            "title": "File"
+          },
+          {
+            "name": "GridIcon",
+            "title": "Grid"
+          },
+          {
+            "name": "CodeIcon",
+            "title": "Code"
+          },
+          {
+            "name": "ResetIcon",
+            "title": "Reset"
+          },
+          {
+            "name": "EyeIcon",
+            "title": "Eye"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "slug": "agent-recap",
+  "related": ["approval-card", "approval-gates", "permission-request", "autonomy-dial"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- The first thing people see when they come back to agents that kept working – in the morning, after a meeting, after a weekend\n- A catch-up where the few things that need a decision come first and can be decided right there\n- Showing that the agents were busy without making people read every step"
+    },
+    {
+      "title": "When not to use",
+      "body": "- A live feed of what agents are doing right now – use Agent Monitor or Agent Lanes\n- A full log with undo for every change – use Agent Ledger\n- Decisions without the rest of the night – use Agent Inbox"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  AgentRecap,\n  type RecapAction,\n  type RecapEvent,\n} from \"@danzatsu/agent-ui-blocks/agent-recap\";\n\nfunction Mark({ letter }: { letter: string }) {\n  return (\n    <svg width=\"18\" height=\"18\" viewBox=\"0 0 18 18\" aria-hidden=\"true\">\n      <circle cx=\"9\" cy=\"9\" r=\"7\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.4\" />\n      <text x=\"9\" y=\"12.2\" textAnchor=\"middle\" fontSize=\"8\" fill=\"currentColor\">\n        {letter}\n      </text>\n    </svg>\n  );\n}\n\nconst EVENTS: RecapEvent[] = [\n  {\n    id: \"refund\",\n    kind: \"needs\",\n    at: \"2026-11-25T02:14\",\n    title: \"Refund $240 to Acme Corp\",\n    detail: \"Support agent · over the $200 auto-approve limit\",\n    logo: <Mark letter=\"S\" />,\n    action: \"Approve\",\n    doneLabel: \"Approved\",\n  },\n  {\n    id: \"merge\",\n    kind: \"needs\",\n    at: \"2026-11-25T04:37\",\n    title: \"Merge the checkout fix\",\n    detail: \"All 212 tests green · needs a code owner\",\n    logo: <Mark letter=\"G\" />,\n    action: \"Merge\",\n    doneLabel: \"Merged\",\n  },\n  {\n    id: \"sync\",\n    kind: \"failed\",\n    at: \"2026-11-25T03:02\",\n    title: \"Contact sync to the CRM\",\n    detail: \"Token expired after 1,284 of 3,900 contacts\",\n    logo: <Mark letter=\"C\" />,\n  },\n  {\n    id: \"tickets\",\n    kind: \"done\",\n    at: \"2026-11-24T19:05\",\n    title: \"Answered support tickets\",\n    detail: \"first reply in 2 min\",\n    count: 38,\n    logo: <Mark letter=\"S\" />,\n  },\n];\n\nexport default function Example() {\n  const [line, setLine] = useState(\"Overnight: two approvals, one retry, 38 tickets.\");\n\n  const handle = async (event: RecapEvent, action: RecapAction) => {\n    if (action === \"primary\" && event.kind === \"failed\") {\n      setLine(`Retrying ${event.title}…`);\n      const { promise, resolve } = Promise.withResolvers<void>();\n      window.setTimeout(resolve, 1500);\n      await promise;\n      setLine(`${event.title} retried from the start.`);\n      return;\n    }\n    setLine(action === \"review\" ? `Reviewing ${event.title}.` : `${event.title} handled.`);\n  };\n\n  return (\n    <div style={{ display: \"grid\", gap: 12 }}>\n      <span>{line}</span>\n      <AgentRecap\n        events={EVENTS}\n        since=\"2026-11-24T18:40\"\n        until=\"2026-11-25T08:10\"\n        locale=\"en-US\"\n        onAction={handle}\n        onUndo={(event) => setLine(`Undid ${event.title}.`)}\n        onRedo={(event) => setLine(`Redid ${event.title}.`)}\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| events | `RecapEvent[]` |  | The events. |\n| since | `Date \\| string \\| number` |  | The since. |\n| until | `Date \\| string \\| number` |  | The until. |\n| onAction | `(event: RecapEvent, action: RecapAction) => void \\| Promise<void>` |  | Handler for action. |\n| onUndo | `(event: RecapEvent) => void` |  | Handler for undo. |\n| onRedo | `(event: RecapEvent) => void` |  | Handler for redo. |\n| limit | `number` | `3` | The limit. |\n| replay | `number` | `1800` | The replay. |\n| title | `string` | `\"While you were away\"` | Heading text. |\n| locale | `string` |  | The locale. |\n| className | `string` |  | Extra class names. |\n| RecapEvent.id | `string` |  | The id. |\n| RecapEvent.at | `Date \\| string \\| number` |  | The at. |\n| RecapEvent.kind | `RecapKind` |  | The kind. |\n| RecapEvent.title | `string` |  | Heading text. |\n| RecapEvent.detail | `string` |  | The detail. |\n| RecapEvent.logo | `ReactNode` |  | The logo. |\n| RecapEvent.count | `number` |  | The count. |\n| RecapEvent.action | `string` |  | The action. |\n| RecapEvent.doneLabel | `string` |  | The done label. |\n| Placed.event | `RecapEvent` |  | The event. |\n| Placed.at | `number` |  | The at. |\n| Placed.x | `number` |  | The x. |\n| Placed.weight | `number` |  | The weight. |\n| Peak.y | `number` |  | The y. |\n| Peak.sigma | `number` |  | The sigma. |\n| Chart.line | `string` |  | The line. |\n| Chart.area | `string` |  | The area. |\n| Chart.dots | `Array<{ id: string; kind: RecapKind; x: number; y: number }>` |  | The dots. |\n| Chart.grid | `{ horizontal: number[]; vertical: number[] }` |  | The grid. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Summary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-rcp-pop"
+            },
+            {
+              "name": "ui-rcp-spin"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-rcp-pop",
+              "detail": "140ms ease both"
+            },
+            {
+              "name": "ui-rcp-spin",
+              "detail": "700ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "filter",
+              "detail": "320ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "320ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "360ms var(--ui-rcp-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "420ms var(--ui-rcp-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 640px",
+              "detail": "@container ui-rcp (max-width: 640px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

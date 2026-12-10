@@ -1,0 +1,27 @@
+---
+const { framework, href, openLabel } = Astro.props as {
+  framework: "react" | "solid" | "angular" | "vue";
+  href: string;
+  openLabel: string;
+};
+const LABELS = { react: "React", solid: "Solid", angular: "Angular", vue: "Vue" } as const;
+const label = LABELS[framework];
+---
+
+<div class="compare__pane" data-framework={framework}>
+  <div class="compare__label">
+    <span>{label}</span>
+    <a
+      class="compare__open"
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`${openLabel} · ${label}`}
+    >{openLabel}</a>
+  </div>
+  <div class="compare__stage">
+    <div class="compare__frame">
+      <slot />
+    </div>
+  </div>
+</div>

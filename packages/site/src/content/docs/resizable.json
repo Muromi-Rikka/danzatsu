@@ -1,0 +1,50 @@
+{
+  "slug": "resizable",
+  "related": ["scroll-area", "select", "separator", "sheet"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Two panels share one window with a draggable divider, like a file tree beside a preview\n- A log or terminal region should change height by dragging\n- A panel needs a minimum size, or collapses down to its title bar"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Fixed sizes are fine – a plain grid or flex layout does the job\n- The content is just a long scrollable list – use ScrollArea\n- The whole page needs column navigation – use Sidebar"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { ResizableHandle, ResizablePanel, ResizablePanelGroup } from \"@danzatsu/agent-ui/resizable\";\n\nconst panel = {\n  display: \"grid\",\n  placeItems: \"center\",\n  height: \"100%\",\n  background: \"#f4f4f5\",\n  color: \"#18181b\",\n  fontSize: 13,\n};\n\nexport default function Example() {\n  return (\n    <div style={{ width: \"100%\", maxWidth: 560, height: 240 }}>\n      <ResizablePanelGroup>\n        <ResizablePanel defaultSize={30}>\n          <div style={panel}>Files</div>\n        </ResizablePanel>\n        <ResizableHandle withHandle />\n        <ResizablePanel defaultSize={70}>\n          <div style={panel}>Preview</div>\n        </ResizablePanel>\n      </ResizablePanelGroup>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| direction | `ResizableDirection` | `\"horizontal\"` | The direction. |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |\n| children | `ReactNode` |  | Content inside. |\n| ResizablePanelProps.unstyled | `boolean` |  | Whether unstyled. |\n| ResizablePanelProps.className | `string` |  | Extra class names. |\n| ResizablePanelProps.children | `ReactNode` |  | Content inside. |\n| ResizableHandleProps.withHandle | `boolean` |  | Whether with handle. |\n| ResizableHandleProps.unstyled | `boolean` |  | Whether unstyled. |\n| ResizableHandleProps.className | `string` |  | Extra class names. |\n| ResizableHandleProps.children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

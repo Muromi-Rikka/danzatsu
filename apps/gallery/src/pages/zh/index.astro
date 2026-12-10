@@ -1,0 +1,10 @@
+---
+import SiteLayout from "@danzatsu/site/astro/SiteLayout";
+import SiteIsland from "@danzatsu/site/astro/SiteIsland";
+import { APP_ROUTES } from "@danzatsu/site/routes";
+const home = APP_ROUTES.find((route) => route.path === "/zh")!;
+---
+
+<SiteLayout locale="zh" title={home.title}>
+  <SiteIsland client:only="react" locale="zh" />
+</SiteLayout>

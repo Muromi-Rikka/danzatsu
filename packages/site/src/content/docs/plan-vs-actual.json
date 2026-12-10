@@ -1,0 +1,191 @@
+{
+  "slug": "plan-vs-actual",
+  "related": ["scheduled-runs", "rate-limit-planner", "handoff-swimlanes", "agent-timing"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Showing whether an agent's run keeps to its plan – and if not, which step made it late\n- Plans with steps that wait for each other, where one overrun pushes everything after it\n- Giving people an honest expected finish time while the run is still going"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Where the time and money of each call go – use Trace Waterfall\n- Reviewing or editing the plan before it runs – use Agent Plan\n- Several agents working side by side – use Agent Lanes"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport { PlanVsActual, type PlanStep } from \"@danzatsu/agent-ui-blocks/plan-vs-actual\";\n\ninterface DemoStep {\n  id: string;\n  title: string;\n  plan: number;\n  planCost: number;\n  deps?: string[];\n  took: number;\n  spent: number;\n}\n\nconst DEMO: DemoStep[] = [\n  { id: \"brief\", title: \"Read the brief\", plan: 20_000, planCost: 0.04, took: 16_000, spent: 0.03 },\n  {\n    id: \"copy\",\n    title: \"Draft the copy\",\n    plan: 40_000,\n    planCost: 0.18,\n    deps: [\"brief\"],\n    took: 52_000,\n    spent: 0.23,\n  },\n  {\n    id: \"layout\",\n    title: \"Build the layout\",\n    plan: 60_000,\n    planCost: 0.32,\n    deps: [\"brief\"],\n    took: 85_000,\n    spent: 0.47,\n  },\n  {\n    id: \"tests\",\n    title: \"Write the tests\",\n    plan: 30_000,\n    planCost: 0.1,\n    deps: [\"copy\"],\n    took: 28_000,\n    spent: 0.09,\n  },\n  {\n    id: \"stripe\",\n    title: \"Wire up Stripe\",\n    plan: 45_000,\n    planCost: 0.16,\n    deps: [\"layout\"],\n    took: 38_000,\n    spent: 0.14,\n  },\n  {\n    id: \"run\",\n    title: \"Run tests and fix\",\n    plan: 35_000,\n    planCost: 0.2,\n    deps: [\"stripe\", \"tests\"],\n    took: 55_000,\n    spent: 0.31,\n  },\n  {\n    id: \"pr\",\n    title: \"Open the pull request\",\n    plan: 15_000,\n    planCost: 0.03,\n    deps: [\"run\"],\n    took: 14_000,\n    spent: 0.03,\n  },\n];\n\nconst TIMELINE = (() => {\n  const ends = new Map<string, number>();\n  return DEMO.map((step) => {\n    const start = Math.max(0, ...(step.deps ?? []).map((id) => (ends.get(id) ?? 0) + 1000));\n    const end = start + step.took;\n    ends.set(step.id, end);\n    return { start, end };\n  });\n})();\nconst END = Math.max(...TIMELINE.map((at) => at.end));\n\n/** The clock ticks every second, moving the run forward ten seconds at a time. */\nexport default function Example() {\n  const [now, setNow] = useState(0);\n\n  useEffect(() => {\n    const timer = setInterval(() => {\n      setNow((clock) => (clock >= END + 30_000 ? 0 : clock + 10_000));\n    }, 1000);\n    return () => clearInterval(timer);\n  }, []);\n\n  const steps: PlanStep[] = DEMO.map((step, index) => {\n    const at = TIMELINE[index] ?? { start: 0, end: 0 };\n    const started = at.start <= now;\n    return {\n      id: step.id,\n      title: step.title,\n      plan: step.plan,\n      deps: step.deps,\n      planCost: step.planCost,\n      start: started ? at.start : undefined,\n      end: at.end <= now ? at.end : undefined,\n      cost: started ? step.spent * Math.min(1, (now - at.start) / step.took) : undefined,\n    };\n  });\n\n  return <PlanVsActual steps={steps} now={now} task=\"Ship the pricing page\" />;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| steps | `PlanStep[]` |  | The steps. |\n| now | `number` | `0` | Clock in milliseconds. |\n| task | `string` |  | The task. |\n| renderTime | `(ms: number) => string` |  | Formats time. |\n| renderCost | `(usd: number) => string` |  | Formats cost. |\n| title | `string` | `\"Plan vs actual\"` | Heading text. |\n| className | `string` |  | Extra class names. |\n| PlanStep.id | `string` |  | The id. |\n| PlanStep.title | `string` |  | Heading text. |\n| PlanStep.plan | `number` |  | The plan. |\n| PlanStep.deps | `string[]` |  | The deps. |\n| PlanStep.start | `number` |  | The start. |\n| PlanStep.end | `number` |  | The end. |\n| PlanStep.icon | `ReactNode` |  | The icon. |\n| PlanStep.cost | `number` |  | The cost. |\n| PlanStep.planCost | `number` |  | The plan cost. |\n| Placed.step | `PlanStep` |  | The step. |\n| Placed.index | `number` |  | The index. |\n| Placed.planStart | `number` |  | The plan start. |\n| Placed.planEnd | `number` |  | The plan end. |\n| Placed.start | `number` |  | The start. |\n| Placed.end | `number` |  | The end. |\n| Placed.status | `RowStatus` |  | The status. |\n| Link.key | `string` |  | The key. |\n| Link.from | `number` |  | The from. |\n| Link.to | `number` |  | The to. |\n| Link.a0 | `number` |  | The a0. |\n| Link.a1 | `number` |  | The a1. |\n| Link.b0 | `number` |  | The b0. |\n| Axis.range | `number` |  | The range. |\n| Axis.ticks | `number[]` |  | The ticks. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "list"
+            },
+            {
+              "name": "listitem"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-pvac-draw"
+            },
+            {
+              "name": "ui-pvac-fade"
+            },
+            {
+              "name": "ui-pvac-glow"
+            },
+            {
+              "name": "ui-pvac-pop"
+            },
+            {
+              "name": "ui-pvac-shine"
+            },
+            {
+              "name": "ui-pvac-spin"
+            },
+            {
+              "name": "ui-pvac-sweep"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-pvac-draw",
+              "detail": "260ms var(--ui-pvac-ease) both"
+            },
+            {
+              "name": "ui-pvac-fade",
+              "detail": "200ms ease both"
+            },
+            {
+              "name": "ui-pvac-fade",
+              "detail": "300ms ease both"
+            },
+            {
+              "name": "ui-pvac-fade",
+              "detail": "320ms ease both"
+            },
+            {
+              "name": "ui-pvac-fade",
+              "detail": "420ms ease both"
+            },
+            {
+              "name": "ui-pvac-glow",
+              "detail": "1100ms ease-in-out infinite alternate"
+            },
+            {
+              "name": "ui-pvac-pop",
+              "detail": "180ms var(--ui-pvac-ease) both"
+            },
+            {
+              "name": "ui-pvac-pop",
+              "detail": "220ms var(--ui-pvac-ease) both"
+            },
+            {
+              "name": "ui-pvac-pop",
+              "detail": "240ms var(--ui-pvac-ease) both"
+            },
+            {
+              "name": "ui-pvac-shine",
+              "detail": "900ms linear infinite"
+            },
+            {
+              "name": "ui-pvac-spin",
+              "detail": "900ms linear infinite !important"
+            },
+            {
+              "name": "ui-pvac-sweep",
+              "detail": "1500ms linear infinite"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "--ui-pvac-range",
+              "detail": "700ms var(--ui-pvac-ease)"
+            },
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 560px",
+              "detail": "@container ui-pvac (max-width: 560px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

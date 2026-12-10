@@ -1,0 +1,45 @@
+{
+  "slug": "toggle-group",
+  "related": ["tooltip", "accordion", "alert", "alert-dialog"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 多个相关的切换项共用一个 Tab 停靠点与方向键\n- 一个或多个按钮保持按下的格式工具栏\n- 由两到五个短标签组成的视图切换"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 彼此独立、各自生效的设置 – 用 Checkbox\n- 只执行一次且不保留状态的命令 – 用 Button\n- 选项太多、需要搜索 – 用 Select"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { ToggleGroup, ToggleGroupItem } from \"@danzatsu/agent-ui/toggle-group\";\n\nexport default function Example() {\n  return (\n    <ToggleGroup type=\"single\" defaultValue=\"left\" aria-label=\"Panel position\">\n      <ToggleGroupItem value=\"left\">Left</ToggleGroupItem>\n      <ToggleGroupItem value=\"center\">Center</ToggleGroupItem>\n      <ToggleGroupItem value=\"right\">Right</ToggleGroupItem>\n    </ToggleGroup>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| type | `ToggleGroupType` | `\"single\"` | 选择模式：single 只允许一个项按下，multiple 允许多个项同时按下；默认 single。 |\n| value | `string \\| string[]` |  | 受控的按下值：single 为字符串，multiple 为字符串数组。 |\n| defaultValue | `string \\| string[]` |  | 非受控时的初始按下值，形式同 value。 |\n| onValueChange | `(value: string \\| string[]) => void` |  | 按下值变化时调用；single 收到字符串，multiple 收到字符串数组。 |\n| variant | `ToggleGroupVariant` | `\"default\"` | 透传给每个项的外观变体：default 或 outline；默认 default。 |\n| size | `ToggleGroupSize` | `\"default\"` | 透传给每个项的高度，渲染为 data-size：default、sm 或 lg；默认 default。 |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| children | `ReactNode` |  | 渲染在分组内的切换项。 |\n| ToggleGroupItemProps.variant | `ToggleGroupVariant` |  | 覆盖分组的外观变体：default 或 outline。 |\n| ToggleGroupItemProps.size | `ToggleGroupSize` |  | 覆盖分组的高度：default、sm 或 lg。 |\n| ToggleGroupItemProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| ToggleGroupItemProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| ToggleGroupItemProps.children | `ReactNode` |  | 切换项内的标签或图标。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "color",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

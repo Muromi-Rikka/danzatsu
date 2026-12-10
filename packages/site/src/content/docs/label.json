@@ -1,0 +1,23 @@
+{
+  "slug": "label",
+  "related": ["menubar", "navigation-menu", "pagination", "popover"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Every form control needs a visible name that focuses the field when clicked\n- A required or optional note belongs with the name\n- A disabled field should dim its name as well"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The text is a heading, not a control name – use a heading element\n- A tooltip explains a control – use Tooltip\n- A placeholder already names the search box – a label is still better, but not required"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Label } from \"@danzatsu/agent-ui/label\";\n\nexport default function Example() {\n  return <Label htmlFor=\"run-name\">Run name</Label>;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |"
+    }
+  ]
+}

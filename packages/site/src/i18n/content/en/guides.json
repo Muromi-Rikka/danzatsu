@@ -1,0 +1,492 @@
+{
+  "pages": [
+    {
+      "key": "introduction",
+      "path": "/docs",
+      "title": "Introduction",
+      "lead": "What Danzatsu is, how the library is organized and how to read a component page.",
+      "sections": [
+        {
+          "heading": "What Danzatsu is",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "Danzatsu is a React 19 component library for the interfaces AI products need: agent runs, tools, cost, approvals and chat."
+            },
+            {
+              "kind": "p",
+              "text": "Each component is one directory under `packages/agent-ui/src/<slug>/` for a primitive or `packages/agent-ui-blocks/src/<slug>/` for a block, holding `<slug>.tsx`, `<slug>.test.tsx` and `index.ts`. Its stylesheet lives in `packages/agent-ui-core/css/<slug>/<slug>.css`; the component imports it by package path, and the gallery previews exactly that source."
+            }
+          ]
+        },
+        {
+          "heading": "How it is organized",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "`{{components}}` components fall into `{{groups}}` groups."
+            },
+            {
+              "kind": "groups",
+              "columns": ["Group", "Components"]
+            },
+            {
+              "kind": "p",
+              "text": "The metadata package is `@danzatsu/agent-ui-core`. `AGENT_COMPONENTS` in `packages/agent-ui-core/src/manifest.ts` lists every component's `slug`, `title`, `exportName`, `summary` and `layer` (`primitive` or `block`); `packages/agent-ui/src/manifest.ts` and `packages/agent-ui-blocks/src/manifest.ts` add `load`, a dynamic `import()`, for each package's components."
+            }
+          ]
+        },
+        {
+          "heading": "Reading a component page",
+          "blocks": [
+            {
+              "kind": "list",
+              "items": [
+                "Preview and Code tabs; Code shows the gallery demo page source, not the library source.",
+                "`R` resets the preview.",
+                "An Import line with a copy button.",
+                "Usage, a short snippet.",
+                "Examples, each previewed live.",
+                "The API reference table.",
+                "The Keyboard table.",
+                "Accessibility, Motion and Responsive groups.",
+                "Related cards at the end."
+              ]
+            },
+            {
+              "kind": "p",
+              "text": "`⌘K`, or `/` outside a text field, focuses the sidebar search; arrow keys move through the results and Enter opens one."
+            }
+          ]
+        },
+        {
+          "heading": "The design system",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "The `--dz-*` palette drives every component. `/design-system` holds 10 pages, all generated from `design-system.css` and the component CSS, with light and dark values side by side."
+            },
+            {
+              "kind": "links",
+              "items": [
+                {
+                  "label": "Design system",
+                  "href": "/design-system",
+                  "detail": "Colors, type, radius, shadows, motion, focus and the icon set."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Next steps",
+          "blocks": [
+            {
+              "kind": "links",
+              "items": [
+                {
+                  "label": "Installation",
+                  "href": "/docs/installation",
+                  "detail": "Add the package, or copy one component by hand."
+                },
+                {
+                  "label": "Theming",
+                  "href": "/docs/theming",
+                  "detail": "The palette and each component's own variables."
+                },
+                {
+                  "label": "Using with AI",
+                  "href": "/docs/using-with-ai",
+                  "detail": "What to hand a coding agent."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "installation",
+      "path": "/docs/installation",
+      "title": "Installation",
+      "lead": "Add the primitive or block package to a React 19 project.",
+      "sections": [
+        {
+          "heading": "Requirements",
+          "blocks": [
+            {
+              "kind": "list",
+              "items": [
+                "React 19 and TypeScript.",
+                "A bundler that imports CSS from TSX, such as Vite or Next.",
+                "No Tailwind, animation library or icon package.",
+                "A few components bring their own dependencies; see Dependencies below."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Add the package",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "`@danzatsu/agent-ui` ships the 47 primitives; `@danzatsu/agent-ui-blocks` ships the 81 composite blocks. Both are published to npm, with `@danzatsu/agent-ui-core`."
+            },
+            {
+              "kind": "code",
+              "language": "json",
+              "filename": "package.json",
+              "code": "{\n  \"dependencies\": {\n    \"@danzatsu/agent-ui\": \"^0.1.0\",\n    \"@danzatsu/agent-ui-blocks\": \"^0.1.0\",\n    \"@danzatsu/agent-ui-core\": \"^0.1.0\"\n  }\n}"
+            },
+            {
+              "kind": "p",
+              "text": "Run `npm install`. Inside this Bun workspace, reference them with `workspace:*` instead."
+            }
+          ]
+        },
+        {
+          "heading": "Import one component",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "Each package exports `./*` to `dist/*/index.js`, so every component is imported on its own; there is no barrel file."
+            },
+            {
+              "kind": "code",
+              "language": "tsx",
+              "filename": "CheckoutFix.tsx",
+              "code": "import { Button } from \"@danzatsu/agent-ui/button\";\nimport { AgentTree } from \"@danzatsu/agent-ui-blocks/agent-tree\";\n\n<Button>Retry</Button>;\n<AgentTree root={root} title=\"Checkout fix\" />;"
+            },
+            {
+              "kind": "p",
+              "text": "The component imports its own stylesheet from its TSX, so you never add the component CSS yourself."
+            }
+          ]
+        },
+        {
+          "heading": "Global styles (optional)",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "`design-system.css` defines the `--dz-*` palette — 28 colors, 2 fonts, 3 radii, 2 shadows and one easing curve — plus the dark block. Without it every component uses its own fallbacks and stays light."
+            },
+            {
+              "kind": "p",
+              "text": "`tokens.css` adds `@layer ui-sdk`, the hidden-popup correction, a `2px` focus ring and the `prefers-reduced-motion` / `[data-motion=\"off\"]` switches."
+            },
+            {
+              "kind": "code",
+              "language": "ts",
+              "filename": "main.tsx",
+              "code": "import \"@danzatsu/agent-ui-core/tokens.css\";\nimport \"@danzatsu/agent-ui-core/design-system.css\";"
+            }
+          ]
+        },
+        {
+          "heading": "Dependencies",
+          "blocks": [
+            {
+              "kind": "table",
+              "columns": ["Component", "Extra packages"],
+              "rows": [
+                [
+                  "`code-block`",
+                  "`shiki`, `@shikijs/langs`, `@shikijs/themes`, `@shikijs/transformers`"
+                ],
+                [
+                  "`agent-queue`, `agent-recap`, `delegate-board`, `inline-diff`",
+                  "`@ui-sdk/core`, `@ui-sdk/react`"
+                ],
+                ["every component", "`react`, `react-dom` (peer)"]
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Copy one component by hand",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "Primitives import shared helpers from `@danzatsu/agent-ui-core/lib`; blocks also use their package's `../lib/css`, `../lib/now`, `../lib/use-change` and `../lib/model-marks`. When you copy a component directory, take the `src/lib/` files it imports and its stylesheet from `@danzatsu/agent-ui-core/css/<slug>/<slug>.css`."
+            },
+            {
+              "kind": "p",
+              "text": "`packages/agent-ui/src/manifest.ts` indexes the 47 primitives; `packages/agent-ui-blocks/src/manifest.ts` indexes the 81 blocks."
+            }
+          ]
+        },
+        {
+          "heading": "Next steps",
+          "blocks": [
+            {
+              "kind": "links",
+              "items": [
+                {
+                  "label": "Theming",
+                  "href": "/docs/theming",
+                  "detail": "Change the palette and one component's variables."
+                },
+                {
+                  "label": "Using with AI",
+                  "href": "/docs/using-with-ai",
+                  "detail": "The manifest, the import line and the files to hand over."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "theming",
+      "path": "/docs/theming",
+      "title": "Theming",
+      "lead": "Change the palette and each component's own variables, in light and dark.",
+      "sections": [
+        {
+          "heading": "Tokens",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "`--dz-*` splits into six groups — text, surfaces, borders, action, status and the nine-hue palette — plus type, radius, shadows and motion."
+            },
+            {
+              "kind": "table",
+              "columns": ["Group", "Tokens", "Values"],
+              "rows": [
+                ["Text", "`--dz-ink`, `--dz-muted`, `--dz-placeholder`", "Colors"],
+                ["Surfaces", "`--dz-surface`, `--dz-subtle`, `--dz-overlay`", "Colors"],
+                ["Borders", "`--dz-border`, `--dz-border-strong`", "Colors"],
+                ["Action", "`--dz-primary`, `--dz-on-primary`, `--dz-focus`", "Colors"],
+                [
+                  "Status",
+                  "`--dz-danger`, `--dz-warning`, `--dz-success`, `--dz-info` and each `-soft`",
+                  "Colors"
+                ],
+                [
+                  "Palette",
+                  "`--dz-blue`, `--dz-green`, `--dz-amber`, `--dz-orange`, `--dz-red`, `--dz-pink`, `--dz-purple`, `--dz-teal`, `--dz-cyan`",
+                  "Colors"
+                ],
+                ["Type", "`--dz-font`, `--dz-font-mono`", "Typography"],
+                ["Radius", "`--dz-radius-sm`, `--dz-radius`, `--dz-radius-lg`", "Radius"],
+                ["Shadows", "`--dz-shadow-card`, `--dz-shadow-popover`", "Shadows"],
+                ["Motion", "`--dz-ease`", "Motion"]
+              ]
+            },
+            {
+              "kind": "links",
+              "items": [
+                { "label": "Colors", "href": "/design-system/colors" },
+                { "label": "Typography", "href": "/design-system/typography" },
+                { "label": "Radius", "href": "/design-system/radius" },
+                { "label": "Shadows", "href": "/design-system/shadows" },
+                { "label": "Motion", "href": "/design-system/motion" }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Dark mode",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "The dark block is selected with `:is(.dark, [data-theme=\"dark\"])`. Put the class or the attribute on an ancestor, usually `<html>`, and the whole subtree switches; the gallery uses `data-theme`."
+            },
+            {
+              "kind": "code",
+              "language": "css",
+              "filename": "globals.css",
+              "code": ":root {\n  --dz-primary: #4f46e5;\n  --dz-focus: rgba(79, 70, 229, 0.6);\n}\n\n.dark {\n  --dz-primary: #a5b4fc;\n  --dz-on-primary: #1e1b4b;\n}"
+            }
+          ]
+        },
+        {
+          "heading": "Component variables",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "Each component declares its variables on its own root class with a short prefix, reading from `--dz-*` with a fallback. Chat Composer's `.ui-ccc`, for example, sets `--ui-ccc-card: var(--dz-surface, #ffffff);`, `--ui-ccc-ink: var(--dz-ink, rgba(0, 0, 0, 0.88));` and `--ui-ccc-line: var(--dz-border, rgba(0, 0, 0, 0.06));`. The full list sits at the top of the component's CSS."
+            },
+            {
+              "kind": "code",
+              "language": "css",
+              "code": "--ui-ccc-ink: var(--dz-ink, rgba(0, 0, 0, 0.88));"
+            }
+          ]
+        },
+        {
+          "heading": "Override one component",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "Prefix the component class with one more selector, so the override does not depend on stylesheet order. Write the dark values separately."
+            },
+            {
+              "kind": "code",
+              "language": "css",
+              "code": "body .ui-ccc {\n  --ui-ccc-ink: #1e1b4b;\n  --ui-ccc-accent: #4f46e5;\n}\n\n.dark .ui-ccc {\n  --ui-ccc-tray: #19191b;\n  --ui-ccc-ink: #ededed;\n}"
+            }
+          ]
+        },
+        {
+          "heading": "Fonts, radius and motion",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "Type, radius and motion tokens work the same way: override `--dz-font`, `--dz-radius` or `--dz-ease` on a container and everything below follows. Motion also stops under `prefers-reduced-motion` and `[data-motion=\"off\"]`; see Accessibility."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "accessibility",
+      "path": "/docs/accessibility",
+      "title": "Accessibility",
+      "lead": "Keyboard support, focus handling and reduced motion.",
+      "sections": [
+        {
+          "heading": "Principles",
+          "blocks": [
+            {
+              "kind": "list",
+              "items": [
+                "Native elements first: a button stays a button.",
+                "The focus ring appears on `:focus-visible` only.",
+                "Every control has an accessible name; icon-only buttons carry `aria-label`.",
+                "State changes announce themselves with `aria-live=\"polite\"`.",
+                "Color never carries state alone; a badge or a word says the same thing."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "Focus",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "`tokens.css` defines one ring — `outline: 2px solid rgba(0, 96, 226, 0.7); outline-offset: 2px;` — and components do not draw their own."
+            },
+            {
+              "kind": "code",
+              "language": "css",
+              "code": "outline: 2px solid rgba(0, 96, 226, 0.7);\noutline-offset: 2px;"
+            },
+            {
+              "kind": "links",
+              "items": [{ "label": "Focus tokens", "href": "/design-system/focus" }]
+            }
+          ]
+        },
+        {
+          "heading": "Keyboard",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "The Keyboard table on each component page is the authority. The habits hold across the library: Tab moves focus, Enter or Space activates, Escape closes, arrow keys move inside a composite widget, and Home or End jumps to the first or last item."
+            }
+          ]
+        },
+        {
+          "heading": "Reduced motion",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "Under `@media (prefers-reduced-motion: reduce)`, animation and transition durations drop to `0.01ms`, loops run once and `scroll-behavior` turns to `auto`. An ancestor with `data-motion=\"off\"` does the same. State changes still land; only the movement goes."
+            },
+            {
+              "kind": "code",
+              "language": "css",
+              "code": "animation-duration: 0.01ms !important;\nanimation-iteration-count: 1 !important;\ntransition-duration: 0.01ms !important;"
+            }
+          ]
+        },
+        {
+          "heading": "Hidden popups",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "One rule in `@layer ui-sdk` keeps a closed popup closed: `:where([data-slot][hidden]:not([hidden=\"until-found\"])) { display: none !important; }`. A component's own `display` rule cannot bring it back."
+            }
+          ]
+        },
+        {
+          "heading": "Screen readers",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "Components express state with `aria-current=\"step\"`, `aria-expanded` and `aria-live`; the Accessibility group on each component page lists the exact attributes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "using-with-ai",
+      "path": "/docs/using-with-ai",
+      "title": "Using with AI",
+      "lead": "The manifest, the import line and the component's own files, ready to hand to a coding agent.",
+      "sections": [
+        {
+          "heading": "Point an agent at the manifest",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "`AGENT_COMPONENTS` in `packages/agent-ui-core/src/manifest.ts` is the metadata index; each entry carries `slug`, `title`, `exportName`, `summary` and `layer` (`primitive` or `block`), and `packages/agent-ui/src/manifest.ts` and `packages/agent-ui-blocks/src/manifest.ts` add `load` for each package's components."
+            },
+            {
+              "kind": "code",
+              "language": "ts",
+              "filename": "pick-component.ts",
+              "code": "import { AGENT_COMPONENTS } from \"@danzatsu/agent-ui-core/manifest\";\n\nconst entry = AGENT_COMPONENTS.find((item) => item.slug === \"agent-tree\");"
+            }
+          ]
+        },
+        {
+          "heading": "What to hand over",
+          "blocks": [
+            {
+              "kind": "list",
+              "items": [
+                "The component directory — `packages/agent-ui/src/<slug>/` for a primitive or `packages/agent-ui-blocks/src/<slug>/` for a block — and its stylesheet `packages/agent-ui-core/css/<slug>/<slug>.css`.",
+                "The import line.",
+                "The Usage snippet from the page.",
+                "The API reference table.",
+                "The same directory's `<slug>.test.tsx`, which states the behavior contract."
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "From the gallery",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "The PromptBar on a component page copies the description, the import line and the Usage snippet, then opens Claude, ChatGPT/Codex, Cursor or v0. The Code tab shows the demo page source, not the library source; \"Copy the source code\" copies the demo page too."
+            }
+          ]
+        },
+        {
+          "heading": "Example prompt",
+          "blocks": [
+            {
+              "kind": "code",
+              "language": "text",
+              "code": "Use @danzatsu/agent-ui-blocks/agent-tree in my React 19 project.\nKeep its styles and motion as they are; adapt only the content and props.\nRead packages/agent-ui-blocks/src/agent-tree/agent-tree.tsx and packages/agent-ui-core/css/agent-tree/agent-tree.css before you change it."
+            }
+          ]
+        },
+        {
+          "heading": "No server or registry",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "There is no MCP server or skill package to configure. The components are installed from npm; the manifest and each component's directory are the interface."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+.mdp-demo {
+  display: grid;
+  place-content: center;
+  width: 100%;
+  padding: 24px 0;
+}
+
+.mdp-demo__composer {
+  width: 320px;
+  padding: 12px 12px 10px;
+  border-radius: 14px;
+  background: var(--dz-surface, #fff);
+  box-shadow: var(--dz-shadow-card, 0 0 0 0.5px rgb(0 0 0 / 6%), 0 1px 2px 0 rgb(0 0 0 / 5%));
+}
+
+.mdp-demo__text {
+  margin-bottom: 28px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--dz-placeholder, rgba(0, 0, 0, 0.27));
+}
+
+.mdp-demo__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mdp-demo__send {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--dz-primary, rgba(0, 0, 0, 0.88));
+  color: var(--dz-on-primary, #fcfcfc);
+}
+
+:where(.dark, [data-theme="dark"]) .mdp-demo__composer {
+  background: var(--dz-surface, #1c1c1e);
+  box-shadow: var(
+    --dz-shadow-card,
+    0 0 0 0.5px rgb(255 255 255 / 10%),
+    0 1px 2px 0 rgb(0 0 0 / 40%)
+  );
+}
+
+:where(.dark, [data-theme="dark"]) .mdp-demo__text {
+  color: var(--dz-placeholder, rgba(255, 255, 255, 0.3));
+}

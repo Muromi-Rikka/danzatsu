@@ -1,0 +1,164 @@
+{
+  "slug": "running-now",
+  "related": ["agent-trail", "agent-plan", "agent-steering", "away-summary"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 应用顶栏或侧栏应始终说明 Agent 在后台做什么，以及是否有事在等你\n- 从任何位置暂停、恢复或打开一个任务，不必跳到完整任务列表"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 带筛选的完整任务列表——用 Agent Inbox\n- 一次运行的逐步过程——用 Agent Monitor 或 Trace Waterfall\n- 带上下文的一个决定——用 Approval Gates 或 Agent Inbox"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { RunningNow, type RunningTask } from \"@danzatsu/agent-ui-blocks/running-now\";\n\nconst INITIAL: RunningTask[] = [\n  {\n    id: \"ingest\",\n    title: \"Ingest pipeline\",\n    step: \"Embedding chunks\",\n    done: 2,\n    total: 4,\n    state: \"running\",\n  },\n  {\n    id: \"refund\",\n    title: \"Refund review\",\n    step: \"Approve a $240 refund to Acme\",\n    done: 1,\n    total: 3,\n    state: \"needs-you\",\n  },\n  {\n    id: \"deps\",\n    title: \"Dependency upgrade\",\n    step: \"Running 212 tests\",\n    done: 1,\n    total: 4,\n    state: \"paused\",\n  },\n  {\n    id: \"leads\",\n    title: \"Lead enrichment\",\n    step: \"Loading 420 leads\",\n    done: 0,\n    total: 6,\n    state: \"running\",\n  },\n  {\n    id: \"report\",\n    title: \"Weekly report\",\n    step: \"Drafting the summary\",\n    done: 1,\n    total: 5,\n    state: \"running\",\n  },\n];\n\nexport default function Example() {\n  const [tasks, setTasks] = useState(INITIAL);\n  const [open, setOpen] = useState(true);\n  const [notice, setNotice] = useState<string | null>(null);\n\n  const patch = (id: string, state: RunningTask[\"state\"]) =>\n    setTasks((current) => current.map((task) => (task.id === id ? { ...task, state } : task)));\n\n  return (\n    <div style={{ display: \"grid\", gap: 8, width: \"100%\", maxWidth: 380 }}>\n      <div style={{ minHeight: open ? 420 : undefined }}>\n        <RunningNow\n          tasks={tasks}\n          open={open}\n          onOpenChange={setOpen}\n          align=\"start\"\n          onPause={(id) => patch(id, \"paused\")}\n          onResume={(id) => patch(id, \"running\")}\n          onOpen={(id) => {\n            const task = tasks.find((item) => item.id === id);\n            const next = task ? `Opened “${task.title}”` : null;\n            if (next) setNotice((current) => (current === next ? null : next));\n          }}\n          onOpenAll={() =>\n            setNotice((current) =>\n              current === \"Opened all background tasks\" ? null : \"Opened all background tasks\",\n            )\n          }\n        />\n      </div>\n      {notice && <p style={{ margin: 0 }}>{notice}</p>}\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| tasks | `RunningTask[]` |  | 任务。 |\n| onPause | `(id: string) => void` |  | 暂停 的处理函数。 |\n| onResume | `(id: string) => void` |  | 继续 的处理函数。 |\n| onOpen | `(id: string) => void` |  | 展开 的处理函数。 |\n| onOpenAll | `() => void` |  | 全部展开 的处理函数。 |\n| defaultOpen | `boolean` | `false` | 初始展开状态。 |\n| open | `boolean` |  | 是否打开。 |\n| onOpenChange | `(open: boolean) => void` |  | 展开变更 的处理函数。 |\n| align | `\"start\" \\| \"end\"` | `\"end\"` | 对齐。 |\n| labels | `Partial<RunningNowLabels>` |  | 内置文案的覆盖文本。 |\n| className | `string` |  | 额外类名。 |\n| RunningTask.id | `string` |  | id。 |\n| RunningTask.title | `string` |  | 标题文本。 |\n| RunningTask.step | `string` |  | 步骤。 |\n| RunningTask.done | `number` |  | 完成。 |\n| RunningTask.total | `number` |  | 总计。 |\n| RunningTask.state | `RunningTaskState` |  | 状态。 |\n| RunningNowLabels.title | `string` |  | 标题文本。 |\n| RunningNowLabels.running | `string` |  | 运行中。 |\n| RunningNowLabels.attention | `string` |  | 需关注。 |\n| RunningNowLabels.attentionOne | `string` |  | 单条需关注。 |\n| RunningNowLabels.attentionBadge | `string` |  | 需关注徽标。 |\n| RunningNowLabels.paused | `string` |  | 已暂停。 |\n| RunningNowLabels.pausedCount | `string` |  | 暂停数量。 |\n| RunningNowLabels.done | `string` |  | 完成。 |\n| RunningNowLabels.pause | `string` |  | 暂停。 |\n| RunningNowLabels.resume | `string` |  | 继续。 |\n| RunningNowLabels.open | `string` |  | 展开状态。 |\n| RunningNowLabels.openAll | `string` |  | 全部展开。 |\n| RunningNowLabels.empty | `string` |  | 空状态。 |\n| RunningNowLabels.idle | `string` |  | 空闲。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- ArrowDown: 向下移动选择。\n- ArrowUp: 向上移动选择。\n- Home: 跳到第一项。\n- End: 跳到最后一项。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-rnc-in"
+            },
+            {
+              "name": "ui-rnc-pop"
+            },
+            {
+              "name": "ui-rnc-swap-in"
+            },
+            {
+              "name": "ui-rnc-swap-out"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-rnc-in",
+              "detail": "260ms var(--ui-rnc-ease) both"
+            },
+            {
+              "name": "ui-rnc-pop",
+              "detail": "180ms var(--ui-rnc-ease) both"
+            },
+            {
+              "name": "ui-rnc-swap-in",
+              "detail": "340ms var(--ui-rnc-ease) both"
+            },
+            {
+              "name": "ui-rnc-swap-out",
+              "detail": "340ms var(--ui-rnc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "400ms ease"
+            },
+            {
+              "name": "rotate",
+              "detail": "200ms var(--ui-rnc-ease)"
+            },
+            {
+              "name": "stroke-dasharray",
+              "detail": "700ms var(--ui-rnc-ease)"
+            },
+            {
+              "name": "translate",
+              "detail": "200ms var(--ui-rnc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            },
+            {
+              "name": "visibility: hidden"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "viewport",
+          "items": [
+            {
+              "name": "≤ 359px",
+              "detail": "@media (max-width: 359px)"
+            },
+            {
+              "name": "≤ 419px",
+              "detail": "@media (max-width: 419px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover · coarse pointer",
+              "detail": "@media (hover: none) and (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "card",
+  "related": ["carousel", "checkbox", "collapsible", "combobox"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 相关内容需要同一个表面：标题、描述、操作和正文\n- 仪表盘或设置页把各个区块收进卡片\n- 密集列表需要更紧凑的卡片尺寸"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 内容只有一句短话 – 普通区块就够\n- 一条短暂消息 – 用 Alert 或 Toast\n- 成行可对比的记录 – 用 Table"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Card,\n  CardAction,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from \"@danzatsu/agent-ui/card\";\n\nexport default function Example() {\n  return (\n    <Card style={{ maxWidth: 360 }}>\n      <CardHeader>\n        <CardTitle>Billing sync</CardTitle>\n        <CardDescription>Rate limit on Stripe after 1,284 invoices.</CardDescription>\n        <CardAction>Failed</CardAction>\n      </CardHeader>\n      <CardContent>\n        Invoices 1,001–1,284 synced. The remaining 96 stopped when the API returned 429.\n      </CardContent>\n      <CardFooter>Retried 2 times · 3m ago</CardFooter>\n    </Card>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| size | `CardSize` | `\"default\"` | 控制密度，渲染为 data-size：default 或 sm；默认 default。 |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |"
+    }
+  ]
+}

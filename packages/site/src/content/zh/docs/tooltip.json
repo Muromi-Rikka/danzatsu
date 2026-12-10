@@ -1,0 +1,41 @@
+{
+  "slug": "tooltip",
+  "related": ["accordion", "alert", "alert-dialog", "aspect-ratio"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 控件需要在悬停或键盘聚焦时给出简短说明\n- 图标承载的含义无法从形状直接看出\n- 提示只是纯文本，不需要任何交互"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 面板里有链接或控件 – 用 Popover\n- 文本较长或需要结构 – 用 HoverCard\n- 信息必须始终可见 – 直接内联展示"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Tooltip, TooltipContent, TooltipTrigger } from \"@danzatsu/agent-ui/tooltip\";\n\nexport default function Example() {\n  return (\n    <Tooltip>\n      <TooltipTrigger>Hover me</TooltipTrigger>\n      <TooltipContent>Saved two minutes ago</TooltipContent>\n    </Tooltip>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| children | `ReactNode` |  | 提示的触发器与内容。 |\n| TooltipProviderProps.delayDuration | `number` |  | 指针停留后打开提示的毫秒数；默认 0。 |\n| TooltipProviderProps.children | `ReactNode` |  | 共享该延迟的提示组合。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "opacity",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

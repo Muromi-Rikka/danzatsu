@@ -1,0 +1,386 @@
+{
+  "accordion": {
+    "summary": "Collapsible sections that reveal one panel at a time."
+  },
+  "alert": {
+    "summary": "A callout for an inline message with a title and description."
+  },
+  "alert-dialog": {
+    "summary": "A modal that confirms or cancels a destructive action."
+  },
+  "aspect-ratio": {
+    "summary": "A box that keeps its width-to-height ratio as it resizes."
+  },
+  "avatar": {
+    "summary": "A user or agent image with a fallback and optional badge."
+  },
+  "badge": {
+    "summary": "A compact label for status, counts and categories."
+  },
+  "breadcrumb": {
+    "summary": "A trail of links back to the current page."
+  },
+  "button": {
+    "summary": "A pressable action with variants, sizes and a pending state."
+  },
+  "calendar": {
+    "summary": "A month grid for picking one date, several or a range."
+  },
+  "card": {
+    "summary": "A bordered surface with header, content and footer regions."
+  },
+  "carousel": {
+    "summary": "A paged row of slides with previous and next controls."
+  },
+  "checkbox": {
+    "summary": "A binary choice with a keyboard-focusable indicator."
+  },
+  "collapsible": {
+    "summary": "A trigger that shows or hides one panel."
+  },
+  "combobox": {
+    "summary": "An input that filters a list and picks one or more items."
+  },
+  "command": {
+    "summary": "A searchable command list with groups and shortcuts."
+  },
+  "context-menu": {
+    "summary": "A menu opened by right-clicking an element."
+  },
+  "date-picker": {
+    "summary": "An input and popup calendar for one date or a range."
+  },
+  "dialog": {
+    "summary": "A modal panel with a title, description and close control."
+  },
+  "drawer": {
+    "summary": "A panel that slides in from an edge of the screen."
+  },
+  "dropdown-menu": {
+    "summary": "A menu opened by a button, with items, checks and submenus."
+  },
+  "field": {
+    "summary": "Label, description and error wiring for a form control."
+  },
+  "hover-card": {
+    "summary": "A rich preview that opens when the pointer rests on a link."
+  },
+  "input": {
+    "summary": "A single-line text field with focus, invalid and disabled states."
+  },
+  "input-otp": {
+    "summary": "Separate slots for a one-time code, with paste support."
+  },
+  "label": {
+    "summary": "A caption that focuses its control when clicked."
+  },
+  "menubar": {
+    "summary": "A row of menus shared by one window or document."
+  },
+  "navigation-menu": {
+    "summary": "Site navigation whose items open rich panels."
+  },
+  "pagination": {
+    "summary": "Previous, next and numbered page links."
+  },
+  "popover": {
+    "summary": "A floating panel anchored to a trigger."
+  },
+  "progress": {
+    "summary": "A bar that reports how far a task has come."
+  },
+  "radio-group": {
+    "summary": "A set of mutually exclusive choices."
+  },
+  "resizable": {
+    "summary": "Panels whose split can be dragged."
+  },
+  "scroll-area": {
+    "summary": "A region with styled scrollbars and a custom viewport."
+  },
+  "select": {
+    "summary": "A button that opens a list of options."
+  },
+  "separator": {
+    "summary": "A thin line that divides content."
+  },
+  "sheet": {
+    "summary": "A panel that slides in from an edge, modal by default."
+  },
+  "sidebar": {
+    "summary": "A collapsible side navigation with groups, menus and a rail."
+  },
+  "skeleton": {
+    "summary": "A placeholder shape shown while content loads."
+  },
+  "slider": {
+    "summary": "A track and thumbs for picking a number or range."
+  },
+  "switch": {
+    "summary": "A toggle for an on or off setting."
+  },
+  "table": {
+    "summary": "A styled table with header, body, footer and captions."
+  },
+  "tabs": {
+    "summary": "A row of tabs with one panel visible at a time."
+  },
+  "textarea": {
+    "summary": "A multi-line text field that can grow with its content."
+  },
+  "toast": {
+    "summary": "A short notification shown from a toast region."
+  },
+  "toggle": {
+    "summary": "A two-state button for formatting or modes."
+  },
+  "toggle-group": {
+    "summary": "A set of toggles where one or several stay pressed."
+  },
+  "tooltip": {
+    "summary": "A small label shown while the pointer rests on a control."
+  },
+  "agent-monitor": {
+    "summary": "One agent's current step, tool list, clock and running cost as a card."
+  },
+  "agent-inbox": {
+    "summary": "A filterable list of background tasks with live clocks and status tags."
+  },
+  "tool-call-card": {
+    "summary": "A tool call's arguments, result, timing and retry actions in one row."
+  },
+  "running-now": {
+    "summary": "A status pill that opens the running tasks with steps and controls."
+  },
+  "agent-trail": {
+    "summary": "A vertical trail of steps, with the active step branching into sub-steps."
+  },
+  "agent-plan": {
+    "summary": "An editable list of planned steps, with live timers as each one runs."
+  },
+  "agent-steering": {
+    "summary": "A note field that steers a running agent and keeps a change log."
+  },
+  "away-summary": {
+    "summary": "What changed while you were away, grouped and folded until needed."
+  },
+  "response-stream": {
+    "summary": "A streaming assistant answer with code blocks, sources and a stop button."
+  },
+  "run-controls": {
+    "summary": "Pause, resume and stop controls for a running agent task."
+  },
+  "agent-tree": {
+    "summary": "Agents as cards in a tree, with cost, time and approvals per card."
+  },
+  "agent-fleet": {
+    "summary": "A board of many agents with status, model and last activity."
+  },
+  "agent-crew": {
+    "summary": "Agents laid out as a team, with handoffs between them and steering."
+  },
+  "agent-org-chart": {
+    "summary": "An org chart of agents and their reporting lines."
+  },
+  "root-cause-tree": {
+    "summary": "A tree that breaks a failure into causes and evidence."
+  },
+  "decision-tree": {
+    "summary": "A tree of choices with the outcome of each branch."
+  },
+  "agent-checkpoints": {
+    "summary": "Saved checkpoints of a run, with restore and compare actions."
+  },
+  "agent-timing": {
+    "summary": "Provided task intervals on a shared time axis with handoff markers."
+  },
+  "agent-lanes": {
+    "summary": "Parallel work streams on separate lanes over a shared timeline."
+  },
+  "trace-waterfall": {
+    "summary": "A waterfall of trace spans with durations, nesting and slowest marks."
+  },
+  "cost-waterfall": {
+    "summary": "Cost per step as a waterfall, with totals and per-agent grouping."
+  },
+  "diff-timeline": {
+    "summary": "How a diff grows over time, with added and removed lines per point."
+  },
+  "plan-vs-actual": {
+    "summary": "Planned and actual time and spend for each step, side by side."
+  },
+  "scheduled-runs": {
+    "summary": "A schedule of upcoming agent runs with times and repeat rules."
+  },
+  "rate-limit-planner": {
+    "summary": "Token usage against a provider's rate limit, with reset times."
+  },
+  "handoff-swimlanes": {
+    "summary": "Handoffs between agents drawn as lanes across a time window."
+  },
+  "approval-card": {
+    "summary": "One approval request with context, actions and a countdown."
+  },
+  "approval-gates": {
+    "summary": "A sequence of approval gates a run must pass to continue."
+  },
+  "permission-request": {
+    "summary": "A request for a permission with scope, reason and grant actions."
+  },
+  "autonomy-dial": {
+    "summary": "A dial that sets how much an agent may do without asking."
+  },
+  "decision-card": {
+    "summary": "A pending decision with options, tradeoffs and a chosen answer."
+  },
+  "review-center": {
+    "summary": "A review queue of agent changes with diffs and verdict actions."
+  },
+  "inline-diff": {
+    "summary": "A single-file diff with hunks, line numbers and change marks."
+  },
+  "judge-bracket": {
+    "summary": "A bracket of candidate outputs with results and comparison notes."
+  },
+  "delegate-board": {
+    "summary": "Tasks assigned to agents as cards, with status and reassignment."
+  },
+  "agent-queue": {
+    "summary": "A queue of agent jobs with depth, throughput and wait times."
+  },
+  "agent-recap": {
+    "summary": "A daily recap of what agents did, grouped by state."
+  },
+  "context-window": {
+    "summary": "A context window's fill as a bar, with free space and token counts."
+  },
+  "context-map": {
+    "summary": "A treemap of context blocks sized by tokens and colored by kind."
+  },
+  "context-compaction": {
+    "summary": "Before and after compaction, with summarized and dropped blocks."
+  },
+  "memory-graph": {
+    "summary": "Memories as a graph of related nodes, with edges and categories."
+  },
+  "memory-panel": {
+    "summary": "A list of stored memories with categories, search and edit actions."
+  },
+  "token-flow": {
+    "summary": "Tokens flowing between prompt, context and output as bands."
+  },
+  "tool-access-map": {
+    "summary": "Which tools each agent may call, as a matrix of grants."
+  },
+  "reasoning-summary": {
+    "summary": "A folded reasoning summary that expands to the visible steps."
+  },
+  "agent-ledger": {
+    "summary": "A record of agent actions, with reversible and retained entries."
+  },
+  "commit-trail": {
+    "summary": "Commits an agent made over time, with messages and change size."
+  },
+  "repo-map": {
+    "summary": "A map of the files an agent touched, colored by change kind."
+  },
+  "agent-findings": {
+    "summary": "Findings an agent collected, with severity, files and locations."
+  },
+  "agent-graph": {
+    "summary": "A graph of agents and the calls between them over time."
+  },
+  "agent-state-machine": {
+    "summary": "States an agent moves through, with allowed transitions."
+  },
+  "agent-sequence": {
+    "summary": "A sequence diagram of messages between users and agents."
+  },
+  "agent-metro-map": {
+    "summary": "Agent runs as metro lines, with stops and interchanges."
+  },
+  "agent-router": {
+    "summary": "How a request is routed to one of several agents."
+  },
+  "agent-handoff": {
+    "summary": "A handoff of tasks and items from one agent to another."
+  },
+  "agent-workbench": {
+    "summary": "A workbench that combines an agent's files, terminal and plan."
+  },
+  "agent-cursors": {
+    "summary": "Several agents as labeled cursors working on one document."
+  },
+  "agent-overlap-map": {
+    "summary": "Where concurrent agents touch the same files, as an overlap map."
+  },
+  "conflict-radar": {
+    "summary": "Overlapping edits ranked by conflict, with kept and lost branches."
+  },
+  "flow-builder": {
+    "summary": "A canvas for building an agent flow, with nodes and connections."
+  },
+  "fallback-chain": {
+    "summary": "A chain of model fallbacks, with attempts, errors and the survivor."
+  },
+  "fan-out-grid": {
+    "summary": "A grid of parallel attempts, one cell per branch of a fan-out."
+  },
+  "model-router": {
+    "summary": "A router that picks a model per request, with rules and costs."
+  },
+  "parallel-attempts": {
+    "summary": "Several attempts at one task, with costs, times and the winner."
+  },
+  "guardrail-funnel": {
+    "summary": "Requests passing through guardrail stages, with drop-off counts."
+  },
+  "deep-research-progress": {
+    "summary": "A long research run's progress, with phases and sources found."
+  },
+  "collaboration-stream": {
+    "summary": "A live stream of messages and handoffs between agents."
+  },
+  "voice-session": {
+    "summary": "A voice call with an agent, with a live waveform and controls."
+  },
+  "message-actions": {
+    "summary": "Actions on a message: copy, quote, edit, regenerate and rate."
+  },
+  "writing-assistant": {
+    "summary": "An inline writing assistant with suggestions and apply actions."
+  },
+  "comment-thread": {
+    "summary": "A thread of comments on a document, with replies and resolve."
+  },
+  "comments-panel": {
+    "summary": "A side panel listing comments across a document."
+  },
+  "thinking-loader": {
+    "summary": "A loader that shows an agent's current thinking phase."
+  },
+  "thinking-state": {
+    "summary": "The visible thinking steps before an answer, expandable."
+  },
+  "model-usage": {
+    "summary": "Token and cost usage per model, with totals and breakdowns."
+  },
+  "cited-answer": {
+    "summary": "An answer whose claims link to numbered sources below."
+  },
+  "model-picker": {
+    "summary": "A menu for choosing a model, with price and capability notes."
+  },
+  "ai-answer": {
+    "summary": "A full assistant answer with markdown, code, sources and actions."
+  },
+  "prompt-library": {
+    "summary": "A library of saved prompts with categories and insert actions."
+  },
+  "chat-composer": {
+    "summary": "A message editor with attachments, model choice and send."
+  },
+  "code-block": {
+    "summary": "Syntax-highlighted code with a filename, copy and line numbers."
+  }
+}

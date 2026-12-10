@@ -1,0 +1,259 @@
+{
+  "slug": "inline-diff",
+  "related": ["judge-bracket", "delegate-board", "agent-queue", "agent-recap"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- An AI rewrote a piece of prose – an email, a paragraph, a product description – and people should approve each edit\n- \"Make it shorter\", \"fix the tone\", \"fix grammar\" actions where most edits are small and scattered through the text\n- Review steps in an agent flow where the result should only change with an explicit yes"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Code or line-based text – use a line diff with gutters instead\n- Full rewrites where almost every word changes – show the new version next to the old one\n- Live typing suggestions inside an editor – this reviews a finished suggestion, it isn't a text field"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useRef, useState } from \"react\";\nimport {\n  InlineDiff,\n  type DiffSegment,\n  type InlineDiffHandle,\n} from \"@danzatsu/agent-ui-blocks/inline-diff\";\n\nconst CHANGES: DiffSegment[] = [\n  { type: \"equal\", text: \"Our plan is \" },\n  { type: \"change\", remove: \"very \", insert: \"\" },\n  { type: \"equal\", text: \"flexible and \" },\n  { type: \"change\", remove: \"cheap\", insert: \"affordable\" },\n  { type: \"equal\", text: \".\" },\n];\n\nexport default function Example() {\n  const diff = useRef<InlineDiffHandle>(null);\n  const [text, setText] = useState(\"Two edits are waiting for your call.\");\n\n  return (\n    <div style={{ display: \"grid\", gap: 12 }}>\n      <InlineDiff\n        ref={diff}\n        changes={CHANGES}\n        label=\"Suggested by AI · Make it shorter\"\n        onChange={setText}\n        onDone={setText}\n      />\n      <div style={{ display: \"grid\", gap: 6 }}>\n        <span>{text}</span>\n        <button\n          type=\"button\"\n          onClick={() => {\n            setText(\"Two edits are waiting for your call.\");\n            diff.current?.reset();\n          }}\n        >\n          Start over\n        </button>\n      </div>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| original | `string` | `\"\"` | The original. |\n| suggested | `string` | `\"\"` | The suggested. |\n| changes | `DiffSegment[]` |  | The changes. |\n| onChange | `(text: string) => void` |  | Handler for change. |\n| onDone | `(text: string) => void` |  | Handler for done. |\n| label | `string` |  | The label. |\n| ref | `Ref<InlineDiffHandle>` |  | The ref. |\n| className | `string` |  | Extra class names. |\n| InlineDiffHandle.highlight | `(index: number \\| null) => void` |  | The highlight. |\n| InlineDiffHandle.accept | `(index: number) => void` |  | The accept. |\n| InlineDiffHandle.reject | `(index: number) => void` |  | The reject. |\n| InlineDiffHandle.acceptAll | `() => void` |  | The accept all. |\n| InlineDiffHandle.rejectAll | `() => void` |  | The reject all. |\n| InlineDiffHandle.undo | `() => void` |  | The undo. |\n| InlineDiffHandle.reset | `() => void` |  | The reset. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel.\n- ArrowLeft: Moves selection left.\n- ArrowRight: Moves selection right.\n- Enter: Activates the focused element."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Accept suggestion"
+            },
+            {
+              "name": "Next suggestion"
+            },
+            {
+              "name": "Previous suggestion"
+            },
+            {
+              "name": "Reject suggestion"
+            },
+            {
+              "name": "Review suggestion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-dfc-draw"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-dfc-draw",
+              "detail": "420ms var(--ui-dfc-ease) 220ms forwards"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "360ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "360ms ease"
+            },
+            {
+              "name": "filter",
+              "detail": "260ms ease"
+            },
+            {
+              "name": "filter",
+              "detail": "320ms ease 80ms"
+            },
+            {
+              "name": "font-size",
+              "detail": "460ms var(--ui-dfc-ease)"
+            },
+            {
+              "name": "left",
+              "detail": "90ms ease-out"
+            },
+            {
+              "name": "margin",
+              "detail": "460ms var(--ui-dfc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "260ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "320ms ease 80ms"
+            },
+            {
+              "name": "padding",
+              "detail": "460ms var(--ui-dfc-ease)"
+            },
+            {
+              "name": "text-decoration-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "top",
+              "detail": "90ms ease-out"
+            },
+            {
+              "name": "transform",
+              "detail": "160ms var(--ui-dfc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "240ms var(--ui-dfc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "280ms var(--ui-dfc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "420ms var(--ui-dfc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "460ms var(--ui-dfc-ease) 80ms"
+            },
+            {
+              "name": "transition-property",
+              "detail": "opacity, transform, visibility"
+            },
+            {
+              "name": "visibility",
+              "detail": "0s"
+            },
+            {
+              "name": "visibility",
+              "detail": "0s 240ms"
+            },
+            {
+              "name": "visibility",
+              "detail": "0s 420ms"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation-delay: 0ms !important"
+            },
+            {
+              "name": "animation-duration: 1ms !important"
+            },
+            {
+              "name": "filter: none"
+            },
+            {
+              "name": "transform: none"
+            },
+            {
+              "name": "transition-delay: 0ms !important"
+            },
+            {
+              "name": "transition-duration: 1ms !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 360px",
+              "detail": "@container ui-dfc-card (max-width: 360px)"
+            },
+            {
+              "name": "≤ 400px",
+              "detail": "@container ui-dfc-card (max-width: 400px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover · coarse pointer",
+              "detail": "@media (hover: none) and (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

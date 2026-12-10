@@ -1,0 +1,233 @@
+{
+  "slug": "memory-panel",
+  "related": ["token-flow", "tool-access-map", "reasoning-summary", "agent-ledger"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Assistants and agents that remember things across chats – the place where people see, correct and remove what was kept\n- Settings or a side panel next to the chat, so a wrong memory can be fixed the moment it shows up in an answer\n- Products that need a clear off switch for personalization without losing what was saved"
+    },
+    {
+      "title": "When not to use",
+      "body": "- What the model has in mind right now, inside one conversation – use Context Window\n- Hundreds of entries with sorting and bulk actions – a plain table handles that better\n- Account settings that are not about what the assistant learned – a plain settings list says that with less"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { MemoryPanel, type Memory } from \"@danzatsu/agent-ui-blocks/memory-panel\";\n\nconst MEMORIES: Memory[] = [\n  {\n    id: \"ts\",\n    text: \"Prefers TypeScript examples over plain JavaScript\",\n    category: \"Preferences\",\n    source: \"From chat\",\n    date: \"Oct 12\",\n  },\n  {\n    id: \"short\",\n    text: \"Likes short answers first, details only when asked\",\n    category: \"Preferences\",\n    source: \"You added\",\n    date: \"Oct 2\",\n  },\n  {\n    id: \"inter\",\n    text: \"Designs with Inter and a 4px spacing grid\",\n    category: \"Preferences\",\n    source: \"From Figma\",\n    date: \"Oct 7\",\n  },\n  {\n    id: \"role\",\n    text: \"Product designer and front-end developer at a small studio\",\n    category: \"Work\",\n    source: \"From chat\",\n    date: \"Sep 28\",\n  },\n  {\n    id: \"stack\",\n    text: \"Ships with React, Vite and Tailwind; deploys on Vercel\",\n    category: \"Work\",\n    source: \"From chat\",\n    date: \"Oct 3\",\n  },\n  {\n    id: \"notes\",\n    text: \"Sends release notes to clients every Friday\",\n    category: \"Work\",\n    source: \"From chat\",\n    date: \"Oct 9\",\n  },\n  {\n    id: \"fintech\",\n    text: \"Redesigning the onboarding flow for a fintech client, due Oct 24\",\n    category: \"Projects\",\n    source: \"From chat\",\n    date: \"Oct 11\",\n  },\n  {\n    id: \"tokens\",\n    text: \"Keeps design tokens in one tokens.json shared with the code\",\n    category: \"Projects\",\n    source: \"From chat\",\n    date: \"Oct 5\",\n  },\n];\n\nexport default function Example() {\n  const [memories, setMemories] = useState<Memory[]>(MEMORIES);\n  const [enabled, setEnabled] = useState(true);\n\n  const patch = (id: string, change: Partial<Memory>) => {\n    setMemories((list) => list.map((entry) => (entry.id === id ? { ...entry, ...change } : entry)));\n  };\n\n  return (\n    <MemoryPanel\n      memories={memories}\n      onChange={setMemories}\n      onForget={(id) => setMemories((list) => list.filter((entry) => entry.id !== id))}\n      onRestore={(memory) => setMemories((list) => [...list, memory])}\n      onPause={(id, paused) => patch(id, { paused })}\n      onEdit={(id, text) => patch(id, { text })}\n      onAdd={(memory) => setMemories((list) => [...list, memory])}\n      enabled={enabled}\n      onEnabledChange={setEnabled}\n      maxHeight={420}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| memories | `Memory[]` |  | The memories. |\n| onChange | `(memories: Memory[]) => void` |  | Handler for change. |\n| onAdd | `(memory: Memory) => void` |  | Handler for add. |\n| onEdit | `(id: string, text: string) => void` |  | Handler for edit. |\n| onPause | `(id: string, paused: boolean) => void` |  | Handler for pause. |\n| onForget | `(id: string) => void` |  | Handler for forget. |\n| onRestore | `(memory: Memory) => void` |  | Handler for restore. |\n| enabled | `boolean` |  | Whether enabled. |\n| defaultEnabled | `boolean` | `true` | Initial enabled. |\n| onEnabledChange | `(enabled: boolean) => void` |  | Handler for enabled change. |\n| categories | `string[]` |  | The categories. |\n| title | `string` | `\"Memory\"` | Heading text. |\n| maxHeight | `number` | `360` | The max height. |\n| undoFor | `number` | `5000` | The undo for. |\n| addedSource | `string` | `\"You added\"` | The added source. |\n| action | `{ label: string; onClick: () => void }` |  | The action. |\n| className | `string` |  | Extra class names. |\n| Memory.id | `string` |  | The id. |\n| Memory.text | `string` |  | The text. |\n| Memory.category | `string` |  | The category. |\n| Memory.source | `string` |  | The source. |\n| Memory.date | `string` |  | The date. |\n| Memory.paused | `boolean` |  | Whether paused. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel.\n- Enter: Activates the focused element."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Category"
+            },
+            {
+              "name": "Category of the new memory"
+            },
+            {
+              "name": "Close search"
+            },
+            {
+              "name": "Edit memory"
+            },
+            {
+              "name": "New memory"
+            },
+            {
+              "name": "Search memories"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-mpc-in"
+            },
+            {
+              "name": "ui-mpc-swap-in"
+            },
+            {
+              "name": "ui-mpc-swap-out"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-mpc-in",
+              "detail": "260ms ease both"
+            },
+            {
+              "name": "ui-mpc-in",
+              "detail": "280ms var(--ui-mpc-ease) both"
+            },
+            {
+              "name": "ui-mpc-swap-in",
+              "detail": "300ms ease both"
+            },
+            {
+              "name": "ui-mpc-swap-in",
+              "detail": "320ms ease both"
+            },
+            {
+              "name": "ui-mpc-swap-out",
+              "detail": "220ms ease both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "90ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "90ms ease-out"
+            },
+            {
+              "name": "color",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "90ms ease"
+            },
+            {
+              "name": "filter",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "filter",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "320ms var(--ui-mpc-ease)"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "420ms var(--ui-mpc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "120ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "320ms ease 80ms"
+            },
+            {
+              "name": "transform",
+              "detail": "220ms var(--ui-mpc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "260ms var(--ui-mpc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "280ms var(--ui-mpc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 320px",
+              "detail": "@container (max-width: 320px)"
+            },
+            {
+              "name": "≤ 360px",
+              "detail": "@container (max-width: 360px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

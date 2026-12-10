@@ -1,0 +1,166 @@
+{
+  "slug": "agent-sequence",
+  "related": ["agent-metro-map", "agent-router", "agent-handoff", "agent-workbench"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 展示一次 Agent 运行里谁对谁说了什么——你、各个 Agent 与它们调用的工具，逐条消息\n- 调试多 Agent 运行：哪个调用等了哪条回复、什么并行发生、哪里重试、哪里失败\n- 运行的实时视图——每条新消息自己画进来"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 每步在时间轴上花了多久——用 Trace Waterfall\n- 多个 Agent 在长时间段里按泳道展开——用 Agent Lanes\n- 团队的结构而不是它的消息——用 Agent Crew 或 Agent Tree"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  AgentSequence,\n  type SeqMessage,\n  type SeqParticipant,\n} from \"@danzatsu/agent-ui-blocks/agent-sequence\";\n\nconst PARTICIPANTS: SeqParticipant[] = [\n  { id: \"you\", name: \"You\", kind: \"person\", description: \"Asked for the fix\" },\n  {\n    id: \"lead\",\n    name: \"Lead\",\n    kind: \"agent\",\n    model: \"Claude Opus\",\n    description: \"Splits the fix into steps\",\n  },\n  {\n    id: \"research\",\n    name: \"Researcher\",\n    kind: \"agent\",\n    model: \"Qwen 4 Pro\",\n    description: \"Finds where empty carts crash checkout\",\n  },\n  {\n    id: \"coder\",\n    name: \"Coder\",\n    kind: \"agent\",\n    model: \"Qwen 4 Pro\",\n    description: \"Writes the patch and opens the PR\",\n  },\n  {\n    id: \"github\",\n    name: \"GitHub\",\n    kind: \"tool\",\n    description: \"MCP server – code search and pull requests\",\n  },\n];\n\nconst MESSAGES: SeqMessage[] = [\n  { id: \"m1\", from: \"you\", to: \"lead\", label: \"Fix the checkout crash\", at: 0 },\n  { id: \"m2\", from: \"lead\", to: \"research\", label: \"Find the cause\", at: 2000 },\n  { id: \"m3\", from: \"lead\", to: \"coder\", label: \"Prepare a branch\", at: 2000 },\n  { id: \"m4\", from: \"research\", to: \"github\", label: 'search_code(\"emptyCart\")', at: 4000 },\n  {\n    id: \"m5\",\n    from: \"github\",\n    to: \"research\",\n    label: \"3 matches\",\n    kind: \"reply\",\n    replyTo: \"m4\",\n    at: 5500,\n  },\n  {\n    id: \"m6\",\n    from: \"research\",\n    to: \"lead\",\n    label: \"Null total in cart.ts:42\",\n    kind: \"reply\",\n    replyTo: \"m2\",\n    at: 8000,\n  },\n  {\n    id: \"m7\",\n    from: \"lead\",\n    to: \"you\",\n    label: \"Fixed – PR #482 ready to merge\",\n    kind: \"reply\",\n    replyTo: \"m1\",\n    at: 12000,\n  },\n];\n\nexport default function Example() {\n  const [count, setCount] = useState(0);\n\n  useEffect(() => {\n    const timer = window.setTimeout(() => setCount(count >= MESSAGES.length ? 0 : count + 1), 1100);\n    return () => window.clearTimeout(timer);\n  }, [count]);\n\n  return (\n    <AgentSequence\n      title=\"Fix the checkout crash\"\n      participants={PARTICIPANTS}\n      messages={MESSAGES.slice(0, count)}\n      running={count < MESSAGES.length}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| participants | `SeqParticipant[]` |  | 参与者。 |\n| messages | `SeqMessage[]` |  | 消息。 |\n| title | `string` |  | 标题文本。 |\n| running | `boolean` | `true` | 是否运行中。 |\n| times | `boolean` |  | 是否显示次数。 |\n| onSelect | `(message: SeqMessage \\| null) => void` |  | 选择 的处理函数。 |\n| renderTime | `(ms: number) => string` |  | 格式化时间。 |\n| className | `string` |  | 额外类名。 |\n| SeqParticipant.id | `string` |  | id。 |\n| SeqParticipant.name | `string` |  | 名称。 |\n| SeqParticipant.kind | `SeqKind` |  | 类型。 |\n| SeqParticipant.logo | `ReactNode` |  | 标识。 |\n| SeqParticipant.color | `string` |  | 颜色。 |\n| SeqParticipant.model | `string` |  | 模型。 |\n| SeqParticipant.description | `string` |  | 说明。 |\n| SeqMessage.id | `string` |  | id。 |\n| SeqMessage.from | `string` |  | 起点。 |\n| SeqMessage.to | `string` |  | 目标。 |\n| SeqMessage.label | `string` |  | 标签。 |\n| SeqMessage.at | `number` |  | 时间点。 |\n| SeqMessage.kind | `SeqMessageKind` |  | 类型。 |\n| SeqMessage.replyTo | `string` |  | 回复对象。 |\n| SeqMessage.status | `SeqStatus` |  | 状态。 |\n| SeqMessage.frame | `string` |  | 框架。 |\n| SeqMessage.detail | `string` |  | 细节。 |\n| Row.message | `SeqMessage` |  | 消息。 |\n| Row.index | `number` |  | 索引。 |\n| Row.from | `number` |  | 起点。 |\n| Row.to | `number` |  | 目标。 |\n| Row.start | `number` |  | 开始。 |\n| Row.end | `number` |  | 结束。 |\n| Row.self | `boolean` |  | 是否自身。 |\n| Row.color | `string` |  | 颜色。 |\n| Row.top | `number` |  | 顶部。 |\n| Row.height | `number` |  | 高度。 |\n| OpenCard.kind | `\"message\" \\| \"participant\"` |  | 类型。 |\n| OpenCard.id | `string` |  | id。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: 关闭已打开的面板。\n- Enter: 激活当前聚焦的元素。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"dialog\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Close"
+            },
+            {
+              "name": "Messages"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-asqc-grow"
+            },
+            {
+              "name": "ui-asqc-pixel"
+            },
+            {
+              "name": "ui-asqc-pop"
+            },
+            {
+              "name": "ui-asqc-sweep"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-asqc-grow",
+              "detail": "420ms var(--ui-asqc-ease) 380ms both"
+            },
+            {
+              "name": "ui-asqc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-asqc-pop",
+              "detail": "180ms var(--ui-asqc-ease) both"
+            },
+            {
+              "name": "ui-asqc-sweep",
+              "detail": "1.4s linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "360ms var(--ui-asqc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none"
+            },
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "viewport",
+          "items": [
+            {
+              "name": "≤ 480px",
+              "detail": "@media (max-width: 480px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover · coarse pointer",
+              "detail": "@media (hover: none) and (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

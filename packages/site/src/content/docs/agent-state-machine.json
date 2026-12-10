@@ -1,0 +1,211 @@
+{
+  "slug": "agent-state-machine",
+  "related": ["agent-sequence", "agent-metro-map", "agent-router", "agent-handoff"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Showing what an agent is doing right now – and every state it can be in – as a diagram people know from UML\n- Seeing how a run went: which paths it took, how often it looped back, where it spent its time\n- Runs that pause for a person, where someone approves right where the agent waits"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Every message and tool call in order – use Agent Sequence\n- Several agents handing work to each other – use Handoff Swimlanes\n- How long each step took on a time axis – use Trace Waterfall"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  AgentStateMachine,\n  type MachineState,\n  type MachineTransition,\n} from \"@danzatsu/agent-ui-blocks/agent-state-machine\";\n\nconst STATES: MachineState[] = [\n  {\n    id: \"plan\",\n    label: \"Planning\",\n    color: \"#8b5cf6\",\n    col: 0,\n    row: 0,\n    description: \"Works out the next step from the task.\",\n  },\n  {\n    id: \"tool\",\n    label: \"Calling tool\",\n    color: \"#0ea5e9\",\n    col: 1,\n    row: 0,\n    description: \"Runs search_code against billing.\",\n  },\n  {\n    id: \"read\",\n    label: \"Reading results\",\n    color: \"#14b8a6\",\n    col: 2,\n    row: 0,\n    description: \"Decides whether the result is enough.\",\n  },\n  {\n    id: \"tests\",\n    label: \"Running tests\",\n    color: \"#84cc16\",\n    col: 3,\n    row: 0,\n    description: \"Runs the billing tests.\",\n  },\n  {\n    id: \"write\",\n    label: \"Writing answer\",\n    color: \"#ec4899\",\n    col: 4,\n    row: 0,\n    description: \"Drafts the fix for the pull request.\",\n  },\n  { id: \"done\", label: \"Done\", kind: \"final\", color: \"#1fa855\", col: 5, row: 0 },\n];\n\nconst TRANSITIONS: MachineTransition[] = [\n  { from: \"plan\", to: \"tool\", label: \"needs data\" },\n  { from: \"tool\", to: \"read\", label: \"tool result\" },\n  { from: \"read\", to: \"tests\", label: \"code changed\" },\n  { from: \"tests\", to: \"write\", label: \"all green\" },\n  { from: \"write\", to: \"done\", label: \"sent\" },\n];\n\nconst FLOW: Array<[string, number]> = [\n  [\"plan\", 1400],\n  [\"tool\", 1800],\n  [\"read\", 1400],\n  [\"tests\", 1800],\n  [\"write\", 1600],\n  [\"done\", 2600],\n];\n\nexport default function Example() {\n  const [step, setStep] = useState(0);\n\n  useEffect(() => {\n    const timer = window.setTimeout(\n      () => setStep((value) => (value + 1) % FLOW.length),\n      FLOW[step]?.[1] ?? 1000,\n    );\n    return () => window.clearTimeout(timer);\n  }, [step]);\n\n  const prefix = FLOW.slice(0, step + 1).map(([id]) => id);\n  const states: MachineState[] = STATES.map((base) =>\n    Object.assign({}, base, {\n      visits: prefix.filter((id) => id === base.id).length,\n      time: prefix.includes(base.id) ? 3000 : undefined,\n    }),\n  );\n  const transitions: MachineTransition[] = TRANSITIONS.map((transition) =>\n    Object.assign({}, transition, {\n      count: prefix\n        .slice(1)\n        .filter((id, index) => prefix[index] === transition.from && id === transition.to).length,\n    }),\n  );\n\n  return (\n    <AgentStateMachine\n      agent={{ id: \"atlas\", name: \"Atlas\", model: \"Claude Opus 5.5\" }}\n      states={states}\n      transitions={transitions}\n      current={prefix[prefix.length - 1]}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| states | `MachineState[]` |  | The states. |\n| transitions | `MachineTransition[]` |  | The transitions. |\n| current | `string` |  | The current. |\n| agent | `MachineAgent` |  | The agent. |\n| onApprove | `(state: MachineState) => void` |  | Handler for approve. |\n| onReject | `(state: MachineState) => void` |  | Handler for reject. |\n| onSelect | `( selection: { state: MachineState } \\| { transition: MachineTransition } \\| null, ) => void` |  | Handler for select. |\n| renderTime | `(ms: number) => string` |  | Formats time. |\n| title | `string` |  | Heading text. |\n| className | `string` |  | Extra class names. |\n| MachineTool.name | `string` |  | The name. |\n| MachineTool.logo | `ReactNode` |  | The logo. |\n| MachineTool.what | `string` |  | The what. |\n| MachineState.id | `string` |  | The id. |\n| MachineState.label | `string` |  | The label. |\n| MachineState.kind | `MachineStateKind` |  | The kind. |\n| MachineState.description | `string` |  | The description. |\n| MachineState.color | `string` |  | The color. |\n| MachineState.tools | `MachineTool[]` |  | The tools. |\n| MachineState.time | `number` |  | The time. |\n| MachineState.visits | `number` |  | The visits. |\n| MachineState.col | `number` |  | The col. |\n| MachineState.row | `number` |  | The row. |\n| MachineTransition.id | `string` |  | The id. |\n| MachineTransition.from | `string` |  | The from. |\n| MachineTransition.to | `string` |  | The to. |\n| MachineTransition.label | `string` |  | The label. |\n| MachineTransition.count | `number` |  | The count. |\n| MachineTransition.detail | `string` |  | The detail. |\n| MachineAgent.id | `string` |  | The id. |\n| MachineAgent.name | `string` |  | The name. |\n| MachineAgent.model | `string` |  | The model. |\n| MachineAgent.logo | `ReactNode` |  | The logo. |\n| Node.state | `MachineState` |  | The state. |\n| Node.col | `number` |  | The col. |\n| Node.row | `number` |  | The row. |\n| Node.x | `number` |  | The x. |\n| Node.y | `number` |  | The y. |\n| DiagramEdge.transition | `MachineTransition` |  | The transition. |\n| DiagramEdge.id | `string` |  | The id. |\n| DiagramEdge.kind | `EdgeKind` |  | The kind. |\n| DiagramEdge.d | `string` |  | The d. |\n| DiagramEdge.head | `string` |  | The head. |\n| DiagramEdge.dot | `[number, number]` |  | The dot. |\n| DiagramEdge.chip | `[number, number]` |  | The chip. |\n| DiagramEdge.count | `number` |  | The count. |\n| Diagram.nodes | `Map<string, Node>` |  | The nodes. |\n| Diagram.order | `Node[]` |  | The order. |\n| Diagram.edges | `DiagramEdge[]` |  | The edges. |\n| Diagram.width | `number` |  | The width. |\n| Diagram.height | `number` |  | The height. |\n| Diagram.fit | `number` |  | The fit. |\n| Diagram.first | `Node` |  | The first. |\n| CardProps.anchor | `HTMLElement` |  | The anchor. |\n| CardProps.bounds | `RefObject<HTMLElement \\| null>` |  | The bounds. |\n| CardProps.label | `string` |  | The label. |\n| CardProps.focusIn | `boolean` |  | Whether focus in. |\n| CardProps.onClose | `(focus?: boolean) => void` |  | Handler for close. |\n| CardProps.children | `ReactNode` |  | Content inside. |\n| OpenItem.kind | `\"state\" \\| \"edge\"` |  | The kind. |\n| OpenItem.id | `string` |  | The id. |\n| OpenItem.el | `HTMLElement` |  | The el. |\n| OpenItem.kb | `boolean` |  | Whether kb. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Close"
+            },
+            {
+              "name": "Leaves to"
+            },
+            {
+              "name": "Tools"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-asmc-ask"
+            },
+            {
+              "name": "ui-asmc-chip"
+            },
+            {
+              "name": "ui-asmc-draw"
+            },
+            {
+              "name": "ui-asmc-fade"
+            },
+            {
+              "name": "ui-asmc-in"
+            },
+            {
+              "name": "ui-asmc-pixel"
+            },
+            {
+              "name": "ui-asmc-pop"
+            },
+            {
+              "name": "ui-asmc-pop-up"
+            },
+            {
+              "name": "ui-asmc-pulse"
+            },
+            {
+              "name": "ui-asmc-sheen"
+            },
+            {
+              "name": "ui-asmc-tick"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-name",
+              "detail": "ui-asmc-pop-up"
+            },
+            {
+              "name": "ui-asmc-ask",
+              "detail": "2s ease-in-out infinite"
+            },
+            {
+              "name": "ui-asmc-chip",
+              "detail": "300ms var(--ui-asmc-ease) 700ms backwards"
+            },
+            {
+              "name": "ui-asmc-draw",
+              "detail": "560ms var(--ui-asmc-ease) calc(140ms + var(--ui-asmc-i, 0) * 50ms) backwards"
+            },
+            {
+              "name": "ui-asmc-fade",
+              "detail": "240ms ease calc(560ms + var(--ui-asmc-i, 0) * 50ms) backwards"
+            },
+            {
+              "name": "ui-asmc-in",
+              "detail": "360ms var(--ui-asmc-ease) calc(60ms + var(--ui-asmc-i, 0) * 60ms) backwards"
+            },
+            {
+              "name": "ui-asmc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-asmc-pop",
+              "detail": "180ms var(--ui-asmc-ease) both"
+            },
+            {
+              "name": "ui-asmc-pulse",
+              "detail": "1.6s ease-in-out infinite"
+            },
+            {
+              "name": "ui-asmc-sheen",
+              "detail": "1.8s ease-in-out infinite"
+            },
+            {
+              "name": "ui-asmc-tick",
+              "detail": "420ms var(--ui-asmc-ease)"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "280ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "280ms ease"
+            },
+            {
+              "name": "stroke",
+              "detail": "280ms ease"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

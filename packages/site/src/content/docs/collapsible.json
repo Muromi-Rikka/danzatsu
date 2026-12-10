@@ -1,0 +1,23 @@
+{
+  "slug": "collapsible",
+  "related": ["combobox", "command", "context-menu", "date-picker"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- One optional block hides behind a single trigger\n- A row expands to show details without a full dialog\n- The trigger sits inline with the content it reveals"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Several sibling sections expand independently – use Accordion\n- The content must always be visible – skip the trigger"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Collapsible,\n  CollapsibleContent,\n  CollapsibleTrigger,\n} from \"@danzatsu/agent-ui/collapsible\";\n\nexport default function Example() {\n  return (\n    <Collapsible>\n      <CollapsibleTrigger>Show run details</CollapsibleTrigger>\n      <CollapsibleContent>\n        Fourteen tool calls, one approval and a cached prompt of 82 percent.\n      </CollapsibleContent>\n    </Collapsible>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |\n| children | `ReactNode` |  | Content inside. |\n| CollapsibleTriggerProps.unstyled | `boolean` |  | Whether unstyled. |\n| CollapsibleTriggerProps.className | `string` |  | Extra class names. |\n| CollapsibleTriggerProps.children | `ReactNode` |  | Content inside. |\n| CollapsibleContentProps.unstyled | `boolean` |  | Whether unstyled. |\n| CollapsibleContentProps.className | `string` |  | Extra class names. |\n| CollapsibleContentProps.children | `ReactNode` |  | Content inside. |"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "slug": "approval-card",
+  "related": ["approval-gates", "permission-request", "autonomy-dial", "decision-card"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- An agent is about to do something hard to undo – send email, delete files, spend money, deploy – and a person should say yes first\n- Human-in-the-loop tool calls in a chat or an agent run log, one card per pending call\n- Requests that should expire on their own when nobody answers"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Many pending requests at once that people triage in bulk – use Agent Inbox\n- Harmless, reversible actions – just do them and offer undo\n- Destructive actions the user triggered themselves – a regular confirm dialog fits better"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  ApprovalCard,\n  type ApprovalDetail,\n  type ApprovalStatus,\n} from \"@danzatsu/agent-ui-blocks/approval-card\";\n\nconst FILES = [\n  \"exports-2023-01.csv\",\n  \"exports-2023-02.csv\",\n  \"exports-2023-03.csv\",\n  \"exports-2023-04.csv\",\n];\n\nconst RETAINED = FILES.slice(0, 2);\n\nfunction FileGlyph() {\n  return (\n    <svg\n      width=\"13\"\n      height=\"13\"\n      viewBox=\"0 0 16 16\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      strokeWidth=\"1.3\"\n      aria-hidden=\"true\"\n    >\n      <path d=\"M4 1.8h5l3 3v10.4H4z\" />\n      <path d=\"M9 1.8v3h3\" />\n    </svg>\n  );\n}\n\nexport default function Example() {\n  const [status, setStatus] = useState<ApprovalStatus>(\"pending\");\n  const [edited, setEdited] = useState(false);\n  const shown = edited ? RETAINED : FILES;\n  const details: ApprovalDetail[] = [\n    { label: \"Path\", value: \"/reports/2023\" },\n    { label: \"Files\", value: edited ? \"2 of 12 kept\" : \"12 files\" },\n  ];\n\n  return (\n    <ApprovalCard\n      title=\"Delete 12 files\"\n      description=\"Old exports in /reports/2023\"\n      risk=\"high\"\n      status={status}\n      actions=\"card\"\n      details={details}\n      onApprove={() => setStatus(\"approved\")}\n      onDeny={() => setStatus(\"denied\")}\n      onEdit={() => setEdited(true)}\n      preview={\n        <div style={{ display: \"grid\", gap: 4 }}>\n          {shown.map((file) => (\n            <span key={file} style={{ display: \"inline-flex\", alignItems: \"center\", gap: 6 }}>\n              <FileGlyph />\n              {file}\n            </span>\n          ))}\n          {edited ? null : (\n            <span style={{ display: \"inline-flex\", alignItems: \"center\", gap: 6 }}>\n              <FileGlyph />\n              +8 more\n            </span>\n          )}\n        </div>\n      }\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| title | `string` |  | Heading text. |\n| description | `ReactNode` |  | The description. |\n| risk | `ApprovalRisk` |  | The risk. |\n| icon | `ReactNode` |  | The icon. |\n| details | `ApprovalDetail[]` |  | The details. |\n| preview | `ReactNode` |  | The preview. |\n| children | `ReactNode` |  | Content inside. |\n| status | `ApprovalStatus` |  | The status. |\n| defaultStatus | `ApprovalStatus` | `\"pending\"` | Initial status. |\n| onApprove | `(options: { always: boolean }) => void \\| Promise<void>` |  | Handler for approve. |\n| onDeny | `(options: { reason: ApprovalDenyReason }) => void` |  | Handler for deny. |\n| onEdit | `() => void` |  | Handler for edit. |\n| expiresIn | `number` |  | The expires in. |\n| onExpire | `() => void` |  | Handler for expire. |\n| allowAlways | `boolean` | `true` | Whether allow always. |\n| alwaysLabel | `string` | `\"Always allow this action\"` | The always label. |\n| approveLabel | `string` | `\"Approve\"` | The approve label. |\n| denyLabel | `string` | `\"Deny\"` | The deny label. |\n| editLabel | `string` | `\"Edit\"` | The edit label. |\n| shortcuts | `boolean` | `true` | Whether shortcuts. |\n| label | `ReactNode` |  | The label. |\n| actions | `\"tray\" \\| \"card\"` | `\"tray\"` | The actions. |\n| className | `string` |  | Extra class names. |\n| ApprovalDetail.label | `string` |  | The label. |\n| ApprovalDetail.value | `ReactNode` |  | The value. |\n| CountdownProps.seconds | `number` |  | The seconds. |\n| CountdownProps.paused | `boolean` |  | Whether paused. |\n| CountdownProps.countdownId | `string` |  | The countdown id. |\n| CountdownProps.onDone | `() => void` |  | Handler for done. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Enter: Activates the focused element.\n- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-keyshortcuts=\"Escape\""
+            },
+            {
+              "name": "aria-keyshortcuts=\"Meta+Enter Control+Enter\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-apc-draw"
+            },
+            {
+              "name": "ui-apc-in"
+            },
+            {
+              "name": "ui-apc-out"
+            },
+            {
+              "name": "ui-apc-pop"
+            },
+            {
+              "name": "ui-apc-spin"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-apc-draw",
+              "detail": "420ms var(--ui-apc-ease) 300ms forwards"
+            },
+            {
+              "name": "ui-apc-in",
+              "detail": "420ms var(--ui-apc-ease) 120ms both"
+            },
+            {
+              "name": "ui-apc-in",
+              "detail": "420ms var(--ui-apc-ease) 80ms both"
+            },
+            {
+              "name": "ui-apc-out",
+              "detail": "280ms var(--ui-apc-ease) both"
+            },
+            {
+              "name": "ui-apc-pop",
+              "detail": "460ms var(--ui-apc-ease) 140ms both"
+            },
+            {
+              "name": "ui-apc-spin",
+              "detail": "800ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "520ms var(--ui-apc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "160ms var(--ui-apc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "260ms var(--ui-apc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation-delay: 0ms !important"
+            },
+            {
+              "name": "animation-duration: 1ms !important"
+            },
+            {
+              "name": "animation: ui-apc-spin 1.6s linear infinite !important"
+            },
+            {
+              "name": "stroke-dashoffset: 0"
+            },
+            {
+              "name": "transition-duration: 1ms !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 340px",
+              "detail": "@container (max-width: 340px)"
+            },
+            {
+              "name": "≤ 400px",
+              "detail": "@container (max-width: 400px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover",
+              "detail": "@media (hover: none)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

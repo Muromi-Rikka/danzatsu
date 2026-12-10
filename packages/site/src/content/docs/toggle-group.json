@@ -1,0 +1,45 @@
+{
+  "slug": "toggle-group",
+  "related": ["tooltip", "accordion", "alert", "alert-dialog"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Several related toggles share one tab stop and the arrow keys\n- A formatting toolbar where one or several buttons stay pressed\n- A view or layout switch with two to five short labels"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Independent settings that each stand alone – use Checkbox\n- Commands that run once and do not keep state – use Button\n- Many options that need search – use Select"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { ToggleGroup, ToggleGroupItem } from \"@danzatsu/agent-ui/toggle-group\";\n\nexport default function Example() {\n  return (\n    <ToggleGroup type=\"single\" defaultValue=\"left\" aria-label=\"Panel position\">\n      <ToggleGroupItem value=\"left\">Left</ToggleGroupItem>\n      <ToggleGroupItem value=\"center\">Center</ToggleGroupItem>\n      <ToggleGroupItem value=\"right\">Right</ToggleGroupItem>\n    </ToggleGroup>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| type | `ToggleGroupType` | `\"single\"` | The type. |\n| value | `string \\| string[]` |  | The value. |\n| defaultValue | `string \\| string[]` |  | Initial value. |\n| onValueChange | `(value: string \\| string[]) => void` |  | Handler for value change. |\n| variant | `ToggleGroupVariant` | `\"default\"` | The variant. |\n| size | `ToggleGroupSize` | `\"default\"` | The size. |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |\n| children | `ReactNode` |  | Content inside. |\n| ToggleGroupItemProps.variant | `ToggleGroupVariant` |  | The variant. |\n| ToggleGroupItemProps.size | `ToggleGroupSize` |  | The size. |\n| ToggleGroupItemProps.unstyled | `boolean` |  | Whether unstyled. |\n| ToggleGroupItemProps.className | `string` |  | Extra class names. |\n| ToggleGroupItemProps.children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "color",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

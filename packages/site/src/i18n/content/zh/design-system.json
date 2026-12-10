@@ -1,0 +1,128 @@
+{
+  "pages": {
+    "overview": {
+      "title": "设计系统",
+      "lead": "每个 Danzatsu 组件背后的令牌与基础构件。"
+    },
+    "colors": {
+      "title": "颜色",
+      "lead": "语义色与九种调色板色相，含浅色与深色。"
+    },
+    "typography": {
+      "title": "字体排印",
+      "lead": "Inter 字体栈、等宽搭配，以及组件最常用的字号。"
+    },
+    "radius": {
+      "title": "圆角",
+      "lead": "卡片、控件与浮层的三档圆角。"
+    },
+    "shadows": {
+      "title": "阴影",
+      "lead": "卡片与浮层的层次，以发丝边勾勒。"
+    },
+    "spacing": {
+      "title": "间距",
+      "lead": "组件间隙与内边距实际使用的像素步长。"
+    },
+    "motion": {
+      "title": "动效",
+      "lead": "一条缓动曲线，以及组件采用的时长。"
+    },
+    "focus": {
+      "title": "焦点",
+      "lead": "统一的键盘焦点环：颜色、宽度、偏移与覆盖范围。"
+    },
+    "layers": {
+      "title": "分层",
+      "lead": "按声明顺序排列的级联层。"
+    },
+    "iconography": {
+      "title": "图标",
+      "lead": "站点自带的 SVG 图标；每个组件绘制自己的标记。"
+    }
+  },
+  "headings": {
+    "text": "文本",
+    "surfaces": "表面",
+    "borders": "边框",
+    "action": "动作",
+    "status": "状态",
+    "palette": "色板",
+    "easing": "缓动",
+    "durations": "时长"
+  },
+  "notes": {
+    "spacing": "数值统计自组件 CSS，最常用的步长排在前面。",
+    "focusWidth": "实线描边贴合控件自身的圆角。",
+    "focusCoverage": "声明了键盘焦点环的组件。",
+    "icons": "每个图标都是内联 SVG，无需图标包。"
+  },
+  "rows": {
+    "ink": "墨色",
+    "muted": "弱化",
+    "placeholder": "占位",
+    "surface": "表面",
+    "subtle": "微表面",
+    "overlay": "浮层",
+    "border": "边框",
+    "borderStrong": "强边框",
+    "primary": "主色",
+    "onPrimary": "主色上的文字",
+    "focus": "焦点",
+    "danger": "危险",
+    "dangerSoft": "危险浅色",
+    "warning": "警告",
+    "warningSoft": "警告浅色",
+    "success": "成功",
+    "successSoft": "成功浅色",
+    "info": "信息",
+    "infoSoft": "信息浅色",
+    "blue": "蓝",
+    "green": "绿",
+    "amber": "琥珀",
+    "orange": "橙",
+    "red": "红",
+    "pink": "粉",
+    "purple": "紫",
+    "teal": "青",
+    "cyan": "青蓝",
+    "font": "字体",
+    "fontMono": "等宽字体",
+    "radiusSm": "圆角 sm",
+    "radius": "圆角",
+    "radiusLg": "圆角 lg",
+    "shadowCard": "卡片阴影",
+    "shadowPopover": "浮层阴影",
+    "ease": "缓动",
+    "color": "颜色",
+    "width": "宽度",
+    "offset": "偏移",
+    "coverage": "覆盖",
+    "unlayered": "未分层"
+  },
+  "icons": {
+    "search": "搜索",
+    "menu": "菜单",
+    "chevronDown": "下折箭头",
+    "chevronRight": "右折箭头",
+    "chevronLeft": "左折箭头",
+    "bookmark": "书签",
+    "arrowRight": "右箭头",
+    "sun": "太阳",
+    "moon": "月亮",
+    "monitor": "显示器",
+    "copy": "复制",
+    "check": "对勾",
+    "github": "GitHub",
+    "panelLeftClose": "收起侧栏",
+    "panelLeftOpen": "展开侧栏",
+    "plus": "加号",
+    "minus": "减号",
+    "package": "包",
+    "file": "文件",
+    "grid": "网格",
+    "code": "代码",
+    "reset": "重置",
+    "eye": "眼睛"
+  }
+}

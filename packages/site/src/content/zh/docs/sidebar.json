@@ -1,0 +1,81 @@
+{
+  "slug": "sidebar",
+  "related": ["skeleton", "slider", "switch", "table"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 应用需要常驻导航，与主内容并排显示\n- 菜单可以折叠成图标，或滑出屏幕以腾出空间\n- 小屏幕上同一套导航要变成抽屉"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 只有一两个链接 – 一排普通按钮就够\n- 面板里没有导航，只有内容 – 用 Card 或 Resizable\n- 临时弹出的菜单 – 用 Dropdown Menu 或 Popover"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Sidebar,\n  SidebarContent,\n  SidebarGroup,\n  SidebarGroupContent,\n  SidebarGroupLabel,\n  SidebarHeader,\n  SidebarInset,\n  SidebarMenu,\n  SidebarMenuButton,\n  SidebarMenuItem,\n  SidebarProvider,\n  SidebarTrigger,\n} from \"@danzatsu/agent-ui/sidebar\";\n\nconst items = [\"Inbox\", \"Runs\", \"Reviews\"];\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        width: \"100%\",\n        maxWidth: 720,\n        height: 320,\n        overflow: \"hidden\",\n        border: \"1px solid #e5e5e5\",\n        borderRadius: 10,\n      }}\n    >\n      <SidebarProvider>\n        <Sidebar>\n          <SidebarHeader>\n            <span style={{ fontSize: 13, fontWeight: 600, padding: \"4px 8px\" }}>Danzatsu</span>\n          </SidebarHeader>\n          <SidebarContent>\n            <SidebarGroup>\n              <SidebarGroupLabel>Workspace</SidebarGroupLabel>\n              <SidebarGroupContent>\n                <SidebarMenu>\n                  {items.map((item, index) => (\n                    <SidebarMenuItem key={item}>\n                      <SidebarMenuButton isActive={index === 0}>{item}</SidebarMenuButton>\n                    </SidebarMenuItem>\n                  ))}\n                </SidebarMenu>\n              </SidebarGroupContent>\n            </SidebarGroup>\n          </SidebarContent>\n        </Sidebar>\n        <SidebarInset>\n          <div style={{ display: \"flex\", alignItems: \"center\", gap: 10, padding: 16 }}>\n            <SidebarTrigger />\n            <span style={{ fontSize: 14, fontWeight: 600 }}>Background tasks</span>\n          </div>\n        </SidebarInset>\n      </SidebarProvider>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| side | `SidebarSide` |  | 侧栏所在边缘，未传时跟随 SidebarProvider。 |\n| collapsible | `SidebarCollapsible` |  | 收起方式，未传时跟随 SidebarProvider。 |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| children | `ReactNode` |  | 侧栏内的头部、内容与底部区块。 |\n| SidebarContextValue.state | `SidebarState` |  | 当前展开状态：expanded 或 collapsed。 |\n| SidebarContextValue.open | `boolean` |  | 非移动端下侧栏是否展开。 |\n| SidebarContextValue.setOpen | `(open: boolean \\| ((value: boolean) => boolean)) => void` |  | 设置非移动端展开状态，可传布尔值或基于旧值的函数。 |\n| SidebarContextValue.openMobile | `boolean` |  | 移动端抽屉是否打开。 |\n| SidebarContextValue.setOpenMobile | `(open: boolean) => void` |  | 设置移动端抽屉的打开状态。 |\n| SidebarContextValue.isMobile | `boolean` |  | 当前是否命中移动端断点（小于 768px）。 |\n| SidebarContextValue.toggleSidebar | `() => void` |  | 在移动端切换抽屉、在桌面端切换展开状态。 |\n| SidebarContextValue.collapsible | `SidebarCollapsible` |  | 当前生效的收起方式。 |\n| SidebarContextValue.side | `SidebarSide` |  | 当前生效的侧栏边缘。 |\n| SidebarProviderProps.defaultOpen | `boolean` |  | 非受控时侧栏初始是否展开，默认 true。 |\n| SidebarProviderProps.open | `boolean` |  | 受控的展开状态；传入后由调用方维护。 |\n| SidebarProviderProps.onOpenChange | `(open: boolean) => void` |  | 侧栏请求展开或收起时调用，参数为下一状态。 |\n| SidebarProviderProps.collapsible | `SidebarCollapsible` |  | 收起方式：none 不收起，offcanvas 滑出屏幕，icon 折叠成图标；默认 offcanvas。 |\n| SidebarProviderProps.side | `SidebarSide` |  | 侧栏所在边缘：left 或 right；默认 left。 |\n| SidebarProviderProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SidebarProviderProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SidebarProviderProps.children | `ReactNode` |  | 侧栏与主内容的组合，通常包含 Sidebar 与 SidebarInset。 |\n| SidebarTriggerProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SidebarTriggerProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SidebarTriggerProps.children | `ReactNode` |  | 触发按钮的内容，默认是面板图标。 |\n| SidebarRailProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SidebarRailProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SidebarInsetProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SidebarInsetProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SidebarInputProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SidebarInputProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SidebarHeaderProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SidebarHeaderProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SidebarFooterProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SidebarFooterProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SidebarSeparatorProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SidebarSeparatorProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SidebarContentProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SidebarContentProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SidebarGroupProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SidebarGroupProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SidebarGroupLabelProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SidebarGroupLabelProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SidebarGroupActionProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SidebarGroupActionProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SidebarGroupContentProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SidebarGroupContentProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SidebarMenuProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SidebarMenuProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SidebarMenuItemProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SidebarMenuItemProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SidebarMenuButtonProps.isActive | `boolean` |  | 标记当前选中的菜单项。 |\n| SidebarMenuButtonProps.variant | `\"default\" \\| \"outline\"` |  | 视觉样式，渲染为 data-variant：default 或 outline；默认 default。 |\n| SidebarMenuButtonProps.size | `\"default\" \\| \"sm\"` |  | 控件高度，渲染为 data-size：default 或 sm；默认 default。 |\n| SidebarMenuButtonProps.tooltip | `ReactNode` |  | 侧栏折叠成图标时在悬停时显示的提示内容。 |\n| SidebarMenuButtonProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SidebarMenuButtonProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SidebarMenuButtonProps.children | `ReactNode` |  | 菜单项的文字或图标。 |\n| SidebarMenuActionProps.showOnHover | `boolean` |  | 为 true 时在悬停前就显示该操作按钮。 |\n| SidebarMenuActionProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SidebarMenuActionProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SidebarMenuBadgeProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SidebarMenuBadgeProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SidebarMenuSkeletonProps.showIcon | `boolean` |  | 为 true 时在文字条之前显示图标大小的占位块。 |\n| SidebarMenuSkeletonProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SidebarMenuSkeletonProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SidebarMenuSubProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SidebarMenuSubProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SidebarMenuSubItemProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SidebarMenuSubItemProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| SidebarMenuSubButtonProps.isActive | `boolean` |  | 标记当前选中的子项。 |\n| SidebarMenuSubButtonProps.size | `\"md\" \\| \"sm\"` |  | 控件高度，渲染为 data-size：md 或 sm；默认 md。 |\n| SidebarMenuSubButtonProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| SidebarMenuSubButtonProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "separator"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Sidebar"
+            },
+            {
+              "name": "Toggle sidebar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "200ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

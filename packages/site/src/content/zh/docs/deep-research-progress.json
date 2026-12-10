@@ -1,0 +1,209 @@
+{
+  "slug": "deep-research-progress",
+  "related": ["collaboration-stream", "voice-session", "agent-graph", "agent-state-machine"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 深度研究或分析 Agent 在工作——它读了什么、在写什么、进展到哪\n- 让长运行值得等待：每个来源与引用实时出现，人还能调整某一节\n- 研究、尽调、市场分析或销售情报产品，把网页变成报告"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 带来源的完成答案——用 Cited Answer\n- 一个 Agent 的步骤与工具总体——用 Agent Monitor 或 Agent Workbench\n- 带待批步骤的计划——用 Agent Plan"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  DeepResearchProgress,\n  type ResearchSection,\n  type ResearchSource,\n} from \"@danzatsu/agent-ui-blocks/deep-research-progress\";\n\nconst LOGO = (\n  <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.4\" />\n  </svg>\n);\n\nconst BASE: ResearchSource[] = [\n  {\n    id: \"stripe\",\n    title: \"Billing for AI products\",\n    domain: \"stripe.com\",\n    logo: LOGO,\n    status: \"queued\",\n    full: true,\n    quote: \"Most AI companies now combine a platform fee with usage.\",\n    mark: \"a platform fee with usage\",\n  },\n  {\n    id: \"github\",\n    title: \"Premium requests in Copilot\",\n    domain: \"github.blog\",\n    logo: LOGO,\n    status: \"queued\",\n    quote: \"Every plan includes a monthly allowance of premium requests.\",\n    mark: \"monthly allowance\",\n  },\n  {\n    id: \"figma\",\n    title: \"AI credits on every plan\",\n    domain: \"figma.com\",\n    logo: LOGO,\n    status: \"queued\",\n    quote: \"Seats come with AI credits each month.\",\n    mark: \"AI credits each month\",\n  },\n  {\n    id: \"notion\",\n    title: \"Notion AI in Business\",\n    domain: \"notion.com\",\n    logo: LOGO,\n    status: \"queued\",\n    quote: \"AI agents are now part of the Business plan.\",\n    mark: \"part of the Business plan\",\n  },\n];\n\nconst SECTION_TITLES: Record<string, string> = {\n  s1: \"Pricing models in use\",\n  s2: \"What the big platforms charge\",\n  s3: \"Paying per outcome\",\n};\n\nfunction sectionsAt(at: number): ResearchSection[] {\n  return Object.entries(SECTION_TITLES).map(([id, title]) => {\n    const own = id === \"s1\" ? 0 : id === \"s2\" ? 2 : 3;\n    if (at > own)\n      return {\n        id,\n        title,\n        status: \"done\",\n        summary: \"Three per-seat prices, all with a free tier.\",\n        words: 96,\n        cites: BASE.map((entry) => entry.id),\n      };\n    if (at === own)\n      return {\n        id,\n        title,\n        status: \"writing\",\n        summary: \"Comparing platform fees with usage credits…\",\n        words: 48,\n        cites: BASE.slice(0, at).map((entry) => entry.id),\n      };\n    return { id, title, status: \"queued\" };\n  });\n}\n\nexport default function Example() {\n  const [at, setAt] = useState(1);\n  const [running, setRunning] = useState(true);\n\n  useEffect(() => {\n    if (!running) return;\n    const id = window.setInterval(\n      () => setAt((value) => (value >= BASE.length ? 0 : value + 1)),\n      2600,\n    );\n    return () => window.clearInterval(id);\n  }, [running]);\n\n  const sources = BASE.map((entry, index) =>\n    Object.assign({}, entry, {\n      status:\n        index < at ? (\"read\" as const) : index === at ? (\"reading\" as const) : (\"queued\" as const),\n    }),\n  );\n\n  return (\n    <div style={{ width: 680, maxWidth: \"100%\" }}>\n      <DeepResearchProgress\n        question=\"How are SaaS companies pricing AI agents in 2026?\"\n        agent={{ id: \"research\", name: \"Research agent\", model: \"Claude Opus 5.5\", logo: LOGO }}\n        sources={sources}\n        sections={sectionsAt(at)}\n        elapsed={74 + at * 12}\n        status={running ? \"running\" : \"stopped\"}\n        onStop={() => setRunning(false)}\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| question | `string` |  | 问题。 |\n| sources | `ResearchSource[]` |  | 来源。 |\n| sections | `ResearchSection[]` |  | 分区。 |\n| agent | `{ id: string; name: string; model?: string; logo?: ReactNode }` |  | Agent。 |\n| elapsed | `number` | `0` | 已用时间。 |\n| status | `\"running\" \\| \"done\" \\| \"stopped\"` | `\"running\"` | 状态。 |\n| onStop | `() => void` |  | 停止 的处理函数。 |\n| onDeeper | `(sectionId: string) => void` |  | 深入 的处理函数。 |\n| onOpen | `() => void` |  | 展开 的处理函数。 |\n| rows | `number` | `4` | 行。 |\n| className | `string` |  | 额外类名。 |\n| ResearchSource.id | `string` |  | id。 |\n| ResearchSource.title | `string` |  | 标题文本。 |\n| ResearchSource.domain | `string` |  | 域。 |\n| ResearchSource.logo | `ReactNode` |  | 标识。 |\n| ResearchSource.full | `string \\| boolean` |  | 完整。 |\n| ResearchSource.color | `string` |  | 颜色。 |\n| ResearchSource.status | `ResearchSourceStatus` |  | 状态。 |\n| ResearchSource.quote | `string` |  | 引用。 |\n| ResearchSource.mark | `string` |  | 标记。 |\n| ResearchSource.sections | `string[]` |  | 分区。 |\n| ResearchSection.id | `string` |  | id。 |\n| ResearchSection.title | `string` |  | 标题文本。 |\n| ResearchSection.status | `ResearchSectionStatus` |  | 状态。 |\n| ResearchSection.summary | `string` |  | 摘要。 |\n| ResearchSection.words | `number` |  | 字数。 |\n| ResearchSection.cites | `string[]` |  | 引用。 |\n| ResearchSection.deeper | `boolean` |  | 是否更深。 |\n| Wires.d | `string` |  | d。 |\n| Wires.length | `number` |  | 长度。 |\n| Wires.width | `number` |  | 宽度。 |\n| Wires.height | `number` |  | 高度。 |\n| Wires.x0 | `number` |  | x0。 |\n| Wires.y0 | `number` |  | y0。 |\n| Wires.x1 | `number` |  | x1。 |\n| Wires.y1 | `number` |  | y1。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- ArrowDown: 向下移动选择。\n- ArrowUp: 向上移动选择。\n- Home: 跳到第一项。\n- End: 跳到最后一项。\n- Escape: 关闭已打开的面板。\n- Enter: 激活当前聚焦的元素。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "listbox"
+            },
+            {
+              "name": "option"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Sources"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-rshc-drop"
+            },
+            {
+              "name": "ui-rshc-in"
+            },
+            {
+              "name": "ui-rshc-pixel"
+            },
+            {
+              "name": "ui-rshc-pop"
+            },
+            {
+              "name": "ui-rshc-pop-in"
+            },
+            {
+              "name": "ui-rshc-shine"
+            },
+            {
+              "name": "ui-rshc-spin"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-rshc-drop",
+              "detail": "520ms var(--ui-rshc-ease) both"
+            },
+            {
+              "name": "ui-rshc-in",
+              "detail": "380ms var(--ui-rshc-ease) both"
+            },
+            {
+              "name": "ui-rshc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-rshc-pop",
+              "detail": "180ms var(--ui-rshc-ease) both"
+            },
+            {
+              "name": "ui-rshc-pop-in",
+              "detail": "360ms var(--ui-rshc-ease) both"
+            },
+            {
+              "name": "ui-rshc-shine",
+              "detail": "2s linear infinite"
+            },
+            {
+              "name": "ui-rshc-spin",
+              "detail": "800ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "stroke-dasharray",
+              "detail": "600ms var(--ui-rshc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "-webkit-text-fill-color: currentColor"
+            },
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "background: none"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 380px",
+              "detail": "@container (max-width: 380px)"
+            },
+            {
+              "name": "≤ 440px",
+              "detail": "@container (max-width: 440px)"
+            },
+            {
+              "name": "≤ 560px",
+              "detail": "@container (max-width: 560px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

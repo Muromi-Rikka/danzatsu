@@ -1,0 +1,142 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "eslint",
+    "typescript",
+    "unicorn",
+    "oxc",
+    "react",
+    "react-perf",
+    "jsx-a11y",
+    "import",
+    "promise",
+    "vitest"
+  ],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "error",
+    "perf": "warn"
+  },
+  "options": {
+    "typeAware": true,
+    "maxWarnings": 0
+  },
+  "env": {
+    "browser": true,
+    "es2024": true
+  },
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": ["**/*.css", "@testing-library/jest-dom/vitest", "@angular/compiler"]
+      }
+    ],
+    "react-perf/jsx-no-new-function-as-prop": "off",
+    "react-perf/jsx-no-new-object-as-prop": "off",
+    "react-perf/jsx-no-new-array-as-prop": "off",
+    "react-perf/jsx-no-jsx-as-prop": "off",
+    "vitest/require-mock-type-parameters": "off",
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "jsx-a11y/label-has-associated-control": [
+      "error",
+      {
+        "controlComponents": ["Input"]
+      }
+    ],
+    "jsx-a11y/no-noninteractive-element-interactions": "off",
+    "jsx-a11y/no-static-element-interactions": "off",
+    "jsx-a11y/no-noninteractive-tabindex": "off",
+    "react/memo-dependencies": "off",
+    "react/preserve-manual-memoization": "off",
+    "typescript/consistent-return": "off",
+    "typescript/no-extraneous-class": [
+      "error",
+      {
+        "allowWithDecorator": true
+      }
+    ],
+    "eslint/no-await-in-loop": "off"
+  },
+  "ignorePatterns": [
+    "apps/gallery/src/astro/generated/**",
+    "**/dist/**",
+    "**/node_modules/**",
+    "**/*.astro",
+    "**/.astro/**",
+    ".reference",
+    ".playwright-mcp",
+    ".claude/skills/**",
+    ".impeccable/**"
+  ],
+  "overrides": [
+    {
+      "files": [
+        "packages/agent-ui-solid/**",
+        "packages/agent-ui-blocks-solid/**",
+        "apps/gallery/test/solid.vrt.test.tsx",
+        "apps/gallery/test/setup.solid.ts",
+        "packages/agent-ui-angular/**",
+        "packages/agent-ui-blocks-angular/**",
+        "apps/gallery/test/angular.vrt.test.tsx",
+        "apps/gallery/test/setup.angular.ts",
+        "apps/gallery/src/example-angular.tsx",
+        "apps/gallery/src/angular-page.tsx",
+        "apps/gallery/src/angular-host.ts",
+        "packages/agent-ui-vue/**",
+        "packages/agent-ui-blocks-vue/**",
+        "apps/gallery/test/vue.vrt.test.ts",
+        "apps/gallery/test/setup.vue.ts"
+      ],
+      "rules": {
+        "react/immutability": "off",
+        "react/purity": "off",
+        "react/refs": "off",
+        "react/set-state-in-effect": "off",
+        "react/exhaustive-effect-dependencies": "off",
+        "react/no-object-type-as-default-prop": "off",
+        "react/no-array-index-key": "off",
+        "react/no-unstable-nested-components": "off",
+        "react/jsx-no-constructed-context-values": "off",
+        "react/jsx-max-depth": "off",
+        "react/jsx-key": "off",
+        "react/globals": "off",
+        "react/capitalized-calls": "off",
+        "unicorn/consistent-function-scoping": "off",
+        "typescript/no-unsafe-type-assertion": "off",
+        "typescript/no-unnecessary-type-assertion": "off",
+        "typescript/no-unnecessary-type-arguments": "off",
+        "typescript/no-unnecessary-type-conversion": "off",
+        "typescript/no-unnecessary-type-parameters": "off",
+        "typescript/no-unnecessary-template-expression": "off",
+        "eslint/no-unused-vars": "off",
+        "eslint/no-shadow": "off",
+        "unicorn/no-array-sort": "off",
+        "oxc/no-map-spread": "off",
+        "eslint/no-await-in-loop": "off",
+        "unicorn/no-array-reverse": "off",
+        "unicorn/no-useless-spread": "off",
+        "eslint/no-unused-expressions": "off",
+        "unicorn/prefer-add-event-listener": "off",
+        "vitest/expect-expect": "off",
+        "unicorn/prefer-string-starts-ends-with": "off"
+      }
+    },
+    {
+      "files": [
+        "packages/agent-ui-angular/src/**/*.test.ts",
+        "packages/agent-ui-blocks-angular/src/**/*.test.ts",
+        "packages/agent-ui-angular/test/**/*.ts",
+        "packages/agent-ui-blocks-angular/test/**/*.ts"
+      ],
+      "rules": {
+        "eslint/no-unused-vars": "off",
+        "eslint/no-shadow": "off",
+        "unicorn/no-array-sort": "off",
+        "typescript/no-explicit-any": "off",
+        "unicorn/consistent-function-scoping": "off"
+      }
+    }
+  ]
+}

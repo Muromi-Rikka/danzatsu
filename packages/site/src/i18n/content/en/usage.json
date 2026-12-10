@@ -1,0 +1,514 @@
+{
+  "agent-monitor": {
+    "when": "- One agent stays on screen in a dashboard tile or side panel, with its current step, clock and bill so far\n- An agent should ask before touching something real – a deploy, a refund, a release – and the card shows the exact command with Allow or Decline on the keyboard\n- Which tool took the time matters, and the time strip and logos answer it without opening a log",
+    "whenNot": "- The full input and output of every tool call matters – use Trace Waterfall\n- Several agents run at once – use Agent Lanes or Agent Tree\n- One shimmering line is enough – a plain thinking label costs less"
+  },
+  "agent-inbox": {
+    "when": "- Several background tasks run at once and people return to see what finished, failed or waits for them\n- A home screen should collect approvals from many runs in one calm board instead of one modal per agent\n- Job queues such as imports, syncs or evaluations, where each job needs a short description, history and next step",
+    "whenNot": "- One approval inside a chat – use Approval Card\n- The steps of one run – use Agent Plan; for a single call, Tool Call Card\n- Hundreds of jobs – the board fits a few dozen; page or search a bigger queue in a table"
+  },
+  "tool-call-card": {
+    "when": "- A tool or function call in an agent chat or run log: what was called, with what, and what came back\n- Several calls per turn, grouped so the answer is not buried under cards\n- Developer-facing views where the exact arguments or result must be copied to debug",
+    "whenNot": "- Plain reasoning with no tool calls – use Thinking State or Thinking Loader\n- End users who never care about JSON – a one-line status and a log hold the details\n- Payloads of megabytes – trim or paginate them; the card renders the whole string"
+  },
+  "running-now": {
+    "when": "- An app header or sidebar should always say what agents do in the background and whether any of it waits for you\n- Pause, resume or open a task from anywhere without leaving for a full task list",
+    "whenNot": "- The full list of tasks with filters – use Agent Inbox\n- One run step by step – use Agent Monitor or Trace Waterfall\n- A decision with its context – use Approval Gates or Agent Inbox"
+  },
+  "agent-trail": {
+    "when": "- Where an agent is in a task while it runs: done, current and next\n- A chat answer, side panel or task card should show the steps without a full trace\n- A plan with an approval step – merging, sending, paying – so the stop is visible before it arrives",
+    "whenNot": "- Reviewing or editing a plan before it runs – use Agent Plan\n- Timing and cost of every call – use Trace Waterfall or Cost Waterfall\n- The decision itself when a step waits – use Approval Card or Decision Card"
+  },
+  "agent-plan": {
+    "when": "- An agent is about to do several things in a row and people should agree to the plan first\n- Long or expensive runs where a wrong order or an extra step costs real time\n- The same plan as it executes: which step runs, how long each took, where it failed",
+    "whenNot": "- One action that needs a yes or no – use Approval Card\n- Model reasoning without editable steps – use Thinking State\n- A user's onboarding checklist – a progress list says it with less"
+  },
+  "agent-steering": {
+    "when": "- An agent runs for a while and people notice something to change without stopping it\n- Long runs where a correction at the next step is cheaper than a restart\n- Which instruction changed which step must stay visible afterwards",
+    "whenNot": "- Reviewing a plan before the run starts – use Agent Plan\n- Many background runs at a glance – use Agent Inbox\n- A single yes or no before the agent acts – use Approval Card"
+  },
+  "away-summary": {
+    "when": "- Coming back to a chat where the agent kept working; the card sits in the thread where you left off\n- A short catch-up: what needs you, what failed, what is done, each with one action\n- The thread should stay a thread – Got it folds the card into a one-line divider",
+    "whenNot": "- A full overnight recap with a chart and a board of what needs you – use Agent Recap\n- Every message and request of many agents in one place – use Agent Inbox\n- Approving one step of a run in detail – use Approval Gates"
+  },
+  "response-stream": {
+    "when": "- An agent chat where the answer shows every state: writing, stopped, failed, done\n- People should stop an answer, resume from the exact word or retry after an error without starting over\n- Messages sent while it writes: a steer bends the answer now, a queued one becomes the next answer",
+    "whenNot": "- The whole composer with model, mode and permissions – use Chat Composer\n- Only the thinking before an answer – use Thinking State"
+  },
+  "run-controls": {
+    "when": "- Chat and agent products where answers take a while and people want to stop, redirect or queue the next ask\n- A streamed answer should survive a stop or a dropped connection and carry on where it left off",
+    "whenNot": "- A long conversation history – this covers the current turn; pair it with your own message list\n- Steering a multi-step plan – Agent Steering shows the plan and where a note lands"
+  },
+  "agent-tree": {
+    "when": "- Multi-agent runs where a lead hands parts of a job to sub-agents, and those start their own\n- Seeing at a glance which branch is still running, which one waits for you and which one is expensive\n- A run overview next to a chat or a log – click a card to open what that agent did",
+    "whenNot": "- When things happened in time order – use Agent Lanes\n- One agent's own steps – use Agent Monitor\n- Costs per call rather than per branch – use Cost Waterfall"
+  },
+  "agent-fleet": {
+    "when": "- Several agents work at once – a launch, a support queue, a release – each with sub-agents of its own\n- See at a glance which agent needs you, which failed and what the fleet costs without opening every tree\n- A fleet overview on a dashboard: one tree open, the rest folded to a single card",
+    "whenNot": "- One run with one lead – use Agent Tree\n- When things happened, in time order – use Agent Lanes\n- Handing tasks to agents yourself – use Delegate Board"
+  },
+  "agent-crew": {
+    "when": "- A multi-agent run where every agent stays in view: who works, who rests, who hands what to whom\n- A dashboard or side panel showing, per agent, what it does, how full its context is and what it was handed last\n- Several projects' crews from one place – switch between them and step in where an agent needs you",
+    "whenNot": "- Agents that come and go, with cost, time and approvals per card – use Agent Tree\n- One agent's steps – use Agent Trail\n- A full conversation between agents – use Collaboration Stream"
+  },
+  "agent-org-chart": {
+    "when": "- Who owns which agents in a team where people and AI agents work side by side\n- Escalations visible: which agent waits, and on whom\n- An overview page for an agent platform – span of control, sub-agents, what is at work",
+    "whenNot": "- How agents call each other during one run – use Agent Tree or Agent Graph\n- A list of agents with live state and controls – use Agent Fleet\n- Approving what an agent asks for – use Approval Gates; this only shows that it asked"
+  },
+  "root-cause-tree": {
+    "when": "- How an agent debugs a failed run: every hypothesis, which it ruled out, which was the cause\n- Postmortems for agent runs: the failure on top, the way down to what really broke, proof for each step\n- Anywhere causes combine – an OR where one is enough, an AND where only several together break it",
+    "whenNot": "- Who started whom in a run – use Agent Tree\n- Rewinding a run to an earlier point – use Agent Checkpoints\n- A plain list of findings without causes – use Agent Findings"
+  },
+  "decision-tree": {
+    "when": "- An agent hits a fork it should not take alone; it asks how to proceed and shows what each way changes\n- Backend calls with little to look at: data cleanups, refunds, rollouts, escalations – the consequences are the content\n- The agent has a preference but a person decides: its pick is marked, the other ways stay one click away",
+    "whenNot": "- Reviewing finished work – a diff, an email, a refund – one item after another: use Review Center\n- One action that only needs a yes or no, with a countdown – use Approval Card\n- A few quick questions with two answers each – use Decision Card\n- An agent asking for access to a tool or scope – use Permission Request"
+  },
+  "agent-checkpoints": {
+    "when": "- Long agent runs where a wrong turn should not cost the whole run – rewind to the last good checkpoint and retry\n- Showing that nothing is lost: an attempt you rewound from stays visible, faded, and you can go back to it\n- Coding agents, research agents, anything that saves state step by step",
+    "whenNot": "- Steps of a plan that have not happened yet – use Agent Plan\n- How long each step took against its plan – use Plan vs Actual\n- Several agents at once – use Agent Fleet"
+  },
+  "agent-timing": {
+    "when": "- An agent run where it matters when each agent worked, how long, and where it waited\n- Finding where a run loses time – long tool calls, agents sitting idle, the run waiting on you\n- A live view of a multi-agent run next to its chat or log",
+    "whenNot": "- Who said what to whom, in order – use Agent Sequence\n- Spans of one trace with their nesting – use Trace Waterfall\n- Agents working side by side on separate tasks – use Agent Lanes"
+  },
+  "agent-lanes": {
+    "when": "- A team of agents works in parallel and people want to see at a glance who is doing what, and since when\n- Multi-agent pipelines where work moves from one agent to the next (research → writing → review)\n- A control room for agents: spot the one that waits for a decision, or failed, without opening each run",
+    "whenNot": "- A list of background tasks grouped by state – use Agent Inbox\n- The steps of one single run – use Agent Plan or Agent Steering\n- Scheduling future work on a calendar – the lanes show the last half hour, not the week ahead"
+  },
+  "trace-waterfall": {
+    "when": "- Debugging an agent run: how long each step took, where the time and the money went, which call is slow\n- A run view next to a chat or a log – every LLM call, tool call and sub-agent as a bar on one timeline\n- Live runs, where you want to watch spans start, grow and finish while the agent works",
+    "whenNot": "- Who started whom, at a glance – use Agent Tree\n- Several agents side by side over the last half hour – use Agent Lanes\n- One agent's plan as a checklist – use Agent Plan"
+  },
+  "cost-waterfall": {
+    "when": "- Showing what an agent run cost, and which steps spent it – next to a chat, in a run log or on a billing page\n- Finding the expensive step: the bars step across to the total, so the long ones are where the money went\n- Live runs, where new steps appear and the totals climb while the agent works",
+    "whenNot": "- When each step ran and how long it took – use Trace Waterfall\n- Who started whom, at a glance – use Agent Tree\n- A budget or quota over days and weeks – use Model Usage"
+  },
+  "diff-timeline": {
+    "when": "- Showing what a coding agent did to a pull request – live while it works, or as a replay afterwards\n- Review screens where people want to see when the big changes happened and which files they touched",
+    "whenNot": "- Hundreds of edits or files – the rows get too thin; group them by folder first\n- Comparing more than one agent – this shows one run"
+  },
+  "plan-vs-actual": {
+    "when": "- Showing whether an agent's run keeps to its plan – and if not, which step made it late\n- Plans with steps that wait for each other, where one overrun pushes everything after it\n- Giving people an honest expected finish time while the run is still going",
+    "whenNot": "- Where the time and money of each call go – use Trace Waterfall\n- Reviewing or editing the plan before it runs – use Agent Plan\n- Several agents working side by side – use Agent Lanes"
+  },
+  "scheduled-runs": {
+    "when": "- Agents that run against a usage limit per session – coding agents, API quotas, rate-limited tools – and a week of work to fit in\n- Showing people where their queued tasks will run before they run, and which ones need more than one session\n- A backlog that gets sorted into a calendar automatically, next to runs that were booked by hand",
+    "whenNot": "- Tasks handed from agent to agent – use Agent Handoff\n- A queue that runs as soon as a worker is free, with no sessions – use Agent Queue\n- What a single run costs in time and money – use Trace Waterfall"
+  },
+  "rate-limit-planner": {
+    "when": "- Scheduling agent runs, cron jobs or batch work against one API rate limit (tokens per minute)\n- Showing why a run hit 429s – which runs overlap and when the day goes over\n- An ops or settings page where people move their own jobs and see the peak change as they drag",
+    "whenNot": "- Live monitoring of every request – use a metrics chart; this plans a day\n- Many separate limits at once (per model, per key) – one planner per limit\n- More than about ten runs a day – the rows get long; group runs per agent first"
+  },
+  "handoff-swimlanes": {
+    "when": "- Showing who does what in a multi-agent run – and where the work changes hands between agents, tools and people\n- Runs with an approval in the middle, where someone has to see what's waiting for them and approve it in place\n- Explaining a fixed process – release, onboarding, review – as a diagram people already know from BPMN",
+    "whenNot": "- Every message and tool call of one run in order – use Agent Sequence\n- Agents spawning sub-agents as a tree – use Agent Tree\n- How long each step took on a time axis – use Trace Waterfall"
+  },
+  "approval-card": {
+    "when": "- An agent is about to do something hard to undo – send email, delete files, spend money, deploy – and a person should say yes first\n- Human-in-the-loop tool calls in a chat or an agent run log, one card per pending call\n- Requests that should expire on their own when nobody answers",
+    "whenNot": "- Many pending requests at once that people triage in bulk – use Agent Inbox\n- Harmless, reversible actions – just do them and offer undo\n- Destructive actions the user triggered themselves – a regular confirm dialog fits better"
+  },
+  "approval-gates": {
+    "when": "- Human-in-the-loop for agent runs: every tool call, file change, sub-agent or message that needs a person before it goes out\n- A run that pauses on approvals – who asks, what exactly and why, with the diff or the arguments right on the card\n- Reviewing several requests one after another, and seeing afterwards what was approved, changed or rejected",
+    "whenNot": "- Setting how much an agent may do on its own – use Autonomy Dial\n- Steering a run while it works, without stopping it – use Agent Steering\n- Every message and request of many agents in one place – use Agent Inbox"
+  },
+  "permission-request": {
+    "when": "- An agent hits an action it isn't allowed to do yet and asks for that one right – push to main, send emails, spend money\n- Granting access for a while instead of forever: just once, for an hour, or always\n- Anywhere people should see exactly what will happen – the files, recipients or amounts – before they say yes",
+    "whenNot": "- Setting up front how much an agent may do in general – use Autonomy Dial\n- Reviewing a finished result before it goes out – use Approval Card or Agent Inbox\n- Connecting a tool for the first time (OAuth) – that's the provider's consent screen"
+  },
+  "autonomy-dial": {
+    "when": "- Settings of an agent product: how much the agent may do without asking\n- Onboarding of a new agent, where people decide how much to trust it before the first run\n- Anywhere a permission level is abstract – the list shows what the level actually means",
+    "whenNot": "- One decision before one action – use Approval Card\n- Turning integrations on and off – a settings list is enough\n- Many independent permissions with no levels – a plain row of switches is clearer"
+  },
+  "decision-card": {
+    "when": "- An agent in a chat needs one answer from you before it goes on – which option, approve or not, which variant\n- Several tasks wait on you at once: one card with a pager, right where you type\n- You want answers by keyboard without leaving the chat",
+    "whenNot": "- Many open decisions across agents, worked through as a list – use Agent Inbox\n- Approving tool calls, file changes or messages with their diff or arguments – use Approval Gates\n- Steering a run while it works – use Agent Steering"
+  },
+  "review-center": {
+    "when": "- Human in the loop at volume: a person signs off what agents produced – code changes, migrations, plans, contract edits, refunds, payments – one item after another\n- Code review for agents: a multi-file change as file rows with +/- counts and a unified diff with line numbers, the risky lines flagged with the agent's own note\n- When the reviewer has to see why the agent wants something and where it is unsure, not only what it wants\n- Review queues with a service level: oldest items and items close to their deadline need to stand out",
+    "whenNot": "- A board of background tasks with their status – use Agent Inbox\n- A handful of yes/no questions answered in passing – use Agent Inbox\n- One action that waits for a go, with a countdown – use Approval Card\n- An agent asking for access to a tool or scope – use Permission Request\n- An agent stuck on a decision that lays out its options and their consequences – use Decision Tree"
+  },
+  "inline-diff": {
+    "when": "- An AI rewrote a piece of prose – an email, a paragraph, a product description – and people should approve each edit\n- \"Make it shorter\", \"fix the tone\", \"fix grammar\" actions where most edits are small and scattered through the text\n- Review steps in an agent flow where the result should only change with an explicit yes",
+    "whenNot": "- Code or line-based text – use a line diff with gutters instead\n- Full rewrites where almost every word changes – show the new version next to the old one\n- Live typing suggestions inside an editor – this reviews a finished suggestion, it isn't a text field"
+  },
+  "judge-bracket": {
+    "when": "- LLM-as-a-judge: several models, prompts or temperatures answer the same task and a judge picks the best, two at a time\n- Showing why a generated answer won – every match with both answers side by side, the scores and the judge's reason\n- Best-of-n for coding agents: several fixes for the same bug, judged on whether they solve the cause, pass the tests and stay small",
+    "whenNot": "- Several attempts running at once, without a judge comparing them – use Parallel Attempts\n- Trying models one after another until one works – use Fallback Chain\n- Comparing many cells of work at a glance – use Fan Out Grid"
+  },
+  "delegate-board": {
+    "when": "- People hand tasks to a team of agents and want to see who is free and how long each one is busy\n- Re-balancing work between agents: move a queued task to someone with more room\n- Showing an automatic routing suggestion before it happens (the suggestion prop)\n- Weighing time against money: a fast, pricey model or a slower, cheaper one (rate on each agent)",
+    "whenNot": "- Watching what agents are doing right now over time – use Agent Lanes\n- Approving single results – use Approval Card or Agent Inbox\n- Assigning people in a project tool – this one is about agents, their models and queues"
+  },
+  "agent-queue": {
+    "when": "- A job queue in an agent product – how many tasks wait, which worker runs what, and how fast the backlog moves\n- Watching backpressure live: a provider rate-limits, the workers pause, the queue builds up and drains again\n- An ops view next to your agents where people can pause the queue, add or remove workers, or move a job to the front",
+    "whenNot": "- Several agents side by side over time – use Agent Lanes\n- Handing work to a specific agent by hand – use Delegate Board\n- A list of background tasks with their results – use Agent Inbox\n- Where the time and money of one run go – use Trace Waterfall"
+  },
+  "agent-recap": {
+    "when": "- The first thing people see when they come back to agents that kept working – in the morning, after a meeting, after a weekend\n- A catch-up where the few things that need a decision come first and can be decided right there\n- Showing that the agents were busy without making people read every step",
+    "whenNot": "- A live feed of what agents are doing right now – use Agent Monitor or Agent Lanes\n- A full log with undo for every change – use Agent Ledger\n- Decisions without the rest of the night – use Agent Inbox"
+  },
+  "context-window": {
+    "when": "- Chat and agent products where people should see what the model currently has in mind – and why answers get slow, expensive or forgetful\n- Next to a composer or in a session panel, to clean up before the window is full: drop files, compact the conversation\n- Debug and admin views that explain a request: how much went to the system prompt, tools, files and history",
+    "whenNot": "- Billing and plan usage over a month – use Model Usage\n- A plain \"72% used\" – a single progress bar says that with less\n- More than about six parts – group the small ones, the cells need colors people can tell apart"
+  },
+  "context-map": {
+    "when": "- Showing what fills an agent's context window – and why it's running out\n- Debugging long sessions: which files, turns or tool results take the room\n- Making compaction visible – old turns squeezing into a summary",
+    "whenNot": "- Just a fill level – use Context Window or Model Usage\n- Where the time and money of a run go – use Trace Waterfall\n- What the agent remembers across sessions – use Memory Panel"
+  },
+  "context-compaction": {
+    "when": "- Showing what fills an agent's context during a long run – and what happens when it compacts\n- Making auto-compaction visible: which entries went into the summary and how much it saved\n- A side panel next to an agent chat or a coding agent's log",
+    "whenNot": "- What fills the context by category, with files and tools to remove – use Context Window\n- How a run's tokens and cost add up step by step – use Cost Waterfall\n- What an agent remembers across runs – use Memory Panel"
+  },
+  "memory-graph": {
+    "when": "- Showing what an assistant or agent knows about the user and their work, and where each piece came from – the file, the chat, the email\n- Showing which tools an agent can reach, what it may do with them, and which one it uses right now\n- Letting people manage that: switch a memory or a tool off, forget a memory, drop in a file or connect a tool",
+    "whenNot": "- A flat, editable list of memories with categories and undo – use Memory Panel\n- What fills one run's context window – use Context Map\n- Every tool an agent touched in one run, with its calls – use Tool Access Map"
+  },
+  "memory-panel": {
+    "when": "- Assistants and agents that remember things across chats – the place where people see, correct and remove what was kept\n- Settings or a side panel next to the chat, so a wrong memory can be fixed the moment it shows up in an answer\n- Products that need a clear off switch for personalization without losing what was saved",
+    "whenNot": "- What the model has in mind right now, inside one conversation – use Context Window\n- Hundreds of entries with sorting and bulk actions – a plain table handles that better\n- Account settings that are not about what the assistant learned – a plain settings list says that with less"
+  },
+  "token-flow": {
+    "when": "- Showing where an agent run's tokens and money went – from what filled the prompt, through each model, to what came of it\n- Making waste visible: how much went into retries and cancelled calls, and which sources and models fed them\n- A cost panel next to a run's trace, or a report after a run",
+    "whenNot": "- How the cost adds up step by step in order – use Cost Waterfall\n- What fills one context window right now – use Context Window or Context Compaction\n- Usage per model over days or weeks – use Model Usage"
+  },
+  "tool-access-map": {
+    "when": "- Seeing at a glance which tools of the run an agent can reach, which it actually used – and which one it calls right now\n- Debugging a tool call: read its input and output, then replay it on its own, with the same input or a changed one\n- Runs with several agents, each with its own set of tools – switch between them with the tabs on top",
+    "whenNot": "- Who started whom – use Agent Tree\n- Agents calling each other and their tools as one network – use Agent Graph\n- A single call with its arguments and result in a chat – use Tool Call Card"
+  },
+  "reasoning-summary": {
+    "when": "- Showing how long an agent thought about one answer, and what it spent that time on – searching, analyzing, coding, testing\n- Showing which models took part in one answer, how hard each one thought, what it did and what it cost\n- A small card above or below an answer that says where it came from, with the steps and sources one click away",
+    "whenNot": "- A live \"thinking…\" line while the answer streams – use Thinking State\n- Every span of a run with its nesting and timing – use Trace Waterfall\n- Where a run's money went, step by step – use Cost Waterfall"
+  },
+  "agent-ledger": {
+    "when": "- An agent works in real systems – code, payments, CRM, docs, chat – and people need to see what it changed and take it back\n- An audit trail next to a run, with before and after for every change\n- Anywhere undo needs to be honest about consequences: what goes with it, and what can't be undone",
+    "whenNot": "- Approving a change before it happens – use Approval Card or Review Center\n- Where the time of one run goes – use Trace Waterfall\n- A single decision the agent can't take alone – use Decision Tree"
+  },
+  "commit-trail": {
+    "when": "- A branch's history where people and agents both commit – who wrote what, at a glance\n- A side panel or a PR page that shows recent commits, with merged branches folded away until you want them\n- Live: an agent that commits while you watch – its marker turns at the top until the commit lands",
+    "whenNot": "- The change itself, line by line – use Inline Diff or Diff Timeline\n- The steps an agent works through, not what it committed – use Agent Trail\n- A full branch graph with many parallel lines and cross merges – this shows one branch and the branches merged into it"
+  },
+  "repo-map": {
+    "when": "- Coding agents working on one codebase – which files each one is in, what it changed and where they get in each other's way\n- A run's footprint at a glance: the map fills with each agent's color as it works\n- Spotting two agents editing the same file before their changes collide",
+    "whenNot": "- What fills one agent's context window – use Context Map\n- A branch's commits one after another – use Commit Trail\n- Changes as lines of code – use a diff view such as Diff Timeline"
+  },
+  "agent-findings": {
+    "when": "- Several agents check, audit or verify something in parallel and people want to follow along without drowning in detail\n- Security reviews, code audits, test runs, data checks – anything that turns up findings as it goes",
+    "whenNot": "- When it matters who started whom – use Agent Tree\n- When the timeline matters – use Agent Lanes or Trace Waterfall"
+  },
+  "agent-graph": {
+    "when": "- A live overview of a multi-agent system: which agents run, which tools and data sources they call, and how busy each link is\n- Spotting at a glance who waits for you, which call failed and where the traffic (and the cost) goes\n- A hero or status view next to a log or a chat – click a node to see what it does and its latest calls",
+    "whenNot": "- Who started whom, with status and cost per sub-agent – use Agent Tree\n- When things happened, in time order – use Agent Lanes\n- One agent's single tool call in detail – use Tool Call Card\n- Graphs with dozens of agents – the orbits are made for a handful of agents and up to a dozen tools"
+  },
+  "agent-state-machine": {
+    "when": "- Showing what an agent is doing right now – and every state it can be in – as a diagram people know from UML\n- Seeing how a run went: which paths it took, how often it looped back, where it spent its time\n- Runs that pause for a person, where someone approves right where the agent waits",
+    "whenNot": "- Every message and tool call in order – use Agent Sequence\n- Several agents handing work to each other – use Handoff Swimlanes\n- How long each step took on a time axis – use Trace Waterfall"
+  },
+  "agent-sequence": {
+    "when": "- Showing who talked to whom in one agent run – you, the agents and the tools they called, message by message\n- Debugging a multi-agent run: which call waited on which reply, what ran in parallel, where a retry happened and what failed\n- A live view of a run as it happens – every new message draws itself in",
+    "whenNot": "- How long each step took on a time axis – use Trace Waterfall\n- Many agents over a long stretch of time, lane by lane – use Agent Lanes\n- The structure of a crew rather than its messages – use Agent Crew or Agent Tree"
+  },
+  "agent-metro-map": {
+    "when": "- Showing a run where several agents work at once – who's where, where their work meets, what's still ahead\n- A release, a launch or an onboarding as a route people read at a glance, like a metro map\n- Runs with a stop where a person has to approve, right on the map",
+    "whenNot": "- One agent's states and how often it moved between them – use Agent State Machine\n- Who does what when, lane by lane – use Handoff Swimlanes\n- Every message and tool call in order – use Agent Sequence"
+  },
+  "agent-router": {
+    "when": "- A support inbox, a help desk or any queue where an agent decides which agent – or person – takes each request\n- Showing that routing happens and why: the confidence, every agent's score and the reason, one click away\n- Live: requests come in, the router reads them and hands them on while you watch",
+    "whenNot": "- A lead splitting one task among sub-agents – use Agent Crew or Agent Tree\n- One run, message by message – use Agent Sequence\n- The requests themselves, to read and answer – use Agent Inbox\n- A task passed on from agent to agent – use Agent Handoff"
+  },
+  "agent-handoff": {
+    "when": "- Several agents work on tasks one after another – research, analysis, writing, review – and people need to see what each one passed on\n- Debugging multi-agent pipelines: where did the context get lost?\n- Letting people push a task on to a later agent and watch it travel down the relay",
+    "whenNot": "- Agents working side by side at the same time – use Agent Lanes\n- Who started whom, as a hierarchy – use Agent Tree"
+  },
+  "agent-workbench": {
+    "when": "- Showing one agent at work on one request: who asked, what it reads, which tools it calls and what it does right now\n- An assistant that works across a person's apps – mail, calendar, files – where people should see what it touches\n- A live view next to a chat, or a still picture of how an agent is wired up",
+    "whenNot": "- Many agents handing work to each other – use Agent Crew or Agent Tree\n- What an agent remembers and every tool it can reach – use Memory Graph\n- Each tool call with its input and output – use Tool Call Card"
+  },
+  "agent-cursors": {
+    "when": "- Agents that write or edit a document, a brief or a spec while you watch – text, images, code and comments – and you want to see who is where\n- Several agents on one text at once: each change stays a suggestion in its agent's color until you accept it\n- Making agent work feel like working with teammates – the same pointers people know from Figma or Google Docs",
+    "whenNot": "- One agent rewriting a reply – use Writing Assistant or Inline Diff\n- Changes to code or files – use Inline Diff\n- Who started which agent – use Agent Tree"
+  },
+  "agent-overlap-map": {
+    "when": "- Showing where the AI agents of several people collide – the same files, contradicting changes, the same work done twice\n- A team or workspace overview that says at a glance what needs a decision now and what is only a heads-up\n- Letting people open one conflict or one agent and see everything it's tangled up in",
+    "whenNot": "- Several people or agents editing one document live – use Agent Cursors\n- One agent handing work over to another – use Agent Handoff\n- Every agent's status in a fleet, without the conflicts between them – use Agent Fleet"
+  },
+  "conflict-radar": {
+    "when": "- Several coding agents work on their own branches of the same repo at once, and people need to see where they overlap before anything is merged\n- Agents came up with different ways to solve the same thing and someone has to pick one",
+    "whenNot": "- When the agents try the same task and the best one simply wins – use Parallel Attempts\n- When the timeline matters – use Agent Lanes\n- For a single agent's changes – use Agent Ledger"
+  },
+  "flow-builder": {
+    "when": "- Automation and agent products where people put together what happens after a trigger – onboarding, routing, follow-ups\n- A flow that branches on a condition, built and tested in place, inside a settings page, a side panel or a dialog",
+    "whenNot": "- A free-form graph where anything connects to anything – this is a top-down flow with forks; use a canvas library\n- Reviewing an agent's own plan before it runs – Agent Plan is made for that\n- Watching runs that already happened – Trace Waterfall and Agent Sequence show those"
+  },
+  "fallback-chain": {
+    "when": "- A request can go to several models, providers or regions and people should see which one answered – and why the others didn't\n- Model routers, LLM gateways, retries across providers, uptime and incident views",
+    "whenNot": "- When several models answer the same prompt at once and you compare them – use Parallel Attempts\n- When the full timeline of one run matters – use Trace Waterfall"
+  },
+  "fan-out-grid": {
+    "when": "- An agent fans one job out to many workers – enriching leads, translating pages, labelling tickets, running evals – and you want to watch it fill in\n- Batch runs with hundreds of tasks, where retries and failures matter more than any single step\n- A live overview next to a run's log: how far it is, what it costs, how long is left",
+    "whenNot": "- A handful of agents and who started whom – use Agent Tree\n- Where the time of one run goes, step by step – use Trace Waterfall\n- Several agents side by side over time – use Agent Lanes"
+  },
+  "model-router": {
+    "when": "- Showing how an AI gateway splits its traffic across models – and letting people pick a strategy for it\n- Comparing what a cheaper or a stronger split would cost against the policy that's live, before deploying it\n- Setting a fallback model that takes over when another one fails",
+    "whenNot": "- How much each model was used over a period – use Model Usage\n- Picking one model for a chat – use Model Picker\n- Requests routed to agents rather than models – use Agent Router"
+  },
+  "parallel-attempts": {
+    "when": "- An agent tries a task several ways at once – different models, prompts or approaches – and the best result wins\n- Best-of-N runs, where you want to see them race, compare their scores and keep the say in which one is used\n- Code fixes, drafts or plans that are cheap to try in parallel and easy to score",
+    "whenNot": "- One run and where its time goes – use Trace Waterfall\n- Many small tasks spread over workers – use Fan Out Grid\n- A single decision the agent can't take alone – use Decision Tree"
+  },
+  "guardrail-funnel": {
+    "when": "- Showing the deterministic checks an agent's traffic passes – input, PII, tool calls, output – and what each one stops\n- A trust page or admin view for a customer-facing agent: how much was redacted, denied or rejected, with real examples\n- Watching guardrails live while an agent is under load or being probed",
+    "whenNot": "- Asking a person to approve one action – use Approval Card or Permission Request\n- Which tools an agent may use at all – use Tool Access Map\n- How much an agent may do on its own – use Autonomy Dial"
+  },
+  "deep-research-progress": {
+    "when": "- A deep research or analysis agent at work – what it has read, what it is writing, and how far along it is\n- Making a long run worth the wait: every source and citation shows up as it happens, and the person can steer a section\n- Research, due-diligence, market-analysis or sales-intelligence products that turn the web into a report",
+    "whenNot": "- The finished answer with its sources – use Cited Answer\n- One agent's steps and tools in general – use Agent Monitor or Agent Workbench\n- A plan with steps to approve – use Agent Plan"
+  },
+  "collaboration-stream": {
+    "when": "- Showing what the agents of a run say to each other – not just who started whom, but the actual messages, handoffs and questions\n- Multi-agent runs where you step in: a question for you is tagged, and you answer it or name an agent with @ right from the composer\n- Live runs, where messages come in while the agents work and the stream follows the newest one",
+    "whenNot": "- Who started whom, at a glance – use Agent Tree\n- What every agent did over time, side by side – use Agent Lanes\n- A chat between one person and one assistant – use Chat Composer with your own message list\n- Requests that wait for a person across many runs – use Agent Inbox"
+  },
+  "voice-session": {
+    "when": "- A live voice call with an agent – support lines, phone agents, voice assistants in your app\n- Showing who speaks, how long the agent takes to answer and what it says, word by word\n- Watching voice-to-voice latency per turn against a budget – where the time goes and the P50 of the call",
+    "whenNot": "- A text chat – use Response Stream for the answer, Chat Composer for the input\n- Monitoring many calls at once – this is one call"
+  },
+  "message-actions": {
+    "when": "- Under every assistant message in a chat – copy, try again, rate and listen without leaving the conversation\n- Wherever a model can answer more than once and people should be able to flip between the answers\n- When you collect feedback on answers and want a reason, not just a thumb",
+    "whenNot": "- Under the user's own messages – edit and delete fit there better than regenerate and rating\n- For a long list of actions – keep it to the four; put the rest in a menu\n- When the answer is still streaming – show a stop button instead and bring the bar in once it is done"
+  },
+  "writing-assistant": {
+    "when": "- A small AI helper inside an editor, CRM or sidebar – rewrite, shorten, translate or draft\n- Landing pages that should show an assistant you can actually try, including voice input",
+    "whenNot": "- Long conversations with files, tools and model settings – use Chat Composer\n- When you can't send voice to the browser's speech service – set `speech=\"simulate\"` or hide the mic"
+  },
+  "comment-thread": {
+    "when": "- A single conversation attached to a selection, a cell or a line of text\n- Showing what an assistant did after someone asked for a change",
+    "whenNot": "- A feed of many comments – use the Comments Panel\n- Activity or notifications that are not attached to a selection – a feed or inbox fits better"
+  },
+  "comments-panel": {
+    "when": "- A comments sidebar next to a document, design or record\n- Collaboration with an assistant that can apply edits people suggest with `/edit`",
+    "whenNot": "- Long discussions with nested replies – use the Comment Thread for one conversation\n- Comments on many unrelated records at once – an inbox list reads better"
+  },
+  "thinking-loader": {
+    "when": "- The wait between sending a prompt and the first streamed token – one line that says what the model is doing\n- Agent and pipeline steps with real labels: searching, reading, running a tool, writing\n- Inline in a chat bubble or next to a button where a full panel would be too much",
+    "whenNot": "- When people should see the sources and every step – use Thinking State\n- Page or data loading with no phases – a skeleton or a plain spinner reads calmer\n- Waits under half a second – the loader would only flash"
+  },
+  "thinking-state": {
+    "when": "- Showing what an AI assistant is doing while it works: searching, reading, drafting\n- Long-running tasks where a visible trail of steps builds trust and keeps people waiting patiently",
+    "whenNot": "- Short waits under a second – a simple spinner or shimmer is enough\n- Exact progress you can measure – use a progress bar with a percentage"
+  },
+  "model-usage": {
+    "when": "- Showing how much each AI company's models were used in a period – tokens, cost or requests – and how that splits across their models\n- A usage or billing page for a team that runs several providers side by side\n- Showing what the usage went into – search, analyze, code, test – across every model, or for one company",
+    "whenNot": "- Usage over time, day by day – use a time-series chart\n- Plan limits and credits left – use your own quota page\n- Where one run's money went, step by step – use Cost Waterfall"
+  },
+  "cited-answer": {
+    "when": "- Search, research and support answers where people need to check which sentence comes from which source before they trust it\n- A finished answer from your RAG pipeline that already knows the passage behind each claim – the preview shows exactly that passage\n- Next to AI Answer: use this one once the answer is done and the point is checking it, not watching it stream",
+    "whenNot": "- Answers that are still streaming, with follow-ups and feedback – use AI Answer\n- Casual chat without sources – a plain message is lighter\n- Long reports with dozens of sources – the tray is made for a handful of chips"
+  },
+  "model-picker": {
+    "when": "- The model switch in the toolbar of a chat composer – the place people decide between fast, cheap and smart\n- Products with a few models that differ in speed, quality and price, and settings that ride along with the model: thinking, effort, web search\n- When people should see what a choice costs them before they send – the tray shows first-token time and price",
+    "whenNot": "- Dozens of models from many providers – use a searchable select where people can type\n- A settings page that lists every parameter – this menu is for the two or three things people change between messages\n- A plain two-way choice – a two-button toggle says it with less"
+  },
+  "ai-answer": {
+    "when": "- Answers from an assistant that searched your docs, the web or connected tools and should show where each claim comes from\n- Research, support or knowledge-base products where people need to check the source before they act",
+    "whenNot": "- Casual chat without sources – a plain message bubble is lighter\n- Long documents or code – the answer is made for a few paragraphs and lists"
+  },
+  "prompt-library": {
+    "when": "- AI products where people reuse the same prompts with small changes – summaries, release notes, outreach, debugging\n- Next to a chat composer, as the place to pick a saved prompt, fill in the blanks and send it\n- Team prompt libraries where the template stays fixed and only a few words change per use",
+    "whenNot": "- Free writing – a plain composer is faster when nothing repeats\n- Long templates with many variables – past about six fields a form with labels reads better than a sentence\n- Choosing a command or action – use a command palette"
+  },
+  "chat-composer": {
+    "when": "- The main input of an AI assistant or agent that can act on connected tools\n- Flows where the user has to grant extra permissions before a run",
+    "whenNot": "- Plain chat between people – a simple text field with a send button is enough\n- Very narrow spaces below ~280px, where the toolbar labels get too small"
+  },
+  "code-block": {
+    "when": "- Showing code someone will copy: an install command, a config file, an API example, a snippet an agent wrote\n- Tool inputs and outputs, logs or JSON payloads that need to keep their exact spacing\n- Pointing at a few lines – `highlightLines` marks them, `showLineNumbers` lets people refer to them",
+    "whenNot": "- A single name or value inside a sentence – use an inline `<code>` or a Kbd chip for shortcuts\n- A secret someone copies once, like an API key – a read-only text field with a copy button fits better\n- Comparing two versions of code – use the Inline Diff\n- A whole tool call with its arguments and result – use the Tool Call Card"
+  },
+  "accordion": {
+    "when": "- Several related questions each open their own answer\n- The reader scans headings and opens only what matters\n- Only one section should stay open at a time",
+    "whenNot": "- The sections are top-level navigation – use Tabs\n- Only one short disclosure is needed – use Collapsible"
+  },
+  "alert-dialog": {
+    "when": "- A destructive or irreversible action needs an explicit yes or no\n- Escape or an outside click must not dismiss the question\n- The user has to choose between two clear outcomes",
+    "whenNot": "- The user is browsing content and can dismiss freely – use Dialog\n- A short explanation fits in a popover – use Popover\n- The action is reversible and needs no confirmation – a plain Button is enough"
+  },
+  "alert": {
+    "when": "- A message must stay visible until the surrounding content changes\n- A destructive consequence needs emphasis without a modal\n- Static guidance belongs next to the form it describes",
+    "whenNot": "- The message disappears on its own – use Toast\n- The user must confirm or cancel – use Alert Dialog\n- A short status chip is enough – use Badge"
+  },
+  "aspect-ratio": {
+    "when": "- An image or video must keep its proportion while the container resizes\n- A media card needs a fixed 16:9 or 1:1 frame\n- A placeholder should reserve the final space before the asset loads",
+    "whenNot": "- Height should follow the content – a fixed ratio would crop or letterbox it\n- The box is already sized by a grid – an extra ratio fights the grid\n- A cropped avatar – use Avatar"
+  },
+  "avatar": {
+    "when": "- A person or agent needs a compact visual identity\n- Several participants belong in a stacked group\n- Presence or a count can sit on the avatar as a badge",
+    "whenNot": "- The name is the important part – show the name first\n- A logo belongs in a brand slot, not a person avatar\n- A large profile header – use a bigger image with the name beside it"
+  },
+  "badge": {
+    "when": "- A short status label sits next to a title: new, waiting, failed, done\n- A count belongs on a row or header, like 3 waiting\n- A category chip should read as a label, not as a button",
+    "whenNot": "- The marker opens something – use Button\n- The message needs more than a few words – use Alert\n- Only a dot carries the state – a colored dot with no text is enough"
+  },
+  "breadcrumb": {
+    "when": "- A hierarchy deeper than one level needs a visible trail\n- The current page must be clear while its parents stay links\n- A long trail should collapse its middle items",
+    "whenNot": "- A flat app with no hierarchy – a title is enough\n- Navigation between sibling pages – use Tabs or a menu\n- A single back action – one link reads better"
+  },
+  "button": {
+    "when": "- 触发一次操作：运行任务、打开面板、提交更改。\n- 需要主次层级时，用 variant 区分主操作、次操作与危险操作。\n- 需要紧凑工具栏或图标按钮时，用 size 控制高度与内边距。",
+    "whenNot": "- 跳转到另一个页面时，用链接而不是按钮。\n- 需要持续开/关状态时，用 Toggle 或 Switch，而不是按钮。\n- 操作只在悬停时出现且不承载主要意图时，考虑纯图标 affordance。"
+  },
+  "calendar": {
+    "when": "- One or several dates are picked from a month view\n- A range needs a visible start and end across days\n- Disabled, unavailable or outside days must stay visible",
+    "whenNot": "- The user only needs a typed date – DatePicker or Input is faster\n- The choice is a month, not a day – use Select"
+  },
+  "card": {
+    "when": "- Related content needs one surface: title, description, action and body\n- A dashboard or settings page groups sections into cards\n- A dense list needs the compact card size",
+    "whenNot": "- The content is one short sentence – a plain block is enough\n- A transient message – use Alert or Toast\n- Rows of comparable records – use Table"
+  },
+  "carousel": {
+    "when": "- A few slides share one frame and page with arrows or keys\n- A run's steps are shown one at a time\n- Vertical space is tighter than horizontal",
+    "whenNot": "- All items must be visible at once – use a grid\n- The content is a long feed – use a scroll list"
+  },
+  "checkbox": {
+    "when": "- One or more independent settings in a form or a settings list\n- A row commits as soon as the box changes, with no save button\n- The value is a plain yes or no",
+    "whenNot": "- Two or more choices exclude each other – use Radio Group\n- The change applies the moment you flip it – use Switch\n- The choice belongs to a toolbar state – use Toggle"
+  },
+  "collapsible": {
+    "when": "- One optional block hides behind a single trigger\n- A row expands to show details without a full dialog\n- The trigger sits inline with the content it reveals",
+    "whenNot": "- Several sibling sections expand independently – use Accordion\n- The content must always be visible – skip the trigger"
+  },
+  "combobox": {
+    "when": "- The option list is long enough that typing to filter helps\n- The choice is a person, a country or another large set\n- Several values can be picked from the same list",
+    "whenNot": "- The options are few and known – use Select\n- The value is free text with no list – use Input"
+  },
+  "command": {
+    "when": "- The user runs an action by name, like a command palette\n- A search field should filter grouped actions and their shortcuts\n- Results need an empty state and keyboard highlight",
+    "whenNot": "- The list saves a choice as a value – use Select or Combobox\n- The actions are always visible buttons – use Button"
+  },
+  "context-menu": {
+    "when": "- A canvas, file or list row exposes actions on right-click\n- The actions apply only to the region under the pointer\n- Long-press should offer the same menu on touch devices",
+    "whenNot": "- The actions belong to the page toolbar – use DropdownMenu\n- The user needs a persistent command strip – use Menubar\n- The right-click should open a form – use Dialog instead"
+  },
+  "date-picker": {
+    "when": "- A date is typed or picked from a popup calendar\n- A start and end date are chosen as one range\n- The form needs a compact field instead of a full calendar",
+    "whenNot": "- The calendar should always be visible – use Calendar\n- Only a relative time like the last 7 days is needed – use presets or Select"
+  },
+  "dialog": {
+    "when": "- A focused task needs the user's full attention before it continues\n- A form or short edit should stay in context while the page is dimmed\n- A confirmation has more detail than a single line can carry",
+    "whenNot": "- The message is urgent and blocking – use AlertDialog\n- A short choice belongs beside the trigger – use Popover\n- The content should stay visible while the user works – keep it inline"
+  },
+  "drawer": {
+    "when": "- A bottom panel should follow a drag and snap between heights\n- Mobile-style details need a grabber and quick dismissal\n- A list or filter panel benefits from swipe gestures",
+    "whenNot": "- A fixed-width settings panel is enough – use Sheet\n- The content must stay inline – use Collapsible\n- The user needs to compare two panels side by side – a dialog or page layout fits better"
+  },
+  "dropdown-menu": {
+    "when": "- A row or card needs a compact set of actions behind one trigger\n- Options include checkable toggles, radio choices or a destructive action\n- The menu should close after the user picks an item",
+    "whenNot": "- The choices are always visible and few – use ToggleGroup or Buttons\n- The menu belongs to a document-wide command bar – use Menubar\n- The action applies to a right-clicked region – use ContextMenu"
+  },
+  "field": {
+    "when": "- A control needs a visible label, a hint and an inline error\n- A form where several fields stack in a group\n- A horizontal field where the title and description sit beside the control",
+    "whenNot": "- A single control already named by visible text – a plain label is enough\n- Only the surrounding surface needs styling – use Card\n- The value is a command, not a setting – use Button"
+  },
+  "hover-card": {
+    "when": "- A person or entity needs a compact profile preview on hover\n- The preview contains a name, role and one or two details\n- The trigger stays usable while the card is open",
+    "whenNot": "- The panel must stay open by click – use Popover\n- The text is a single hint – use Tooltip\n- The user must act before continuing – use Dialog"
+  },
+  "input-otp": {
+    "when": "- A short verification code sent by email or SMS\n- A fixed length code where each character gets its own slot\n- A code people paste as a whole instead of typing it",
+    "whenNot": "- A password or arbitrary text – use Input\n- Codes longer than about eight characters – use Input\n- Free form text that needs several lines – use Textarea"
+  },
+  "input": {
+    "when": "- One line of text: a search query, a name or a filter\n- A form field needs native paste, autofill and keyboard behaviour\n- A field needs a clear part or wiring to a label and a form",
+    "whenNot": "- Several lines of text – use Textarea\n- A fixed set of options – use Select or Radio Group\n- Rich text with formatting – a plain input cannot carry it"
+  },
+  "label": {
+    "when": "- Every form control needs a visible name that focuses the field when clicked\n- A required or optional note belongs with the name\n- A disabled field should dim its name as well",
+    "whenNot": "- The text is a heading, not a control name – use a heading element\n- A tooltip explains a control – use Tooltip\n- A placeholder already names the search box – a label is still better, but not required"
+  },
+  "menubar": {
+    "when": "- An app needs a persistent strip of menus like File, Edit and View\n- Keyboard users should move between menus with arrow keys\n- Commands are grouped by scope rather than by the current row",
+    "whenNot": "- A single row exposes its own actions – use DropdownMenu\n- The actions depend on what was right-clicked – use ContextMenu\n- The choices are visible as tabs – use Tabs"
+  },
+  "navigation-menu": {
+    "when": "- A site header needs dropdown destinations in a shared viewport\n- Links are grouped by product area and open on hover\n- The current page is marked among the top-level links",
+    "whenNot": "- The destinations are actions, not pages – use DropdownMenu\n- The list is short and flat – use Breadcrumb or plain links"
+  },
+  "pagination": {
+    "when": "- A long result set is split into pages the reader can jump between\n- Previous, next and a few page numbers are enough\n- The current page should be marked for assistive technology",
+    "whenNot": "- The list loads continuously – use infinite scroll with a load-more button\n- There are only two or three items – show them all"
+  },
+  "popover": {
+    "when": "- A short piece of detail should appear next to its trigger\n- The panel may contain links or controls the user can interact with\n- Content should stay in the caller's DOM tree for layout or capture",
+    "whenNot": "- The panel is just a text hint – use Tooltip\n- The user must answer before continuing – use Dialog\n- The content needs a rich profile preview on hover – use HoverCard"
+  },
+  "progress": {
+    "when": "- A long task whose completion can be measured, like uploads or indexing\n- Work that may take a while and should reassure people it is moving\n- Unknown duration, where an indeterminate sweep is honest",
+    "whenNot": "- The task finishes in a moment – no bar is needed\n- People need to cancel or retry from the bar – pair it with Button\n- Exact numbers matter more than motion – show text"
+  },
+  "radio-group": {
+    "when": "- Mutually exclusive choices that should stay visible at once\n- Two to five options, such as an approval policy or a plan\n- The group is the only selection in its section",
+    "whenNot": "- Many options that would crowd the page – use Select\n- The answer is only yes or no – use Checkbox or Switch\n- Several independent selections are allowed – use Checkbox"
+  },
+  "resizable": {
+    "when": "- Two panels share one window with a draggable divider, like a file tree beside a preview\n- A log or terminal region should change height by dragging\n- A panel needs a minimum size, or collapses down to its title bar",
+    "whenNot": "- Fixed sizes are fine – a plain grid or flex layout does the job\n- The content is just a long scrollable list – use ScrollArea\n- The whole page needs column navigation – use Sidebar"
+  },
+  "scroll-area": {
+    "when": "- A long list inside a sidebar, popover or panel needs its own scrollbar\n- A chat transcript or run log keeps a fixed height and stays at the latest entry\n- Scrollbars should match the app instead of the browser default",
+    "whenNot": "- The content is short and never overflows – a plain container is enough\n- The whole page can scroll – let the page scroll itself\n- A single truncated line – use an ellipsis or an expand button"
+  },
+  "select": {
+    "when": "- A closed list of options is enough and the saved value is one of them\n- The list has groups or a placeholder, like a model or an effort level\n- Form space is tight and a native-looking trigger is wanted",
+    "whenNot": "- The user must search many options – use Combobox\n- There are fewer than three choices – segmented controls or radios may read faster"
+  },
+  "separator": {
+    "when": "- Sections inside a card or panel need a quiet divider\n- A toolbar needs a vertical line between groups\n- Grouping is purely visual and should not be announced to screen readers",
+    "whenNot": "- Spacing alone reads clearly – an extra line adds noise\n- The boundary is a real section – use a heading or more space\n- A table needs row lines – the table styles own them"
+  },
+  "sheet": {
+    "when": "- Secondary settings or navigation should slide over the page from an edge\n- The panel needs more height than a dialog and keeps the page behind it\n- A mobile-friendly panel must dismiss with Escape or a swipe",
+    "whenNot": "- The content is a short decision – use AlertDialog\n- The panel belongs inline in the page – use Card or a sidebar\n- The sheet should follow the pointer like a bottom sheet – use Drawer"
+  },
+  "sidebar": {
+    "when": "- The app needs persistent navigation beside the main content\n- Menus should collapse to icons, or slide away off-canvas, to make room\n- The same navigation must become a drawer on small screens",
+    "whenNot": "- One or two links only – a plain row of buttons is enough\n- The panel holds no navigation, just content – use a Card or Resizable\n- A temporary menu – use a Dropdown Menu or Popover"
+  },
+  "skeleton": {
+    "when": "- Content is loading and the layout must not jump when it arrives\n- A card, table row or avatar needs a placeholder with the final size\n- A slow request needs a calm pulse instead of a spinner",
+    "whenNot": "- The wait is under a second – a flash of skeleton is worse than nothing\n- A determinate job has progress – use Progress\n- The content failed to load – use Alert"
+  },
+  "slider": {
+    "when": "- An approximate number where dragging feels better than typing\n- A value that updates continuously, such as a context budget\n- A range picked with two thumbs, such as a window size",
+    "whenNot": "- The exact number must be entered or validated – use Input\n- A few discrete options – use Radio Group\n- The value only applies after a save – use Input"
+  },
+  "switch": {
+    "when": "- An on or off setting that applies immediately, with no save step\n- Turning notifications, streaming or permissions on and off\n- A row shows the label and the current state together",
+    "whenNot": "- The value only applies after a save – use Checkbox\n- Three or more states – use Radio Group or Select\n- It sets a formatting or mode state in a toolbar – use Toggle"
+  },
+  "table": {
+    "when": "- Rows of comparable records need aligned columns and a header\n- A footer totals or summarizes the rows\n- Dense data should scroll inside its own container",
+    "whenNot": "- Two or three values – a definition list or a card reads better\n- A tree or hierarchy – use a tree component\n- Editable cells with complex controls – a grid is a different job"
+  },
+  "tabs": {
+    "when": "- Sections of the same object trade places without leaving the page\n- Two to five short labels share one panel area\n- The line variant fits a page heading",
+    "whenNot": "- Sections must stay open together – use Accordion\n- There are more than five or six destinations – use NavigationMenu"
+  },
+  "textarea": {
+    "when": "- Multi-line instructions, notes or a prompt\n- The field should grow with the text or scroll past a maximum height\n- A form needs a long answer next to a label",
+    "whenNot": "- One line is enough – use Input\n- A rich editor with formatting – Textarea holds plain text\n- A single value from a list – use Select"
+  },
+  "toast": {
+    "when": "- A background task finishes or fails while the user is elsewhere\n- The result is transient: saved, sent, retrying, rate limited\n- An action needs a short acknowledgement without blocking the page",
+    "whenNot": "- The message must be read before continuing – use Alert Dialog\n- The message belongs to a record on the page – use an inline status or Badge\n- Errors that need a fix in place – show them beside the field"
+  },
+  "toggle-group": {
+    "when": "- Several related toggles share one tab stop and the arrow keys\n- A formatting toolbar where one or several buttons stay pressed\n- A view or layout switch with two to five short labels",
+    "whenNot": "- Independent settings that each stand alone – use Checkbox\n- Commands that run once and do not keep state – use Button\n- Many options that need search – use Select"
+  },
+  "toggle": {
+    "when": "- A formatting state applied to the selected text, like bold or italic\n- A mode button that stays pressed after a click\n- A state that is cheap to toggle and easy to undo",
+    "whenNot": "- A setting that applies immediately with a label – use Switch\n- One choice among several – use Toggle Group\n- An action that fires once – use Button"
+  },
+  "tooltip": {
+    "when": "- A control needs a short explanation on hover or keyboard focus\n- An icon carries meaning that is not obvious from its shape\n- The hint is plain text and needs no interaction",
+    "whenNot": "- The panel has links or controls – use Popover\n- The text is long or needs structure – use HoverCard\n- The information must stay visible – place it inline"
+  }
+}

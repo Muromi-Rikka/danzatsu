@@ -1,0 +1,19 @@
+---
+import { AGENT_COMPONENTS } from "@danzatsu/agent-ui-core/manifest";
+import SiteLayout from "@danzatsu/site/astro/SiteLayout";
+import SiteIsland from "@danzatsu/site/astro/SiteIsland";
+import { componentTitle } from "@danzatsu/site/routes";
+
+export function getStaticPaths() {
+  return AGENT_COMPONENTS.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { title: componentTitle("en", entry.title) },
+  }));
+}
+
+const { title } = Astro.props as { title: string };
+---
+
+<SiteLayout locale="en" title={title}>
+  <SiteIsland client:only="react" locale="en" />
+</SiteLayout>

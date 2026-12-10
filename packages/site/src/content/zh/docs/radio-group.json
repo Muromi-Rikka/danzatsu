@@ -1,0 +1,45 @@
+{
+  "slug": "radio-group",
+  "related": ["resizable", "scroll-area", "select", "separator"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 需要同时可见的互斥选项\n- 两到五个选项，例如审批策略或套餐\n- 该区域只有一个选择项"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 选项太多会让页面拥挤 – 用 Select\n- 只有“是”或“否” – 用 Checkbox 或 Switch\n- 允许同时选中多项 – 用 Checkbox"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { RadioGroup, RadioGroupItem } from \"@danzatsu/agent-ui/radio-group\";\n\nexport default function Example() {\n  return (\n    <RadioGroup\n      defaultValue=\"ask\"\n      aria-label=\"Tool approvals\"\n      style={{ display: \"grid\", gap: 12, width: 320 }}\n    >\n      <div style={{ display: \"flex\", alignItems: \"center\", gap: 10 }}>\n        <RadioGroupItem value=\"auto\" aria-label=\"Auto-approve reads\" />\n        <span>Auto-approve reads</span>\n      </div>\n      <div style={{ display: \"flex\", alignItems: \"center\", gap: 10 }}>\n        <RadioGroupItem value=\"ask\" aria-label=\"Ask before every write\" />\n        <span>Ask before every write</span>\n      </div>\n      <div style={{ display: \"flex\", alignItems: \"center\", gap: 10 }}>\n        <RadioGroupItem value=\"deny\" aria-label=\"Deny writes\" />\n        <span>Deny writes</span>\n      </div>\n    </RadioGroup>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| children | `ReactNode` |  | 渲染在单选组内的内容。 |\n| RadioGroupItemProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| RadioGroupItemProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| RadioGroupItemProps.indicatorClassName | `string` |  | 与单选圆点基础类合并的类名，永远不会被替换。 |\n| RadioGroupItemProps.children | `ReactNode` |  | 渲染在单选圆点内的自定义内容。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "border-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "color",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

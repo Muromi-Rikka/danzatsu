@@ -1,0 +1,81 @@
+{
+  "slug": "sidebar",
+  "related": ["skeleton", "slider", "switch", "table"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- The app needs persistent navigation beside the main content\n- Menus should collapse to icons, or slide away off-canvas, to make room\n- The same navigation must become a drawer on small screens"
+    },
+    {
+      "title": "When not to use",
+      "body": "- One or two links only – a plain row of buttons is enough\n- The panel holds no navigation, just content – use a Card or Resizable\n- A temporary menu – use a Dropdown Menu or Popover"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Sidebar,\n  SidebarContent,\n  SidebarGroup,\n  SidebarGroupContent,\n  SidebarGroupLabel,\n  SidebarHeader,\n  SidebarInset,\n  SidebarMenu,\n  SidebarMenuButton,\n  SidebarMenuItem,\n  SidebarProvider,\n  SidebarTrigger,\n} from \"@danzatsu/agent-ui/sidebar\";\n\nconst items = [\"Inbox\", \"Runs\", \"Reviews\"];\n\nexport default function Example() {\n  return (\n    <div\n      style={{\n        width: \"100%\",\n        maxWidth: 720,\n        height: 320,\n        overflow: \"hidden\",\n        border: \"1px solid #e5e5e5\",\n        borderRadius: 10,\n      }}\n    >\n      <SidebarProvider>\n        <Sidebar>\n          <SidebarHeader>\n            <span style={{ fontSize: 13, fontWeight: 600, padding: \"4px 8px\" }}>Danzatsu</span>\n          </SidebarHeader>\n          <SidebarContent>\n            <SidebarGroup>\n              <SidebarGroupLabel>Workspace</SidebarGroupLabel>\n              <SidebarGroupContent>\n                <SidebarMenu>\n                  {items.map((item, index) => (\n                    <SidebarMenuItem key={item}>\n                      <SidebarMenuButton isActive={index === 0}>{item}</SidebarMenuButton>\n                    </SidebarMenuItem>\n                  ))}\n                </SidebarMenu>\n              </SidebarGroupContent>\n            </SidebarGroup>\n          </SidebarContent>\n        </Sidebar>\n        <SidebarInset>\n          <div style={{ display: \"flex\", alignItems: \"center\", gap: 10, padding: 16 }}>\n            <SidebarTrigger />\n            <span style={{ fontSize: 14, fontWeight: 600 }}>Background tasks</span>\n          </div>\n        </SidebarInset>\n      </SidebarProvider>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| side | `SidebarSide` |  | The side. |\n| collapsible | `SidebarCollapsible` |  | The collapsible. |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |\n| children | `ReactNode` |  | Content inside. |\n| SidebarContextValue.state | `SidebarState` |  | The state. |\n| SidebarContextValue.open | `boolean` |  | Whether open. |\n| SidebarContextValue.setOpen | `(open: boolean \\| ((value: boolean) => boolean)) => void` |  | The set open. |\n| SidebarContextValue.openMobile | `boolean` |  | Whether open mobile. |\n| SidebarContextValue.setOpenMobile | `(open: boolean) => void` |  | The set open mobile. |\n| SidebarContextValue.isMobile | `boolean` |  | Whether is mobile. |\n| SidebarContextValue.toggleSidebar | `() => void` |  | The toggle sidebar. |\n| SidebarContextValue.collapsible | `SidebarCollapsible` |  | The collapsible. |\n| SidebarContextValue.side | `SidebarSide` |  | The side. |\n| SidebarProviderProps.defaultOpen | `boolean` |  | Initial open. |\n| SidebarProviderProps.open | `boolean` |  | Whether open. |\n| SidebarProviderProps.onOpenChange | `(open: boolean) => void` |  | Handler for open change. |\n| SidebarProviderProps.collapsible | `SidebarCollapsible` |  | The collapsible. |\n| SidebarProviderProps.side | `SidebarSide` |  | The side. |\n| SidebarProviderProps.unstyled | `boolean` |  | Whether unstyled. |\n| SidebarProviderProps.className | `string` |  | Extra class names. |\n| SidebarProviderProps.children | `ReactNode` |  | Content inside. |\n| SidebarTriggerProps.unstyled | `boolean` |  | Whether unstyled. |\n| SidebarTriggerProps.className | `string` |  | Extra class names. |\n| SidebarTriggerProps.children | `ReactNode` |  | Content inside. |\n| SidebarRailProps.unstyled | `boolean` |  | Whether unstyled. |\n| SidebarRailProps.className | `string` |  | Extra class names. |\n| SidebarInsetProps.unstyled | `boolean` |  | Whether unstyled. |\n| SidebarInsetProps.className | `string` |  | Extra class names. |\n| SidebarInputProps.unstyled | `boolean` |  | Whether unstyled. |\n| SidebarInputProps.className | `string` |  | Extra class names. |\n| SidebarHeaderProps.unstyled | `boolean` |  | Whether unstyled. |\n| SidebarHeaderProps.className | `string` |  | Extra class names. |\n| SidebarFooterProps.unstyled | `boolean` |  | Whether unstyled. |\n| SidebarFooterProps.className | `string` |  | Extra class names. |\n| SidebarSeparatorProps.unstyled | `boolean` |  | Whether unstyled. |\n| SidebarSeparatorProps.className | `string` |  | Extra class names. |\n| SidebarContentProps.unstyled | `boolean` |  | Whether unstyled. |\n| SidebarContentProps.className | `string` |  | Extra class names. |\n| SidebarGroupProps.unstyled | `boolean` |  | Whether unstyled. |\n| SidebarGroupProps.className | `string` |  | Extra class names. |\n| SidebarGroupLabelProps.unstyled | `boolean` |  | Whether unstyled. |\n| SidebarGroupLabelProps.className | `string` |  | Extra class names. |\n| SidebarGroupActionProps.unstyled | `boolean` |  | Whether unstyled. |\n| SidebarGroupActionProps.className | `string` |  | Extra class names. |\n| SidebarGroupContentProps.unstyled | `boolean` |  | Whether unstyled. |\n| SidebarGroupContentProps.className | `string` |  | Extra class names. |\n| SidebarMenuProps.unstyled | `boolean` |  | Whether unstyled. |\n| SidebarMenuProps.className | `string` |  | Extra class names. |\n| SidebarMenuItemProps.unstyled | `boolean` |  | Whether unstyled. |\n| SidebarMenuItemProps.className | `string` |  | Extra class names. |\n| SidebarMenuButtonProps.isActive | `boolean` |  | Whether is active. |\n| SidebarMenuButtonProps.variant | `\"default\" \\| \"outline\"` |  | The variant. |\n| SidebarMenuButtonProps.size | `\"default\" \\| \"sm\"` |  | The size. |\n| SidebarMenuButtonProps.tooltip | `ReactNode` |  | The tooltip. |\n| SidebarMenuButtonProps.unstyled | `boolean` |  | Whether unstyled. |\n| SidebarMenuButtonProps.className | `string` |  | Extra class names. |\n| SidebarMenuButtonProps.children | `ReactNode` |  | Content inside. |\n| SidebarMenuActionProps.showOnHover | `boolean` |  | Whether show on hover. |\n| SidebarMenuActionProps.unstyled | `boolean` |  | Whether unstyled. |\n| SidebarMenuActionProps.className | `string` |  | Extra class names. |\n| SidebarMenuBadgeProps.unstyled | `boolean` |  | Whether unstyled. |\n| SidebarMenuBadgeProps.className | `string` |  | Extra class names. |\n| SidebarMenuSkeletonProps.showIcon | `boolean` |  | Whether show icon. |\n| SidebarMenuSkeletonProps.unstyled | `boolean` |  | Whether unstyled. |\n| SidebarMenuSkeletonProps.className | `string` |  | Extra class names. |\n| SidebarMenuSubProps.unstyled | `boolean` |  | Whether unstyled. |\n| SidebarMenuSubProps.className | `string` |  | Extra class names. |\n| SidebarMenuSubItemProps.unstyled | `boolean` |  | Whether unstyled. |\n| SidebarMenuSubItemProps.className | `string` |  | Extra class names. |\n| SidebarMenuSubButtonProps.isActive | `boolean` |  | Whether is active. |\n| SidebarMenuSubButtonProps.size | `\"md\" \\| \"sm\"` |  | The size. |\n| SidebarMenuSubButtonProps.unstyled | `boolean` |  | Whether unstyled. |\n| SidebarMenuSubButtonProps.className | `string` |  | Extra class names. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "separator"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Sidebar"
+            },
+            {
+              "name": "Toggle sidebar"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "200ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

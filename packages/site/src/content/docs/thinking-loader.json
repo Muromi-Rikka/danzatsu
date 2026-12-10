@@ -1,0 +1,140 @@
+{
+  "slug": "thinking-loader",
+  "related": ["thinking-state", "model-usage", "cited-answer", "model-picker"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- The wait between sending a prompt and the first streamed token – one line that says what the model is doing\n- Agent and pipeline steps with real labels: searching, reading, running a tool, writing\n- Inline in a chat bubble or next to a button where a full panel would be too much"
+    },
+    {
+      "title": "When not to use",
+      "body": "- When people should see the sources and every step – use Thinking State\n- Page or data loading with no phases – a skeleton or a plain spinner reads calmer\n- Waits under half a second – the loader would only flash"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport { ThinkingLoader } from \"@danzatsu/agent-ui-blocks/thinking-loader\";\n\nconst PHASES = [\"Thinking\", \"Searching the web\", \"Reading 12 sources\", \"Writing response\"];\n\nexport default function Example() {\n  const [phase, setPhase] = useState(0);\n  const [done, setDone] = useState(false);\n\n  useEffect(() => {\n    if (done) {\n      const reset = window.setTimeout(() => {\n        setPhase(0);\n        setDone(false);\n      }, 3200);\n      return () => window.clearTimeout(reset);\n    }\n    const next = window.setTimeout(() => {\n      if (phase < PHASES.length - 1) setPhase(phase + 1);\n      else setDone(true);\n    }, 1400);\n    return () => window.clearTimeout(next);\n  }, [phase, done]);\n\n  return (\n    <div style={{ display: \"grid\", gap: 12, width: \"100%\", maxWidth: 420 }}>\n      <ThinkingLoader phases={PHASES} phase={phase} done={done} doneLabel=\"Thought for 6s\" />\n      <p>\n        {done\n          ? \"Stream finished — the pill settles on the total.\"\n          : `Stream event: phase ${phase}.`}\n      </p>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| phases | `string[]` |  | The phases. |\n| interval | `number` | `2200` | The interval. |\n| phase | `number` |  | The phase. |\n| loop | `boolean` | `false` | Whether loop. |\n| done | `boolean` | `false` | Whether done. |\n| doneLabel | `string \\| ((seconds: number) => string)` |  | The done label. |\n| size | `\"sm\" \\| \"md\"` | `\"md\"` | The size. |\n| variant | `\"pill\" \\| \"plain\"` | `\"pill\"` | The variant. |\n| className | `string` |  | Extra class names. |\n| RollState.key | `number` |  | The key. |\n| RollState.text | `string` |  | The text. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-tlc-draw"
+            },
+            {
+              "name": "ui-tlc-in"
+            },
+            {
+              "name": "ui-tlc-out"
+            },
+            {
+              "name": "ui-tlc-ray"
+            },
+            {
+              "name": "ui-tlc-sweep"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-tlc-draw",
+              "detail": "360ms var(--ui-tlc-ease) 120ms forwards"
+            },
+            {
+              "name": "ui-tlc-in",
+              "detail": "460ms var(--ui-tlc-ease) both"
+            },
+            {
+              "name": "ui-tlc-out",
+              "detail": "320ms var(--ui-tlc-ease) both"
+            },
+            {
+              "name": "ui-tlc-ray",
+              "detail": "800ms linear infinite"
+            },
+            {
+              "name": "ui-tlc-sweep",
+              "detail": "1.6s linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "420ms var(--ui-tlc-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "460ms var(--ui-tlc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation-delay: 0ms !important"
+            },
+            {
+              "name": "animation-duration: 1ms !important"
+            },
+            {
+              "name": "animation-iteration-count: 1 !important"
+            },
+            {
+              "name": "opacity: 0.6"
+            },
+            {
+              "name": "shine: :after { display: none"
+            },
+            {
+              "name": "stroke-dashoffset: 0"
+            },
+            {
+              "name": "transition-duration: 1ms !important"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

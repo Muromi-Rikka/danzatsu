@@ -1,0 +1,113 @@
+.ap-demo {
+  --ap-demo-focus: #0060e2b3;
+  grid-template-columns: minmax(0, 420px);
+  place-content: center;
+  width: 100%;
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    sans-serif;
+  display: grid;
+}
+
+.ap-demo .ap-demo__people {
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  display: flex;
+}
+
+.ap-demo .ap-demo__avatars {
+  flex: none;
+  display: flex;
+}
+
+.ap-demo .ap-demo__avatar {
+  color: #3d3d3d;
+  letter-spacing: 0;
+  border-radius: 50%;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-left: -6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  display: grid;
+  box-shadow: 0 0 0 2px #fafafa;
+}
+
+.ap-demo .ap-demo__avatar:first-child {
+  margin-left: 0;
+}
+
+.ap-demo .ap-demo__avatar[data-i="0"] {
+  background: #ede4f7;
+}
+
+.ap-demo .ap-demo__avatar[data-i="1"] {
+  background: #e2eef7;
+}
+
+.ap-demo .ap-demo__avatar[data-i="2"] {
+  background: #f6eadc;
+}
+
+.ap-demo .ap-demo__avatar[data-i="3"] {
+  background: #e2f1e8;
+}
+
+.ap-demo .ap-demo__to {
+  gap: 6px;
+  min-width: 0;
+  font-size: 13px;
+  display: flex;
+}
+
+.ap-demo .ap-demo__names {
+  color: #171717;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.ap-demo .ap-demo__more {
+  color: #8a8a8a;
+  flex: none;
+}
+
+:where(.dark, [data-theme="dark"]) .ap-demo {
+  --ap-demo-focus: #4d8dffcc;
+}
+
+:where(.dark, [data-theme="dark"]) .ap-demo .ap-demo__avatar {
+  color: #ededed;
+  box-shadow: 0 0 0 2px #1f1f22;
+}
+
+:where(.dark, [data-theme="dark"]) .ap-demo .ap-demo__avatar[data-i="0"] {
+  background: #442b5a;
+}
+
+:where(.dark, [data-theme="dark"]) .ap-demo .ap-demo__avatar[data-i="1"] {
+  background: #283f53;
+}
+
+:where(.dark, [data-theme="dark"]) .ap-demo .ap-demo__avatar[data-i="2"] {
+  background: #503c26;
+}
+
+:where(.dark, [data-theme="dark"]) .ap-demo .ap-demo__avatar[data-i="3"] {
+  background: #254d37;
+}
+
+:where(.dark, [data-theme="dark"]) .ap-demo .ap-demo__names {
+  color: #ededed;
+}
+
+:where(.dark, [data-theme="dark"]) .ap-demo .ap-demo__more {
+  color: #7c7c7c;
+}

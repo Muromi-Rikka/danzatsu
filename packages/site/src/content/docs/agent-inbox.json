@@ -1,0 +1,181 @@
+{
+  "slug": "agent-inbox",
+  "related": ["tool-call-card", "running-now", "agent-trail", "agent-plan"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Several background tasks run at once and people return to see what finished, failed or waits for them\n- A home screen should collect approvals from many runs in one calm board instead of one modal per agent\n- Job queues such as imports, syncs or evaluations, where each job needs a short description, history and next step"
+    },
+    {
+      "title": "When not to use",
+      "body": "- One approval inside a chat – use Approval Card\n- The steps of one run – use Agent Plan; for a single call, Tool Call Card\n- Hundreds of jobs – the board fits a few dozen; page or search a bigger queue in a table"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { AgentInbox, type AgentTask } from \"@danzatsu/agent-ui-blocks/agent-inbox\";\n\nconst MINUTE = 60_000;\n\nfunction makeTasks(): AgentTask[] {\n  const now = Date.now();\n  return [\n    {\n      id: \"migrate\",\n      title: \"Migrate users table\",\n      description: \"Dry run on staging passed. It wants to run the split on production.\",\n      agent: \"Claude Opus 5.5\",\n      status: \"waiting\",\n      startedAt: now - 6 * MINUTE,\n      tools: 14,\n      sources: 9,\n      steps: [\n        { label: \"Read schema and 14 migrations\", time: \"6m ago\" },\n        { label: \"Dry run on staging – no errors\", time: \"2m ago\" },\n        { label: \"Wants to run it on production\", time: \"1m ago\" },\n      ],\n    },\n    {\n      id: \"crm\",\n      title: \"Clean up CRM contacts\",\n      description: \"The merge hit the API rate limit after 1,312 duplicates.\",\n      agent: \"Llama 5 8B\",\n      status: \"failed\",\n      elapsed: 161_000,\n      tools: 6,\n      sources: 2,\n      steps: [\n        { label: \"Loaded 18,240 contacts\", time: \"9m ago\" },\n        { label: \"Merge stopped – API rate limit (429)\", time: \"7m ago\" },\n      ],\n    },\n    {\n      id: \"review\",\n      title: \"Review PR #482\",\n      description: \"Reading the billing webhook diff and writing review comments.\",\n      agent: \"DeepSeek V4\",\n      status: \"running\",\n      startedAt: now - 3 * MINUTE,\n      tools: 21,\n      sources: 12,\n      steps: [\n        { label: \"Read 12 changed files\", time: \"2m ago\" },\n        { label: \"Ran the test suite – 214 passed\", time: \"1m ago\" },\n      ],\n    },\n    {\n      id: \"digest\",\n      title: \"Weekly metrics digest\",\n      description: \"Pulled numbers from three dashboards and posted to #metrics.\",\n      agent: \"Llama 5 8B\",\n      status: \"done\",\n      elapsed: 252_000,\n      tools: 8,\n      sources: 3,\n      steps: [\n        { label: \"Pulled numbers from 3 dashboards\", time: \"22m ago\" },\n        { label: \"Posted to #metrics\", time: \"18m ago\" },\n      ],\n    },\n  ];\n}\n\nexport default function Example() {\n  const [tasks, setTasks] = useState<AgentTask[]>(makeTasks);\n  const [opened, setOpened] = useState<string | undefined>(undefined);\n\n  const patch = (id: string, next: Partial<AgentTask>) =>\n    setTasks((current) => current.map((task) => (task.id === id ? { ...task, ...next } : task)));\n\n  return (\n    <div style={{ width: \"100%\", maxWidth: 720 }}>\n      <AgentInbox\n        tasks={tasks}\n        title=\"Background tasks\"\n        highlight={opened}\n        onApprove={(task) => patch(task.id, { status: \"done\", elapsed: 252_000 })}\n        onReject={(task) => patch(task.id, { status: \"failed\", elapsed: task.elapsed ?? 161_000 })}\n        onRetry={(task) => patch(task.id, { status: \"running\", startedAt: Date.now() - 40_000 })}\n        onOpen={(task) => setOpened((current) => (current === task.id ? undefined : task.id))}\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| tasks | `AgentTask[]` |  | The tasks. |\n| onApprove | `(task: AgentTask) => void` |  | Handler for approve. |\n| onReject | `(task: AgentTask) => void` |  | Handler for reject. |\n| onRetry | `(task: AgentTask) => void` |  | Handler for retry. |\n| onOpen | `(task: AgentTask) => void` |  | Handler for open. |\n| title | `string` | `\"Agent inbox\"` | Heading text. |\n| view | `AgentInboxView` |  | The view. |\n| defaultView | `AgentInboxView` | `\"board\"` | Initial view. |\n| onViewChange | `(view: AgentInboxView) => void` |  | Handler for view change. |\n| lanes | `AgentInboxLane[]` |  | The lanes. |\n| highlight | `string` |  | The highlight. |\n| className | `string` |  | Extra class names. |\n| AgentTaskStep.label | `string` |  | The label. |\n| AgentTaskStep.time | `string` |  | The time. |\n| AgentTask.id | `string` |  | The id. |\n| AgentTask.title | `string` |  | Heading text. |\n| AgentTask.description | `string` |  | The description. |\n| AgentTask.agent | `string` |  | The agent. |\n| AgentTask.status | `AgentTaskStatus` |  | The status. |\n| AgentTask.startedAt | `number` |  | The started at. |\n| AgentTask.elapsed | `number` |  | The elapsed. |\n| AgentTask.tools | `number` |  | The tools. |\n| AgentTask.sources | `number` |  | The sources. |\n| AgentTask.steps | `AgentTaskStep[]` |  | The steps. |\n| Card.key | `string` |  | The key. |\n| Card.src | `AgentTask` |  | The src. |\n| Card.id | `string` |  | The id. |\n| Card.title | `string` |  | Heading text. |\n| Card.description | `string` |  | The description. |\n| Card.agent | `string` |  | The agent. |\n| Card.status | `AgentTaskStatus` |  | The status. |\n| Card.startedAt | `number` |  | The started at. |\n| Card.elapsed | `number` |  | The elapsed. |\n| Card.tools | `number` |  | The tools. |\n| Card.sources | `number` |  | The sources. |\n| Card.steps | `AgentTaskStep[]` |  | The steps. |\n| Edit.status | `AgentTaskStatus` |  | The status. |\n| Edit.startedAt | `number` |  | The started at. |\n| Edit.steps | `AgentTaskStep[]` |  | The steps. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "radio"
+            },
+            {
+              "name": "radiogroup"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Layout"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-aic-in"
+            },
+            {
+              "name": "ui-aic-pop"
+            },
+            {
+              "name": "ui-aic-spin"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-aic-in",
+              "detail": "320ms ease both"
+            },
+            {
+              "name": "ui-aic-pop",
+              "detail": "360ms var(--ui-aic-ease) both"
+            },
+            {
+              "name": "ui-aic-spin",
+              "detail": "900ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "460ms var(--ui-aic-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "320ms ease 100ms"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 300px",
+              "detail": "@container aic-card (max-width: 300px)"
+            },
+            {
+              "name": "≤ 360px",
+              "detail": "@container (max-width: 360px)"
+            },
+            {
+              "name": "≤ 620px",
+              "detail": "@container (max-width: 620px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

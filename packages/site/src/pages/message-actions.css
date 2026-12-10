@@ -1,0 +1,83 @@
+.mac-demo {
+  display: grid;
+  place-content: center;
+  width: 100%;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.mac-demo__card {
+  width: 384px;
+  max-width: 100%;
+  padding: 16px 16px 12px;
+  border-radius: 12px;
+  background: var(--dz-surface, #fff);
+  box-shadow: var(--dz-shadow-card, 0 0 0 0.5px rgb(0 0 0 / 6%), 0 1px 2px 0 rgb(0 0 0 / 5%));
+}
+
+.mac-demo__body {
+  display: grid;
+  gap: 8px;
+}
+
+.mac-demo__ask {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--dz-ink, #171717);
+}
+
+.mac-demo__who {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--dz-muted, #8f8f8f);
+}
+
+.mac-demo__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dz-green, #5fc88a);
+}
+
+.mac-demo__answer {
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--dz-ink, #404040);
+}
+
+.mac-demo__answer[data-writing] {
+  color: var(--dz-muted, #8f8f8f);
+}
+
+.mac-demo__foot {
+  margin-top: 10px;
+}
+
+:where(.dark, [data-theme="dark"]) .mac-demo__card {
+  background: var(--dz-surface, #1c1c1e);
+  box-shadow: var(
+    --dz-shadow-card,
+    0 0 0 0.5px rgb(255 255 255 / 10%),
+    0 1px 2px 0 rgb(0 0 0 / 40%)
+  );
+}
+
+:where(.dark, [data-theme="dark"]) .mac-demo__ask {
+  color: var(--dz-ink, #ededed);
+}
+
+:where(.dark, [data-theme="dark"]) .mac-demo__who {
+  color: var(--dz-muted, #9a9a9a);
+}
+
+:where(.dark, [data-theme="dark"]) .mac-demo__answer {
+  color: var(--dz-ink, #d4d4d4);
+}
+
+:where(.dark, [data-theme="dark"]) .mac-demo__answer[data-writing] {
+  color: var(--dz-muted, #9a9a9a);
+}

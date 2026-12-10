@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "customConditions": ["@danzatsu/source"],
+    "types": ["astro/client", "vite/client"],
+    "resolveJsonModule": true
+  },
+  "include": ["src"]
+}

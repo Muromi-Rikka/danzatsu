@@ -1,0 +1,173 @@
+{
+  "slug": "agent-checkpoints",
+  "related": ["agent-tree", "agent-fleet", "agent-crew", "agent-org-chart"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Long agent runs where a wrong turn should not cost the whole run – rewind to the last good checkpoint and retry\n- Showing that nothing is lost: an attempt you rewound from stays visible, faded, and you can go back to it\n- Coding agents, research agents, anything that saves state step by step"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Steps of a plan that have not happened yet – use Agent Plan\n- How long each step took against its plan – use Plan vs Actual\n- Several agents at once – use Agent Fleet"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { AgentCheckpoints, type Checkpoint } from \"@danzatsu/agent-ui-blocks/agent-checkpoints\";\n\nconst HISTORY: Checkpoint[] = [\n  {\n    id: \"c1\",\n    title: \"Read the brief\",\n    status: \"done\",\n    at: 9_000,\n    cost: 0.02,\n  },\n  {\n    id: \"c2\",\n    parent: \"c1\",\n    title: \"Scaffolded the pricing page\",\n    files: 4,\n    status: \"done\",\n    at: 30_000,\n    cost: 0.06,\n  },\n  {\n    id: \"c3\",\n    parent: \"c2\",\n    title: \"Wrote the plan copy\",\n    files: 1,\n    status: \"done\",\n    at: 47_000,\n    cost: 0.05,\n  },\n  {\n    id: \"c4\",\n    parent: \"c3\",\n    title: \"Built the pricing table\",\n    files: 3,\n    status: \"done\",\n    at: 81_000,\n    cost: 0.11,\n  },\n  {\n    id: \"c5\",\n    parent: \"c4\",\n    title: \"Added the checkout\",\n    files: 5,\n    status: \"failed\",\n    at: 122_000,\n    cost: 0.14,\n  },\n];\n\nexport default function Example() {\n  return <AgentCheckpoints task=\"Ship the pricing page\" checkpoints={HISTORY} head=\"c5\" />;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| checkpoints | `Checkpoint[]` |  | The checkpoints. |\n| head | `string` |  | The head. |\n| onRewind | `(checkpoint: Checkpoint) => void` |  | Handler for rewind. |\n| task | `string` |  | The task. |\n| renderTime | `(ms: number) => string` |  | Formats time. |\n| renderCost | `(amount: number) => string` |  | Formats cost. |\n| title | `string` | `\"Checkpoints\"` | Heading text. |\n| className | `string` |  | Extra class names. |\n| Checkpoint.id | `string` |  | The id. |\n| Checkpoint.title | `string` |  | Heading text. |\n| Checkpoint.icon | `ReactNode` |  | The icon. |\n| Checkpoint.parent | `string` |  | The parent. |\n| Checkpoint.status | `CheckpointStatus` |  | The status. |\n| Checkpoint.at | `number` |  | The at. |\n| Checkpoint.files | `number` |  | The files. |\n| Checkpoint.cost | `number` |  | The cost. |\n| LaneMap.lanes | `Map<string, number>` |  | The lanes. |\n| LaneMap.laneCount | `number` |  | The lane count. |\n| LayoutNode.cp | `Checkpoint` |  | The cp. |\n| LayoutNode.row | `number` |  | The row. |\n| LayoutNode.lane | `number` |  | The lane. |\n| LayoutNode.from | `number` |  | The from. |\n| LayoutNode.fromLane | `number` |  | The from lane. |\n| LayoutNode.attempt | `number` |  | The attempt. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- ArrowDown: Moves selection down.\n- ArrowUp: Moves selection up.\n- Home: Jumps to the first item.\n- End: Jumps to the last item.\n- Enter: Activates the focused element."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-ackc-draw"
+            },
+            {
+              "name": "ui-ackc-glint"
+            },
+            {
+              "name": "ui-ackc-pop"
+            },
+            {
+              "name": "ui-ackc-rise"
+            },
+            {
+              "name": "ui-ackc-shine"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-duration",
+              "detail": "380ms"
+            },
+            {
+              "name": "ui-ackc-draw",
+              "detail": "220ms var(--ui-ackc-ease) both"
+            },
+            {
+              "name": "ui-ackc-glint",
+              "detail": "700ms 120ms ease-in-out both"
+            },
+            {
+              "name": "ui-ackc-pop",
+              "detail": "180ms var(--ui-ackc-ease) both"
+            },
+            {
+              "name": "ui-ackc-rise",
+              "detail": "180ms var(--ui-ackc-ease) both"
+            },
+            {
+              "name": "ui-ackc-shine",
+              "detail": "800ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "fill",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "220ms var(--ui-ackc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "150ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "padding-left",
+              "detail": "240ms var(--ui-ackc-ease)"
+            },
+            {
+              "name": "stroke",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "150ms ease"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "background: none"
+            },
+            {
+              "name": "color: var(--ui-ackc-ink)"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 420px",
+              "detail": "@container ui-ackc (max-width: 420px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover",
+              "detail": "@media (hover: none)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "./packages/agent-ui-core"
+    },
+    {
+      "path": "./packages/agent-ui"
+    },
+    {
+      "path": "./packages/agent-ui-blocks"
+    },
+    {
+      "path": "./packages/agent-ui-solid"
+    },
+    {
+      "path": "./packages/agent-ui-blocks-solid"
+    },
+    {
+      "path": "./packages/agent-ui-angular"
+    },
+    {
+      "path": "./packages/agent-ui-blocks-angular"
+    },
+    {
+      "path": "./packages/agent-ui-vue"
+    },
+    {
+      "path": "./packages/agent-ui-blocks-vue"
+    },
+    {
+      "path": "./packages/site"
+    },
+    {
+      "path": "./apps/gallery"
+    }
+  ]
+}

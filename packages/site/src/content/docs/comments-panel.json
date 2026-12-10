@@ -1,0 +1,212 @@
+{
+  "slug": "comments-panel",
+  "related": ["thinking-loader", "thinking-state", "model-usage", "cited-answer"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A comments sidebar next to a document, design or record\n- Collaboration with an assistant that can apply edits people suggest with `/edit`"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Long discussions with nested replies – use the Comment Thread for one conversation\n- Comments on many unrelated records at once – an inbox list reads better"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { CommentsPanel, type PanelComment } from \"@danzatsu/agent-ui-blocks/comments-panel\";\n\nconst avatar = (initials: string, from: string, to: string): string =>\n  `data:image/svg+xml,${encodeURIComponent(\n    `<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><defs><linearGradient id=\"g\" x1=\"3\" y1=\"3\" x2=\"21\" y2=\"21\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\" stop-color=\"${from}\"/><stop offset=\"1\" stop-color=\"${to}\"/></linearGradient></defs><rect width=\"24\" height=\"24\" fill=\"url(#g)\"/><text x=\"12\" y=\"16\" text-anchor=\"middle\" font-family=\"Inter, sans-serif\" font-size=\"10\" font-weight=\"600\" fill=\"rgba(255,255,255,0.95)\">${initials}</text></svg>`,\n  )}`;\n\nconst ago = (minutes: number): number => Date.now() - minutes * 60_000;\n\nconst COMMENTS: PanelComment[] = [\n  {\n    id: \"1\",\n    author: { name: \"Mara Lindqvist\", avatar: avatar(\"ML\", \"#5b9dff\", \"#2f6bff\") },\n    createdAt: ago(2),\n    text: \"/edit Rename every “customers” to “members” on the pricing page.\",\n  },\n  {\n    id: \"2\",\n    author: { name: \"Jonas Weber\", avatar: avatar(\"JW\", \"#8b5cf6\", \"#6d3bf0\") },\n    createdAt: ago(5),\n    text: \"Should we mention the launch discount in the hero too?\",\n  },\n  {\n    id: \"3\",\n    author: { name: \"Lena Hart\", avatar: avatar(\"LH\", \"#5fc88a\", \"#2fa86a\") },\n    createdAt: ago(11),\n    text: \"The new illustrations look great on mobile.\",\n  },\n  {\n    id: \"4\",\n    author: { name: \"Theo Brandt\", avatar: avatar(\"TB\", \"#e8b000\", \"#c98a00\") },\n    createdAt: ago(18),\n    text: \"/edit Shorten every FAQ answer to two sentences.\",\n  },\n];\n\nexport default function Example() {\n  const [added, setAdded] = useState<string | null>(null);\n\n  return (\n    <div style={{ display: \"grid\", gap: 10, width: \"100%\", maxWidth: 420 }}>\n      <CommentsPanel\n        comments={COMMENTS}\n        currentUser={{ name: \"Noah Keller\", avatar: avatar(\"NK\", \"#0190fe\", \"#0160e2\") }}\n        onRunEdit={() => {\n          const { promise, resolve } = Promise.withResolvers<void>();\n          window.setTimeout(resolve, 1100);\n          return promise;\n        }}\n        onAdd={(comment) => setAdded(comment.text)}\n      />\n      {added ? <p>Saved to the page: “{added}”</p> : <p>Run an /edit comment to watch it apply.</p>}\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| comments | `PanelComment[]` |  | The comments. |\n| currentUser | `CommentAuthor` |  | The current user. |\n| title | `string` | `\"Comments\"` | Heading text. |\n| onRunEdit | `(comment: PanelComment) => Promise<unknown> \\| void` |  | Handler for run edit. |\n| onAdd | `(comment: PanelComment) => void` |  | Handler for add. |\n| onClose | `() => void` |  | Handler for close. |\n| className | `string` |  | Extra class names. |\n| CommentAuthor.name | `string` |  | The name. |\n| CommentAuthor.avatar | `string` |  | The avatar. |\n| PanelComment.id | `string` |  | The id. |\n| PanelComment.author | `CommentAuthor` |  | The author. |\n| PanelComment.createdAt | `number` |  | The created at. |\n| PanelComment.text | `string` |  | The text. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "menu"
+            },
+            {
+              "name": "menuitemradio"
+            },
+            {
+              "name": "status"
+            },
+            {
+              "name": "tab"
+            },
+            {
+              "name": "tablist"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"menu\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Add a comment"
+            },
+            {
+              "name": "Filter comments"
+            },
+            {
+              "name": "Send comment"
+            },
+            {
+              "name": "Sort comments"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-cpc-drop"
+            },
+            {
+              "name": "ui-cpc-in"
+            },
+            {
+              "name": "ui-cpc-pop"
+            },
+            {
+              "name": "ui-cpc-spin"
+            },
+            {
+              "name": "ui-cpc-sweep"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-cpc-drop",
+              "detail": "180ms var(--ui-cpc-ease)"
+            },
+            {
+              "name": "ui-cpc-in",
+              "detail": "300ms var(--ui-cpc-ease)"
+            },
+            {
+              "name": "ui-cpc-in",
+              "detail": "360ms var(--ui-cpc-ease) both"
+            },
+            {
+              "name": "ui-cpc-pop",
+              "detail": "220ms var(--ui-cpc-ease) both"
+            },
+            {
+              "name": "ui-cpc-spin",
+              "detail": "700ms linear infinite"
+            },
+            {
+              "name": "ui-cpc-sweep",
+              "detail": "1.3s linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "120ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "90ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "120ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "90ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "380ms var(--ui-cpc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "120ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "160ms ease"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 300px",
+              "detail": "@container (max-width: 300px)"
+            },
+            {
+              "name": "≤ 360px",
+              "detail": "@container (max-width: 360px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover · coarse pointer",
+              "detail": "@media (hover: none) and (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

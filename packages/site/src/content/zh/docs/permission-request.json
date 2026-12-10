@@ -1,0 +1,167 @@
+{
+  "slug": "permission-request",
+  "related": ["autonomy-dial", "decision-card", "review-center", "inline-diff"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Agent 碰到尚未获准的动作，申请这一项权利——推主分支、发邮件、花钱\n- 只授予一段时间的访问，而不是永久：仅一次、一小时或始终\n- 人应先看到会发生什么——哪些文件、收件人或金额——再点头"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 事先设定 Agent 大致的自主程度——用 Autonomy Dial\n- 结果完成后、发出前审阅——用 Approval Card 或 Agent Inbox\n- 第一次连接工具（OAuth）——那是提供方的授权页"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  PermissionRequest,\n  type PermissionDecision,\n  type PermissionPreview,\n} from \"@danzatsu/agent-ui-blocks/permission-request\";\n\nfunction MailGlyph() {\n  return (\n    <svg\n      width=\"14\"\n      height=\"14\"\n      viewBox=\"0 0 16 16\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      strokeWidth=\"1.3\"\n      aria-hidden=\"true\"\n    >\n      <rect x=\"1.8\" y=\"3.2\" width=\"12.4\" height=\"9.6\" rx=\"1.4\" />\n      <path d=\"m2.4 4 5.6 4.6L13.6 4\" />\n    </svg>\n  );\n}\n\nconst NOW = Date.now();\n\nconst RECIPIENTS: PermissionPreview[] = [\n  { id: \"a\", label: \"anna.berg@northwind.com\", meta: \"Trial ends Fri\", icon: <MailGlyph /> },\n  { id: \"b\", label: \"j.chen@lumen.io\", meta: \"Trial ends Sat\", icon: <MailGlyph /> },\n  { id: \"c\", label: \"maria@acme-retail.co\", meta: \"Trial ends Sat\", icon: <MailGlyph /> },\n];\n\nexport default function Example() {\n  const [grant, setGrant] = useState<PermissionDecision | null>(null);\n  const [run, setRun] = useState<string | null>(null);\n  const allowed = grant?.allow === true && (grant.scope !== \"timed\" || (grant.until ?? 0) > NOW);\n\n  return (\n    <div style={{ display: \"grid\", gap: 12 }}>\n      <PermissionRequest\n        agent={{ name: \"Sales agent\", model: \"DeepSeek V4\" }}\n        action=\"send 40 emails\"\n        target=\"Gmail · to customers\"\n        risk=\"risky\"\n        reason=\"Follow-ups for everyone who started a trial last week and hasn't logged in since.\"\n        previewTitle=\"Recipients\"\n        preview={RECIPIENTS}\n        decision={grant}\n        onDecisionChange={(next) => {\n          setRun(null);\n          setGrant(next);\n        }}\n      />\n      <div style={{ display: \"grid\", gap: 6 }}>\n        <span>\n          Run-time check: {allowed ? \"allowed to send\" : \"no live grant – the agent must ask again\"}\n        </span>\n        <button\n          type=\"button\"\n          onClick={() => setRun(allowed ? \"Ran – sent 40 emails.\" : \"Stopped – asked you first.\")}\n        >\n          Run “send 40 emails”\n        </button>\n        {run ? <span>{run}</span> : null}\n      </div>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| agent | `PermissionAgent` |  | Agent。 |\n| action | `string` |  | 动作。 |\n| target | `string` |  | 目标。 |\n| toolIcon | `ReactNode` |  | 工具图标。 |\n| risk | `PermissionRisk` | `\"risky\"` | 风险。 |\n| reason | `string` |  | 原因。 |\n| preview | `PermissionPreview[]` |  | 预览。 |\n| previewTitle | `string` | `\"What will happen\"` | 预览标题。 |\n| previewLimit | `number` | `3` | 预览上限。 |\n| scopes | `PermissionScope[]` |  | 范围。 |\n| scope | `PermissionScope` |  | 范围。 |\n| defaultScope | `PermissionScope` | `\"once\"` | 初始范围。 |\n| onScopeChange | `(scope: PermissionScope) => void` |  | 范围变更 的处理函数。 |\n| duration | `number` | `60` | 时长。 |\n| decision | `PermissionDecision \\| null` |  | 决定。 |\n| defaultDecision | `PermissionDecision \\| null` |  | 初始决定。 |\n| onDecisionChange | `(decision: PermissionDecision \\| null) => void` |  | 决定变更 的处理函数。 |\n| now | `number` |  | 以毫秒计的时钟。 |\n| className | `string` |  | 额外类名。 |\n| PermissionAgent.name | `string` |  | 名称。 |\n| PermissionAgent.model | `string` |  | 模型。 |\n| PermissionAgent.avatar | `ReactNode` |  | 头像。 |\n| PermissionPreview.id | `string` |  | id。 |\n| PermissionPreview.label | `string` |  | 标签。 |\n| PermissionPreview.meta | `string` |  | 元数据。 |\n| PermissionPreview.icon | `ReactNode` |  | 图标。 |\n| PermissionDecision.allow | `boolean` |  | 是否允许。 |\n| PermissionDecision.scope | `PermissionScope` |  | 范围。 |\n| PermissionDecision.at | `number` |  | 时间点。 |\n| PermissionDecision.until | `number` |  | 截止时间。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: 关闭已打开的面板。\n- Enter: 激活当前聚焦的元素。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "How long"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-prc-in"
+            },
+            {
+              "name": "ui-prc-pop"
+            },
+            {
+              "name": "ui-prc-swap"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-prc-in",
+              "detail": "260ms var(--ui-prc-ease) both"
+            },
+            {
+              "name": "ui-prc-in",
+              "detail": "300ms var(--ui-prc-ease) both"
+            },
+            {
+              "name": "ui-prc-pop",
+              "detail": "360ms var(--ui-prc-ease) both"
+            },
+            {
+              "name": "ui-prc-swap",
+              "detail": "220ms var(--ui-prc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "120ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "900ms linear"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 340px",
+              "detail": "@container (max-width: 340px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            },
+            {
+              "name": "no hover",
+              "detail": "@media (hover: none)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

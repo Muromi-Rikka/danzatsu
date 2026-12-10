@@ -1,0 +1,249 @@
+{
+  "slug": "decision-tree",
+  "related": ["agent-checkpoints", "agent-tree", "agent-fleet", "agent-crew"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Agent 碰到不该独自决定的分叉：它问怎么走，并展示每条路会改变什么\n- 没什么可看、主要看后果的后端操作：数据清理、退款、灰度、升级\n- Agent 有偏好但由人决定：它的选择被标出，其余路线仍一键可达"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 审阅已完成的工作——diff、邮件、退款——逐项过：用 Review Center\n- 只需一个带倒计时的是或否——用 Approval Card\n- 几个各有两个答案的快速问题——用 Decision Card\n- Agent 申请工具或范围权限——用 Permission Request"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { DecisionTree, type Decision } from \"@danzatsu/agent-ui-blocks/decision-tree\";\n\nconst Spark = (\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\">\n    <path d=\"M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z\" fill=\"currentColor\" />\n  </svg>\n);\n\nconst Triangle = (\n  <svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\">\n    <path d=\"M12 4l10 16H2z\" />\n  </svg>\n);\n\nconst Unplug = (\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\">\n    <path d=\"M6 6l12 12M9 3v5M15 3v5M5 11h14M8 15h8\" stroke=\"currentColor\" strokeWidth=\"2\" />\n  </svg>\n);\n\nconst CARD = (\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\">\n    <rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2.5\" stroke=\"currentColor\" strokeWidth=\"2\" />\n    <path d=\"M3 10h18M7 15h4\" stroke=\"currentColor\" strokeWidth=\"2\" />\n  </svg>\n);\n\nconst decisions: Decision[] = [\n  {\n    id: \"deploy\",\n    question: \"Checkout errors jumped to 18% after deploy #482 – what should I do?\",\n    context: \"2,140 errors in 12 minutes · about $3.2k in orders an hour at risk.\",\n    agent: \"Incident agent\",\n    model: \"Claude Opus 5.5\",\n    icon: Spark,\n    risk: \"high\",\n    options: [\n      {\n        label: \"Roll back to #481\",\n        icon: Triangle,\n        pick: true,\n        next: {\n          question: \"Tell customers about it?\",\n          options: [\n            {\n              label: \"Post on the status page\",\n              pick: true,\n              effects: [\"Public · updates every 15 min\"],\n            },\n            {\n              label: \"Only tell the team\",\n              effects: [\"#incidents only · nothing public\"],\n            },\n          ],\n        },\n      },\n      {\n        label: \"Ship a hotfix\",\n        next: {\n          question: \"Wait for the test run?\",\n          options: [\n            {\n              label: \"Ship right away\",\n              effects: [\n                [\n                  {\n                    text: \"Skips 1,284 tests\",\n                    note: \"The last hotfix that skipped the tests broke refunds for two hours.\",\n                    source: \"GitHub · PR #455\",\n                  },\n                ],\n              ],\n            },\n            {\n              label: \"After the tests\",\n              effects: [\"14 min · errors keep coming\"],\n            },\n          ],\n        },\n      },\n      {\n        label: \"Turn the flag off\",\n        icon: Unplug,\n        effects: [\"New checkout off for 30%\", \"The old one takes over\"],\n      },\n    ],\n  },\n  {\n    id: \"renewal\",\n    question: \"Acme wants 25% off their $84k renewal or they'll switch – how should I respond?\",\n    context: \"Renewal in 9 days · 212 seats · they asked twice on yesterday's call.\",\n    agent: \"Sales agent\",\n    model: \"GPT-6 Sol\",\n    icon: Spark,\n    risk: \"medium\",\n    options: [\n      {\n        label: \"Offer 15% instead\",\n        pick: true,\n        next: {\n          question: \"Tie it to a longer contract?\",\n          options: [\n            {\n              label: \"Only with 2 years\",\n              pick: true,\n              effects: [\"$71.4k a year until 2028\"],\n            },\n            {\n              label: \"For one year\",\n              effects: [\"$71.4k · renews at full price\"],\n            },\n          ],\n        },\n      },\n      {\n        label: \"Ask the VP\",\n        next: {\n          question: \"What should I send along?\",\n          options: [\n            {\n              label: \"The call notes\",\n              effects: [\"Summary of yesterday's call\"],\n            },\n            {\n              label: \"Usage and margin\",\n              effects: [\n                [\n                  {\n                    text: \"Margin drops to 41%\",\n                    note: \"Finance set a 45% floor for any discount above 20%.\",\n                    source: \"Finance · discount policy\",\n                  },\n                ],\n              ],\n            },\n          ],\n        },\n      },\n      {\n        label: \"Accept 25%\",\n        icon: CARD,\n        effects: [\n          [\n            {\n              text: \"$63k a year · needs sign-off\",\n              note: \"Anything above 20% off needs the CRO's approval before the quote goes out.\",\n              source: \"Salesforce · approval rules\",\n            },\n          ],\n        ],\n      },\n    ],\n  },\n];\n\nexport default function Example() {\n  return <DecisionTree decisions={decisions} allowOther={false} />;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| decisions | `Decision[]` |  | 决定。 |\n| onChoose | `(decision: Decision, choice: DecisionChoice) => string \\| void \\| Promise<string \\| void>` |  | 选择 的处理函数。 |\n| allowOther | `boolean` | `true` | 是否允许其他。 |\n| ref | `Ref<DecisionTreeHandle>` |  | ref。 |\n| title | `string` | `\"Decisions\"` | 标题文本。 |\n| className | `string` |  | 额外类名。 |\n| DecisionNote.text | `string` |  | 文本。 |\n| DecisionNote.note | `string` |  | 备注。 |\n| DecisionNote.source | `string` |  | 来源。 |\n| DecisionAsk.question | `string` |  | 问题。 |\n| DecisionAsk.options | `DecisionOption[]` |  | 选项。 |\n| DecisionOption.label | `string` |  | 标签。 |\n| DecisionOption.effects | `DecisionText[]` |  | 效果。 |\n| DecisionOption.pick | `boolean` |  | 是否可选。 |\n| DecisionOption.icon | `ReactNode` |  | 图标。 |\n| DecisionOption.apps | `ReactNode[]` |  | 应用。 |\n| DecisionOption.next | `DecisionAsk` |  | 下一个。 |\n| Decision.id | `string` |  | id。 |\n| Decision.question | `string` |  | 问题。 |\n| Decision.context | `string` |  | 上下文。 |\n| Decision.agent | `string` |  | Agent。 |\n| Decision.model | `string` |  | 模型。 |\n| Decision.icon | `ReactNode` |  | 图标。 |\n| Decision.risk | `DecisionRisk` |  | 风险。 |\n| Decision.options | `DecisionOption[]` |  | 选项。 |\n| DecisionTreeHandle.hover | `(index: number \\| null) => void` |  | 悬停。 |\n| DecisionTreeHandle.choose | `(index: number) => void` |  | 选择。 |\n| DecisionTreeHandle.setOther | `(text: string) => void` |  | 设为其他。 |\n| DecisionTreeHandle.send | `() => void` |  | 发送。 |\n| DecisionTreeHandle.next | `() => void` |  | 下一个。 |\n| DecisionTreeHandle.previous | `() => void` |  | 上一个。 |\n| DecisionTreeHandle.peek | `(index: number \\| null) => void` |  | 预览。 |\n| Picked.id | `string` |  | id。 |\n| Picked.i | `number` |  | i。 |\n| Picked.j | `number` |  | j。 |\n| Picked.other | `string` |  | 其他。 |\n| Picked.answer | `string` |  | 回答。 |\n| Picked.leaving | `boolean` |  | 是否离开中。 |\n| PathGeo.id | `string` |  | id。 |\n| PathGeo.kind | `\"branch\" \\| \"leaf\" \\| \"sub\" \\| \"out\"` |  | 类型。 |\n| PathGeo.b | `number` |  | b。 |\n| PathGeo.s | `number` |  | s。 |\n| PathGeo.d | `string` |  | d。 |\n| Box.l | `number` |  | l。 |\n| Box.t | `number` |  | t。 |\n| Box.r | `number` |  | r。 |\n| Box.b | `number` |  | b。 |\n| Box.h | `number` |  | h。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: 关闭已打开的面板。\n- Enter: 激活当前聚焦的元素。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "tooltip"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-atomic=\"true\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-dctc-dot"
+            },
+            {
+              "name": "ui-dctc-draw"
+            },
+            {
+              "name": "ui-dctc-fade"
+            },
+            {
+              "name": "ui-dctc-fade-up"
+            },
+            {
+              "name": "ui-dctc-node"
+            },
+            {
+              "name": "ui-dctc-tip"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-delay",
+              "detail": "150ms"
+            },
+            {
+              "name": "animation-delay",
+              "detail": "300ms"
+            },
+            {
+              "name": "animation-delay",
+              "detail": "calc(120ms + var(--j, 0) * 60ms)"
+            },
+            {
+              "name": "animation-delay",
+              "detail": "calc(360ms + var(--i, 0) * 80ms)"
+            },
+            {
+              "name": "animation-delay",
+              "detail": "calc(520ms + var(--i, 0) * 80ms + var(--j, 0) * 60ms)"
+            },
+            {
+              "name": "animation-delay",
+              "detail": "calc(80ms + var(--j, 0) * 60ms)"
+            },
+            {
+              "name": "ui-dctc-dot",
+              "detail": "1100ms ease-in-out infinite"
+            },
+            {
+              "name": "ui-dctc-draw",
+              "detail": "380ms var(--ui-dctc-ease) 120ms both"
+            },
+            {
+              "name": "ui-dctc-draw",
+              "detail": "460ms var(--ui-dctc-ease) calc(180ms + var(--i, 0) * 80ms) both"
+            },
+            {
+              "name": "ui-dctc-fade",
+              "detail": "300ms ease 600ms backwards"
+            },
+            {
+              "name": "ui-dctc-fade-up",
+              "detail": "280ms var(--ui-dctc-ease) backwards"
+            },
+            {
+              "name": "ui-dctc-fade-up",
+              "detail": "360ms var(--ui-dctc-ease) both"
+            },
+            {
+              "name": "ui-dctc-node",
+              "detail": "360ms var(--ui-dctc-ease) 320ms backwards"
+            },
+            {
+              "name": "ui-dctc-node",
+              "detail": "420ms var(--ui-dctc-ease) 40ms backwards"
+            },
+            {
+              "name": "ui-dctc-node",
+              "detail": "420ms var(--ui-dctc-ease) calc(140ms + var(--i, 0) * 80ms) backwards"
+            },
+            {
+              "name": "ui-dctc-node",
+              "detail": "420ms var(--ui-dctc-ease) calc(300ms + var(--i, 0) * 80ms) backwards"
+            },
+            {
+              "name": "ui-dctc-node",
+              "detail": "420ms var(--ui-dctc-ease) calc(560ms + var(--i, 0) * 80ms + var(--j, 0) * 60ms) backwards"
+            },
+            {
+              "name": "ui-dctc-tip",
+              "detail": "200ms var(--ui-dctc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "250ms var(--ui-dctc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "260ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "280ms ease"
+            },
+            {
+              "name": "stroke",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "stroke-width",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "240ms var(--ui-dctc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 380px",
+              "detail": "@container ui-dctc (max-width: 380px)"
+            },
+            {
+              "name": "≤ 639px",
+              "detail": "@container ui-dctc (max-width: 639px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

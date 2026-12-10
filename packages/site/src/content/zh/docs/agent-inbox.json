@@ -1,0 +1,181 @@
+{
+  "slug": "agent-inbox",
+  "related": ["tool-call-card", "running-now", "agent-trail", "agent-plan"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 多个后台任务同时运行，人们回来查看哪些完成、哪些失败、哪些在等自己\n- 首页把许多运行的审批收进一块平静的面板，而不是每个 Agent 弹一个框\n- 导入、同步、评测这类作业队列：每个作业需要一句说明、一段历史与一个下一步"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 聊天流程里的单个审批——用 Approval Card\n- 一次运行的步骤清单——用 Agent Plan；单个调用用 Tool Call Card\n- 成百上千的作业——面板适合几十个；更大的队列放进表格里分页或搜索"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { AgentInbox, type AgentTask } from \"@danzatsu/agent-ui-blocks/agent-inbox\";\n\nconst MINUTE = 60_000;\n\nfunction makeTasks(): AgentTask[] {\n  const now = Date.now();\n  return [\n    {\n      id: \"migrate\",\n      title: \"Migrate users table\",\n      description: \"Dry run on staging passed. It wants to run the split on production.\",\n      agent: \"Claude Opus 5.5\",\n      status: \"waiting\",\n      startedAt: now - 6 * MINUTE,\n      tools: 14,\n      sources: 9,\n      steps: [\n        { label: \"Read schema and 14 migrations\", time: \"6m ago\" },\n        { label: \"Dry run on staging – no errors\", time: \"2m ago\" },\n        { label: \"Wants to run it on production\", time: \"1m ago\" },\n      ],\n    },\n    {\n      id: \"crm\",\n      title: \"Clean up CRM contacts\",\n      description: \"The merge hit the API rate limit after 1,312 duplicates.\",\n      agent: \"Llama 5 8B\",\n      status: \"failed\",\n      elapsed: 161_000,\n      tools: 6,\n      sources: 2,\n      steps: [\n        { label: \"Loaded 18,240 contacts\", time: \"9m ago\" },\n        { label: \"Merge stopped – API rate limit (429)\", time: \"7m ago\" },\n      ],\n    },\n    {\n      id: \"review\",\n      title: \"Review PR #482\",\n      description: \"Reading the billing webhook diff and writing review comments.\",\n      agent: \"DeepSeek V4\",\n      status: \"running\",\n      startedAt: now - 3 * MINUTE,\n      tools: 21,\n      sources: 12,\n      steps: [\n        { label: \"Read 12 changed files\", time: \"2m ago\" },\n        { label: \"Ran the test suite – 214 passed\", time: \"1m ago\" },\n      ],\n    },\n    {\n      id: \"digest\",\n      title: \"Weekly metrics digest\",\n      description: \"Pulled numbers from three dashboards and posted to #metrics.\",\n      agent: \"Llama 5 8B\",\n      status: \"done\",\n      elapsed: 252_000,\n      tools: 8,\n      sources: 3,\n      steps: [\n        { label: \"Pulled numbers from 3 dashboards\", time: \"22m ago\" },\n        { label: \"Posted to #metrics\", time: \"18m ago\" },\n      ],\n    },\n  ];\n}\n\nexport default function Example() {\n  const [tasks, setTasks] = useState<AgentTask[]>(makeTasks);\n  const [opened, setOpened] = useState<string | undefined>(undefined);\n\n  const patch = (id: string, next: Partial<AgentTask>) =>\n    setTasks((current) => current.map((task) => (task.id === id ? { ...task, ...next } : task)));\n\n  return (\n    <div style={{ width: \"100%\", maxWidth: 720 }}>\n      <AgentInbox\n        tasks={tasks}\n        title=\"Background tasks\"\n        highlight={opened}\n        onApprove={(task) => patch(task.id, { status: \"done\", elapsed: 252_000 })}\n        onReject={(task) => patch(task.id, { status: \"failed\", elapsed: task.elapsed ?? 161_000 })}\n        onRetry={(task) => patch(task.id, { status: \"running\", startedAt: Date.now() - 40_000 })}\n        onOpen={(task) => setOpened((current) => (current === task.id ? undefined : task.id))}\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| tasks | `AgentTask[]` |  | 任务。 |\n| onApprove | `(task: AgentTask) => void` |  | 批准 的处理函数。 |\n| onReject | `(task: AgentTask) => void` |  | 拒绝 的处理函数。 |\n| onRetry | `(task: AgentTask) => void` |  | 重试 的处理函数。 |\n| onOpen | `(task: AgentTask) => void` |  | 展开 的处理函数。 |\n| title | `string` | `\"Agent inbox\"` | 标题文本。 |\n| view | `AgentInboxView` |  | 视图。 |\n| defaultView | `AgentInboxView` | `\"board\"` | 初始视图。 |\n| onViewChange | `(view: AgentInboxView) => void` |  | 视图变更 的处理函数。 |\n| lanes | `AgentInboxLane[]` |  | 轨道。 |\n| highlight | `string` |  | 高亮。 |\n| className | `string` |  | 额外类名。 |\n| AgentTaskStep.label | `string` |  | 标签。 |\n| AgentTaskStep.time | `string` |  | 时间。 |\n| AgentTask.id | `string` |  | id。 |\n| AgentTask.title | `string` |  | 标题文本。 |\n| AgentTask.description | `string` |  | 说明。 |\n| AgentTask.agent | `string` |  | Agent。 |\n| AgentTask.status | `AgentTaskStatus` |  | 状态。 |\n| AgentTask.startedAt | `number` |  | 开始时间。 |\n| AgentTask.elapsed | `number` |  | 已用时间。 |\n| AgentTask.tools | `number` |  | 工具。 |\n| AgentTask.sources | `number` |  | 来源。 |\n| AgentTask.steps | `AgentTaskStep[]` |  | 步骤。 |\n| Card.key | `string` |  | 键。 |\n| Card.src | `AgentTask` |  | src。 |\n| Card.id | `string` |  | id。 |\n| Card.title | `string` |  | 标题文本。 |\n| Card.description | `string` |  | 说明。 |\n| Card.agent | `string` |  | Agent。 |\n| Card.status | `AgentTaskStatus` |  | 状态。 |\n| Card.startedAt | `number` |  | 开始时间。 |\n| Card.elapsed | `number` |  | 已用时间。 |\n| Card.tools | `number` |  | 工具。 |\n| Card.sources | `number` |  | 来源。 |\n| Card.steps | `AgentTaskStep[]` |  | 步骤。 |\n| Edit.status | `AgentTaskStatus` |  | 状态。 |\n| Edit.startedAt | `number` |  | 开始时间。 |\n| Edit.steps | `AgentTaskStep[]` |  | 步骤。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: 关闭已打开的面板。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "radio"
+            },
+            {
+              "name": "radiogroup"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Layout"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-aic-in"
+            },
+            {
+              "name": "ui-aic-pop"
+            },
+            {
+              "name": "ui-aic-spin"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-aic-in",
+              "detail": "320ms ease both"
+            },
+            {
+              "name": "ui-aic-pop",
+              "detail": "360ms var(--ui-aic-ease) both"
+            },
+            {
+              "name": "ui-aic-spin",
+              "detail": "900ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "460ms var(--ui-aic-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "320ms ease 100ms"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 300px",
+              "detail": "@container aic-card (max-width: 300px)"
+            },
+            {
+              "name": "≤ 360px",
+              "detail": "@container (max-width: 360px)"
+            },
+            {
+              "name": "≤ 620px",
+              "detail": "@container (max-width: 620px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

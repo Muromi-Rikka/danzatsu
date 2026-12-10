@@ -1,0 +1,52 @@
+{
+  "name": "@danzatsu/agent-ui-core",
+  "version": "0.1.0",
+  "description": "Framework-neutral styles, design tokens, component metadata and pure helpers for the Danzatsu agent-UI packages.",
+  "keywords": [
+    "agent",
+    "ai",
+    "css",
+    "design-system",
+    "tokens",
+    "ui"
+  ],
+  "license": "MIT",
+  "files": [
+    "dist",
+    "css"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./manifest": {
+      "@danzatsu/source": "./src/manifest.ts",
+      "types": "./dist/manifest.d.ts",
+      "default": "./dist/manifest.js"
+    },
+    "./lib/*": {
+      "@danzatsu/source": "./src/lib/*.ts",
+      "types": "./dist/lib/*.d.ts",
+      "default": "./dist/lib/*.js"
+    },
+    "./css/*": "./css/*",
+    "./tokens.css": "./css/tokens.css",
+    "./design-system.css": "./css/design-system.css",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "pack": "bun pm pack",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/core": "0.18.5",
+    "publint": "0.3.25",
+    "tsdown": "0.23.7",
+    "typescript": "catalog:"
+  }
+}

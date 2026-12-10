@@ -1,0 +1,232 @@
+{
+  "slug": "conflict-radar",
+  "related": ["flow-builder", "fallback-chain", "fan-out-grid", "model-router"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Several coding agents work on their own branches of the same repo at once, and people need to see where they overlap before anything is merged\n- Agents came up with different ways to solve the same thing and someone has to pick one"
+    },
+    {
+      "title": "When not to use",
+      "body": "- When the agents try the same task and the best one simply wins – use Parallel Attempts\n- When the timeline matters – use Agent Lanes\n- For a single agent's changes – use Agent Ledger"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  ConflictRadar,\n  type WatchAgent,\n  type WatchFile,\n} from \"@danzatsu/agent-ui-blocks/conflict-radar\";\n\nconst AGENTS: WatchAgent[] = [\n  { id: \"fix\", name: \"Checkout\", model: \"Opus 5.5 · fix/flaky-checkout\", status: \"running\" },\n  { id: \"stripe\", name: \"Stripe v2\", model: \"GPT-5 · chore/stripe-v2\", status: \"running\" },\n  { id: \"retry\", name: \"Retries\", model: \"Grok 4 · feat/payment-retry\", status: \"running\" },\n];\n\nconst FILES: WatchFile[] = [\n  {\n    path: \"src/checkout/payment.ts\",\n    edits: [\n      {\n        agentId: \"fix\",\n        lines: [52, 68],\n        summary: \"Waits for the charge to settle before the receipt renders\",\n        active: true,\n      },\n      {\n        agentId: \"stripe\",\n        lines: [52, 80],\n        summary: \"Moves to PaymentIntents.confirm with an idempotency key\",\n        active: true,\n      },\n      {\n        agentId: \"retry\",\n        lines: [44, 58],\n        summary: \"Wraps the charge in three retries with backoff\",\n      },\n    ],\n  },\n  {\n    path: \"tests/checkout.spec.ts\",\n    edits: [\n      {\n        agentId: \"fix\",\n        lines: [20, 44],\n        summary: \"Waits for the payment before it looks for the receipt\",\n      },\n      {\n        agentId: \"retry\",\n        lines: [30, 52],\n        summary: \"Adds a case where the first two charges fail\",\n        active: true,\n      },\n    ],\n  },\n  {\n    path: \"src/lib/stripe.ts\",\n    edits: [{ agentId: \"stripe\", lines: [1, 120], summary: \"New Stripe SDK client\", active: true }],\n  },\n];\n\nexport default function Example() {\n  const [resolved, setResolved] = useState<Record<string, string>>({});\n\n  return (\n    <div style={{ display: \"grid\", gap: 10 }}>\n      <ConflictRadar\n        agents={AGENTS}\n        files={FILES}\n        resolved={resolved}\n        onResolve={(path, agentId) => setResolved((current) => ({ ...current, [path]: agentId }))}\n      />\n      <p style={{ margin: 0 }}>\n        {Object.keys(resolved).length} of {FILES.filter((file) => file.edits.length > 1).length}{\" \"}\n        overlapping files resolved by hand.\n      </p>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| agents | `WatchAgent[]` |  | The agents. |\n| files | `WatchFile[]` |  | The files. |\n| title | `string` | `\"Parallel work\"` | Heading text. |\n| resolved | `Record<string, string>` |  | The resolved. |\n| onResolve | `(path: string, agentId: string) => void` |  | Handler for resolve. |\n| onMerge | `() => void` |  | Handler for merge. |\n| className | `string` |  | Extra class names. |\n| WatchAgent.id | `string` |  | The id. |\n| WatchAgent.name | `string` |  | The name. |\n| WatchAgent.model | `string` |  | The model. |\n| WatchAgent.avatar | `ReactNode` |  | The avatar. |\n| WatchAgent.status | `\"running\" \\| \"done\"` |  | The status. |\n| WatchEdit.agentId | `string` |  | The agent id. |\n| WatchEdit.lines | `[number, number]` |  | The lines. |\n| WatchEdit.summary | `string` |  | The summary. |\n| WatchEdit.active | `boolean` |  | Whether active. |\n| WatchFile.path | `string` |  | The path. |\n| WatchFile.edits | `WatchEdit[]` |  | The edits. |\n| Span.agentId | `string` |  | The agent id. |\n| Span.span | `[number, number] \\| null` |  | The span. |\n| Span.summary | `string` |  | The summary. |\n| Span.active | `boolean` |  | Whether active. |\n| CleanFile.path | `string` |  | The path. |\n| CleanFile.edits | `Span[]` |  | The edits. |\n| Overlap.agents | `string[]` |  | The agents. |\n| Overlap.from | `number` |  | The from. |\n| Overlap.to | `number` |  | The to. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "cell"
+            },
+            {
+              "name": "columnheader"
+            },
+            {
+              "name": "conflict"
+            },
+            {
+              "name": "edit"
+            },
+            {
+              "name": "kept"
+            },
+            {
+              "name": "radio"
+            },
+            {
+              "name": "radiogroup"
+            },
+            {
+              "name": "row"
+            },
+            {
+              "name": "table"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Files by agent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-crc-breathe"
+            },
+            {
+              "name": "ui-crc-draw"
+            },
+            {
+              "name": "ui-crc-grow"
+            },
+            {
+              "name": "ui-crc-rise"
+            },
+            {
+              "name": "ui-crc-run"
+            },
+            {
+              "name": "ui-crc-sheen"
+            },
+            {
+              "name": "ui-crc-swap"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-crc-breathe",
+              "detail": "1400ms ease-in-out infinite alternate"
+            },
+            {
+              "name": "ui-crc-draw",
+              "detail": "560ms var(--ui-crc-ease) both"
+            },
+            {
+              "name": "ui-crc-grow",
+              "detail": "520ms var(--ui-crc-ease) both"
+            },
+            {
+              "name": "ui-crc-rise",
+              "detail": "380ms var(--ui-crc-ease) both"
+            },
+            {
+              "name": "ui-crc-run",
+              "detail": "1600ms ease-in-out infinite alternate"
+            },
+            {
+              "name": "ui-crc-sheen",
+              "detail": "1300ms linear infinite"
+            },
+            {
+              "name": "ui-crc-swap",
+              "detail": "320ms var(--ui-crc-ease)"
+            },
+            {
+              "name": "ui-crc-swap",
+              "detail": "360ms var(--ui-crc-ease)"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "180ms var(--ui-crc-ease)"
+            },
+            {
+              "name": "transition-delay",
+              "detail": "80ms"
+            },
+            {
+              "name": "width",
+              "detail": "300ms var(--ui-crc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 72px",
+              "detail": "@container ui-crc-head (max-width: 72px)"
+            },
+            {
+              "name": "≤ 440px",
+              "detail": "@container ui-crc (max-width: 440px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "dropdown-menu",
+  "related": ["field", "hover-card", "input", "input-otp"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A row or card needs a compact set of actions behind one trigger\n- Options include checkable toggles, radio choices or a destructive action\n- The menu should close after the user picks an item"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The choices are always visible and few – use ToggleGroup or Buttons\n- The menu belongs to a document-wide command bar – use Menubar\n- The action applies to a right-clicked region – use ContextMenu"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuItem,\n  DropdownMenuLabel,\n  DropdownMenuSeparator,\n  DropdownMenuShortcut,\n  DropdownMenuTrigger,\n} from \"@danzatsu/agent-ui/dropdown-menu\";\n\nexport default function Example() {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger>Actions</DropdownMenuTrigger>\n      <DropdownMenuContent>\n        <DropdownMenuLabel>Run 142</DropdownMenuLabel>\n        <DropdownMenuGroup>\n          <DropdownMenuItem>\n            Rerun\n            <DropdownMenuShortcut>R</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>Copy run ID</DropdownMenuItem>\n          <DropdownMenuItem>Open trace</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuItem>Archive</DropdownMenuItem>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| children | `ReactNode` |  | Content inside. |\n| DropdownMenuPortalProps.container | `ComponentProps<typeof UIMenuContent>[\"container\"]` |  | The container. |\n| DropdownMenuPortalProps.children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "opacity",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

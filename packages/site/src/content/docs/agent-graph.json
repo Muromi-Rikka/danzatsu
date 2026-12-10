@@ -1,0 +1,248 @@
+{
+  "slug": "agent-graph",
+  "related": ["agent-state-machine", "agent-sequence", "agent-metro-map", "agent-router"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A live overview of a multi-agent system: which agents run, which tools and data sources they call, and how busy each link is\n- Spotting at a glance who waits for you, which call failed and where the traffic (and the cost) goes\n- A hero or status view next to a log or a chat – click a node to see what it does and its latest calls"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Who started whom, with status and cost per sub-agent – use Agent Tree\n- When things happened, in time order – use Agent Lanes\n- One agent's single tool call in detail – use Tool Call Card\n- Graphs with dozens of agents – the orbits are made for a handful of agents and up to a dozen tools"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  AgentGraph,\n  type GraphCall,\n  type GraphCallStatus,\n  type GraphNode,\n} from \"@danzatsu/agent-ui-blocks/agent-graph\";\n\nconst NOW = Date.now();\n\nconst NODES: GraphNode[] = [\n  { id: \"you\", name: \"You\", kind: \"user\", doing: \"Asked for the pricing launch\" },\n  {\n    id: \"lead\",\n    name: \"Orchestrator\",\n    short: \"Lead\",\n    kind: \"agent\",\n    detail: \"Claude Opus 5.5\",\n    lead: true,\n  },\n  { id: \"research\", name: \"Researcher\", short: \"Research\", kind: \"agent\", detail: \"DeepSeek V4\" },\n  { id: \"writer\", name: \"Writer\", kind: \"agent\", detail: \"DeepSeek V4\" },\n  { id: \"web\", name: \"Web search\", short: \"Search\", kind: \"tool\", detail: \"Search API\" },\n  { id: \"notion\", name: \"Notion\", kind: \"tool\", detail: \"Launch workspace\" },\n  { id: \"slack\", name: \"Slack\", kind: \"tool\", detail: \"#launch\" },\n];\n\nconst EDGES: [string, string][] = [\n  [\"you\", \"lead\"],\n  [\"lead\", \"research\"],\n  [\"lead\", \"writer\"],\n  [\"research\", \"web\"],\n  [\"research\", \"notion\"],\n  [\"writer\", \"notion\"],\n  [\"writer\", \"slack\"],\n];\n\nconst SCRIPT: Omit<GraphCall, \"at\" | \"status\" | \"ms\">[] = [\n  { id: \"c1\", from: \"you\", to: \"lead\", label: \"Ship the new pricing page\" },\n  { id: \"c2\", from: \"lead\", to: \"research\", label: \"Compare competitor pricing\" },\n  { id: \"c3\", from: \"lead\", to: \"writer\", label: \"Write and announce the copy\" },\n  { id: \"c4\", from: \"research\", to: \"web\", label: \"pricing linear.app\" },\n  { id: \"c5\", from: \"research\", to: \"notion\", label: \"Save the comparison\" },\n  { id: \"c6\", from: \"writer\", to: \"notion\", label: \"Draft the plan copy\" },\n  { id: \"c7\", from: \"writer\", to: \"slack\", label: \"Post to #launch\" },\n];\n\nexport default function Example() {\n  const [shown, setShown] = useState(1);\n\n  useEffect(() => {\n    const timer = window.setInterval(\n      () => setShown((value) => (value >= SCRIPT.length ? 1 : value + 1)),\n      900,\n    );\n    return () => window.clearInterval(timer);\n  }, []);\n\n  const active = new Set<string>();\n  for (const call of SCRIPT.slice(0, shown)) {\n    active.add(call.from);\n    active.add(call.to);\n  }\n  const nodes: GraphNode[] = NODES.map((node) => {\n    if (node.kind === \"user\" || node.kind === \"tool\") return node;\n    if (!active.has(node.id))\n      return Object.assign({}, node, { status: \"idle\", doing: \"Waiting for a job\" });\n    return Object.assign({}, node, { status: \"working\", doing: SCRIPT[shown - 1]?.label ?? \"\" });\n  });\n\n  const calls: GraphCall[] = SCRIPT.slice(0, shown).map((call, index) => {\n    const status: GraphCallStatus = index === shown - 1 ? \"pending\" : \"ok\";\n    return Object.assign({}, call, { at: NOW + index * 900, status, ms: 800 });\n  });\n\n  return <AgentGraph nodes={nodes} calls={calls} edges={EDGES} now={NOW + shown * 900} />;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| nodes | `GraphNode[]` |  | The nodes. |\n| calls | `GraphCall[]` |  | The calls. |\n| edges | `[string, string][]` |  | The edges. |\n| now | `number` |  | Clock in milliseconds. |\n| heatWindow | `number` |  | The heat window. |\n| onSelect | `(node: GraphNode \\| null) => void` |  | Handler for select. |\n| height | `number` |  | The height. |\n| renderCost | `(amount: number) => string` |  | Formats cost. |\n| title | `string` | `\"Agent graph\"` | Heading text. |\n| className | `string` |  | Extra class names. |\n| GraphNode.id | `string` |  | The id. |\n| GraphNode.name | `string` |  | The name. |\n| GraphNode.kind | `GraphKind` |  | The kind. |\n| GraphNode.short | `string` |  | The short. |\n| GraphNode.icon | `ReactNode` |  | The icon. |\n| GraphNode.detail | `string` |  | The detail. |\n| GraphNode.status | `GraphStatus` |  | The status. |\n| GraphNode.doing | `string` |  | The doing. |\n| GraphNode.cost | `number` |  | The cost. |\n| GraphNode.lead | `boolean` |  | Whether lead. |\n| GraphCall.id | `string` |  | The id. |\n| GraphCall.from | `string` |  | The from. |\n| GraphCall.to | `string` |  | The to. |\n| GraphCall.at | `number` |  | The at. |\n| GraphCall.status | `GraphCallStatus` |  | The status. |\n| GraphCall.label | `string` |  | The label. |\n| GraphCall.ms | `number` |  | The ms. |\n| Point.x | `number` |  | The x. |\n| Point.y | `number` |  | The y. |\n| Placed.node | `GraphNode` |  | The node. |\n| Placed.x | `number` |  | The x. |\n| Placed.y | `number` |  | The y. |\n| Placed.d | `number` |  | The d. |\n| Placed.ring | `number` |  | The ring. |\n| Placed.above | `boolean` |  | Whether above. |\n| Route.d | `string` |  | The d. |\n| Route.length | `number` |  | The length. |\n| Route.points | `Point[]` |  | The points. |\n| Pulse.key | `string` |  | The key. |\n| Pulse.from | `string` |  | The from. |\n| Pulse.to | `string` |  | The to. |\n| Pulse.kind | `\"req\" \\| \"res\" \\| \"ask\" \\| \"askres\" \\| \"err\"` |  | The kind. |\n| Pulse.start | `number` |  | The start. |\n| Pulse.dur | `number` |  | The dur. |\n| Pulse.thenStatus | `GraphCallStatus` |  | The then status. |\n| Pulse.el | `SVGGElement` |  | The el. |\n| Pulse.glow | `SVGPathElement` |  | The glow. |\n| Pulse.streak | `SVGPathElement` |  | The streak. |\n| Pulse.gradient | `SVGLinearGradientElement` |  | The gradient. |\n| Pulse.live | `boolean` |  | Whether live. |\n| Body.x | `number` |  | The x. |\n| Body.y | `number` |  | The y. |\n| Body.vx | `number` |  | The vx. |\n| Body.vy | `number` |  | The vy. |\n| Drawn.x | `number` |  | The x. |\n| Drawn.y | `number` |  | The y. |\n| Drawn.ring | `number` |  | The ring. |\n| Ripple.node | `string` |  | The node. |\n| Ripple.kind | `Pulse[\"kind\"]` |  | The kind. |\n| Ripple.start | `number` |  | The start. |\n| Ripple.el | `SVGRectElement` |  | The el. |\n| Flash.el | `SVGPathElement` |  | The el. |\n| Flash.attr | `\"data-live\" \\| \"data-error\"` |  | The attr. |\n| Flash.until | `number` |  | The until. |\n| Animation.bodies | `Map<string, Body>` |  | The bodies. |\n| Animation.drawn | `Map<string, Drawn>` |  | The drawn. |\n| Animation.rings | `Map<string, number>` |  | The rings. |\n| Animation.routes | `Map<string, Route>` |  | The routes. |\n| Animation.pulses | `Pulse[]` |  | The pulses. |\n| Animation.ripples | `Ripple[]` |  | The ripples. |\n| Animation.flashes | `Flash[]` |  | The flashes. |\n| Animation.live | `Map<string, number>` |  | The live. |\n| Animation.readyAt | `number` |  | The ready at. |\n| Animation.routeSig | `string` |  | The route sig. |\n| Layout.placed | `Map<string, Placed>` |  | The placed. |\n| Layout.midX | `number` |  | The mid x. |\n| Layout.cy | `number` |  | The cy. |\n| Layout.width | `number` |  | The width. |\n| Layout.height | `number` |  | The height. |\n| Layout.rx | `number` |  | The rx. |\n| Layout.ry | `number` |  | The ry. |\n| Layout.ix | `number` |  | The ix. |\n| Layout.iy | `number` |  | The iy. |\n| Layout.lead | `GraphNode \\| null` |  | The lead. |\n| Layout.agents | `GraphNode[]` |  | The agents. |\n| Layout.outer | `GraphNode[]` |  | The outer. |\n| Layout.drawer | `Map<string, number>` |  | The drawer. |\n| Layout.draw | `Map<string, number>` |  | The draw. |\n| Layout.narrow | `boolean` |  | Whether narrow. |\n| Plan.key | `string` |  | The key. |\n| Plan.p | `Drawn` |  | The p. |\n| Plan.q | `Drawn` |  | The q. |\n| Plan.turn | `Turn` |  | The turn. |\n| Plan.op | `number` |  | The op. |\n| Plan.oq | `number` |  | The oq. |\n| BucketEnd.plan | `Plan` |  | The plan. |\n| BucketEnd.end | `\"p\" \\| \"q\"` |  | The end. |\n| BucketEnd.order | `number` |  | The order. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "group"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"dialog\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Close"
+            },
+            {
+              "name": "Latest calls"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-aggc-breathe"
+            },
+            {
+              "name": "ui-aggc-draw"
+            },
+            {
+              "name": "ui-aggc-fade-in"
+            },
+            {
+              "name": "ui-aggc-out"
+            },
+            {
+              "name": "ui-aggc-pop"
+            },
+            {
+              "name": "ui-aggc-retract"
+            },
+            {
+              "name": "ui-aggc-rise"
+            },
+            {
+              "name": "ui-aggc-shimmer"
+            },
+            {
+              "name": "ui-aggc-spin"
+            },
+            {
+              "name": "ui-aggc-turn"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-aggc-breathe",
+              "detail": "2600ms ease-in-out infinite"
+            },
+            {
+              "name": "ui-aggc-draw",
+              "detail": "560ms var(--ui-aggc-ease) backwards"
+            },
+            {
+              "name": "ui-aggc-fade-in",
+              "detail": "1200ms ease both"
+            },
+            {
+              "name": "ui-aggc-out",
+              "detail": "420ms var(--ui-aggc-ease) forwards"
+            },
+            {
+              "name": "ui-aggc-pop",
+              "detail": "360ms var(--ui-aggc-ease) both"
+            },
+            {
+              "name": "ui-aggc-pop",
+              "detail": "560ms var(--ui-aggc-ease) both"
+            },
+            {
+              "name": "ui-aggc-retract",
+              "detail": "420ms var(--ui-aggc-ease) forwards"
+            },
+            {
+              "name": "ui-aggc-rise",
+              "detail": "220ms var(--ui-aggc-ease) both"
+            },
+            {
+              "name": "ui-aggc-rise",
+              "detail": "260ms var(--ui-aggc-ease) both"
+            },
+            {
+              "name": "ui-aggc-rise",
+              "detail": "320ms var(--ui-aggc-ease) both"
+            },
+            {
+              "name": "ui-aggc-shimmer",
+              "detail": "2400ms ease-in-out infinite"
+            },
+            {
+              "name": "ui-aggc-spin",
+              "detail": "1200ms linear infinite"
+            },
+            {
+              "name": "ui-aggc-spin",
+              "detail": "900ms linear infinite"
+            },
+            {
+              "name": "ui-aggc-turn",
+              "detail": "1200ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "--ui-aggc-state",
+              "detail": "480ms ease"
+            },
+            {
+              "name": "--ui-aggc-state-bg",
+              "detail": "480ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "filter",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "300ms var(--ui-aggc-ease)"
+            },
+            {
+              "name": "left",
+              "detail": "300ms var(--ui-aggc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "320ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "400ms ease"
+            },
+            {
+              "name": "stroke",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "top",
+              "detail": "300ms var(--ui-aggc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "240ms var(--ui-aggc-ease)"
+            },
+            {
+              "name": "transition-duration",
+              "detail": "120ms, 120ms"
+            },
+            {
+              "name": "width",
+              "detail": "300ms var(--ui-aggc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "stroke-dasharray: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

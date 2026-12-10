@@ -1,0 +1,158 @@
+{
+  "slug": "agent-ledger",
+  "related": ["commit-trail", "repo-map", "agent-findings", "context-window"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- An agent works in real systems – code, payments, CRM, docs, chat – and people need to see what it changed and take it back\n- An audit trail next to a run, with before and after for every change\n- Anywhere undo needs to be honest about consequences: what goes with it, and what can't be undone"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Approving a change before it happens – use Approval Card or Review Center\n- Where the time of one run goes – use Trace Waterfall\n- A single decision the agent can't take alone – use Decision Tree"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { AgentLedger, type RecordEntry } from \"@danzatsu/agent-ui-blocks/agent-ledger\";\n\nconst SECOND = 1000;\nconst BASE = Date.now();\n\nconst ENTRIES: RecordEntry[] = [\n  {\n    id: \"pr\",\n    action: \"Merged PR #482\",\n    target: \"Pricing page v2\",\n    system: \"GitHub\",\n    at: BASE - 11 * SECOND,\n    change: [\"pricing-v2\", \"main\"],\n  },\n  {\n    id: \"deploy\",\n    action: \"Deployed\",\n    target: \"danzatsu.dev\",\n    system: \"Vercel\",\n    at: BASE - 9 * SECOND,\n    change: [\"#481\", \"#483 in production\"],\n    dependsOn: [\"pr\"],\n  },\n  {\n    id: \"price\",\n    action: \"Changed price\",\n    target: \"Pro plan\",\n    system: \"Stripe\",\n    at: BASE - 7 * SECOND,\n    change: [\"$29 / month\", \"$34 / month\"],\n  },\n  {\n    id: \"coupon\",\n    action: \"Created coupon\",\n    target: \"LAUNCH20\",\n    system: \"Stripe\",\n    at: BASE - 5 * SECOND,\n    detail: \"20% off the first year · ends in 7 days\",\n  },\n  {\n    id: \"faq\",\n    action: \"Updated page\",\n    target: \"Pricing FAQ\",\n    system: \"Notion\",\n    at: BASE - 3 * SECOND,\n    change: [\"3 answers\", \"3 answers rewritten\"],\n  },\n  {\n    id: \"deals\",\n    action: \"Updated 212 deals\",\n    target: \"Renewals in Q4\",\n    system: \"HubSpot\",\n    at: BASE - 1 * SECOND,\n    change: [\"$29 per seat\", \"$34 per seat\"],\n    dependsOn: [\"price\"],\n  },\n];\n\nexport default function Example() {\n  const [reverted, setReverted] = useState<string[]>([]);\n\n  return (\n    <AgentLedger\n      entries={ENTRIES}\n      agent=\"Launch agent\"\n      now={BASE}\n      reverted={reverted}\n      onUndo={(ids) =>\n        setReverted((current) => [...current, ...ids.filter((id) => !current.includes(id))])\n      }\n      onRedo={(ids) => setReverted((current) => current.filter((id) => !ids.includes(id)))}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| entries | `RecordEntry[]` |  | The entries. |\n| agent | `string` |  | The agent. |\n| now | `number` |  | Clock in milliseconds. |\n| reverted | `string[]` |  | The reverted. |\n| defaultReverted | `string[]` |  | Initial reverted. |\n| onUndo | `(ids: string[]) => void` |  | Handler for undo. |\n| onRedo | `(ids: string[]) => void` |  | Handler for redo. |\n| focusEntry | `string \\| null` |  | The focus entry. |\n| title | `string` | `\"Ledger\"` | Heading text. |\n| className | `string` |  | Extra class names. |\n| RecordEntry.id | `string` |  | The id. |\n| RecordEntry.action | `string` |  | The action. |\n| RecordEntry.target | `string` |  | The target. |\n| RecordEntry.system | `string` |  | The system. |\n| RecordEntry.icon | `React.ReactNode` |  | The icon. |\n| RecordEntry.at | `number` |  | The at. |\n| RecordEntry.change | `[string, string]` |  | The change. |\n| RecordEntry.detail | `string` |  | The detail. |\n| RecordEntry.reversible | `boolean` |  | Whether reversible. |\n| RecordEntry.dependsOn | `string[]` |  | The depends on. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "to"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-ldgc-fade"
+            },
+            {
+              "name": "ui-ldgc-grow"
+            },
+            {
+              "name": "ui-ldgc-in"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-ldgc-fade",
+              "detail": "160ms ease both"
+            },
+            {
+              "name": "ui-ldgc-fade",
+              "detail": "240ms ease both"
+            },
+            {
+              "name": "ui-ldgc-grow",
+              "detail": "520ms var(--ui-ldgc-ease) backwards"
+            },
+            {
+              "name": "ui-ldgc-in",
+              "detail": "420ms var(--ui-ldgc-ease) 140ms backwards"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "filter",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "380ms var(--ui-ldgc-ease) calc(var(--o, 0) * 110ms)"
+            },
+            {
+              "name": "transition-delay",
+              "detail": "calc(var(--o, 0) * 110ms)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 480px",
+              "detail": "@container ui-ldgc (max-width: 480px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover",
+              "detail": "@media (hover: none)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

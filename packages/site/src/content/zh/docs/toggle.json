@@ -1,0 +1,45 @@
+{
+  "slug": "toggle",
+  "related": ["toggle-group", "tooltip", "accordion", "alert"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 应用到所选文本的格式状态，例如加粗、斜体\n- 点击后保持按下的模式按钮\n- 可以随时撤销的轻量状态"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 带标签、立即生效的设置 – 用 Switch\n- 多个选项里只选一个 – 用 Toggle Group\n- 只执行一次的动作 – 用 Button"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Toggle } from \"@danzatsu/agent-ui/toggle\";\n\nexport default function Example() {\n  return (\n    <div style={{ display: \"flex\", gap: 8 }}>\n      <Toggle defaultPressed>Bold</Toggle>\n      <Toggle>Italic</Toggle>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| variant | `ToggleVariant` | `\"default\"` | 外观变体，渲染为 data-variant：default 或 outline；默认 default。 |\n| size | `ToggleSize` | `\"default\"` | 控件高度，渲染为 data-size：default、sm 或 lg；默认 default。 |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| children | `ReactNode` |  | 按钮内的标签或图标。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "color",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

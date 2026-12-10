@@ -1,0 +1,1104 @@
+{
+  "pages": [
+    {
+      "key": "overview",
+      "path": "/design-system",
+      "title": "设计系统",
+      "lead": "每个 Danzatsu 组件背后的令牌与基础构件。",
+      "counts": {
+        "cards": 9
+      },
+      "data": {
+        "cards": [
+          {
+            "key": "colors",
+            "path": "/design-system/colors",
+            "title": "颜色",
+            "count": 28
+          },
+          {
+            "key": "typography",
+            "path": "/design-system/typography",
+            "title": "字体排印",
+            "count": 7
+          },
+          {
+            "key": "radius",
+            "path": "/design-system/radius",
+            "title": "圆角",
+            "count": 3
+          },
+          {
+            "key": "shadows",
+            "path": "/design-system/shadows",
+            "title": "阴影",
+            "count": 2
+          },
+          {
+            "key": "spacing",
+            "path": "/design-system/spacing",
+            "title": "间距",
+            "count": 12
+          },
+          {
+            "key": "motion",
+            "path": "/design-system/motion",
+            "title": "动效",
+            "count": 11
+          },
+          {
+            "key": "focus",
+            "path": "/design-system/focus",
+            "title": "焦点",
+            "count": 4
+          },
+          {
+            "key": "layers",
+            "path": "/design-system/layers",
+            "title": "分层",
+            "count": 2
+          },
+          {
+            "key": "iconography",
+            "path": "/design-system/iconography",
+            "title": "图标",
+            "count": 23
+          }
+        ]
+      }
+    },
+    {
+      "key": "colors",
+      "path": "/design-system/colors",
+      "title": "颜色",
+      "lead": "语义色与九种调色板色相，含浅色与深色。",
+      "counts": {
+        "sections": 6,
+        "rows": 28
+      },
+      "data": {
+        "sections": [
+          {
+            "heading": "文本",
+            "rows": [
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "text",
+                  "light": "rgba(0, 0, 0, 0.88)",
+                  "dark": "rgba(255, 255, 255, 0.9)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "墨色",
+                "token": "--dz-ink",
+                "light": "rgba(0, 0, 0, 0.88)",
+                "dark": "rgba(255, 255, 255, 0.9)"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "text",
+                  "light": "rgba(0, 0, 0, 0.45)",
+                  "dark": "rgba(255, 255, 255, 0.46)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "弱化",
+                "token": "--dz-muted",
+                "light": "rgba(0, 0, 0, 0.45)",
+                "dark": "rgba(255, 255, 255, 0.46)"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "text",
+                  "light": "rgba(0, 0, 0, 0.3)",
+                  "dark": "rgba(255, 255, 255, 0.3)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "占位",
+                "token": "--dz-placeholder",
+                "light": "rgba(0, 0, 0, 0.3)",
+                "dark": "rgba(255, 255, 255, 0.3)"
+              }
+            ]
+          },
+          {
+            "heading": "表面",
+            "rows": [
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#ffffff",
+                  "dark": "#1c1c1e",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "表面",
+                "token": "--dz-surface",
+                "light": "#ffffff",
+                "dark": "#1c1c1e"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "rgba(0, 0, 0, 0.03)",
+                  "dark": "rgba(255, 255, 255, 0.04)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "微表面",
+                "token": "--dz-subtle",
+                "light": "rgba(0, 0, 0, 0.03)",
+                "dark": "rgba(255, 255, 255, 0.04)"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#ffffff",
+                  "dark": "#1f1f22",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "浮层",
+                "token": "--dz-overlay",
+                "light": "#ffffff",
+                "dark": "#1f1f22"
+              }
+            ]
+          },
+          {
+            "heading": "边框",
+            "rows": [
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "edge",
+                  "light": "rgba(0, 0, 0, 0.08)",
+                  "dark": "rgba(255, 255, 255, 0.14)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "边框",
+                "token": "--dz-border",
+                "light": "rgba(0, 0, 0, 0.08)",
+                "dark": "rgba(255, 255, 255, 0.14)"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "edge",
+                  "light": "rgba(0, 0, 0, 0.13)",
+                  "dark": "rgba(255, 255, 255, 0.2)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "强边框",
+                "token": "--dz-border-strong",
+                "light": "rgba(0, 0, 0, 0.13)",
+                "dark": "rgba(255, 255, 255, 0.2)"
+              }
+            ]
+          },
+          {
+            "heading": "动作",
+            "rows": [
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "text",
+                  "light": "rgba(0, 0, 0, 0.88)",
+                  "dark": "rgba(255, 255, 255, 0.9)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "主色",
+                "token": "--dz-primary",
+                "light": "rgba(0, 0, 0, 0.88)",
+                "dark": "rgba(255, 255, 255, 0.9)"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "on",
+                  "light": "#ffffff",
+                  "dark": "#161618",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "主色上的文字",
+                "token": "--dz-on-primary",
+                "light": "#ffffff",
+                "dark": "#161618"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "text",
+                  "light": "rgba(0, 96, 226, 0.7)",
+                  "dark": "rgba(77, 141, 255, 0.8)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "焦点",
+                "token": "--dz-focus",
+                "light": "rgba(0, 96, 226, 0.7)",
+                "dark": "rgba(77, 141, 255, 0.8)"
+              }
+            ]
+          },
+          {
+            "heading": "状态",
+            "rows": [
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#c4320a",
+                  "dark": "#ff8a7a",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "危险",
+                "token": "--dz-danger",
+                "light": "#c4320a",
+                "dark": "#ff8a7a"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "rgba(240, 68, 56, 0.1)",
+                  "dark": "rgba(255, 107, 95, 0.14)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "危险浅色",
+                "token": "--dz-danger-soft",
+                "light": "rgba(240, 68, 56, 0.1)",
+                "dark": "rgba(255, 107, 95, 0.14)"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#b25e00",
+                  "dark": "#ffb35c",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "警告",
+                "token": "--dz-warning",
+                "light": "#b25e00",
+                "dark": "#ffb35c"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "rgba(242, 138, 46, 0.12)",
+                  "dark": "rgba(242, 161, 92, 0.14)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "警告浅色",
+                "token": "--dz-warning-soft",
+                "light": "rgba(242, 138, 46, 0.12)",
+                "dark": "rgba(242, 161, 92, 0.14)"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#1e8a4f",
+                  "dark": "#7dcf9f",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "成功",
+                "token": "--dz-success",
+                "light": "#1e8a4f",
+                "dark": "#7dcf9f"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "rgba(95, 200, 138, 0.14)",
+                  "dark": "rgba(125, 207, 159, 0.14)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "成功浅色",
+                "token": "--dz-success-soft",
+                "light": "rgba(95, 200, 138, 0.14)",
+                "dark": "rgba(125, 207, 159, 0.14)"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#0070d6",
+                  "dark": "#4fb0fe",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "信息",
+                "token": "--dz-info",
+                "light": "#0070d6",
+                "dark": "#4fb0fe"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "rgba(1, 144, 254, 0.1)",
+                  "dark": "rgba(79, 176, 254, 0.14)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "信息浅色",
+                "token": "--dz-info-soft",
+                "light": "rgba(1, 144, 254, 0.1)",
+                "dark": "rgba(79, 176, 254, 0.14)"
+              }
+            ]
+          },
+          {
+            "heading": "色板",
+            "rows": [
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#0190fe",
+                  "dark": "#4fb0fe",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "蓝",
+                "token": "--dz-blue",
+                "light": "#0190fe",
+                "dark": "#4fb0fe"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#5fc88a",
+                  "dark": "#7dcf9f",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "绿",
+                "token": "--dz-green",
+                "light": "#5fc88a",
+                "dark": "#7dcf9f"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#e8b000",
+                  "dark": "#e6c24d",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "琥珀",
+                "token": "--dz-amber",
+                "light": "#e8b000",
+                "dark": "#e6c24d"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#f28a2e",
+                  "dark": "#f2a15c",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "橙",
+                "token": "--dz-orange",
+                "light": "#f28a2e",
+                "dark": "#f2a15c"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#f04438",
+                  "dark": "#ff6b5f",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "红",
+                "token": "--dz-red",
+                "light": "#f04438",
+                "dark": "#ff6b5f"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#ee3e9e",
+                  "dark": "#f06db5",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "粉",
+                "token": "--dz-pink",
+                "light": "#ee3e9e",
+                "dark": "#f06db5"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#a651f0",
+                  "dark": "#b98af0",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "紫",
+                "token": "--dz-purple",
+                "light": "#a651f0",
+                "dark": "#b98af0"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#13b3a0",
+                  "dark": "#4fc3b4",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "青",
+                "token": "--dz-teal",
+                "light": "#13b3a0",
+                "dark": "#4fc3b4"
+              },
+              {
+                "preview": {
+                  "type": "chip",
+                  "kind": "solid",
+                  "light": "#14b3f0",
+                  "dark": "#5cc6ee",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "青蓝",
+                "token": "--dz-cyan",
+                "light": "#14b3f0",
+                "dark": "#5cc6ee"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "typography",
+      "path": "/design-system/typography",
+      "title": "字体排印",
+      "lead": "Inter 字体栈、等宽搭配，以及组件最常用的字号。",
+      "counts": {
+        "sections": 1,
+        "rows": 7
+      },
+      "data": {
+        "sections": [
+          {
+            "rows": [
+              {
+                "preview": {
+                  "type": "type",
+                  "family": "\"Inter\", \"InterVariable\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+                  "text": "Ag"
+                },
+                "name": "字体",
+                "token": "--dz-font",
+                "value": "\"Inter\", \"InterVariable\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+              },
+              {
+                "preview": {
+                  "type": "type",
+                  "family": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace",
+                  "text": "0x",
+                  "mono": true
+                },
+                "name": "等宽字体",
+                "token": "--dz-font-mono",
+                "value": "ui-monospace, \"SF Mono\", Menlo, Consolas, monospace"
+              },
+              {
+                "preview": {
+                  "type": "type",
+                  "text": "Ag",
+                  "size": "24px"
+                },
+                "name": "24px",
+                "value": "24px"
+              },
+              {
+                "preview": {
+                  "type": "type",
+                  "text": "Ag",
+                  "size": "22px"
+                },
+                "name": "22px",
+                "value": "22px"
+              },
+              {
+                "preview": {
+                  "type": "type",
+                  "text": "Ag",
+                  "size": "20px"
+                },
+                "name": "20px",
+                "value": "20px"
+              },
+              {
+                "preview": {
+                  "type": "type",
+                  "text": "Ag",
+                  "size": "19px"
+                },
+                "name": "19px",
+                "value": "19px"
+              },
+              {
+                "preview": {
+                  "type": "type",
+                  "text": "Ag",
+                  "size": "18px"
+                },
+                "name": "18px",
+                "value": "18px"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "radius",
+      "path": "/design-system/radius",
+      "title": "圆角",
+      "lead": "卡片、控件与浮层的三档圆角。",
+      "counts": {
+        "sections": 1,
+        "rows": 3
+      },
+      "data": {
+        "sections": [
+          {
+            "rows": [
+              {
+                "preview": {
+                  "type": "corner",
+                  "radius": "5px"
+                },
+                "name": "圆角 sm",
+                "token": "--dz-radius-sm",
+                "value": "5px"
+              },
+              {
+                "preview": {
+                  "type": "corner",
+                  "radius": "7px"
+                },
+                "name": "圆角",
+                "token": "--dz-radius",
+                "value": "7px"
+              },
+              {
+                "preview": {
+                  "type": "corner",
+                  "radius": "10px"
+                },
+                "name": "圆角 lg",
+                "token": "--dz-radius-lg",
+                "value": "10px"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "shadows",
+      "path": "/design-system/shadows",
+      "title": "阴影",
+      "lead": "卡片与浮层的层次，以发丝边勾勒。",
+      "counts": {
+        "sections": 1,
+        "rows": 2
+      },
+      "data": {
+        "sections": [
+          {
+            "rows": [
+              {
+                "preview": {
+                  "type": "lift",
+                  "light": "0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+                  "dark": "0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.4)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "卡片阴影",
+                "token": "--dz-shadow-card",
+                "light": "0 0 0 0.5px rgba(0, 0, 0, 0.06), 0 1px 1px -1px rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+                "dark": "0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.4)"
+              },
+              {
+                "preview": {
+                  "type": "lift",
+                  "light": "0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 8px 24px -6px rgba(0, 0, 0, 0.14), 0 2px 6px -2px rgba(0, 0, 0, 0.06)",
+                  "dark": "0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 12px 32px -8px rgba(0, 0, 0, 0.6)",
+                  "surfaceLight": "#ffffff",
+                  "surfaceDark": "#1c1c1e"
+                },
+                "name": "浮层阴影",
+                "token": "--dz-shadow-popover",
+                "light": "0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 8px 24px -6px rgba(0, 0, 0, 0.14), 0 2px 6px -2px rgba(0, 0, 0, 0.06)",
+                "dark": "0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 12px 32px -8px rgba(0, 0, 0, 0.6)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "spacing",
+      "path": "/design-system/spacing",
+      "title": "间距",
+      "lead": "组件间隙与内边距实际使用的像素步长。",
+      "counts": {
+        "sections": 1,
+        "rows": 12
+      },
+      "data": {
+        "sections": [
+          {
+            "note": "数值统计自组件 CSS，最常用的步长排在前面。",
+            "rows": [
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 12
+                },
+                "name": "8px",
+                "value": "8px"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 9
+                },
+                "name": "6px",
+                "value": "6px"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 6
+                },
+                "name": "4px",
+                "value": "4px"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 15
+                },
+                "name": "10px",
+                "value": "10px"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 18
+                },
+                "name": "12px",
+                "value": "12px"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 3
+                },
+                "name": "2px",
+                "value": "2px"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 24
+                },
+                "name": "16px",
+                "value": "16px"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 21
+                },
+                "name": "14px",
+                "value": "14px"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 7.5
+                },
+                "name": "5px",
+                "value": "5px"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 10.5
+                },
+                "name": "7px",
+                "value": "7px"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 1.5
+                },
+                "name": "1px",
+                "value": "1px"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 4.5
+                },
+                "name": "3px",
+                "value": "3px"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "motion",
+      "path": "/design-system/motion",
+      "title": "动效",
+      "lead": "一条缓动曲线，以及组件采用的时长。",
+      "counts": {
+        "sections": 2,
+        "rows": 11
+      },
+      "data": {
+        "sections": [
+          {
+            "heading": "缓动",
+            "rows": [
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 40
+                },
+                "name": "缓动",
+                "token": "--dz-ease",
+                "value": "cubic-bezier(0.22, 1, 0.36, 1)"
+              }
+            ]
+          },
+          {
+            "heading": "时长",
+            "rows": [
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 30
+                },
+                "name": "160ms",
+                "value": "160ms"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 30
+                },
+                "name": "200ms",
+                "value": "200ms"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 30
+                },
+                "name": "300ms",
+                "value": "300ms"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 30
+                },
+                "name": "140ms",
+                "value": "140ms"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 30
+                },
+                "name": "240ms",
+                "value": "240ms"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 30
+                },
+                "name": "150ms",
+                "value": "150ms"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 30
+                },
+                "name": "220ms",
+                "value": "220ms"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 30
+                },
+                "name": "420ms",
+                "value": "420ms"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 30
+                },
+                "name": "320ms",
+                "value": "320ms"
+              },
+              {
+                "preview": {
+                  "type": "space",
+                  "width": 30
+                },
+                "name": "260ms",
+                "value": "260ms"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "focus",
+      "path": "/design-system/focus",
+      "title": "焦点",
+      "lead": "统一的键盘焦点环：颜色、宽度、偏移与覆盖范围。",
+      "counts": {
+        "sections": 1,
+        "rows": 4
+      },
+      "data": {
+        "sections": [
+          {
+            "rows": [
+              {
+                "preview": {
+                  "type": "ring"
+                },
+                "name": "颜色",
+                "token": "--dz-focus",
+                "light": "rgba(0, 96, 226, 0.7)",
+                "dark": "rgba(77, 141, 255, 0.8)"
+              },
+              {
+                "preview": {
+                  "type": "ring"
+                },
+                "name": "宽度",
+                "note": "实线描边贴合控件自身的圆角。",
+                "value": "2px solid rgba(0, 96, 226, 0.7)"
+              },
+              {
+                "preview": {
+                  "type": "ring"
+                },
+                "name": "偏移",
+                "value": "2px"
+              },
+              {
+                "preview": {
+                  "type": "ring"
+                },
+                "name": "覆盖",
+                "note": "声明了键盘焦点环的组件。",
+                "value": "305 rules"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "layers",
+      "path": "/design-system/layers",
+      "title": "分层",
+      "lead": "按声明顺序排列的级联层。",
+      "counts": {
+        "sections": 1,
+        "rows": 2
+      },
+      "data": {
+        "sections": [
+          {
+            "rows": [
+              {
+                "preview": {
+                  "type": "stack",
+                  "depth": 2
+                },
+                "name": "ui-sdk",
+                "value": "ui-sdk"
+              },
+              {
+                "preview": {
+                  "type": "stack",
+                  "depth": 1
+                },
+                "name": "未分层",
+                "value": "Unlayered"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "iconography",
+      "path": "/design-system/iconography",
+      "title": "图标",
+      "lead": "站点自带的 SVG 图标；每个组件绘制自己的标记。",
+      "counts": {
+        "sections": 1,
+        "rows": 0,
+        "icons": 23
+      },
+      "data": {
+        "sections": [
+          {
+            "note": "每个图标都是内联 SVG，无需图标包。"
+          }
+        ],
+        "icons": [
+          {
+            "name": "SearchIcon",
+            "title": "搜索"
+          },
+          {
+            "name": "MenuIcon",
+            "title": "菜单"
+          },
+          {
+            "name": "ChevronDownIcon",
+            "title": "下折箭头"
+          },
+          {
+            "name": "ChevronRightIcon",
+            "title": "右折箭头"
+          },
+          {
+            "name": "ChevronLeftIcon",
+            "title": "左折箭头"
+          },
+          {
+            "name": "BookmarkIcon",
+            "title": "书签"
+          },
+          {
+            "name": "ArrowRightIcon",
+            "title": "右箭头"
+          },
+          {
+            "name": "SunIcon",
+            "title": "太阳"
+          },
+          {
+            "name": "MoonIcon",
+            "title": "月亮"
+          },
+          {
+            "name": "MonitorIcon",
+            "title": "显示器"
+          },
+          {
+            "name": "CopyIcon",
+            "title": "复制"
+          },
+          {
+            "name": "CheckIcon",
+            "title": "对勾"
+          },
+          {
+            "name": "GithubIcon",
+            "title": "GitHub"
+          },
+          {
+            "name": "PanelLeftCloseIcon",
+            "title": "收起侧栏"
+          },
+          {
+            "name": "PanelLeftOpenIcon",
+            "title": "展开侧栏"
+          },
+          {
+            "name": "PlusIcon",
+            "title": "加号"
+          },
+          {
+            "name": "MinusIcon",
+            "title": "减号"
+          },
+          {
+            "name": "PackageIcon",
+            "title": "包"
+          },
+          {
+            "name": "FileIcon",
+            "title": "文件"
+          },
+          {
+            "name": "GridIcon",
+            "title": "网格"
+          },
+          {
+            "name": "CodeIcon",
+            "title": "代码"
+          },
+          {
+            "name": "ResetIcon",
+            "title": "重置"
+          },
+          {
+            "name": "EyeIcon",
+            "title": "眼睛"
+          }
+        ]
+      }
+    }
+  ]
+}

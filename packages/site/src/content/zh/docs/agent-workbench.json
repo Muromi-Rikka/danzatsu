@@ -1,0 +1,182 @@
+{
+  "slug": "agent-workbench",
+  "related": ["agent-cursors", "agent-overlap-map", "conflict-radar", "flow-builder"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 展示一个 Agent 在一个请求上的工作：谁提的、它读什么、调哪些工具、此刻在做什么\n- 跨用户应用工作的助手——邮件、日历、文件——人们应看到它碰了什么\n- 聊天旁的实时视图，或 Agent 如何接线的静态画面"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 多个 Agent 互相交接工作——用 Agent Crew 或 Agent Tree\n- Agent 记得什么、能触达哪些工具——用 Memory Graph\n- 每次工具调用及其输入输出——用 Tool Call Card"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport { AgentWorkbench, type WorkbenchStep } from \"@danzatsu/agent-ui-blocks/agent-workbench\";\n\nconst STEPS: WorkbenchStep[] = [\n  { id: \"s1\", label: \"Reading Ryan's request\", at: \"user\" },\n  { id: \"s2\", label: \"Reading budget-q4.xlsx\", at: \"files\" },\n  { id: \"s3\", label: \"Checking Marc's calendar next week\", at: \"calendar\" },\n  { id: \"s4\", label: \"Booking Tue 10:30 – 11:00\", at: \"calendar\" },\n  { id: \"s5\", label: \"Sharing budget-q4.xlsx with Marc\", at: \"drive\" },\n  { id: \"s6\", label: \"Sending the invite to Marc\", at: \"gmail\" },\n];\n\nconst READING = [\"\", \"budget\", \"\", \"\", \"\", \"\"];\n\nconst FILES = [\n  {\n    id: \"budget\",\n    name: \"budget-q4.xlsx\",\n    meta: \"48 KB\",\n    details: [\n      { label: \"Type\", value: \"Excel spreadsheet\" },\n      { label: \"Added by\", value: \"Ryan Brooks\" },\n    ],\n  },\n  { id: \"brief\", name: \"kickoff-brief.docx\", meta: \"6 pages\" },\n];\n\nconst TOOLS = [\n  {\n    id: \"gmail\",\n    name: \"Gmail\",\n    scope: \"Read & send · ryan@lumen.co\",\n    last: \"Sent the weekly digest\",\n    when: \"2h ago\",\n  },\n  {\n    id: \"calendar\",\n    name: \"Google Calendar\",\n    scope: \"Read & book · Work\",\n    last: \"Moved the design review\",\n    when: \"Yesterday\",\n  },\n  {\n    id: \"drive\",\n    name: \"Google Drive\",\n    scope: \"Read & share · Finance\",\n    last: \"Found the Q3 report\",\n    when: \"Mon\",\n  },\n];\n\nconst AGENT = {\n  id: \"assistant\",\n  name: \"Assistant\",\n  subtitle: \"Works in your Google account\",\n  details: [\n    { label: \"Model\", value: \"Kimi K2.5\" },\n    { label: \"Started\", value: \"9:41 AM\" },\n  ],\n};\n\nexport default function Example() {\n  const [count, setCount] = useState(1);\n\n  useEffect(() => {\n    const timer = window.setTimeout(() => setCount(count > STEPS.length ? 1 : count + 1), 1800);\n    return () => window.clearTimeout(timer);\n  }, [count]);\n\n  const steps = STEPS.slice(0, Math.min(count, STEPS.length)).map((step, index) =>\n    Object.assign({}, step, { running: index === count - 1 }),\n  );\n\n  return (\n    <AgentWorkbench\n      title=\"Agent workbench\"\n      user={{\n        name: \"Ryan Brooks\",\n        message: \"Find 30 minutes with Marc next week and send him the Q4 budget before we meet.\",\n      }}\n      agent={AGENT}\n      steps={steps}\n      reading={count <= STEPS.length ? READING[count - 1] || undefined : undefined}\n      done={count > STEPS.length}\n      files={FILES}\n      tools={TOOLS}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| user | `WorkbenchUser` |  | 用户。 |\n| agent | `WorkbenchAgent` |  | Agent。 |\n| tools | `WorkbenchTool[]` |  | 工具。 |\n| files | `WorkbenchFile[]` |  | 文件。 |\n| steps | `WorkbenchStep[]` |  | 步骤。 |\n| reading | `string` |  | 读取中。 |\n| done | `boolean` | `false` | 是否完成。 |\n| title | `string` |  | 标题文本。 |\n| className | `string` |  | 额外类名。 |\n| WorkbenchDetail.label | `string` |  | 标签。 |\n| WorkbenchDetail.value | `string` |  | 值。 |\n| WorkbenchTool.id | `string` |  | id。 |\n| WorkbenchTool.name | `string` |  | 名称。 |\n| WorkbenchTool.logo | `ReactNode` |  | 标识。 |\n| WorkbenchTool.scope | `string` |  | 范围。 |\n| WorkbenchTool.last | `string` |  | 最后一个。 |\n| WorkbenchTool.when | `string` |  | 时间。 |\n| WorkbenchTool.running | `boolean` |  | 是否运行中。 |\n| WorkbenchTool.details | `WorkbenchDetail[]` |  | 细节。 |\n| WorkbenchFile.id | `string` |  | id。 |\n| WorkbenchFile.name | `string` |  | 名称。 |\n| WorkbenchFile.logo | `ReactNode` |  | 标识。 |\n| WorkbenchFile.meta | `string` |  | 元数据。 |\n| WorkbenchFile.details | `WorkbenchDetail[]` |  | 细节。 |\n| WorkbenchStep.id | `string` |  | id。 |\n| WorkbenchStep.label | `string` |  | 标签。 |\n| WorkbenchStep.at | `string` |  | 时间点。 |\n| WorkbenchStep.icon | `ReactNode` |  | 图标。 |\n| WorkbenchStep.running | `boolean` |  | 是否运行中。 |\n| WorkbenchStep.state | `\"done\" \\| \"running\" \\| \"failed\"` |  | 状态。 |\n| WorkbenchUser.name | `string` |  | 名称。 |\n| WorkbenchUser.message | `string` |  | 消息。 |\n| WorkbenchUser.photo | `string` |  | 照片。 |\n| WorkbenchUser.avatar | `ReactNode` |  | 头像。 |\n| WorkbenchAgent.id | `string` |  | id。 |\n| WorkbenchAgent.name | `string` |  | 名称。 |\n| WorkbenchAgent.subtitle | `string` |  | 副标题。 |\n| WorkbenchAgent.details | `WorkbenchDetail[]` |  | 细节。 |\n| Wire.d | `string` |  | d。 |\n| Wire.length | `number` |  | 长度。 |\n| Wire.on | `boolean` |  | 是否开启。 |\n| Port.id | `string` |  | id。 |\n| Port.x | `number` |  | x。 |\n| Port.y | `number` |  | y。 |\n| Port.on | `boolean` |  | 是否开启。 |\n| Geometry.width | `number` |  | 宽度。 |\n| Geometry.height | `number` |  | 高度。 |\n| Geometry.wires | `Wire[]` |  | 连线。 |\n| Geometry.ports | `Port[]` |  | 端口。 |\n| Box.left | `number` |  | 左侧。 |\n| Box.top | `number` |  | 顶部。 |\n| Box.right | `number` |  | 右侧。 |\n| Box.bottom | `number` |  | 底部。 |\n| Box.width | `number` |  | 宽度。 |\n| Box.height | `number` |  | 高度。 |\n| Box.cx | `number` |  | cx。 |\n| Box.cy | `number` |  | cy。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: 关闭已打开的面板。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "region"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "What it does"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-awbc-in"
+            },
+            {
+              "name": "ui-awbc-pixel"
+            },
+            {
+              "name": "ui-awbc-pop"
+            },
+            {
+              "name": "ui-awbc-pop-out"
+            },
+            {
+              "name": "ui-awbc-shine"
+            },
+            {
+              "name": "ui-awbc-spin"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-awbc-in",
+              "detail": "320ms var(--ui-awbc-ease) both"
+            },
+            {
+              "name": "ui-awbc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-awbc-pop",
+              "detail": "180ms var(--ui-awbc-ease) both"
+            },
+            {
+              "name": "ui-awbc-pop-out",
+              "detail": "130ms ease-in both"
+            },
+            {
+              "name": "ui-awbc-shine",
+              "detail": "2s linear infinite"
+            },
+            {
+              "name": "ui-awbc-spin",
+              "detail": "800ms linear infinite"
+            },
+            {
+              "name": "ui-awbc-spin",
+              "detail": "900ms linear infinite"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "stroke",
+              "detail": "300ms ease"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "-webkit-text-fill-color: currentColor"
+            },
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "background: none"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 720px",
+              "detail": "@container (max-width: 720px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

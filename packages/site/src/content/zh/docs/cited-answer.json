@@ -1,0 +1,201 @@
+{
+  "slug": "cited-answer",
+  "related": ["model-picker", "ai-answer", "prompt-library", "chat-composer"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 搜索、研究与客服答案，人们要在信任前核对哪句话来自哪个来源\n- 你的 RAG 流水线产出的完成答案已知道每条断言背后的段落——预览恰好展示那段\n- 与 AI Answer 搭配：答案完成、重点是核对而不是看它流式输出时用这个"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 仍在流式输出、带追问与反馈的答案——用 AI Answer\n- 没有来源的闲聊——普通消息更轻\n- 带几十个来源的长报告——来源托盘适合一小把 chip"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  CitedAnswer,\n  type CitedSegment,\n  type CitedSource,\n} from \"@danzatsu/agent-ui-blocks/cited-answer\";\n\nconst SOURCES: CitedSource[] = [\n  {\n    id: \"caching\",\n    site: \"Tokenwise\",\n    title: \"Prompt caching, explained: what gets stored and for how long\",\n    url: \"https://tokenwise.dev/blog/prompt-caching\",\n    date: \"Sep 18, 2026\",\n    quote:\n      \"A cached prefix is read instead of recomputed. On prompts over 10,000 tokens this cut time to first token by up to 80% in our tests.\",\n    highlight: [\"read instead of recomputed\", \"cut time to first token by up to 80%\"],\n  },\n  {\n    id: \"prompts\",\n    site: \"Latency Notes\",\n    title: \"Designing cache-friendly prompts\",\n    url: \"https://latencynotes.io/cache-friendly-prompts\",\n    date: \"Aug 2, 2026\",\n    quote:\n      \"Keep the stable part – system prompt, tool definitions, long documents – at the very start, and put anything that changes per request after it.\",\n    highlight: [\"at the very start\", \"anything that changes per request after it\"],\n  },\n  {\n    id: \"semantic\",\n    site: \"Inference Weekly\",\n    title: \"Semantic caching for LLM apps in production\",\n    url: \"https://inferenceweekly.com/semantic-caching\",\n    date: \"Jul 24, 2026\",\n    quote:\n      \"For FAQ-style traffic, the semantic cache answered 31% of requests without calling the model at all, at a median of 40 ms.\",\n    highlight: [\"31% of requests\", \"median of 40 ms\"],\n  },\n];\n\nconst SEGMENTS: CitedSegment[] = [\n  {\n    text: \"The biggest win is prompt caching: the provider reuses the processed start of your prompt, so a long system prompt isn't recomputed on every call.\",\n    cite: [\"caching\"],\n  },\n  {\n    text: \" On prompts over 10K tokens that can cut time to first token by up to 80%.\",\n    cite: [\"caching\"],\n  },\n  {\n    text: \" It only works while that start stays identical, so put the system prompt, tools and long documents first and anything that changes per request last.\",\n    cite: [\"prompts\", \"caching\"],\n  },\n  {\n    text: \"For repeated questions, add a semantic cache in front of the model: close matches get a stored answer in about 40 ms,\",\n    cite: [\"semantic\"],\n    paragraph: true,\n  },\n  {\n    text: \" which covered nearly a third of FAQ-style traffic in one production setup.\",\n    cite: [\"semantic\"],\n  },\n];\n\nexport default function Example() {\n  const [opened, setOpened] = useState<string | null>(null);\n  const [followUps, setFollowUps] = useState(0);\n\n  return (\n    <div style={{ display: \"grid\", gap: 10, width: \"100%\", maxWidth: 680 }}>\n      <CitedAnswer\n        segments={SEGMENTS}\n        sources={SOURCES}\n        pagesRead={12}\n        onOpenSource={(source) => setOpened(source.site)}\n        action={{ label: \"Follow up\", onClick: () => setFollowUps((value) => value + 1) }}\n      />\n      <p>\n        {opened ? `Source opened: ${opened}.` : \"Citations are mapped from your model's blocks.\"}\n        {followUps > 0 ? ` Follow-up queued ${followUps}×.` : \"\"}\n      </p>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| segments | `CitedSegment[]` |  | 分段。 |\n| sources | `CitedSource[]` |  | 来源。 |\n| pagesRead | `number` |  | 已读页数。 |\n| defaultOpen | `string` |  | 初始展开状态。 |\n| onOpenSource | `(source: CitedSource) => void` |  | 开源 的处理函数。 |\n| onPreviewChange | `(id: string \\| null) => void` |  | 预览变更 的处理函数。 |\n| action | `CitedAction` |  | 动作。 |\n| className | `string` |  | 额外类名。 |\n| CitedSource.id | `string` |  | id。 |\n| CitedSource.site | `string` |  | 站点。 |\n| CitedSource.title | `string` |  | 标题文本。 |\n| CitedSource.url | `string` |  | URL。 |\n| CitedSource.date | `string` |  | 日期。 |\n| CitedSource.quote | `string` |  | 引用。 |\n| CitedSource.highlight | `string[]` |  | 高亮。 |\n| CitedSource.icon | `ReactNode` |  | 图标。 |\n| CitedSegment.text | `string` |  | 文本。 |\n| CitedSegment.cite | `string[]` |  | 引用。 |\n| CitedSegment.paragraph | `boolean` |  | 是否段落。 |\n| CitedAction.label | `string` |  | 标签。 |\n| CitedAction.onClick | `() => void` |  | 点击 的处理函数。 |\n| SwapProps.id | `string` |  | id。 |\n| SwapProps.tone | `string` |  | 语气。 |\n| SwapProps.children | `ReactNode` |  | 内部内容。 |\n| SwapOut.id | `string` |  | id。 |\n| SwapOut.tone | `string` |  | 语气。 |\n| SwapOut.node | `ReactNode` |  | 节点。 |\n| Api.setHot | `(hot: { source: string; segment?: number } \\| null) => void` |  | 已设热门。 |\n| Api.toggle | `(id: string) => void` |  | 切换。 |\n| MarkerProps.seg | `CitedSegment` |  | 分段。 |\n| MarkerProps.index | `number` |  | 索引。 |\n| MarkerProps.marks | `Array<{ id: string; n: number; label: string }>` |  | 标记。 |\n| MarkerProps.state | `\"hl\" \\| \"dim\"` |  | 状态。 |\n| MarkerProps.lit | `string` |  | 点亮。 |\n| MarkerProps.openHere | `string \\| null` |  | 在此打开。 |\n| MarkerProps.previewId | `string` |  | 预览 id。 |\n| MarkerProps.api | `React.RefObject<Api>` |  | API。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: 关闭已打开的面板。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "list"
+            },
+            {
+              "name": "listitem"
+            },
+            {
+              "name": "region"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Answer with sources"
+            },
+            {
+              "name": "Close source"
+            },
+            {
+              "name": "Copy quote"
+            },
+            {
+              "name": "Sources"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-cac-swap-in"
+            },
+            {
+              "name": "ui-cac-swap-out"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-cac-swap-in",
+              "detail": "280ms ease both"
+            },
+            {
+              "name": "ui-cac-swap-in",
+              "detail": "320ms ease both"
+            },
+            {
+              "name": "ui-cac-swap-out",
+              "detail": "220ms ease both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "420ms var(--ui-cac-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "320ms ease 80ms"
+            },
+            {
+              "name": "transform",
+              "detail": "220ms var(--ui-cac-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 280px",
+              "detail": "@container (max-width: 280px)"
+            },
+            {
+              "name": "≤ 360px",
+              "detail": "@container (max-width: 360px)"
+            },
+            {
+              "name": "≤ 400px",
+              "detail": "@container (max-width: 400px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
+    "customConditions": ["@danzatsu/source"],
+    "types": ["vite/client"]
+  },
+  "include": ["src", "examples", "pages", "vitest.config.ts"]
+}

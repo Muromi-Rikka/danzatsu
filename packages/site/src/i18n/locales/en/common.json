@@ -1,0 +1,151 @@
+{
+  "skip": "Skip to content",
+  "primary": "Primary",
+  "menu": {
+    "open": "Open menu",
+    "close": "Close menu",
+    "label": "Menu"
+  },
+  "library": "Library",
+  "more": "More",
+  "docs": "Docs",
+  "allComponents": "All components",
+  "browseLibrary": "Browse library",
+  "browseShort": "Browse components",
+  "home": "Danzatsu home",
+  "theme": "Theme",
+  "themes": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "language": "Language",
+  "languageNames": {
+    "en": "English",
+    "zh": "中文"
+  },
+  "switchToZh": "Switch to Chinese",
+  "switchToEn": "Switch to English",
+  "componentsCount": "{{count}} components",
+  "groupsCount": "{{count}} groups",
+  "counts": "{{components}} components · {{groups}} groups",
+  "groups": {
+    "ui": "UI primitives",
+    "run": "Run · monitor · stream",
+    "hierarchy": "Hierarchy · trees",
+    "time": "Time",
+    "human": "Human in the loop",
+    "context": "Context · cost · memory",
+    "canvas": "Canvas · flow · collaboration",
+    "chat": "Chat · compose · answers"
+  },
+  "sidebar": {
+    "open": "Open sidebar",
+    "show": "Show sidebar",
+    "hide": "Hide sidebar",
+    "library": "Library",
+    "docs": "Docs",
+    "designSystem": "Design system",
+    "expand": "Expand {{title}}",
+    "collapse": "Collapse {{title}}"
+  },
+  "search": {
+    "components": "Search components",
+    "placeholder": "Search…",
+    "results": "Search results",
+    "empty": "No components match."
+  },
+  "libraryPage": {
+    "title": "Agent-ready UI for AI products – one file each, no dependencies.",
+    "sections": "Library sections",
+    "section": "Section",
+    "pick": "Pick a section",
+    "all": "All",
+    "clearTitle": "Clear the sidebar search",
+    "clearSuffix": "clear",
+    "heading": "Components",
+    "clear": "Clear search",
+    "empty": "No components match “{{query}}”."
+  },
+  "card": {
+    "save": "Save {{title}}",
+    "copyImport": "Copy import for {{title}}"
+  },
+  "homePage": {
+    "count": "{{count}} components",
+    "inGroups": "in",
+    "groups": "{{count}} groups",
+    "title": "Agent UI components, built to be inspected.",
+    "sub": "{{count}} React components for agent runs, tools, cost, approvals and chat — each previewed live, with its source one click away.",
+    "browse": "Browse components",
+    "designSystem": "Design system",
+    "lead1": "Agents first,",
+    "lead2": "the rest of your app too",
+    "filter": "Filter the library",
+    "explore": "Explore all components",
+    "tokens": "The tokens behind the components",
+    "tokensSub": "Colors, type and motion are generated from the same CSS the components ship with.",
+    "openDesignSystem": "Open the design system"
+  },
+  "footer": {
+    "tagline": "Agent-ready UI for AI products.",
+    "site": "Site",
+    "home": "Home",
+    "components": "Components",
+    "docs": "Docs",
+    "designSystem": "Design system",
+    "library": "Library",
+    "project": "Project",
+    "license": "MIT licensed",
+    "credit": "© 2026 Danzatsu · {{count}} components · React 19"
+  },
+  "prompt": {
+    "openTool": "Copy prompt and open in {{tool}}",
+    "copiedOpening": "Copied – opening…",
+    "copySource": "Copy the source code",
+    "menu": "Copy prompt and open in",
+    "withUsage": "Add the “{{title}}” component from Danzatsu to my React project.\n\nWhat it is: {{description}}\n\n1. Add the package – both @danzatsu/agent-ui (47 primitives) and @danzatsu/agent-ui-blocks (81 blocks) are published to npm: install the package the import line names.\n\n2. Import it:\n   {{importLine}}\n\n3. Use it like this and adapt the content to my app:\n\n{{usage}}\n\n4. Keep its styles and motion as they are – it brings its own CSS and supports dark mode.\n\nDocs: {{origin}}{{path}}",
+    "withoutUsage": "Add the “{{title}}” component from Danzatsu to my React project.\n\nWhat it is: {{description}}\n\n1. Add the package – both @danzatsu/agent-ui (47 primitives) and @danzatsu/agent-ui-blocks (81 blocks) are published to npm: install the package the import line names.\n\n2. Import it:\n   {{importLine}}\n\n3. Keep its styles and motion as they are – it brings its own CSS and supports dark mode.\n\nDocs: {{origin}}{{path}}"
+  },
+  "hero": {
+    "component": "Component",
+    "fill": "W Fill"
+  },
+  "themeSwitch": {
+    "label": "Theme",
+    "light": "Light theme",
+    "dark": "Dark theme"
+  },
+  "designSystem": {
+    "missing": "Page not found",
+    "missingLead": "No design-system page named “{{slug}}”.",
+    "back": "Back to the design system"
+  },
+  "pageNames": {
+    "components": "Components",
+    "pageNotFound": "Page not found",
+    "componentNotFound": "Component not found"
+  },
+  "bare": {
+    "pending": "Pending — no page yet."
+  },
+  "titles": {
+    "home": "Danzatsu · Agent-ready React UI for AI products",
+    "library": "Components · Danzatsu",
+    "component": "{{title}} – React component · Danzatsu",
+    "designSystem": "Design system · Danzatsu",
+    "designSystemPage": "{{title}} – Design system · Danzatsu",
+    "docs": "Docs · Danzatsu",
+    "docsPage": "{{title}} – Docs · Danzatsu",
+    "missingComponent": "Component not found · Danzatsu",
+    "missingPage": "Page not found · Danzatsu"
+  },
+  "copy": {
+    "button": "Copy",
+    "done": "Copied"
+  },
+  "code": {
+    "showLess": "Show less",
+    "showAll": "Show all {{count}} lines"
+  }
+}

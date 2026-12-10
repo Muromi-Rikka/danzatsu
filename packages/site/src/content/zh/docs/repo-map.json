@@ -1,0 +1,178 @@
+{
+  "slug": "repo-map",
+  "related": ["agent-findings", "context-window", "context-map", "context-compaction"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 编码 Agent 在同一个代码库工作——每个 Agent 在哪些文件里、改了什么、哪里互相妨碍\n- 一眼看一次运行的足迹：地图随每个 Agent 工作填入它的颜色\n- 在改动相撞前发现两个 Agent 在编辑同一个文件"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 一个 Agent 的上下文窗口构成——用 Context Map\n- 一个分支的提交按顺序——用 Commit Trail\n- 以代码行呈现改动——用 Diff Timeline 这类 diff 视图"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport { RepoMap, type RepoAgent, type RepoFile } from \"@danzatsu/agent-ui-blocks/repo-map\";\n\nconst FILES: RepoFile[] = [\n  { path: \"src/lib/auth.ts\", lines: 320 },\n  { path: \"src/lib/api.ts\", lines: 280 },\n  { path: \"src/lib/session.ts\", lines: 240 },\n  { path: \"src/app/api/auth/route.ts\", lines: 120 },\n  { path: \"src/components/LoginForm.tsx\", lines: 210 },\n  { path: \"src/components/Toast.tsx\", lines: 80 },\n  { path: \"tests/auth.test.ts\", lines: 230 },\n  { path: \"tests/session.test.ts\", lines: 150 },\n  { path: \"docs/auth.md\", lines: 130 },\n];\n\nconst AGENTS: RepoAgent[] = [\n  { id: \"auth\", name: \"Auth agent\", task: \"Adding token refresh\" },\n  { id: \"ui\", name: \"UI agent\", task: \"Session expiry in the UI\" },\n  { id: \"tests\", name: \"Test agent\", task: \"Covering the refresh flow\" },\n];\n\ninterface Move {\n  agent: string;\n  file: string;\n  action: \"edit\" | \"read\";\n  added?: number;\n  removed?: number;\n}\n\nconst BEATS: Move[][] = [\n  [\n    { agent: \"auth\", file: \"src/lib/auth.ts\", action: \"read\" },\n    { agent: \"ui\", file: \"src/components/LoginForm.tsx\", action: \"edit\", added: 36, removed: 14 },\n    { agent: \"tests\", file: \"tests/auth.test.ts\", action: \"edit\", added: 58, removed: 3 },\n  ],\n  [\n    { agent: \"auth\", file: \"src/lib/api.ts\", action: \"edit\", added: 28, removed: 6 },\n    { agent: \"ui\", file: \"src/components/Toast.tsx\", action: \"edit\", added: 12, removed: 0 },\n    { agent: \"tests\", file: \"tests/session.test.ts\", action: \"edit\", added: 44, removed: 0 },\n  ],\n  [\n    { agent: \"auth\", file: \"src/lib/session.ts\", action: \"edit\", added: 41, removed: 9 },\n    { agent: \"ui\", file: \"src/components/LoginForm.tsx\", action: \"edit\", added: 19, removed: 7 },\n    { agent: \"tests\", file: \"tests/auth.test.ts\", action: \"edit\", added: 12, removed: 1 },\n  ],\n  [\n    { agent: \"auth\", file: \"docs/auth.md\", action: \"edit\", added: 18, removed: 2 },\n    { agent: \"ui\", file: \"src/components/Toast.tsx\", action: \"read\" },\n    { agent: \"tests\", file: \"tests/session.test.ts\", action: \"edit\", added: 22, removed: 2 },\n  ],\n];\n\nexport default function Example() {\n  const [step, setStep] = useState(0);\n\n  useEffect(() => {\n    const timer = window.setInterval(() => setStep((value) => (value + 1) % BEATS.length), 1500);\n    return () => window.clearInterval(timer);\n  }, []);\n\n  const files = FILES.map((file) =>\n    Object.assign({}, file, {\n      edits: BEATS.slice(0, step + 1).flatMap((beat) =>\n        beat\n          .filter((move) => move.file === file.path && move.action === \"edit\")\n          .map((move) => ({ agent: move.agent, added: move.added, removed: move.removed })),\n      ),\n    }),\n  );\n\n  const agents = AGENTS.map((agent) => {\n    const beat = BEATS[step] ?? [];\n    const move = beat.find((entry) => entry.agent === agent.id);\n    return Object.assign({}, agent, { file: move?.file, action: move?.action });\n  });\n\n  return <RepoMap title=\"acme/web\" branch=\"feat/token-refresh\" files={files} agents={agents} />;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| files | `RepoFile[]` |  | 文件。 |\n| agents | `RepoAgent[]` |  | Agent。 |\n| title | `string` | `\"Repository\"` | 标题文本。 |\n| branch | `string` |  | 分支。 |\n| depth | `number` | `2` | 深度。 |\n| className | `string` |  | 额外类名。 |\n| RepoEdit.agent | `string` |  | Agent。 |\n| RepoEdit.added | `number` |  | 已添加。 |\n| RepoEdit.removed | `number` |  | 已移除。 |\n| RepoFile.path | `string` |  | 路径。 |\n| RepoFile.lines | `number` |  | 行。 |\n| RepoFile.edits | `RepoEdit[]` |  | 编辑。 |\n| RepoAgent.id | `string` |  | id。 |\n| RepoAgent.name | `string` |  | 名称。 |\n| RepoAgent.color | `string` |  | 颜色。 |\n| RepoAgent.file | `string` |  | 文件。 |\n| RepoAgent.action | `RepoAction` |  | 动作。 |\n| RepoAgent.task | `string` |  | 任务。 |\n| Box.x | `number` |  | x。 |\n| Box.y | `number` |  | y。 |\n| Box.w | `number` |  | w。 |\n| Box.h | `number` |  | h。 |\n| Weighted.weight | `number` |  | 权重。 |\n| FolderBox.name | `string` |  | 名称。 |\n| TileBox.file | `RepoFile` |  | 文件。 |\n| TileBox.index | `number` |  | 索引。 |\n| PinBox.agent | `RepoAgent` |  | Agent。 |\n| PinBox.path | `string` |  | 路径。 |\n| Layout.folders | `FolderBox[]` |  | 文件夹。 |\n| Layout.tiles | `TileBox[]` |  | 卡片块。 |\n| Layout.pins | `PinBox[]` |  | 固定。 |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "img"
+            },
+            {
+              "name": "tooltip"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Agents"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-rpmc-blink"
+            },
+            {
+              "name": "ui-rpmc-fade"
+            },
+            {
+              "name": "ui-rpmc-fill"
+            },
+            {
+              "name": "ui-rpmc-pixel"
+            },
+            {
+              "name": "ui-rpmc-pop"
+            },
+            {
+              "name": "ui-rpmc-sheen"
+            },
+            {
+              "name": "ui-rpmc-tip"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-rpmc-blink",
+              "detail": "1600ms ease-in-out infinite"
+            },
+            {
+              "name": "ui-rpmc-fade",
+              "detail": "240ms ease both"
+            },
+            {
+              "name": "ui-rpmc-fill",
+              "detail": "900ms var(--ui-rpmc-ease) both"
+            },
+            {
+              "name": "ui-rpmc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-rpmc-pop",
+              "detail": "260ms var(--ui-rpmc-ease) both"
+            },
+            {
+              "name": "ui-rpmc-sheen",
+              "detail": "2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite"
+            },
+            {
+              "name": "ui-rpmc-tip",
+              "detail": "160ms var(--ui-rpmc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "var(--ui-rpmc-hop) var(--ui-rpmc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 480px",
+              "detail": "@container ui-rpmc (max-width: 480px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

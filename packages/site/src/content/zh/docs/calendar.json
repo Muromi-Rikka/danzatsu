@@ -1,0 +1,41 @@
+{
+  "slug": "calendar",
+  "related": ["card", "carousel", "checkbox", "collapsible"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 从月视图里选择一个或多个日期\n- 范围需要跨天显示可见的起止\n- 禁用、不可用或非本月日期需要保持可见"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 用户只需要输入日期 – DatePicker 或 Input 更快\n- 选择的是月份而不是某一天 – 用 Select"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Calendar } from \"@danzatsu/agent-ui/calendar\";\n\nexport default function Example() {\n  return (\n    <Calendar\n      mode=\"single\"\n      defaultValue=\"2026-10-16\"\n      defaultMonth=\"2026-10\"\n      today=\"2026-10-16\"\n      aria-label=\"Run date\"\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| children | `ReactNode` |  | 自定义日历部件；省略时渲染完整的月视图。 |\n| CalendarDayProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| CalendarDayProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| CalendarDayProps.children | `ReactNode` |  | 日期格显示的内容；默认显示日期数字。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "color",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

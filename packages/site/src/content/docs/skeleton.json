@@ -1,0 +1,53 @@
+{
+  "slug": "skeleton",
+  "related": ["slider", "switch", "table", "tabs"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Content is loading and the layout must not jump when it arrives\n- A card, table row or avatar needs a placeholder with the final size\n- A slow request needs a calm pulse instead of a spinner"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The wait is under a second – a flash of skeleton is worse than nothing\n- A determinate job has progress – use Progress\n- The content failed to load – use Alert"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Skeleton } from \"@danzatsu/agent-ui/skeleton\";\n\nexport default function Example() {\n  return (\n    <div style={{ display: \"grid\", gap: 8, width: 240 }}>\n      <Skeleton style={{ height: 16 }} />\n      <Skeleton style={{ height: 16, width: \"70%\" }} />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-skeleton-pulse"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-skeleton-pulse",
+              "detail": "2s cubic-bezier(0.4, 0, 0.6, 1) infinite"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

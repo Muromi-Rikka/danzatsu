@@ -1,0 +1,186 @@
+{
+  "slug": "agent-steering",
+  "related": ["away-summary", "response-stream", "run-controls", "agent-monitor"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Agent 要跑一阵，人们发现该改的地方，却不想停掉它\n- 长运行里，在下一步纠正比从头重跑便宜\n- 事后要看清哪条指令改了哪一步"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 运行开始前审阅计划——用 Agent Plan\n- 一眼看许多后台运行——用 Agent Inbox\n- Agent 行动前的一个是或否——用 Approval Card"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  AgentSteering,\n  type SteerNote,\n  type SteerStatus,\n  type SteerStep,\n} from \"@danzatsu/agent-ui-blocks/agent-steering\";\n\nconst PLAN: SteerStep[] = [\n  { id: \"read\", title: \"Read schema and 14 migrations\", status: \"done\", duration: 1400 },\n  { id: \"draft\", title: \"Plan the split into accounts and profiles\", status: \"active\" },\n  { id: \"write\", title: \"Write migration 0042_split_users\" },\n  { id: \"dry\", title: \"Dry run on staging\" },\n  { id: \"pr\", title: \"Open a pull request for review\" },\n];\n\nexport default function Example() {\n  const [steps, setSteps] = useState<SteerStep[]>(PLAN);\n  const [queue, setQueue] = useState<SteerNote[]>([]);\n  const [status, setStatus] = useState<SteerStatus>(\"running\");\n\n  // Finish the active step, then move on to the next one.\n  useEffect(() => {\n    let index = 1;\n    let timer = 0;\n    const advance = () => {\n      index += 1;\n      if (index >= PLAN.length) {\n        setSteps((current) =>\n          current.map((step) =>\n            step.status === \"done\" ? step : { ...step, status: \"done\", duration: 2400 },\n          ),\n        );\n        setStatus(\"done\");\n        return;\n      }\n      setSteps((current) =>\n        current.map((step, at) =>\n          at < index\n            ? { ...step, status: \"done\", duration: 2400 }\n            : at === index\n              ? { ...step, status: \"active\", startedAt: Date.now() }\n              : step,\n        ),\n      );\n      timer = window.setTimeout(advance, 3000);\n    };\n    timer = window.setTimeout(advance, 3000);\n    return () => window.clearTimeout(timer);\n  }, []);\n\n  const interrupt = (text: string, queuedId?: string) => {\n    if (queuedId) setQueue((current) => current.filter((note) => note.id !== queuedId));\n    const id = queuedId ?? `n${Date.now()}`;\n    if (!steps.some((step) => step.status === \"active\")) {\n      setQueue((current) => [...current, { id, text }]);\n      return;\n    }\n    setSteps((current) =>\n      current.map((step) =>\n        step.status === \"active\"\n          ? {\n              ...step,\n              startedAt: Date.now(),\n              notes: [...(step.notes ?? []), { id, text, picked: \"now\" as const }],\n            }\n          : step,\n      ),\n    );\n  };\n\n  return (\n    <div style={{ width: \"100%\", maxWidth: 480 }}>\n      <AgentSteering\n        title=\"Migrate users table\"\n        agent=\"Claude Opus 5.5\"\n        steps={steps}\n        queue={queue}\n        status={status}\n        onQueue={(text) => setQueue((current) => [...current, { id: `n${Date.now()}`, text }])}\n        onInterrupt={interrupt}\n        onRemove={(id) => setQueue((current) => current.filter((note) => note.id !== id))}\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| title | `string` |  | 标题文本。 |\n| agent | `string` |  | Agent。 |\n| steps | `SteerStep[]` |  | 步骤。 |\n| queue | `SteerNote[]` |  | 队列。 |\n| status | `SteerStatus` | `\"running\"` | 状态。 |\n| startedAt | `number \\| Date` |  | 开始时间。 |\n| onQueue | `(text: string) => void` |  | 入队 的处理函数。 |\n| onInterrupt | `(text: string, queuedId?: string) => void` |  | 中断 的处理函数。 |\n| onRemove | `(id: string) => void` |  | 移除 的处理函数。 |\n| onPause | `() => void` |  | 暂停 的处理函数。 |\n| onResume | `() => void` |  | 继续 的处理函数。 |\n| draft | `string` |  | 草稿。 |\n| onDraftChange | `(text: string) => void` |  | 草稿变更 的处理函数。 |\n| placeholder | `string` | `\"Steer the agent…\"` | 占位符。 |\n| highlight | `string[]` |  | 高亮。 |\n| compose | `boolean` | `true` | 是否编写。 |\n| className | `string` |  | 额外类名。 |\n| SteerNote.id | `string` |  | id。 |\n| SteerNote.text | `string` |  | 文本。 |\n| SteerNote.picked | `SteerPick` |  | 已选择。 |\n| SteerStep.id | `string` |  | id。 |\n| SteerStep.title | `string` |  | 标题文本。 |\n| SteerStep.status | `\"done\" \\| \"active\" \\| \"pending\"` |  | 状态。 |\n| SteerStep.duration | `number` |  | 时长。 |\n| SteerStep.startedAt | `number` |  | 开始时间。 |\n| SteerStep.notes | `SteerNote[]` |  | 备注。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Enter: 激活当前聚焦的元素。\n- Escape: 关闭已打开的面板。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Pause the run"
+            },
+            {
+              "name": "Plan"
+            },
+            {
+              "name": "Queue for the next step"
+            },
+            {
+              "name": "Resume the run"
+            },
+            {
+              "name": "Steer the agent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-stc-land"
+            },
+            {
+              "name": "ui-stc-pop"
+            },
+            {
+              "name": "ui-stc-pulse"
+            },
+            {
+              "name": "ui-stc-shimmer"
+            },
+            {
+              "name": "ui-stc-spin"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-stc-land",
+              "detail": "1400ms ease both"
+            },
+            {
+              "name": "ui-stc-pop",
+              "detail": "360ms var(--ui-stc-ease) both"
+            },
+            {
+              "name": "ui-stc-pulse",
+              "detail": "1600ms ease-out infinite"
+            },
+            {
+              "name": "ui-stc-shimmer",
+              "detail": "2200ms linear infinite"
+            },
+            {
+              "name": "ui-stc-spin",
+              "detail": "900ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "160ms ease"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "background: none"
+            },
+            {
+              "name": "color: var(--ui-stc-ink)"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 380px",
+              "detail": "@container (max-width: 380px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

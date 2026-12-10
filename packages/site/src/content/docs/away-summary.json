@@ -1,0 +1,185 @@
+{
+  "slug": "away-summary",
+  "related": ["response-stream", "run-controls", "agent-monitor", "agent-inbox"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Coming back to a chat where the agent kept working; the card sits in the thread where you left off\n- A short catch-up: what needs you, what failed, what is done, each with one action\n- The thread should stay a thread – Got it folds the card into a one-line divider"
+    },
+    {
+      "title": "When not to use",
+      "body": "- A full overnight recap with a chart and a board of what needs you – use Agent Recap\n- Every message and request of many agents in one place – use Agent Inbox\n- Approving one step of a run in detail – use Approval Gates"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useRef, useState } from \"react\";\nimport { AwaySummary, type AwayItem } from \"@danzatsu/agent-ui-blocks/away-summary\";\n\nconst BASE: AwayItem[] = [\n  {\n    id: \"billing\",\n    title: \"Billing sync\",\n    kind: \"failed\",\n    detail: \"Failed: rate limit on Stripe after 1,284 invoices\",\n  },\n  {\n    id: \"ingest\",\n    title: \"Ingest pipeline\",\n    kind: \"needs-you\",\n    detail: \"Waiting on: which queue – Kafka or SQS?\",\n  },\n  {\n    id: \"weekly\",\n    title: \"Weekly report\",\n    kind: \"needs-you\",\n    detail: \"Waiting on: send it to Dana or the whole team?\",\n  },\n  { id: \"auth\", title: \"Auth refactor\", kind: \"done\", detail: \"Opened PR #482 · on staging\" },\n  { id: \"usage\", title: \"Usage page\", kind: \"done\", detail: \"Shipped to Northwind\" },\n];\n\nconst OUTCOME: Record<string, { kind: AwayItem[\"kind\"]; detail: string }> = {\n  billing: { kind: \"done\", detail: \"Retried · synced all 3,900 invoices\" },\n  ingest: { kind: \"done\", detail: \"Answered: Kafka · deploying to staging\" },\n  weekly: { kind: \"done\", detail: \"Answered: the whole team · sent\" },\n};\n\nexport default function Example() {\n  const [items, setItems] = useState<AwayItem[]>(BASE);\n  const [since] = useState(() => Date.now() - 8_040_000);\n  const timers = useRef<number[]>([]);\n\n  useEffect(() => {\n    const current = timers.current;\n    return () => {\n      for (const timer of current) window.clearTimeout(timer);\n    };\n  }, []);\n\n  const settle = (id: string) => {\n    const outcome = OUTCOME[id];\n    if (!outcome) return;\n    setItems((current) => current.map((item) => (item.id === id ? { ...item, ...outcome } : item)));\n  };\n\n  const act = (id: string, item: AwayItem) => {\n    if (item.kind !== \"failed\") {\n      settle(id);\n      return;\n    }\n    const { promise, resolve } = Promise.withResolvers<void>();\n    timers.current.push(\n      window.setTimeout(() => {\n        settle(id);\n        resolve();\n      }, 1400),\n    );\n    return promise;\n  };\n\n  return (\n    <div style={{ width: \"100%\", maxWidth: 420 }}>\n      <AwaySummary since={since} items={items} onAction={act} />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| since | `Date \\| number \\| string` |  | The since. |\n| items | `AwayItem[]` |  | The items. |\n| onAction | `(id: string, item: AwayItem) => void \\| Promise<void>` |  | Handler for action. |\n| onDismiss | `() => void` |  | Handler for dismiss. |\n| collapsed | `boolean` |  | Whether collapsed. |\n| defaultCollapsed | `boolean` | `false` | Initial collapsed. |\n| onCollapsedChange | `(collapsed: boolean) => void` |  | Handler for collapsed change. |\n| limit | `number` | `5` | The limit. |\n| timeStyle | `\"duration\" \\| \"clock\"` | `\"duration\"` | The time style. |\n| now | `Date \\| number` |  | Clock in milliseconds. |\n| locale | `string` |  | The locale. |\n| labels | `AwaySummaryLabelOverrides` |  | Text overrides for the built-in strings. |\n| className | `string` |  | Extra class names. |\n| AwayItem.id | `string` |  | The id. |\n| AwayItem.title | `string` |  | Heading text. |\n| AwayItem.kind | `AwayKind` |  | The kind. |\n| AwayItem.detail | `string` |  | The detail. |\n| AwayItem.action | `string \\| false` |  | The action. |\n| AwaySummaryLabels.title | `string` |  | Heading text. |\n| AwaySummaryLabels.since | `(clock: string) => string` |  | The since. |\n| AwaySummaryLabels.done | `(count: number) => string` |  | The done. |\n| AwaySummaryLabels.attention | `(count: number) => string` |  | The attention. |\n| AwaySummaryLabels.failed | `(count: number) => string` |  | The failed. |\n| AwaySummaryLabels.action | `Record<AwayKind, string>` |  | The action. |\n| AwaySummaryLabels.showMore | `(count: number) => string` |  | The show more. |\n| AwaySummaryLabels.showLess | `string` |  | The show less. |\n| AwaySummaryLabels.gotIt | `string` |  | The got it. |\n| AwaySummaryLabels.collapsed | `(head: string, count: number) => string` |  | The collapsed. |\n| AwaySummaryLabels.empty | `string` |  | The empty. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-awc-breathe"
+            },
+            {
+              "name": "ui-awc-draw"
+            },
+            {
+              "name": "ui-awc-fade"
+            },
+            {
+              "name": "ui-awc-in"
+            },
+            {
+              "name": "ui-awc-pop"
+            },
+            {
+              "name": "ui-awc-spin"
+            },
+            {
+              "name": "ui-awc-tick"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-awc-breathe",
+              "detail": "2400ms ease-out infinite"
+            },
+            {
+              "name": "ui-awc-draw",
+              "detail": "360ms 120ms ease-out both"
+            },
+            {
+              "name": "ui-awc-fade",
+              "detail": "320ms ease both"
+            },
+            {
+              "name": "ui-awc-in",
+              "detail": "300ms var(--ui-awc-ease) both"
+            },
+            {
+              "name": "ui-awc-pop",
+              "detail": "360ms var(--ui-awc-ease) both"
+            },
+            {
+              "name": "ui-awc-spin",
+              "detail": "700ms linear infinite"
+            },
+            {
+              "name": "ui-awc-tick",
+              "detail": "320ms var(--ui-awc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "320ms var(--ui-awc-ease)"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "380ms var(--ui-awc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "260ms ease"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "opacity: 0"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 460px",
+              "detail": "@container ui-awc (max-width: 460px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

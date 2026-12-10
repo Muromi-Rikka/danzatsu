@@ -1,0 +1,196 @@
+{
+  "slug": "diff-timeline",
+  "related": ["plan-vs-actual", "scheduled-runs", "rate-limit-planner", "handoff-swimlanes"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Showing what a coding agent did to a pull request – live while it works, or as a replay afterwards\n- Review screens where people want to see when the big changes happened and which files they touched"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Hundreds of edits or files – the rows get too thin; group them by folder first\n- Comparing more than one agent – this shows one run"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { DiffTimeline, type DiffEdit } from \"@danzatsu/agent-ui-blocks/diff-timeline\";\n\nconst EDITS: DiffEdit[] = [\n  {\n    at: 6,\n    file: \"app/page.tsx\",\n    added: 22,\n    removed: 0,\n    diff: [\n      { kind: \"add\", text: 'import { LandingPage } from \"@/components/landing-page\";' },\n      { kind: \"add\", text: \"export default function Page() {\" },\n    ],\n  },\n  {\n    at: 14,\n    file: \"components/landing-page.tsx\",\n    added: 38,\n    removed: 0,\n    diff: [\n      { kind: \"add\", text: \"export function LandingPage() {\" },\n      { kind: \"add\", text: '  return <main className=\"landing\">' },\n    ],\n  },\n  {\n    at: 30,\n    file: \"components/hero.tsx\",\n    added: 44,\n    removed: 0,\n    diff: [\n      { kind: \"add\", text: \"export function Hero({ title }: HeroProps) {\" },\n      { kind: \"add\", text: '  return <section className=\"hero\">' },\n    ],\n  },\n  {\n    at: 46,\n    file: \"components/pricing.tsx\",\n    added: 6,\n    removed: 28,\n    diff: [\n      { kind: \"del\", text: 'const PLANS = [{ name: \"Starter\", price: 9 },' },\n      { kind: \"del\", text: '  { name: \"Team\", price: 29 }];' },\n      { kind: \"add\", text: 'import { PLANS } from \"@/lib/plans\";' },\n    ],\n  },\n  {\n    at: 58,\n    file: \"lib/brand.ts\",\n    added: 16,\n    removed: 4,\n    diff: [\n      { kind: \"del\", text: 'export const accent = \"#3b82f6\";' },\n      { kind: \"add\", text: 'export const accent = \"var(--brand-accent)\";' },\n    ],\n  },\n  {\n    at: 70,\n    file: \"components/landing-page.tsx\",\n    added: 12,\n    removed: 8,\n    diff: [\n      { kind: \"del\", text: \"  <Hero />\" },\n      { kind: \"add\", text: '  <Hero title=\"Ship faster\" />' },\n      { kind: \"add\", text: \"  <Pricing />\" },\n    ],\n  },\n  { at: 84, file: \"public/hero.png\", added: 0, removed: 0 },\n  {\n    at: 118,\n    file: \"components/hero.tsx\",\n    added: 26,\n    removed: 6,\n    diff: [\n      { kind: \"ctx\", text: '  <section className=\"hero\">' },\n      { kind: \"add\", text: \"    <h1>{title}</h1>\" },\n      { kind: \"add\", text: '    <p className=\"hero__lead\">{lead}</p>' },\n    ],\n  },\n  {\n    at: 152,\n    file: \"components/landing-page.tsx\",\n    added: 24,\n    removed: 6,\n    diff: [\n      { kind: \"add\", text: \"  <Testimonials />\" },\n      { kind: \"add\", text: \"  <Faq items={faq} />\" },\n    ],\n  },\n  {\n    at: 212,\n    file: \"components/hero.test.tsx\",\n    added: 28,\n    removed: 0,\n    diff: [\n      { kind: \"add\", text: 'it(\"loads the hero image eagerly\", () => {' },\n      { kind: \"add\", text: '  expect(img).toHaveAttribute(\"fetchpriority\", \"high\");' },\n    ],\n  },\n];\n\n/** The run is over: every edit is on the timeline and the header reads as finished. */\nexport default function Example() {\n  return (\n    <DiffTimeline\n      agent={{ id: \"frontend\", name: \"Frontend agent\" }}\n      context=\"PR #214\"\n      edits={EDITS}\n      elapsed={226}\n      duration={240}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| agent | `{ id: string; name: string }` |  | The agent. |\n| context | `string` |  | The context. |\n| edits | `DiffEdit[]` |  | The edits. |\n| elapsed | `number` |  | The elapsed. |\n| live | `boolean` | `false` | Whether live. |\n| duration | `number` |  | The duration. |\n| maxRows | `number` | `7` | The max rows. |\n| className | `string` |  | Extra class names. |\n| DiffLine.kind | `\"add\" \\| \"del\" \\| \"ctx\"` |  | The kind. |\n| DiffLine.text | `string` |  | The text. |\n| DiffEdit.at | `number` |  | The at. |\n| DiffEdit.file | `string` |  | The file. |\n| DiffEdit.added | `number` |  | The added. |\n| DiffEdit.removed | `number` |  | The removed. |\n| DiffEdit.diff | `DiffLine[]` |  | The diff. |\n| Point.a | `number` |  | The a. |\n| Point.r | `number` |  | The r. |\n| ChartGeometry.edits | `DiffEdit[]` |  | The edits. |\n| ChartGeometry.end | `number` |  | The end. |\n| ChartGeometry.endX | `number` |  | The end x. |\n| ChartGeometry.ramp | `number` |  | The ramp. |\n| ChartGeometry.height | `number` |  | The height. |\n| ChartGeometry.top | `number` |  | The top. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel.\n- ArrowRight: Moves selection right.\n- ArrowLeft: Moves selection left.\n- Home: Jumps to the first item.\n- End: Jumps to the last item."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Changed lines"
+            },
+            {
+              "name": "Files"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-dtlc-fade"
+            },
+            {
+              "name": "ui-dtlc-glow"
+            },
+            {
+              "name": "ui-dtlc-grow"
+            },
+            {
+              "name": "ui-dtlc-piece"
+            },
+            {
+              "name": "ui-dtlc-pixel"
+            },
+            {
+              "name": "ui-dtlc-rise"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-delay",
+              "detail": "0.4s"
+            },
+            {
+              "name": "ui-dtlc-fade",
+              "detail": "200ms ease both"
+            },
+            {
+              "name": "ui-dtlc-fade",
+              "detail": "300ms ease both"
+            },
+            {
+              "name": "ui-dtlc-fade",
+              "detail": "400ms ease both"
+            },
+            {
+              "name": "ui-dtlc-glow",
+              "detail": "1.6s ease-out infinite"
+            },
+            {
+              "name": "ui-dtlc-grow",
+              "detail": "700ms var(--ui-dtlc-ease) both"
+            },
+            {
+              "name": "ui-dtlc-piece",
+              "detail": "600ms var(--ui-dtlc-ease) both"
+            },
+            {
+              "name": "ui-dtlc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-dtlc-rise",
+              "detail": "520ms var(--ui-dtlc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "flex-grow",
+              "detail": "600ms var(--ui-dtlc-ease)"
+            },
+            {
+              "name": "left",
+              "detail": "90ms ease-out"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "180ms var(--ui-dtlc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "420ms var(--ui-dtlc-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "600ms var(--ui-dtlc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 440px",
+              "detail": "@container ui-dtlc (max-width: 440px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

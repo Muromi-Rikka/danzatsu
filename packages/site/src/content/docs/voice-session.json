@@ -1,0 +1,194 @@
+{
+  "slug": "voice-session",
+  "related": ["agent-graph", "agent-state-machine", "agent-sequence", "agent-metro-map"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A live voice call with an agent – support lines, phone agents, voice assistants in your app\n- Showing who speaks, how long the agent takes to answer and what it says, word by word\n- Watching voice-to-voice latency per turn against a budget – where the time goes and the P50 of the call"
+    },
+    {
+      "title": "When not to use",
+      "body": "- A text chat – use Response Stream for the answer, Chat Composer for the input\n- Monitoring many calls at once – this is one call"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  VoiceSession,\n  type VoiceLatencyPart,\n  type VoiceTurn,\n} from \"@danzatsu/agent-ui-blocks/voice-session\";\n\nconst AVATAR =\n  \"data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23d9d2c7'/%3E%3Ccircle cx='20' cy='15' r='7' fill='%236a6258'/%3E%3Cpath d='M6 40c0-8 6-13 14-13s14 5 14 13z' fill='%236a6258'/%3E%3C/svg%3E\";\n\nconst TEXT =\n  \"Refunds usually land in three to five business days, depending on your bank. You'll also get an email as soon as it is on its way.\";\n\nconst LATENCY: VoiceLatencyPart[] = [\n  { id: \"endpoint\", label: \"Endpoint\", ms: 40 },\n  { id: \"transcribe\", label: \"Transcribe\", ms: 80 },\n  { id: \"model\", label: \"Model\", ms: 560 },\n  { id: \"voice\", label: \"Voice\", ms: 170 },\n];\n\nconst PERSON: VoiceTurn = {\n  id: \"p1\",\n  speaker: \"person\",\n  text: \"Great. How long does the refund take?\",\n};\n\nexport default function Example() {\n  const [spoken, setSpoken] = useState(24);\n\n  useEffect(() => {\n    const id = window.setInterval(() => {\n      setSpoken((value) => (value >= TEXT.length ? 0 : Math.min(TEXT.length, value + 2)));\n    }, 110);\n    return () => window.clearInterval(id);\n  }, []);\n\n  const turns: VoiceTurn[] = [\n    PERSON,\n    {\n      id: \"a2\",\n      speaker: \"agent\",\n      text: TEXT,\n      spoken,\n      latency: LATENCY,\n    },\n  ];\n\n  return (\n    <div style={{ width: 480, maxWidth: \"100%\" }}>\n      <VoiceSession\n        agent={{ id: \"atlas\", name: \"Atlas\" }}\n        subtitle=\"Billing support\"\n        personName=\"Maya\"\n        personAvatar={AVATAR}\n        status=\"speaking\"\n        turns={turns}\n        levels={{ person: 0, agent: 0.6 }}\n        budgetMs={800}\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| agent | `{ id: string; name: string; color?: string }` |  | The agent. |\n| title | `string` |  | Heading text. |\n| subtitle | `string` |  | The subtitle. |\n| personName | `string` | `\"You\"` | The person name. |\n| personAvatar | `string` |  | The person avatar. |\n| status | `VoiceStatus` |  | The status. |\n| turns | `VoiceTurn[]` |  | The turns. |\n| levels | `{ person?: number; agent?: number }` |  | The levels. |\n| initialLevels | `{ person?: number; agent?: number }[]` |  | The initial levels. |\n| startedAt | `number` |  | The started at. |\n| budgetMs | `number` | `800` | The budget ms. |\n| paused | `boolean` |  | Whether paused. |\n| onPauseChange | `(paused: boolean) => void` |  | Handler for pause change. |\n| onBargeIn | `() => void` |  | Handler for barge in. |\n| settings | `VoiceSettingsSection[]` |  | The settings. |\n| showTranscript | `boolean` | `true` | Whether show transcript. |\n| className | `string` |  | Extra class names. |\n| VoiceTurn.id | `string` |  | The id. |\n| VoiceTurn.speaker | `VoiceSpeaker` |  | The speaker. |\n| VoiceTurn.text | `string` |  | The text. |\n| VoiceTurn.spoken | `number` |  | The spoken. |\n| VoiceTurn.interrupted | `boolean` |  | Whether interrupted. |\n| VoiceTurn.responseMs | `number` |  | The response ms. |\n| VoiceTurn.latency | `VoiceLatencyPart[]` |  | The latency. |\n| VoiceSettingsItem.id | `string` |  | The id. |\n| VoiceSettingsItem.label | `string` |  | The label. |\n| VoiceSettingsItem.icon | `ReactNode` |  | The icon. |\n| VoiceSettingsItem.checked | `boolean` |  | Whether checked. |\n| VoiceSettingsItem.onSelect | `() => void` |  | Handler for select. |\n| VoiceSettingsSection.title | `string` |  | Heading text. |\n| VoiceSettingsSection.items | `VoiceSettingsItem[]` |  | The items. |\n| VoiceLatencyPart.id | `string` |  | The id. |\n| VoiceLatencyPart.label | `string` |  | The label. |\n| VoiceLatencyPart.ms | `number` |  | The ms. |\n| VoiceLatencyPart.icon | `ReactNode` |  | The icon. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- ArrowDown: Moves selection down.\n- ArrowUp: Moves selection up.\n- Home: Jumps to the first item.\n- End: Jumps to the last item.\n- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "img"
+            },
+            {
+              "name": "menu"
+            },
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"menu\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Call settings"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-vsnc-menu"
+            },
+            {
+              "name": "ui-vsnc-pixel"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-vsnc-menu",
+              "detail": "180ms var(--ui-vsnc-ease) both"
+            },
+            {
+              "name": "ui-vsnc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "120ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "320ms var(--ui-vsnc-ease)"
+            },
+            {
+              "name": "left",
+              "detail": "420ms var(--ui-vsnc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "180ms var(--ui-vsnc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "220ms var(--ui-vsnc-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "600ms var(--ui-vsnc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none"
+            },
+            {
+              "name": "transition: none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 380px",
+              "detail": "@container (max-width: 380px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

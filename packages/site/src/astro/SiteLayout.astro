@@ -1,0 +1,64 @@
+---
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "@danzatsu/agent-ui-core/tokens.css";
+import "@danzatsu/agent-ui-core/design-system.css";
+import "../site.css";
+
+const { locale, title, description } = Astro.props as {
+  locale: "en" | "zh";
+  title: string;
+  description?: string;
+};
+---
+
+<!doctype html>
+<html lang={locale === "zh" ? "zh-CN" : "en"}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content={description ?? "Agent-ready React, Solid, Angular and Vue components for AI products."}
+    />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0c0d" media="(prefers-color-scheme: dark)" />
+    <title>{title}</title>
+    <script is:inline>
+      try {
+        const p = new URLSearchParams(location.search).get("theme");
+        const t = p === "dark" || p === "light" ? p : localStorage.getItem("theme") || "system";
+        const d =
+          t === "dark" || (t === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = d ? "dark" : "light";
+        document.documentElement.classList.toggle("dark", d);
+      } catch {}
+    </script>
+    <script is:inline>
+      try {
+        const params = new URLSearchParams(location.search);
+        if (params.get("bare") !== "1" && !params.has("c")) {
+          const path = location.pathname;
+          if (!(path === "/zh" || path.startsWith("/zh/"))) {
+            const stored = localStorage.getItem("locale");
+            const languages = navigator.languages?.length
+              ? navigator.languages
+              : [navigator.language];
+            const zh =
+              stored === "zh" ||
+              (stored !== "en" &&
+                languages.some((language) => language.toLowerCase().startsWith("zh")));
+            if (zh) {
+              location.replace(`/zh${path === "/" ? "" : path}${location.search}${location.hash}`);
+            }
+          }
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"><slot /></div>
+  </body>
+</html>

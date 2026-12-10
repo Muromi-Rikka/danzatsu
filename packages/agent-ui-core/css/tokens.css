@@ -1,0 +1,35 @@
+@layer ui-sdk;
+
+/* ui-sdk keeps closed popups in the page; its own layer can lose to component display. */
+:where([data-slot][hidden]:not([hidden="until-found"])) {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:where([data-motion="off"]) *,
+:where([data-motion="off"]) ::before,
+:where([data-motion="off"]) ::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(0, 96, 226, 0.7);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: color-mix(in srgb, #0190fe 22%, transparent);
+}

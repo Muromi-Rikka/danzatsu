@@ -1,0 +1,173 @@
+{
+  "slug": "delegate-board",
+  "related": ["agent-queue", "agent-recap", "approval-card", "approval-gates"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- People hand tasks to a team of agents and want to see who is free and how long each one is busy\n- Re-balancing work between agents: move a queued task to someone with more room\n- Showing an automatic routing suggestion before it happens (the suggestion prop)\n- Weighing time against money: a fast, pricey model or a slower, cheaper one (rate on each agent)"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Watching what agents are doing right now over time – use Agent Lanes\n- Approving single results – use Approval Card or Agent Inbox\n- Assigning people in a project tool – this one is about agents, their models and queues"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  DelegateBoard,\n  type DelegateAgent,\n  type DelegateSuggestion,\n  type DelegateTask,\n} from \"@danzatsu/agent-ui-blocks/delegate-board\";\n\nconst NOW = new Date(2026, 0, 1, 22, 22).getTime();\n\nfunction Avatar({ letter }: { letter: string }) {\n  return (\n    <svg width=\"18\" height=\"18\" viewBox=\"0 0 18 18\" aria-hidden=\"true\">\n      <circle cx=\"9\" cy=\"9\" r=\"7.2\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.4\" />\n      <text x=\"9\" y=\"12.2\" textAnchor=\"middle\" fontSize=\"8\" fill=\"currentColor\">\n        {letter}\n      </text>\n    </svg>\n  );\n}\n\nconst AGENTS: DelegateAgent[] = [\n  {\n    id: \"research\",\n    name: \"Researcher\",\n    model: \"Claude Opus 5.5\",\n    current: 6,\n    rate: 0.08,\n    avatar: <Avatar letter=\"R\" />,\n  },\n  { id: \"writer\", name: \"Writer\", model: \"DeepSeek V4\", rate: 0.03, avatar: <Avatar letter=\"W\" /> },\n  {\n    id: \"coder\",\n    name: \"Coder\",\n    model: \"GPT-6 Sol\",\n    current: 14,\n    rate: 0.06,\n    avatar: <Avatar letter=\"C\" />,\n  },\n  { id: \"ops\", name: \"Ops\", model: \"Gemini 3.8 Flash\", rate: 0.01, avatar: <Avatar letter=\"O\" /> },\n];\n\nconst INITIAL_TASKS: DelegateTask[] = [\n  { id: \"scan\", title: \"Competitor scan\", estimate: 10, agentId: \"research\", tools: [\"notion\"] },\n  { id: \"auth\", title: \"Refactor auth\", estimate: 20, agentId: \"coder\", tools: [\"github\"] },\n  { id: \"notes\", title: \"Write release notes\", estimate: 12, tools: [\"notion\", \"github\"] },\n  { id: \"flaky\", title: \"Fix flaky checkout test\", estimate: 20, tools: [\"github\"] },\n  { id: \"crm\", title: \"Clean up CRM duplicates\", estimate: 18, tools: [\"hubspot\"] },\n];\n\nfunction withOwner(tasks: DelegateTask[], taskId: string, agentId: string | null): DelegateTask[] {\n  const task = tasks.find((candidate) => candidate.id === taskId);\n  if (!task) return tasks;\n  return [\n    ...tasks.filter((candidate) => candidate.id !== taskId),\n    { ...task, agentId: agentId ?? undefined },\n  ];\n}\n\nexport default function Example() {\n  const [tasks, setTasks] = useState<DelegateTask[]>(INITIAL_TASKS);\n  const [suggestion, setSuggestion] = useState<DelegateSuggestion | null>(null);\n\n  useEffect(() => {\n    const timer = window.setTimeout(() => {\n      setSuggestion({ taskId: \"notes\", agentId: \"writer\" });\n    }, 1000);\n    return () => window.clearTimeout(timer);\n  }, []);\n\n  return (\n    <DelegateBoard\n      agents={AGENTS}\n      tasks={tasks}\n      now={NOW}\n      suggestion={suggestion}\n      onAssign={(taskId, agentId) => {\n        setTasks((current) => withOwner(current, taskId, agentId));\n        setSuggestion(null);\n      }}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| agents | `DelegateAgent[]` |  | The agents. |\n| tasks | `DelegateTask[]` |  | The tasks. |\n| onAssign | `(taskId: string, agentId: string \\| null) => void` |  | Handler for assign. |\n| mode | `DelegateMode` |  | The mode. |\n| defaultMode | `DelegateMode` | `\"manual\"` | Initial mode. |\n| onModeChange | `(mode: DelegateMode) => void` |  | Handler for mode change. |\n| suggestion | `DelegateSuggestion \\| null` |  | The suggestion. |\n| now | `number` |  | Clock in milliseconds. |\n| renderCost | `(amount: number) => string` |  | Formats cost. |\n| title | `string` | `\"Delegate\"` | Heading text. |\n| className | `string` |  | Extra class names. |\n| DelegateAgent.id | `string` |  | The id. |\n| DelegateAgent.name | `string` |  | The name. |\n| DelegateAgent.model | `string` |  | The model. |\n| DelegateAgent.avatar | `ReactNode` |  | The avatar. |\n| DelegateAgent.current | `number` |  | The current. |\n| DelegateAgent.rate | `number` |  | The rate. |\n| DelegateTask.id | `string` |  | The id. |\n| DelegateTask.title | `string` |  | Heading text. |\n| DelegateTask.estimate | `number` |  | The estimate. |\n| DelegateTask.tools | `string[]` |  | The tools. |\n| DelegateTask.agentId | `string` |  | The agent id. |\n| DelegateSuggestion.taskId | `string` |  | The task id. |\n| DelegateSuggestion.agentId | `string` |  | The agent id. |\n| ToolProps.tools | `readonly string[]` |  | The tools. |\n| TaskPartsProps.task | `DelegateTask` |  | The task. |\n| DragState.taskId | `string` |  | The task id. |\n| DragState.from | `\"pile\" \\| \"queue\"` |  | The from. |\n| DragState.left | `number` |  | The left. |\n| DragState.top | `number` |  | The top. |\n| DragState.width | `number` |  | The width. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel.\n- Enter: Activates the focused element.\n- ArrowDown: Moves selection down.\n- ArrowRight: Moves selection right.\n- ArrowUp: Moves selection up.\n- ArrowLeft: Moves selection left."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "switch"
+            },
+            {
+              "name": "tooltip"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-dbc-in"
+            },
+            {
+              "name": "ui-dbc-spin"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-dbc-in",
+              "detail": "260ms var(--ui-dbc-ease) both"
+            },
+            {
+              "name": "ui-dbc-spin",
+              "detail": "900ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "240ms var(--ui-dbc-ease)"
+            },
+            {
+              "name": "visibility",
+              "detail": "0s"
+            },
+            {
+              "name": "visibility",
+              "detail": "0s linear 160ms"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transform: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 560px",
+              "detail": "@container (max-width: 560px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

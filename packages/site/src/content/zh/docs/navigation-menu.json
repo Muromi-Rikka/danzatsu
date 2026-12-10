@@ -1,0 +1,45 @@
+{
+  "slug": "navigation-menu",
+  "related": ["pagination", "popover", "progress", "radio-group"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 站点页头需要共享视口的下拉目的地\n- 链接按产品区域分组，并在悬停时打开\n- 顶层链接中需要标记当前页面"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 目的地是操作而不是页面 – 用 DropdownMenu\n- 清单短且扁平 – 用 Breadcrumb 或普通链接"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n  NavigationMenuViewport,\n} from \"@danzatsu/agent-ui/navigation-menu\";\n\nexport default function Example() {\n  return (\n    <NavigationMenu aria-label=\"Main\">\n      <NavigationMenuList>\n        <NavigationMenuItem value=\"product\">\n          <NavigationMenuTrigger>Product</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <NavigationMenuLink href=\"/agents\">Agents</NavigationMenuLink>\n            <NavigationMenuLink href=\"/runs\">Runs</NavigationMenuLink>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem value=\"docs\">\n          <NavigationMenuLink href=\"/docs\">Docs</NavigationMenuLink>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport />\n    </NavigationMenu>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| children | `ReactNode` |  | 菜单列表与视口。 |\n| NavigationMenuListProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| NavigationMenuListProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| NavigationMenuListProps.children | `ReactNode` |  | 顶层菜单项。 |\n| NavigationMenuItemProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| NavigationMenuItemProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| NavigationMenuItemProps.children | `ReactNode` |  | 该项的链接或触发器与内容。 |\n| NavigationMenuTriggerProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| NavigationMenuTriggerProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| NavigationMenuTriggerProps.children | `ReactNode` |  | 触发器显示的文字。 |\n| NavigationMenuContentProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| NavigationMenuContentProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| NavigationMenuContentProps.children | `ReactNode` |  | 该项打开后显示的面板内容。 |\n| NavigationMenuLinkProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| NavigationMenuLinkProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| NavigationMenuLinkProps.children | `ReactNode` |  | 链接显示的文字。 |\n| NavigationMenuIndicatorProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| NavigationMenuIndicatorProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| NavigationMenuViewportProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| NavigationMenuViewportProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "200ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

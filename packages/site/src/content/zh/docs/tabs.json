@@ -1,0 +1,49 @@
+{
+  "slug": "tabs",
+  "related": ["textarea", "toast", "toggle", "toggle-group"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 同一对象的不同分区在原地切换，不离开页面\n- 两到五个短标签共用一个面板区域\n- line 变体适合放在页面标题下方"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 多个分区需要同时展开 – 用 Accordion\n- 目的地超过五六个 – 用 NavigationMenu"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from \"@danzatsu/agent-ui/tabs\";\n\nexport default function Example() {\n  return (\n    <Tabs defaultValue=\"overview\">\n      <TabsList aria-label=\"Project sections\">\n        <TabsTrigger value=\"overview\">Overview</TabsTrigger>\n        <TabsTrigger value=\"activity\">Activity</TabsTrigger>\n        <TabsTrigger value=\"settings\">Settings</TabsTrigger>\n      </TabsList>\n      <TabsContent value=\"overview\">The agent reads the repository and plans its run.</TabsContent>\n      <TabsContent value=\"activity\">Twelve tool calls, two retries and one approval.</TabsContent>\n      <TabsContent value=\"settings\">Model, budget and approval gates for this project.</TabsContent>\n    </Tabs>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| children | `ReactNode` |  | 标签栏与各面板。 |\n| TabsListProps.variant | `TabsListVariant` |  | 标签栏样式，渲染为 data-variant：default 或 line；默认 default。 |\n| TabsListProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| TabsListProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| TabsListProps.children | `ReactNode` |  | 标签按钮。 |\n| TabsTriggerProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| TabsTriggerProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| TabsTriggerProps.children | `ReactNode` |  | 标签显示的文字。 |\n| TabsContentProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| TabsContentProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| TabsContentProps.children | `ReactNode` |  | 选中该标签时显示的内容。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

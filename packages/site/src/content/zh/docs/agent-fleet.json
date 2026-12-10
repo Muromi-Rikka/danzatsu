@@ -1,0 +1,214 @@
+{
+  "slug": "agent-fleet",
+  "related": ["agent-crew", "agent-org-chart", "root-cause-tree", "decision-tree"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 多个 Agent 同时工作——一次发布、客服队列、一次上线——每个还带自己的子 Agent\n- 一眼看出谁需要你、谁失败了、整个集群花了多少，而不用把每棵树都展开\n- 仪表盘上的集群总览：一棵树展开，其余折成一张卡片"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 一次运行只有一个主 Agent——用 Agent Tree\n- 要看事情按时间发生的顺序——用 Agent Lanes\n- 要自己把任务派给 Agent——用 Delegate Board"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { AgentFleet, PoolMark, type PoolAgent } from \"@danzatsu/agent-ui-blocks/agent-fleet\";\n\nconst NOW = Date.now();\nconst MINUTE = 60_000;\n\nconst POOL: PoolAgent[] = [\n  {\n    id: \"launch\",\n    name: \"Launch lead\",\n    model: \"Claude Opus 5.5\",\n    avatar: <PoolMark name=\"claude\" />,\n    tools: [\"slack\", \"notion\", \"github\"],\n    task: \"Launch the new pricing page by Friday\",\n    status: \"running\",\n    cost: 0.42,\n    started: NOW - 14 * MINUTE,\n    steps: [\n      { title: \"Read the brief from Notion\", tool: \"notion\", status: \"done\", took: 8_000 },\n      { title: \"Split the work across four agents\", tool: \"slack\", status: \"done\", took: 5_000 },\n      { title: \"Watch the build and the copy\", tool: \"github\", status: \"running\" },\n    ],\n    children: [\n      {\n        id: \"copy\",\n        name: \"Writer\",\n        model: \"DeepSeek V4\",\n        avatar: <PoolMark name=\"deepseek\" />,\n        tools: [\"notion\", \"figma\"],\n        task: \"Write the copy for the three plans\",\n        status: \"waiting\",\n        cost: 0.18,\n        started: NOW - 12 * MINUTE,\n        ask: \"Formal or friendly plan names? The friendly drafts are in Notion – approve to go with those.\",\n        steps: [\n          {\n            title: \"Draft names and taglines for the plans\",\n            tool: \"notion\",\n            status: \"done\",\n            took: 142_000,\n          },\n          {\n            title: \"Fit the copy into the Figma layout\",\n            tool: \"figma\",\n            status: \"done\",\n            took: 205_000,\n          },\n          { title: \"Ask: formal or friendly plan names?\", tool: \"slack\", status: \"waiting\" },\n        ],\n      },\n      {\n        id: \"build\",\n        name: \"Coder\",\n        model: \"GPT-6 Sol\",\n        avatar: <PoolMark name=\"openai\" />,\n        tools: [\"github\", \"stripe\", \"figma\"],\n        task: \"Build the page and wire up checkout\",\n        status: \"running\",\n        cost: 0.64,\n        started: NOW - 11 * MINUTE,\n        steps: [\n          {\n            title: \"Build the page from the Figma frames\",\n            tool: \"figma\",\n            status: \"done\",\n            took: 248_000,\n          },\n          {\n            title: \"Create the three prices in Stripe\",\n            tool: \"stripe\",\n            status: \"done\",\n            took: 61_000,\n          },\n          { title: \"Wire the checkout buttons\", tool: \"github\", status: \"running\" },\n        ],\n        children: [\n          {\n            id: \"tests\",\n            name: \"Tester\",\n            model: \"Qwen 4 Flash\",\n            avatar: <PoolMark name=\"qwen\" />,\n            tools: [\"github\", \"stripe\"],\n            task: \"Run the checkout tests\",\n            status: \"running\",\n            cost: 0.07,\n            started: NOW - 3 * MINUTE,\n            steps: [\n              { title: \"Write 14 checkout tests\", tool: \"github\", status: \"done\", took: 92_000 },\n              { title: \"Run them against Stripe test mode\", tool: \"stripe\", status: \"running\" },\n            ],\n          },\n        ],\n      },\n    ],\n  },\n  {\n    id: \"support\",\n    name: \"Support lead\",\n    model: \"DeepSeek V4\",\n    avatar: <PoolMark name=\"deepseek\" />,\n    tools: [\"zapier\", \"slack\"],\n    task: \"Answer the 48 open tickets in the queue\",\n    status: \"running\",\n    cost: 0.12,\n    started: NOW - 26 * MINUTE,\n    steps: [\n      { title: \"Read the 48 new tickets\", tool: \"zapier\", status: \"done\", took: 64_000 },\n      { title: \"Route 19 to billing, 11 to bugs\", tool: \"slack\", status: \"done\", took: 37_000 },\n      { title: \"Watch the billing replies\", tool: \"stripe\", status: \"running\" },\n    ],\n    children: [\n      {\n        id: \"billing\",\n        name: \"Billing\",\n        model: \"DeepSeek V4\",\n        avatar: <PoolMark name=\"deepseek\" />,\n        tools: [\"stripe\", \"zapier\"],\n        task: \"Reply to 19 questions about invoices\",\n        status: \"running\",\n        cost: 0.38,\n        started: NOW - 20 * MINUTE,\n        steps: [\n          { title: \"Look up 19 invoices in Stripe\", tool: \"stripe\", status: \"done\", took: 142_000 },\n          { title: \"Refund 3 double charges\", tool: \"stripe\", status: \"done\", took: 58_000 },\n          { title: \"Reply to the last 7 tickets\", tool: \"zapier\", status: \"running\" },\n        ],\n      },\n    ],\n  },\n  {\n    id: \"release\",\n    name: \"Release manager\",\n    model: \"GPT-6 Sol\",\n    avatar: <PoolMark name=\"openai\" />,\n    tools: [\"github\", \"slack\"],\n    task: \"Ship version 2.4 to the App Store\",\n    status: \"running\",\n    cost: 0.27,\n    started: NOW - 38 * MINUTE,\n    steps: [\n      {\n        title: \"Write the release notes from 42 commits\",\n        tool: \"github\",\n        status: \"done\",\n        took: 71_000,\n      },\n      { title: \"Sign and upload the iOS build\", tool: \"github\", status: \"failed\", took: 4_000 },\n    ],\n    children: [\n      {\n        id: \"ios\",\n        name: \"iOS build\",\n        model: \"Qwen 4 Flash\",\n        avatar: <PoolMark name=\"qwen\" />,\n        tools: [\"github\"],\n        task: \"Sign and upload the iOS build\",\n        status: \"failed\",\n        cost: 0.06,\n        started: NOW - 32 * MINUTE,\n        ended: NOW - 29 * MINUTE,\n        error:\n          \"The signing certificate expired yesterday. A new one is in the keychain – retry to sign with it.\",\n        steps: [\n          { title: \"Build the release archive\", tool: \"github\", status: \"done\", took: 132_000 },\n          {\n            title: \"Sign it – the certificate expired\",\n            tool: \"github\",\n            status: \"failed\",\n            took: 4_000,\n          },\n        ],\n      },\n    ],\n  },\n];\n\nconst attention = (agent: PoolAgent): boolean =>\n  agent.status === \"waiting\" || (agent.children ?? []).some(attention);\n\nexport default function Example() {\n  const [open, setOpen] = useState<string | null>(() => POOL.find(attention)?.id ?? null);\n\n  return (\n    <AgentFleet\n      title=\"Fleet\"\n      agents={POOL}\n      open={open}\n      onOpenChange={setOpen}\n      renderCost={(amount) => `$${amount < 10 ? amount.toFixed(2) : Math.round(amount)}`}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| agents | `readonly PoolAgent[]` |  | Agent。 |\n| open | `string \\| null` |  | 展开状态。 |\n| defaultOpen | `string \\| null` |  | 初始展开状态。 |\n| onOpenChange | `(id: string \\| null) => void` |  | 展开变更 的处理函数。 |\n| onResolve | `(agent: PoolAgent, action: PoolResolveAction) => void` |  | 解决 的处理函数。 |\n| onSelect | `(agent: PoolAgent) => void` |  | 选择 的处理函数。 |\n| now | `number` |  | 以毫秒计的时钟。 |\n| renderCost | `(amount: number) => string` |  | 格式化成本。 |\n| title | `string` | `\"Agents\"` | 标题文本。 |\n| highlight | `string` |  | 高亮。 |\n| className | `string` |  | 额外类名。 |\n| PoolStep.title | `string` |  | 标题文本。 |\n| PoolStep.status | `PoolStepStatus` |  | 状态。 |\n| PoolStep.tool | `string` |  | 工具。 |\n| PoolStep.took | `number` |  | 耗时。 |\n| PoolAgent.id | `string` |  | id。 |\n| PoolAgent.name | `string` |  | 名称。 |\n| PoolAgent.task | `string` |  | 任务。 |\n| PoolAgent.model | `string` |  | 模型。 |\n| PoolAgent.avatar | `ReactNode` |  | 头像。 |\n| PoolAgent.tools | `readonly string[]` |  | 工具。 |\n| PoolAgent.status | `PoolStatus` |  | 状态。 |\n| PoolAgent.steps | `readonly PoolStep[]` |  | 步骤。 |\n| PoolAgent.cost | `number` |  | 成本。 |\n| PoolAgent.started | `number` |  | 已开始。 |\n| PoolAgent.ended | `number` |  | 已结束。 |\n| PoolAgent.ask | `string` |  | 询问。 |\n| PoolAgent.error | `string` |  | 错误。 |\n| PoolAgent.children | `readonly PoolAgent[]` |  | 内部内容。 |\n| Phrase.text | `string` |  | 文本。 |\n| Phrase.kind | `PhraseKind` |  | 类型。 |\n| CostProps.agent | `PoolAgent` |  | Agent。 |\n| CostProps.now | `number` |  | 以毫秒计的时钟。 |\n| CostProps.renderCost | `(amount: number) => string` |  | 格式化成本。 |\n| SubCardProps.agent | `PoolAgent` |  | Agent。 |\n| SubCardProps.now | `number` |  | 以毫秒计的时钟。 |\n| SubCardProps.renderCost | `(amount: number) => string` |  | 格式化成本。 |\n| SubCardProps.leaving | `boolean` |  | 是否离开中。 |\n| SubCardProps.faded | `string \\| undefined` |  | 淡出。 |\n| SubCardProps.delay | `number` |  | 延迟。 |\n| SubCardProps.windowId | `string \\| null` |  | 窗口 id。 |\n| SubCardProps.keyboardOpen | `boolean` |  | 是否键盘打开。 |\n| SubCardProps.onOpenWindow | `(agent: PoolAgent, keyboard: boolean, force?: boolean) => void` |  | 打开窗口 的处理函数。 |\n| SubCardProps.onResolve | `(agent: PoolAgent, action: PoolResolveAction) => void` |  | 解决 的处理函数。 |\n| SubCardProps.onSelect | `(agent: PoolAgent) => void` |  | 选择 的处理函数。 |\n| SubCardProps.register | `(id: string, element: HTMLDivElement \\| null) => void` |  | 登记。 |\n| HangProps.agent | `PoolAgent` |  | Agent。 |\n| HangProps.now | `number` |  | 以毫秒计的时钟。 |\n| HangProps.renderCost | `(amount: number) => string` |  | 格式化成本。 |\n| HangProps.leaving | `boolean` |  | 是否离开中。 |\n| HangProps.fadedOf | `(id: string) => string \\| undefined` |  | 淡出程度。 |\n| HangProps.enteringDelayOf | `(id: string) => number` |  | 进入延迟。 |\n| HangProps.leavingDelayOf | `(id: string) => number` |  | 离开延迟。 |\n| HangProps.windowId | `string \\| null` |  | 窗口 id。 |\n| HangProps.keyboardOpen | `boolean` |  | 是否键盘打开。 |\n| HangProps.onOpenWindow | `(agent: PoolAgent, keyboard: boolean, force?: boolean) => void` |  | 打开窗口 的处理函数。 |\n| HangProps.onResolve | `(agent: PoolAgent, action: PoolResolveAction) => void` |  | 解决 的处理函数。 |\n| HangProps.onSelect | `(agent: PoolAgent) => void` |  | 选择 的处理函数。 |\n| HangProps.register | `(id: string, element: HTMLDivElement \\| null) => void` |  | 登记。 |\n| BranchProps.agent | `PoolAgent` |  | Agent。 |\n| BranchProps.exit | `number` |  | 退出。 |\n| BranchProps.leaving | `boolean` |  | 是否离开中。 |\n| BranchProps.now | `number` |  | 以毫秒计的时钟。 |\n| BranchProps.renderCost | `(amount: number) => string` |  | 格式化成本。 |\n| BranchProps.treeId | `string` |  | 树 id。 |\n| BranchProps.fadedOf | `(id: string) => string \\| undefined` |  | 淡出程度。 |\n| BranchProps.enteringDelayOf | `(id: string) => number` |  | 进入延迟。 |\n| BranchProps.leavingDelayOf | `(id: string) => number` |  | 离开延迟。 |\n| BranchProps.windowId | `string \\| null` |  | 窗口 id。 |\n| BranchProps.keyboardOpen | `boolean` |  | 是否键盘打开。 |\n| BranchProps.onOpenWindow | `(agent: PoolAgent, keyboard: boolean, force?: boolean) => void` |  | 打开窗口 的处理函数。 |\n| BranchProps.onResolve | `(agent: PoolAgent, action: PoolResolveAction) => void` |  | 解决 的处理函数。 |\n| BranchProps.onSelect | `(agent: PoolAgent) => void` |  | 选择 的处理函数。 |\n| BranchProps.register | `(id: string, element: HTMLDivElement \\| null) => void` |  | 登记。 |\n| BranchProps.branchRef | `(element: HTMLDivElement \\| null) => void` |  | 分支 ref。 |\n| Link.id | `string` |  | id。 |\n| Link.d | `string` |  | d。 |\n| Link.muted | `boolean` |  | 是否弱化。 |\n| Dot.id | `string` |  | id。 |\n| Dot.at | `readonly [number, number]` |  | 时间点。 |\n| Dot.muted | `boolean` |  | 是否弱化。 |\n| Geometry.key | `string \\| null` |  | 键。 |\n| Geometry.links | `Link[]` |  | 链接。 |\n| Geometry.dots | `Dot[]` |  | 圆点。 |\n| Geometry.w | `number` |  | w。 |\n| Geometry.h | `number` |  | h。 |\n| DelayBook.key | `string \\| null` |  | 键。 |\n| DelayBook.values | `Map<string, number>` |  | 值。 |\n| DelayBook.settled | `boolean` |  | 是否已稳定。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Enter: 激活当前聚焦的元素。\n- ArrowDown: 向下移动选择。\n- ArrowUp: 向上移动选择。\n- Home: 跳到第一项。\n- End: 跳到最后一项。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "group"
+            },
+            {
+              "name": "tree"
+            },
+            {
+              "name": "treeitem"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-agfc-close"
+            },
+            {
+              "name": "ui-agfc-draw"
+            },
+            {
+              "name": "ui-agfc-drop"
+            },
+            {
+              "name": "ui-agfc-fade-in"
+            },
+            {
+              "name": "ui-agfc-fade-out"
+            },
+            {
+              "name": "ui-agfc-leave"
+            },
+            {
+              "name": "ui-agfc-open"
+            },
+            {
+              "name": "ui-agfc-retract"
+            },
+            {
+              "name": "ui-agfc-rise"
+            },
+            {
+              "name": "ui-agfc-shine"
+            },
+            {
+              "name": "ui-agfc-spin"
+            },
+            {
+              "name": "ui-agfc-step"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-agfc-close",
+              "detail": "var(--ui-agfc-exit, 300ms) var(--ui-agfc-ease) forwards"
+            },
+            {
+              "name": "ui-agfc-draw",
+              "detail": "420ms var(--ui-agfc-ease) both"
+            },
+            {
+              "name": "ui-agfc-drop",
+              "detail": "220ms var(--ui-agfc-ease) both"
+            },
+            {
+              "name": "ui-agfc-fade-in",
+              "detail": "200ms ease both"
+            },
+            {
+              "name": "ui-agfc-fade-in",
+              "detail": "240ms ease both"
+            },
+            {
+              "name": "ui-agfc-fade-out",
+              "detail": "220ms ease both"
+            },
+            {
+              "name": "ui-agfc-leave",
+              "detail": "220ms var(--ui-agfc-ease) both"
+            },
+            {
+              "name": "ui-agfc-open",
+              "detail": "360ms var(--ui-agfc-ease) both"
+            },
+            {
+              "name": "ui-agfc-retract",
+              "detail": "220ms var(--ui-agfc-ease) both"
+            },
+            {
+              "name": "ui-agfc-rise",
+              "detail": "360ms var(--ui-agfc-ease) both"
+            },
+            {
+              "name": "ui-agfc-shine",
+              "detail": "1100ms linear infinite"
+            },
+            {
+              "name": "ui-agfc-spin",
+              "detail": "900ms linear infinite"
+            },
+            {
+              "name": "ui-agfc-step",
+              "detail": "260ms var(--ui-agfc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "320ms var(--ui-agfc-ease)"
+            },
+            {
+              "name": "stroke",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "stroke-dashoffset",
+              "detail": "600ms var(--ui-agfc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "stroke-dashoffset: 0"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

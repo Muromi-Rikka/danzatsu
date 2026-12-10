@@ -1,0 +1,204 @@
+{
+  "slug": "tool-call-card",
+  "related": ["running-now", "agent-trail", "agent-plan", "agent-steering"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A tool or function call in an agent chat or run log: what was called, with what, and what came back\n- Several calls per turn, grouped so the answer is not buried under cards\n- Developer-facing views where the exact arguments or result must be copied to debug"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Plain reasoning with no tool calls – use Thinking State or Thinking Loader\n- End users who never care about JSON – a one-line status and a log hold the details\n- Payloads of megabytes – trim or paginate them; the card renders the whole string"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { ToolCallCard } from \"@danzatsu/agent-ui-blocks/tool-call-card\";\n\nfunction GlobeIcon() {\n  return (\n    <svg viewBox=\"0 0 16 16\" aria-hidden=\"true\">\n      <circle cx=\"8\" cy=\"8\" r=\"6\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.2\" />\n      <path\n        d=\"M2 8h12M8 2c2.2 2 2.2 10 0 12M8 2c-2.2 2-2.2 10 0 12\"\n        fill=\"none\"\n        stroke=\"currentColor\"\n        strokeWidth=\"1.2\"\n      />\n    </svg>\n  );\n}\n\nconst ARGS = { query: \"CRM pricing 2026\", max_results: 5 };\n\nconst RESULT = {\n  results: [\n    {\n      title: \"HubSpot Sales Hub pricing\",\n      url: \"https://www.hubspot.com/pricing/sales\",\n      price_per_seat: 90,\n    },\n    {\n      title: \"Pipedrive plans and pricing\",\n      url: \"https://www.pipedrive.com/en/pricing\",\n      price_per_seat: 49,\n    },\n    { title: \"Attio pricing\", url: \"https://attio.com/pricing\", price_per_seat: 59 },\n    { title: \"Close CRM pricing\", url: \"https://www.close.com/pricing\", price_per_seat: 49 },\n    {\n      title: \"Salesforce Starter Suite\",\n      url: \"https://www.salesforce.com/sales/pricing\",\n      price_per_seat: 25,\n    },\n  ],\n  total: 5,\n  cached: false,\n};\n\nexport default function Example() {\n  const [open, setOpen] = useState(true);\n\n  return (\n    <div style={{ display: \"grid\", gap: 10, width: \"100%\", maxWidth: 480 }}>\n      <ToolCallCard\n        name=\"search_web\"\n        icon={<GlobeIcon />}\n        status=\"success\"\n        summary=\"Searched the web for 'CRM pricing 2026'\"\n        args={ARGS}\n        result={RESULT}\n        duration={1420}\n        open={open}\n        onOpenChange={setOpen}\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| name | `string` |  | The name. |\n| status | `ToolCallStatus` |  | The status. |\n| summary | `ReactNode` |  | The summary. |\n| icon | `ReactNode` |  | The icon. |\n| args | `unknown` |  | The args. |\n| result | `unknown` |  | The result. |\n| error | `string` |  | The error. |\n| startedAt | `number` |  | The started at. |\n| duration | `number` |  | The duration. |\n| defaultOpen | `boolean` | `false` | Initial open. |\n| open | `boolean` |  | Whether open. |\n| onOpenChange | `(open: boolean) => void` |  | Handler for open change. |\n| openOnError | `boolean` | `true` | Whether open on error. |\n| onRetry | `() => void` |  | Handler for retry. |\n| maxCodeHeight | `number` | `220` | The max code height. |\n| className | `string` |  | Extra class names. |\n| ToolCallGroupProps.children | `ReactNode` |  | Content inside. |\n| ToolCallGroupProps.label | `string` |  | The label. |\n| ToolCallGroupProps.runningLabel | `string` |  | The running label. |\n| ToolCallGroupProps.duration | `number` |  | The duration. |\n| ToolCallGroupProps.defaultOpen | `boolean` |  | Initial open. |\n| ToolCallGroupProps.open | `boolean` |  | Whether open. |\n| ToolCallGroupProps.onOpenChange | `(open: boolean) => void` |  | Handler for open change. |\n| ToolCallGroupProps.className | `string` |  | Extra class names. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-tclc-draw"
+            },
+            {
+              "name": "ui-tclc-in"
+            },
+            {
+              "name": "ui-tclc-pop"
+            },
+            {
+              "name": "ui-tclc-spin"
+            },
+            {
+              "name": "ui-tclc-sweep"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-tclc-draw",
+              "detail": "360ms var(--ui-tclc-ease) 160ms forwards"
+            },
+            {
+              "name": "ui-tclc-in",
+              "detail": "360ms var(--ui-tclc-ease) both"
+            },
+            {
+              "name": "ui-tclc-pop",
+              "detail": "420ms var(--ui-tclc-ease) both"
+            },
+            {
+              "name": "ui-tclc-pop",
+              "detail": "460ms cubic-bezier(0.34, 1.56, 0.64, 1) both"
+            },
+            {
+              "name": "ui-tclc-spin",
+              "detail": "800ms linear infinite"
+            },
+            {
+              "name": "ui-tclc-sweep",
+              "detail": "1.8s linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "border-radius",
+              "detail": "0ms linear 380ms"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "filter",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "380ms var(--ui-tclc-ease)"
+            },
+            {
+              "name": "max-height",
+              "detail": "420ms var(--ui-tclc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "stroke",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "200ms var(--ui-tclc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "320ms var(--ui-tclc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "360ms var(--ui-tclc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation-delay: 0ms !important"
+            },
+            {
+              "name": "animation-duration: 1ms !important"
+            },
+            {
+              "name": "animation-iteration-count: 1 !important"
+            },
+            {
+              "name": "shine: :after { display: none"
+            },
+            {
+              "name": "stroke-dashoffset: 0"
+            },
+            {
+              "name": "transition-duration: 1ms !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 360px",
+              "detail": "@container (max-width: 360px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            },
+            {
+              "name": "hover",
+              "detail": "@media (hover: hover)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

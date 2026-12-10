@@ -1,0 +1,492 @@
+{
+  "pages": [
+    {
+      "key": "introduction",
+      "path": "/docs",
+      "title": "简介",
+      "lead": "Danzatsu 是什么、组件库如何组织，以及如何阅读一个组件页。",
+      "sections": [
+        {
+          "heading": "Danzatsu 是什么",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "Danzatsu 是一个 React 19 组件库，面向 AI 产品需要的界面：Agent 运行、工具、成本、审批与聊天。"
+            },
+            {
+              "kind": "p",
+              "text": "每个组件是 `packages/agent-ui/src/<slug>/`（基础组件）或 `packages/agent-ui-blocks/src/<slug>/`（复合组件）下的一个目录，包含 `<slug>.tsx`、`<slug>.test.tsx` 与 `index.ts`。样式在 `packages/agent-ui-core/css/<slug>/<slug>.css`，组件按包路径导入，gallery 预览的就是这份源码。"
+            }
+          ]
+        },
+        {
+          "heading": "如何组织",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "`{{components}}` 个组件分成 `{{groups}}` 个分组。"
+            },
+            {
+              "kind": "groups",
+              "columns": ["分组", "组件"]
+            },
+            {
+              "kind": "p",
+              "text": "元数据包是 `@danzatsu/agent-ui-core`。`packages/agent-ui-core/src/manifest.ts` 里的 `AGENT_COMPONENTS` 逐项列出 `slug`、`title`、`exportName`、`summary` 与 `layer`（`primitive` 或 `block`）；`packages/agent-ui/src/manifest.ts` 与 `packages/agent-ui-blocks/src/manifest.ts` 分别为各自组件补上 `load`（一个动态 `import()`）。"
+            }
+          ]
+        },
+        {
+          "heading": "如何阅读组件页",
+          "blocks": [
+            {
+              "kind": "list",
+              "items": [
+                "Preview 与 Code 两个标签页；Code 显示 gallery 的 demo 页源码，不是库源码。",
+                "`R` 重置预览。",
+                "Import 行，带复制按钮。",
+                "Usage 片段。",
+                "Examples，每个都可直接预览。",
+                "API reference 属性表。",
+                "Keyboard 表。",
+                "Accessibility、Motion 与 Responsive 分组。",
+                "末尾的 Related 卡片。"
+              ]
+            },
+            {
+              "kind": "p",
+              "text": "在文本框之外按 `⌘K` 或 `/` 会聚焦侧栏搜索；方向键在结果间移动，Enter 打开。"
+            }
+          ]
+        },
+        {
+          "heading": "设计系统",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "`--dz-*` 调色板驱动全部组件。`/design-system` 有 10 页，全部由 `design-system.css` 与组件 CSS 生成，浅色与深色的值并排显示。"
+            },
+            {
+              "kind": "links",
+              "items": [
+                {
+                  "label": "设计系统",
+                  "href": "/design-system",
+                  "detail": "颜色、字体、圆角、阴影、动效、焦点与图标集。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "下一步",
+          "blocks": [
+            {
+              "kind": "links",
+              "items": [
+                {
+                  "label": "安装",
+                  "href": "/docs/installation",
+                  "detail": "添加整包，或手工复制一个组件。"
+                },
+                {
+                  "label": "主题",
+                  "href": "/docs/theming",
+                  "detail": "调色板与每个组件自身的变量。"
+                },
+                {
+                  "label": "与 AI 一起用",
+                  "href": "/docs/using-with-ai",
+                  "detail": "交给编码 Agent 的材料。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "installation",
+      "path": "/docs/installation",
+      "title": "安装",
+      "lead": "把一个基础组件包或复合组件包加入 React 19 项目。",
+      "sections": [
+        {
+          "heading": "环境要求",
+          "blocks": [
+            {
+              "kind": "list",
+              "items": [
+                "React 19 与 TypeScript。",
+                "能从 TSX 中 import CSS 的构建器，例如 Vite 或 Next。",
+                "不需要 Tailwind、动画库或图标包。",
+                "少数组件自带依赖，见下文「包依赖」。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "添加依赖",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "`@danzatsu/agent-ui` 提供 47 个基础组件，`@danzatsu/agent-ui-blocks` 提供 81 个复合组件；两者与 `@danzatsu/agent-ui-core` 都已发布到 npm。"
+            },
+            {
+              "kind": "code",
+              "language": "json",
+              "filename": "package.json",
+              "code": "{\n  \"dependencies\": {\n    \"@danzatsu/agent-ui\": \"^0.1.0\",\n    \"@danzatsu/agent-ui-blocks\": \"^0.1.0\",\n    \"@danzatsu/agent-ui-core\": \"^0.1.0\"\n  }\n}"
+            },
+            {
+              "kind": "p",
+              "text": "运行 `npm install`。在本仓库的 Bun workspace 里改用 `workspace:*` 引用这些包。"
+            }
+          ]
+        },
+        {
+          "heading": "导入一个组件",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "两个包的 `./*` exports 都映射到 `dist/*/index.js`，每个组件单独导入，没有 barrel 文件。"
+            },
+            {
+              "kind": "code",
+              "language": "tsx",
+              "filename": "CheckoutFix.tsx",
+              "code": "import { Button } from \"@danzatsu/agent-ui/button\";\nimport { AgentTree } from \"@danzatsu/agent-ui-blocks/agent-tree\";\n\n<Button>Retry</Button>;\n<AgentTree root={root} title=\"Checkout fix\" />;"
+            },
+            {
+              "kind": "p",
+              "text": "组件的样式由它自己的 TSX 导入，不需要再手工引入组件 CSS。"
+            }
+          ]
+        },
+        {
+          "heading": "全局样式（可选）",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "`design-system.css` 定义 `--dz-*` 调色板——28 个颜色、2 个字体、3 个圆角、2 个阴影与 1 条缓动——以及深色块。不引入时组件一律用自带 fallback，并保持浅色。"
+            },
+            {
+              "kind": "p",
+              "text": "`tokens.css` 提供 `@layer ui-sdk`、隐藏弹出层的修正、`2px` 焦点环，以及 `prefers-reduced-motion` / `[data-motion=\"off\"]` 开关。"
+            },
+            {
+              "kind": "code",
+              "language": "ts",
+              "filename": "main.tsx",
+              "code": "import \"@danzatsu/agent-ui-core/tokens.css\";\nimport \"@danzatsu/agent-ui-core/design-system.css\";"
+            }
+          ]
+        },
+        {
+          "heading": "包依赖",
+          "blocks": [
+            {
+              "kind": "table",
+              "columns": ["组件", "额外依赖"],
+              "rows": [
+                [
+                  "`code-block`",
+                  "`shiki`, `@shikijs/langs`, `@shikijs/themes`, `@shikijs/transformers`"
+                ],
+                [
+                  "`agent-queue`, `agent-recap`, `delegate-board`, `inline-diff`",
+                  "`@ui-sdk/core`, `@ui-sdk/react`"
+                ],
+                ["每个组件", "`react`, `react-dom`（peer）"]
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "手工复制一个组件",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "基础组件从 `@danzatsu/agent-ui-core/lib` 引入共享辅助函数；复合组件还会用到各自包的 `../lib/css`、`../lib/now`、`../lib/use-change` 与 `../lib/model-marks`。复制组件目录时，把它用到的 `src/lib/` 文件与 `@danzatsu/agent-ui-core/css/<slug>/<slug>.css` 样式一起带走。"
+            },
+            {
+              "kind": "p",
+              "text": "`packages/agent-ui/src/manifest.ts` 索引 47 个基础组件；`packages/agent-ui-blocks/src/manifest.ts` 索引 81 个复合组件。"
+            }
+          ]
+        },
+        {
+          "heading": "接下来",
+          "blocks": [
+            {
+              "kind": "links",
+              "items": [
+                {
+                  "label": "主题",
+                  "href": "/docs/theming",
+                  "detail": "修改调色板与单个组件的变量。"
+                },
+                {
+                  "label": "与 AI 一起用",
+                  "href": "/docs/using-with-ai",
+                  "detail": "清单、导入语句与要交出去的文件。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "theming",
+      "path": "/docs/theming",
+      "title": "主题",
+      "lead": "修改调色板与组件自身的变量，覆盖浅色与深色。",
+      "sections": [
+        {
+          "heading": "令牌",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "`--dz-*` 分 6 组——文本、表面、边框、动作、状态与九色调色板——外加字体、圆角、阴影与动效。"
+            },
+            {
+              "kind": "table",
+              "columns": ["分组", "令牌", "值"],
+              "rows": [
+                ["文本", "`--dz-ink`, `--dz-muted`, `--dz-placeholder`", "颜色"],
+                ["表面", "`--dz-surface`, `--dz-subtle`, `--dz-overlay`", "颜色"],
+                ["边框", "`--dz-border`, `--dz-border-strong`", "颜色"],
+                ["动作", "`--dz-primary`, `--dz-on-primary`, `--dz-focus`", "颜色"],
+                [
+                  "状态",
+                  "`--dz-danger`, `--dz-warning`, `--dz-success`, `--dz-info` 及各自的 `-soft`",
+                  "颜色"
+                ],
+                [
+                  "调色板",
+                  "`--dz-blue`, `--dz-green`, `--dz-amber`, `--dz-orange`, `--dz-red`, `--dz-pink`, `--dz-purple`, `--dz-teal`, `--dz-cyan`",
+                  "颜色"
+                ],
+                ["字体", "`--dz-font`, `--dz-font-mono`", "字体"],
+                ["圆角", "`--dz-radius-sm`, `--dz-radius`, `--dz-radius-lg`", "圆角"],
+                ["阴影", "`--dz-shadow-card`, `--dz-shadow-popover`", "阴影"],
+                ["动效", "`--dz-ease`", "动效"]
+              ]
+            },
+            {
+              "kind": "links",
+              "items": [
+                { "label": "颜色", "href": "/design-system/colors" },
+                { "label": "字体", "href": "/design-system/typography" },
+                { "label": "圆角", "href": "/design-system/radius" },
+                { "label": "阴影", "href": "/design-system/shadows" },
+                { "label": "动效", "href": "/design-system/motion" }
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "深色模式",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "深色块由 `:is(.dark, [data-theme=\"dark\"])` 选中。把 class 或属性放在祖先上，通常是 `<html>`，整棵子树随之切换；gallery 用的是 `data-theme`。"
+            },
+            {
+              "kind": "code",
+              "language": "css",
+              "filename": "globals.css",
+              "code": ":root {\n  --dz-primary: #4f46e5;\n  --dz-focus: rgba(79, 70, 229, 0.6);\n}\n\n.dark {\n  --dz-primary: #a5b4fc;\n  --dz-on-primary: #1e1b4b;\n}"
+            }
+          ]
+        },
+        {
+          "heading": "组件变量",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "每个组件在自己的根 class 上用短前缀声明变量，从 `--dz-*` 取值并带 fallback。以 Chat Composer 的 `.ui-ccc` 为例：`--ui-ccc-card: var(--dz-surface, #ffffff);`、`--ui-ccc-ink: var(--dz-ink, rgba(0, 0, 0, 0.88));`、`--ui-ccc-line: var(--dz-border, rgba(0, 0, 0, 0.06));`。完整列表在组件 CSS 顶部。"
+            },
+            {
+              "kind": "code",
+              "language": "css",
+              "code": "--ui-ccc-ink: var(--dz-ink, rgba(0, 0, 0, 0.88));"
+            }
+          ]
+        },
+        {
+          "heading": "覆盖单个组件",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "在组件 class 前再加一层选择器，覆盖结果就不受样式表顺序影响。深色值单独写。"
+            },
+            {
+              "kind": "code",
+              "language": "css",
+              "code": "body .ui-ccc {\n  --ui-ccc-ink: #1e1b4b;\n  --ui-ccc-accent: #4f46e5;\n}\n\n.dark .ui-ccc {\n  --ui-ccc-tray: #19191b;\n  --ui-ccc-ink: #ededed;\n}"
+            }
+          ]
+        },
+        {
+          "heading": "字体、圆角与动效",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "字体、圆角与动效令牌同理：在容器上覆盖 `--dz-font`、`--dz-radius` 或 `--dz-ease`，下方全部跟随。动效还会被 `prefers-reduced-motion` 与 `[data-motion=\"off\"]` 关掉，见「可访问性」。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "accessibility",
+      "path": "/docs/accessibility",
+      "title": "可访问性",
+      "lead": "键盘支持、焦点处理与减少动效。",
+      "sections": [
+        {
+          "heading": "原则",
+          "blocks": [
+            {
+              "kind": "list",
+              "items": [
+                "原生元素优先：button 就是 button。",
+                "焦点环只在 `:focus-visible` 出现。",
+                "每个控件都有可访问名称；纯图标按钮带 `aria-label`。",
+                "状态变化用 `aria-live=\"polite\"` 播报。",
+                "颜色从不单独承载状态；badge 或文字会把同一件事说清楚。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "焦点",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "`tokens.css` 只定义一套环——`outline: 2px solid rgba(0, 96, 226, 0.7); outline-offset: 2px;`——组件不再自己画。"
+            },
+            {
+              "kind": "code",
+              "language": "css",
+              "code": "outline: 2px solid rgba(0, 96, 226, 0.7);\noutline-offset: 2px;"
+            },
+            {
+              "kind": "links",
+              "items": [{ "label": "焦点令牌", "href": "/design-system/focus" }]
+            }
+          ]
+        },
+        {
+          "heading": "键盘",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "每个组件页的 Keyboard 表是权威。整库遵循同样的习惯：Tab 移动焦点，Enter 或 Space 激活，Escape 关闭，方向键在组合控件内移动，Home 或 End 跳到首项或末项。"
+            }
+          ]
+        },
+        {
+          "heading": "减少动效",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "在 `@media (prefers-reduced-motion: reduce)` 下，animation 与 transition 时长压到 `0.01ms`，循环只跑一次，`scroll-behavior` 变为 `auto`。祖先加 `data-motion=\"off\"` 效果相同。状态变化仍会落地，只有位移消失。"
+            },
+            {
+              "kind": "code",
+              "language": "css",
+              "code": "animation-duration: 0.01ms !important;\nanimation-iteration-count: 1 !important;\ntransition-duration: 0.01ms !important;"
+            }
+          ]
+        },
+        {
+          "heading": "隐藏的弹出层",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "`@layer ui-sdk` 里的一条规则让关闭的弹出层保持关闭：`:where([data-slot][hidden]:not([hidden=\"until-found\"])) { display: none !important; }`。组件自己的 `display` 规则无法把它重新显示出来。"
+            }
+          ]
+        },
+        {
+          "heading": "屏幕阅读器",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "组件用 `aria-current=\"step\"`、`aria-expanded` 与 `aria-live` 表达状态；每个组件页的 Accessibility 分组列出具体属性。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "using-with-ai",
+      "path": "/docs/using-with-ai",
+      "title": "与 AI 一起用",
+      "lead": "把清单、导入语句与组件自身的文件交给编码 Agent。",
+      "sections": [
+        {
+          "heading": "把组件清单交给 Agent",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "`packages/agent-ui-core/src/manifest.ts` 里的 `AGENT_COMPONENTS` 是元数据索引；每项带 `slug`、`title`、`exportName`、`summary` 与 `layer`（`primitive` 或 `block`），`packages/agent-ui/src/manifest.ts` 与 `packages/agent-ui-blocks/src/manifest.ts` 分别为各自组件补上 `load`。"
+            },
+            {
+              "kind": "code",
+              "language": "ts",
+              "filename": "pick-component.ts",
+              "code": "import { AGENT_COMPONENTS } from \"@danzatsu/agent-ui-core/manifest\";\n\nconst entry = AGENT_COMPONENTS.find((item) => item.slug === \"agent-tree\");"
+            }
+          ]
+        },
+        {
+          "heading": "交付什么",
+          "blocks": [
+            {
+              "kind": "list",
+              "items": [
+                "组件目录——基础组件是 `packages/agent-ui/src/<slug>/`，复合组件是 `packages/agent-ui-blocks/src/<slug>/`——以及它的样式 `packages/agent-ui-core/css/<slug>/<slug>.css`。",
+                "导入语句。",
+                "页面上的 Usage 片段。",
+                "API reference 表。",
+                "同目录的 `<slug>.test.tsx`，它是行为契约。"
+              ]
+            }
+          ]
+        },
+        {
+          "heading": "站内提示词",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "组件页的 PromptBar 会复制组件说明、导入语句与 Usage 片段，然后在 Claude、ChatGPT/Codex、Cursor 或 v0 中打开。Code 标签显示 demo 页源码，不是库源码；“Copy the source code” 复制的也是 demo 页。"
+            }
+          ]
+        },
+        {
+          "heading": "示例提示词",
+          "blocks": [
+            {
+              "kind": "code",
+              "language": "text",
+              "code": "在我的 React 19 项目里使用 @danzatsu/agent-ui-blocks/agent-tree。\n保持它的样式与动效不变；只调整内容与属性。\n修改前先读 packages/agent-ui-blocks/src/agent-tree/agent-tree.tsx 与 packages/agent-ui-core/css/agent-tree/agent-tree.css。"
+            }
+          ]
+        },
+        {
+          "heading": "没有服务器或注册表",
+          "blocks": [
+            {
+              "kind": "p",
+              "text": "没有 MCP server 或 skill 包可配置。组件通过 npm 安装；清单与每个组件目录就是接口。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

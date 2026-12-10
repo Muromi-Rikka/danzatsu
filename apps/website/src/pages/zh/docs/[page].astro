@@ -1,0 +1,18 @@
+---
+import SiteLayout from "@danzatsu/site/astro/SiteLayout";
+import SiteIsland from "@danzatsu/site/astro/SiteIsland";
+import { guideKeys, guideTitle } from "@danzatsu/site/routes";
+
+export function getStaticPaths() {
+  return guideKeys("zh").map((key) => ({
+    params: { page: key },
+    props: { title: guideTitle("zh", key) },
+  }));
+}
+
+const { title } = Astro.props as { title: string };
+---
+
+<SiteLayout locale="zh" title={title}>
+  <SiteIsland client:only="react" locale="zh" />
+</SiteLayout>

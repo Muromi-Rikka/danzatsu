@@ -1,0 +1,246 @@
+{
+  "slug": "memory-graph",
+  "related": ["memory-panel", "token-flow", "tool-access-map", "reasoning-summary"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 展示助手或 Agent 对用户及其工作知道什么，以及每条的来源——文件、聊天、邮件\n- 展示 Agent 能触达哪些工具、能用它们做什么、此刻在用哪个\n- 让人管理这些：关掉一条记忆或一个工具、忘掉记忆、放入文件或连接工具"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 带分类与撤销的平铺可编辑记忆列表——用 Memory Panel\n- 一次运行的上下文窗口构成——用 Context Map\n- 一次运行里 Agent 碰过的每个工具及其调用——用 Tool Access Map"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport { MemoryGraph, type Memory, type MemoryTool } from \"@danzatsu/agent-ui-blocks/memory-graph\";\n\nconst MINUTE = 60_000;\nconst NOW = Date.now();\n\nconst Mark = ({ color }: { color: string }) => (\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <circle cx=\"12\" cy=\"12\" r=\"9\" fill={color} />\n  </svg>\n);\n\nconst AGENT = {\n  id: \"assistant\",\n  name: \"Assistant\",\n  subtitle: \"Personal assistant\",\n  logo: <Mark color=\"#7c3aed\" />,\n};\n\nconst MEMORIES: Memory[] = [\n  {\n    id: \"f1\",\n    tag: \"Preference\",\n    text: \"Prefers short answers\",\n    artifact: { name: \"Chat · Feedback\", kind: \"chat\" },\n    source: \"You asked for it twice\",\n    learned: NOW - 9 * MINUTE,\n    uses: 63,\n  },\n  {\n    id: \"y1\",\n    tag: \"About you\",\n    text: \"Product designer at Lumen\",\n    artifact: { name: \"maya-cv.pdf\" },\n    source: \"From your profile\",\n    learned: NOW - 12 * MINUTE,\n    uses: 41,\n  },\n  {\n    id: \"p1\",\n    tag: \"Project\",\n    text: \"Redesign ships Dec 4\",\n    artifact: { name: \"kickoff-notes.docx\" },\n    via: \"notion\",\n    source: \"From the kickoff notes\",\n    learned: NOW - 6 * MINUTE,\n    uses: 17,\n  },\n  {\n    id: \"p5\",\n    tag: \"Project\",\n    text: \"Q4 design budget €48k\",\n    artifact: { name: \"budget-q4.xlsx\" },\n    related: [\"p1\"],\n    source: \"From the budget sheet\",\n    learned: NOW - 2 * MINUTE,\n    uses: 5,\n  },\n];\n\nconst TOOLS: MemoryTool[] = [\n  {\n    id: \"github\",\n    name: \"GitHub\",\n    logo: <Mark color=\"#24292f\" />,\n    access: \"Read & write\",\n    scope: \"lumen/web\",\n    note: \"Opened PR #482\",\n    used: NOW - 42 * MINUTE,\n    calls: 318,\n  },\n  {\n    id: \"linear\",\n    name: \"Linear\",\n    logo: <Mark color=\"#5E6AD2\" />,\n    access: \"Read\",\n    scope: \"Redesign\",\n    note: \"Listed the redesign issues\",\n    used: NOW - 180 * MINUTE,\n    calls: 96,\n  },\n  {\n    id: \"notion\",\n    name: \"Notion\",\n    logo: <Mark color=\"#111\" />,\n    access: \"Read\",\n    scope: \"Design wiki\",\n    note: \"Read the standup notes\",\n    used: NOW - 1560 * MINUTE,\n    calls: 71,\n  },\n  {\n    id: \"figma\",\n    name: \"Figma\",\n    logo: <Mark color=\"#0ACF83\" />,\n    access: \"Read\",\n    scope: \"Lumen files\",\n    note: \"Looked at the latest drafts\",\n    used: NOW - 300 * MINUTE,\n    calls: 44,\n  },\n];\n\nconst BEATS: Array<{ using: string[]; recalling: string[] }> = [\n  { using: [\"github\"], recalling: [] },\n  { using: [\"linear\"], recalling: [\"f1\"] },\n  { using: [\"figma\"], recalling: [\"p1\"] },\n  { using: [], recalling: [\"p1\", \"p5\"] },\n];\n\nexport default function Example() {\n  const [beat, setBeat] = useState(0);\n\n  useEffect(() => {\n    const timer = window.setInterval(() => setBeat((value) => (value + 1) % BEATS.length), 1400);\n    return () => window.clearInterval(timer);\n  }, []);\n\n  const current = BEATS[beat] ?? { using: [], recalling: [] };\n\n  return (\n    <MemoryGraph\n      title=\"What Assistant knows and can reach\"\n      agent={AGENT}\n      memories={MEMORIES}\n      tools={TOOLS}\n      using={current.using}\n      recalling={current.recalling}\n      now={NOW}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| agent | `MemoryGraphAgent` |  | Agent。 |\n| memories | `Memory[]` |  | 记忆。 |\n| tools | `MemoryTool[]` |  | 工具。 |\n| using | `string[]` |  | 使用。 |\n| recalling | `string[]` |  | 回忆中。 |\n| onToggle | `(kind: \"memory\" \\| \"tool\", id: string, enabled: boolean) => void` |  | 切换 的处理函数。 |\n| onForget | `(memory: Memory) => void` |  | 遗忘 的处理函数。 |\n| catalog | `MemoryTool[]` |  | 目录。 |\n| onAddTool | `(tool: MemoryTool) => void` |  | 添加工具 的处理函数。 |\n| onAddFiles | `(files: File[]) => void` |  | 添加文件 的处理函数。 |\n| onSelect | `(memory: Memory \\| null) => void` |  | 选择 的处理函数。 |\n| title | `string` |  | 标题文本。 |\n| now | `number` |  | 以毫秒计的时钟。 |\n| renderDate | `(ms: number) => string` |  | 格式化日期。 |\n| className | `string` |  | 额外类名。 |\n| MemoryArtifact.name | `string` |  | 名称。 |\n| MemoryArtifact.kind | `MemoryArtifactKind` |  | 类型。 |\n| MemoryArtifact.logo | `ReactNode` |  | 标识。 |\n| MemoryArtifact.href | `string` |  | href。 |\n| Memory.id | `string` |  | id。 |\n| Memory.text | `string` |  | 文本。 |\n| Memory.source | `string` |  | 来源。 |\n| Memory.tag | `string` |  | 标签。 |\n| Memory.artifact | `MemoryArtifact` |  | 产物。 |\n| Memory.via | `string` |  | 经由。 |\n| Memory.replaces | `string` |  | 替换项。 |\n| Memory.outdated | `boolean` |  | 是否已过期。 |\n| Memory.related | `string[]` |  | 相关。 |\n| Memory.learned | `number` |  | 已学到。 |\n| Memory.uses | `number` |  | 使用次数。 |\n| Memory.disabled | `boolean` |  | 是否已禁用。 |\n| MemoryTool.id | `string` |  | id。 |\n| MemoryTool.name | `string` |  | 名称。 |\n| MemoryTool.logo | `ReactNode` |  | 标识。 |\n| MemoryTool.access | `string` |  | 访问。 |\n| MemoryTool.scope | `string` |  | 范围。 |\n| MemoryTool.note | `string` |  | 备注。 |\n| MemoryTool.used | `number` |  | 已使用。 |\n| MemoryTool.calls | `number` |  | 调用。 |\n| MemoryTool.disabled | `boolean` |  | 是否已禁用。 |\n| MemoryGraphAgent.id | `string` |  | id。 |\n| MemoryGraphAgent.name | `string` |  | 名称。 |\n| MemoryGraphAgent.subtitle | `string` |  | 副标题。 |\n| MemoryGraphAgent.logo | `ReactNode` |  | 标识。 |\n| Flight.key | `string` |  | 键。 |\n| Flight.d | `string` |  | d。 |\n| Flight.to | `string` |  | 目标。 |\n| Flight.id | `string` |  | id。 |\n| Flight.learning | `boolean` |  | 是否学习中。 |\n| Entry.key | `string` |  | 键。 |\n| Entry.side | `Side` |  | 方向。 |\n| Entry.node | `\"memory\" \\| \"tool\" \\| \"more\"` |  | 节点。 |\n| Entry.slot | `number` |  | 插槽。 |\n| Entry.memory | `Memory` |  | 记忆。 |\n| Entry.tool | `MemoryTool` |  | 工具。 |\n| Entry.more | `number` |  | 更多。 |\n| Entry.left | `number` |  | 左侧。 |\n| Entry.top | `number` |  | 顶部。 |\n| Entry.width | `number` |  | 宽度。 |\n| Entry.edge | `\"left\" \\| \"right\" \\| \"top\" \\| \"bottom\"` |  | 边缘。 |\n| Entry.from | `[number, number]` |  | 起点。 |\n| Entry.d | `string` |  | d。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- ArrowLeft: 向左移动选择。\n- ArrowRight: 向右移动选择。\n- Escape: 关闭已打开的面板。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"dialog\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Close"
+            },
+            {
+              "name": "Memory"
+            },
+            {
+              "name": "More"
+            },
+            {
+              "name": "Tools"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-mgc-card"
+            },
+            {
+              "name": "ui-mgc-card-up"
+            },
+            {
+              "name": "ui-mgc-fade"
+            },
+            {
+              "name": "ui-mgc-flow"
+            },
+            {
+              "name": "ui-mgc-gf-color"
+            },
+            {
+              "name": "ui-mgc-gf-light"
+            },
+            {
+              "name": "ui-mgc-got"
+            },
+            {
+              "name": "ui-mgc-pixel"
+            },
+            {
+              "name": "ui-mgc-shine"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-name",
+              "detail": "ui-mgc-card-up"
+            },
+            {
+              "name": "ui-mgc-card",
+              "detail": "180ms var(--ui-mgc-ease) both"
+            },
+            {
+              "name": "ui-mgc-fade",
+              "detail": "200ms ease both"
+            },
+            {
+              "name": "ui-mgc-fade",
+              "detail": "220ms ease 80ms both"
+            },
+            {
+              "name": "ui-mgc-flow",
+              "detail": "700ms linear infinite"
+            },
+            {
+              "name": "ui-mgc-gf-color",
+              "detail": "950ms ease-in-out both"
+            },
+            {
+              "name": "ui-mgc-gf-light",
+              "detail": "950ms ease-in-out both"
+            },
+            {
+              "name": "ui-mgc-got",
+              "detail": "950ms cubic-bezier(0.22, 1, 0.36, 1) both"
+            },
+            {
+              "name": "ui-mgc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-mgc-shine",
+              "detail": "2s linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "360ms var(--ui-mgc-ease)"
+            },
+            {
+              "name": "outline-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "stroke",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "200ms var(--ui-mgc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "420ms var(--ui-mgc-ease)"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "-webkit-text-fill-color: currentColor"
+            },
+            {
+              "name": "animation: none"
+            },
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "background: none"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover · coarse pointer",
+              "detail": "@media (hover: none) and (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "slug": "deep-research-progress",
+  "related": ["collaboration-stream", "voice-session", "agent-graph", "agent-state-machine"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A deep research or analysis agent at work – what it has read, what it is writing, and how far along it is\n- Making a long run worth the wait: every source and citation shows up as it happens, and the person can steer a section\n- Research, due-diligence, market-analysis or sales-intelligence products that turn the web into a report"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The finished answer with its sources – use Cited Answer\n- One agent's steps and tools in general – use Agent Monitor or Agent Workbench\n- A plan with steps to approve – use Agent Plan"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  DeepResearchProgress,\n  type ResearchSection,\n  type ResearchSource,\n} from \"@danzatsu/agent-ui-blocks/deep-research-progress\";\n\nconst LOGO = (\n  <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.4\" />\n  </svg>\n);\n\nconst BASE: ResearchSource[] = [\n  {\n    id: \"stripe\",\n    title: \"Billing for AI products\",\n    domain: \"stripe.com\",\n    logo: LOGO,\n    status: \"queued\",\n    full: true,\n    quote: \"Most AI companies now combine a platform fee with usage.\",\n    mark: \"a platform fee with usage\",\n  },\n  {\n    id: \"github\",\n    title: \"Premium requests in Copilot\",\n    domain: \"github.blog\",\n    logo: LOGO,\n    status: \"queued\",\n    quote: \"Every plan includes a monthly allowance of premium requests.\",\n    mark: \"monthly allowance\",\n  },\n  {\n    id: \"figma\",\n    title: \"AI credits on every plan\",\n    domain: \"figma.com\",\n    logo: LOGO,\n    status: \"queued\",\n    quote: \"Seats come with AI credits each month.\",\n    mark: \"AI credits each month\",\n  },\n  {\n    id: \"notion\",\n    title: \"Notion AI in Business\",\n    domain: \"notion.com\",\n    logo: LOGO,\n    status: \"queued\",\n    quote: \"AI agents are now part of the Business plan.\",\n    mark: \"part of the Business plan\",\n  },\n];\n\nconst SECTION_TITLES: Record<string, string> = {\n  s1: \"Pricing models in use\",\n  s2: \"What the big platforms charge\",\n  s3: \"Paying per outcome\",\n};\n\nfunction sectionsAt(at: number): ResearchSection[] {\n  return Object.entries(SECTION_TITLES).map(([id, title]) => {\n    const own = id === \"s1\" ? 0 : id === \"s2\" ? 2 : 3;\n    if (at > own)\n      return {\n        id,\n        title,\n        status: \"done\",\n        summary: \"Three per-seat prices, all with a free tier.\",\n        words: 96,\n        cites: BASE.map((entry) => entry.id),\n      };\n    if (at === own)\n      return {\n        id,\n        title,\n        status: \"writing\",\n        summary: \"Comparing platform fees with usage credits…\",\n        words: 48,\n        cites: BASE.slice(0, at).map((entry) => entry.id),\n      };\n    return { id, title, status: \"queued\" };\n  });\n}\n\nexport default function Example() {\n  const [at, setAt] = useState(1);\n  const [running, setRunning] = useState(true);\n\n  useEffect(() => {\n    if (!running) return;\n    const id = window.setInterval(\n      () => setAt((value) => (value >= BASE.length ? 0 : value + 1)),\n      2600,\n    );\n    return () => window.clearInterval(id);\n  }, [running]);\n\n  const sources = BASE.map((entry, index) =>\n    Object.assign({}, entry, {\n      status:\n        index < at ? (\"read\" as const) : index === at ? (\"reading\" as const) : (\"queued\" as const),\n    }),\n  );\n\n  return (\n    <div style={{ width: 680, maxWidth: \"100%\" }}>\n      <DeepResearchProgress\n        question=\"How are SaaS companies pricing AI agents in 2026?\"\n        agent={{ id: \"research\", name: \"Research agent\", model: \"Claude Opus 5.5\", logo: LOGO }}\n        sources={sources}\n        sections={sectionsAt(at)}\n        elapsed={74 + at * 12}\n        status={running ? \"running\" : \"stopped\"}\n        onStop={() => setRunning(false)}\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| question | `string` |  | The question. |\n| sources | `ResearchSource[]` |  | The sources. |\n| sections | `ResearchSection[]` |  | The sections. |\n| agent | `{ id: string; name: string; model?: string; logo?: ReactNode }` |  | The agent. |\n| elapsed | `number` | `0` | The elapsed. |\n| status | `\"running\" \\| \"done\" \\| \"stopped\"` | `\"running\"` | The status. |\n| onStop | `() => void` |  | Handler for stop. |\n| onDeeper | `(sectionId: string) => void` |  | Handler for deeper. |\n| onOpen | `() => void` |  | Handler for open. |\n| rows | `number` | `4` | The rows. |\n| className | `string` |  | Extra class names. |\n| ResearchSource.id | `string` |  | The id. |\n| ResearchSource.title | `string` |  | Heading text. |\n| ResearchSource.domain | `string` |  | The domain. |\n| ResearchSource.logo | `ReactNode` |  | The logo. |\n| ResearchSource.full | `string \\| boolean` |  | The full. |\n| ResearchSource.color | `string` |  | The color. |\n| ResearchSource.status | `ResearchSourceStatus` |  | The status. |\n| ResearchSource.quote | `string` |  | The quote. |\n| ResearchSource.mark | `string` |  | The mark. |\n| ResearchSource.sections | `string[]` |  | The sections. |\n| ResearchSection.id | `string` |  | The id. |\n| ResearchSection.title | `string` |  | Heading text. |\n| ResearchSection.status | `ResearchSectionStatus` |  | The status. |\n| ResearchSection.summary | `string` |  | The summary. |\n| ResearchSection.words | `number` |  | The words. |\n| ResearchSection.cites | `string[]` |  | The cites. |\n| ResearchSection.deeper | `boolean` |  | Whether deeper. |\n| Wires.d | `string` |  | The d. |\n| Wires.length | `number` |  | The length. |\n| Wires.width | `number` |  | The width. |\n| Wires.height | `number` |  | The height. |\n| Wires.x0 | `number` |  | The x0. |\n| Wires.y0 | `number` |  | The y0. |\n| Wires.x1 | `number` |  | The x1. |\n| Wires.y1 | `number` |  | The y1. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- ArrowDown: Moves selection down.\n- ArrowUp: Moves selection up.\n- Home: Jumps to the first item.\n- End: Jumps to the last item.\n- Escape: Closes the open panel.\n- Enter: Activates the focused element."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "listbox"
+            },
+            {
+              "name": "option"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Sources"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-rshc-drop"
+            },
+            {
+              "name": "ui-rshc-in"
+            },
+            {
+              "name": "ui-rshc-pixel"
+            },
+            {
+              "name": "ui-rshc-pop"
+            },
+            {
+              "name": "ui-rshc-pop-in"
+            },
+            {
+              "name": "ui-rshc-shine"
+            },
+            {
+              "name": "ui-rshc-spin"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-rshc-drop",
+              "detail": "520ms var(--ui-rshc-ease) both"
+            },
+            {
+              "name": "ui-rshc-in",
+              "detail": "380ms var(--ui-rshc-ease) both"
+            },
+            {
+              "name": "ui-rshc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-rshc-pop",
+              "detail": "180ms var(--ui-rshc-ease) both"
+            },
+            {
+              "name": "ui-rshc-pop-in",
+              "detail": "360ms var(--ui-rshc-ease) both"
+            },
+            {
+              "name": "ui-rshc-shine",
+              "detail": "2s linear infinite"
+            },
+            {
+              "name": "ui-rshc-spin",
+              "detail": "800ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "stroke-dasharray",
+              "detail": "600ms var(--ui-rshc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "-webkit-text-fill-color: currentColor"
+            },
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "background: none"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 380px",
+              "detail": "@container (max-width: 380px)"
+            },
+            {
+              "name": "≤ 440px",
+              "detail": "@container (max-width: 440px)"
+            },
+            {
+              "name": "≤ 560px",
+              "detail": "@container (max-width: 560px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

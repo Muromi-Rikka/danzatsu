@@ -1,0 +1,220 @@
+{
+  "slug": "thinking-state",
+  "related": ["model-usage", "cited-answer", "model-picker", "ai-answer"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 展示 AI 助手在工作时做什么：搜索、阅读、起草\n- 长任务里，可见的步骤轨迹建立信任，也让人愿意等"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 一秒以内的短等待——简单转圈或微光就够\n- 能测出确切进度——用带百分比的进度条"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { ThinkingState, type ThinkingEntry } from \"@danzatsu/agent-ui-blocks/thinking-state\";\n\nconst Tile = ({ bg, letter }: { bg: string; letter: string }) => (\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <rect width=\"24\" height=\"24\" fill={bg} />\n    <text\n      x=\"12\"\n      y=\"16.5\"\n      textAnchor=\"middle\"\n      fontFamily=\"Inter, sans-serif\"\n      fontSize=\"11\"\n      fontWeight=\"700\"\n      fill=\"rgba(255,255,255,0.95)\"\n    >\n      {letter}\n    </text>\n  </svg>\n);\n\nconst STEPS: ThinkingEntry[] = [\n  {\n    kind: \"search\",\n    label: \"Searched\",\n    activeLabel: \"Searching the web\",\n    sources: [\n      {\n        label: \"Slack – #launch\",\n        icon: <Tile bg=\"#4a154b\" letter=\"S\" />,\n        href: \"https://slack.com\",\n      },\n      {\n        label: \"Notion – Roadmap\",\n        icon: <Tile bg=\"#202020\" letter=\"N\" />,\n        href: \"https://notion.so\",\n        tooltip: \"Team roadmap\",\n      },\n    ],\n    moreSources: [\n      {\n        label: \"Wikipedia – Product launch\",\n        icon: <Tile bg=\"#111\" letter=\"W\" />,\n        href: \"https://en.wikipedia.org\",\n      },\n    ],\n  },\n  { label: \"Comparing the results\" },\n  { label: \"Drafting the summary\" },\n];\n\nexport default function Example() {\n  return (\n    <div style={{ display: \"grid\", width: \"100%\", maxWidth: 480 }}>\n      <ThinkingState steps={STEPS} stepMs={3200} loop />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| steps | `ThinkingEntry[]` |  | 步骤。 |\n| doneLabel | `string` | `\"Finished thinking\"` | 完成标签。 |\n| stepMs | `number` | `1300` | 步骤时长（毫秒）。 |\n| loop | `boolean` | `false` | 是否循环。 |\n| collapseOnDone | `boolean` | `false` | 是否完成时收起。 |\n| onDone | `(seconds: number) => void` |  | 完成 的处理函数。 |\n| className | `string` |  | 额外类名。 |\n| ThinkingSource.label | `string` |  | 标签。 |\n| ThinkingSource.href | `string` |  | href。 |\n| ThinkingSource.tooltip | `string` |  | 工具提示。 |\n| ThinkingSource.icon | `ReactNode` |  | 图标。 |\n| ThinkingStep.kind | `\"step\"` |  | 类型。 |\n| ThinkingStep.label | `string` |  | 标签。 |\n| ThinkingSearchStep.kind | `\"search\"` |  | 类型。 |\n| ThinkingSearchStep.label | `string` |  | 标签。 |\n| ThinkingSearchStep.activeLabel | `string` |  | 活跃标签。 |\n| ThinkingSearchStep.sources | `ThinkingSource[]` |  | 来源。 |\n| ThinkingSearchStep.moreSources | `ThinkingSource[]` |  | 更多来源。 |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-thinkc-chip"
+            },
+            {
+              "name": "ui-thinkc-draw"
+            },
+            {
+              "name": "ui-thinkc-in"
+            },
+            {
+              "name": "ui-thinkc-line"
+            },
+            {
+              "name": "ui-thinkc-pixel"
+            },
+            {
+              "name": "ui-thinkc-pop"
+            },
+            {
+              "name": "ui-thinkc-pulse"
+            },
+            {
+              "name": "ui-thinkc-settle"
+            },
+            {
+              "name": "ui-thinkc-sweep"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-thinkc-chip",
+              "detail": "420ms var(--ui-tkc-ease) both"
+            },
+            {
+              "name": "ui-thinkc-draw",
+              "detail": "360ms var(--ui-tkc-ease) 180ms forwards"
+            },
+            {
+              "name": "ui-thinkc-in",
+              "detail": "420ms var(--ui-tkc-ease) both"
+            },
+            {
+              "name": "ui-thinkc-in",
+              "detail": "520ms var(--ui-tkc-ease) both"
+            },
+            {
+              "name": "ui-thinkc-line",
+              "detail": "520ms var(--ui-tkc-ease) both"
+            },
+            {
+              "name": "ui-thinkc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-thinkc-pop",
+              "detail": "460ms cubic-bezier(0.34, 1.56, 0.64, 1) both"
+            },
+            {
+              "name": "ui-thinkc-pulse",
+              "detail": "1s ease-in-out infinite"
+            },
+            {
+              "name": "ui-thinkc-settle",
+              "detail": "420ms var(--ui-tkc-ease) both"
+            },
+            {
+              "name": "ui-thinkc-sweep",
+              "detail": "1.6s linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "border-radius",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "360ms var(--ui-tkc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "260ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "200ms var(--ui-tkc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "260ms var(--ui-tkc-ease)"
+            },
+            {
+              "name": "transition-delay",
+              "detail": "250ms"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation-delay: 0ms !important"
+            },
+            {
+              "name": "animation-duration: 1ms !important"
+            },
+            {
+              "name": "animation-iteration-count: 1 !important"
+            },
+            {
+              "name": "shimmer: :after { display: none"
+            },
+            {
+              "name": "stroke-dashoffset: 0"
+            },
+            {
+              "name": "transition-duration: 1ms !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 360px",
+              "detail": "@container (max-width: 360px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

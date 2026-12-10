@@ -1,0 +1,62 @@
+{
+  "slug": "toast",
+  "related": ["toggle", "toggle-group", "tooltip", "accordion"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A background task finishes or fails while the user is elsewhere\n- The result is transient: saved, sent, retrying, rate limited\n- An action needs a short acknowledgement without blocking the page"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The message must be read before continuing – use Alert Dialog\n- The message belongs to a record on the page – use an inline status or Badge\n- Errors that need a fix in place – show them beside the field"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Toaster, useToast } from \"@danzatsu/agent-ui/toast\";\n\nconst button = {\n  justifySelf: \"start\",\n  padding: \"6px 12px\",\n  border: \"1px solid #e5e5e5\",\n  borderRadius: 8,\n  background: \"#ffffff\",\n  fontSize: 13,\n  cursor: \"pointer\",\n};\n\nexport default function Example() {\n  const { toast, dismiss } = useToast();\n\n  return (\n    <div style={{ display: \"grid\", gap: 8 }}>\n      <button type=\"button\" style={button} onClick={() => toast(\"Background task finished.\")}>\n        Show summary toast\n      </button>\n      <button\n        type=\"button\"\n        style={button}\n        onClick={() => toast.success(\"Invoices 1,001–1,284 synced\")}\n      >\n        Show success toast\n      </button>\n      <button type=\"button\" style={button} onClick={() => dismiss()}>\n        Dismiss all\n      </button>\n      <Toaster />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| type | `ToastType` |  | The type. |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |\n| ToasterProps.side | `\"top\" \\| \"bottom\"` |  | The side. |\n| ToasterProps.align | `\"start\" \\| \"center\" \\| \"end\"` |  | The align. |\n| ToasterProps.unstyled | `boolean` |  | Whether unstyled. |\n| ToasterProps.className | `string` |  | Extra class names. |\n| ToastTitleProps.unstyled | `boolean` |  | Whether unstyled. |\n| ToastTitleProps.className | `string` |  | Extra class names. |\n| ToastDescriptionProps.unstyled | `boolean` |  | Whether unstyled. |\n| ToastDescriptionProps.className | `string` |  | Extra class names. |\n| ToastActionProps.unstyled | `boolean` |  | Whether unstyled. |\n| ToastActionProps.className | `string` |  | Extra class names. |\n| ToastCloseProps.unstyled | `boolean` |  | Whether unstyled. |\n| ToastCloseProps.className | `string` |  | Extra class names. |\n| UseToastReturn.toast | `typeof sharedToast` |  | The toast. |\n| UseToastReturn.dismiss | `(id?: string) => void` |  | The dismiss. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Close"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "color",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

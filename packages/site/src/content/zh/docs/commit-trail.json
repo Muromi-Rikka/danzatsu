@@ -1,0 +1,269 @@
+{
+  "slug": "commit-trail",
+  "related": ["repo-map", "agent-findings", "context-window", "context-map"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 人与 Agent 都会提交的分支历史——一眼看出谁写了什么\n- 侧栏或 PR 页展示最近提交，已合并分支折起来，需要时再展开\n- 实时：Agent 在你眼前提交——标记在顶部转动，直到提交落地"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 改动本身、逐行查看——用 Inline Diff 或 Diff Timeline\n- Agent 经历的步骤而不是它提交了什么——用 Agent Trail\n- 带许多并行线与交叉合并的完整分支图——这里只展示一个分支及其合入的分支"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  CommitTrail,\n  type TrackAuthor,\n  type TrackCommit,\n} from \"@danzatsu/agent-ui-blocks/commit-trail\";\n\nconst MINUTE = 60_000;\nconst BASE = Date.now();\n\nconst CLAUDE: TrackAuthor = { name: \"Claude\", agent: true };\nconst INES: TrackAuthor = { name: \"Ines Okoro\" };\nconst MARA: TrackAuthor = { name: \"Mara Lind\" };\n\nconst OLDER: TrackCommit[] = [\n  {\n    id: \"4ab73c19\",\n    message: \"Add idempotency keys to refunds\",\n    author: INES,\n    coAuthor: CLAUDE,\n    time: BASE - 12 * MINUTE,\n    kind: \"feat\",\n    files: 4,\n    added: 58,\n    removed: 6,\n  },\n  {\n    id: \"a41c7e2b\",\n    message: \"Bump version in `package.json`\",\n    author: MARA,\n    time: BASE - 26 * MINUTE,\n    kind: \"release\",\n    files: 2,\n    added: 14,\n    removed: 3,\n    body: \"Bumps the version and closes the 3.1 milestone.\",\n  },\n];\n\nexport default function Example() {\n  const [landed, setLanded] = useState(false);\n\n  useEffect(() => {\n    const timer = window.setTimeout(() => setLanded((value) => !value), landed ? 4200 : 1800);\n    return () => window.clearTimeout(timer);\n  }, [landed]);\n\n  const top: TrackCommit = landed\n    ? {\n        id: \"0e8f2ad5\",\n        message: \"Retry failed webhooks in `queue.ts`\",\n        author: CLAUDE,\n        time: BASE,\n        kind: \"fix\",\n        files: 3,\n        added: 72,\n        removed: 11,\n        body: \"Up to five tries, 2s to 32s apart with a little jitter, then the event goes to the dead-letter queue.\",\n      }\n    : {\n        id: \"pending-webhooks\",\n        message: \"Retry failed webhooks in `queue.ts`\",\n        author: CLAUDE,\n        pending: true,\n      };\n\n  return <CommitTrail commits={[top, ...OLDER]} refs={{ \"queue.ts\": \"src/webhooks/queue.ts\" }} />;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| commits | `TrackCommit[]` |  | 提交。 |\n| refs | `Record<string, string>` |  | ref 列表。 |\n| kinds | `Record<string, { label?: string; color?: string }>` |  | 类型。 |\n| branches | `string[]` |  | 分支。 |\n| branch | `string` |  | 分支。 |\n| defaultBranch | `string` |  | 初始分支。 |\n| onBranchChange | `(branch: string) => void` |  | 分支变更 的处理函数。 |\n| open | `string \\| null` |  | 展开状态。 |\n| defaultOpen | `string \\| null` | `null` | 初始展开状态。 |\n| onOpenChange | `(id: string \\| null) => void` |  | 展开变更 的处理函数。 |\n| expanded | `string[]` |  | 已展开。 |\n| defaultExpanded | `string[]` |  | 初始展开状态。 |\n| onExpandedChange | `(ids: string[]) => void` |  | 展开状态变更 的处理函数。 |\n| hasMore | `boolean` |  | 是否还有更多。 |\n| maxHeight | `number` |  | 最大高度。 |\n| locale | `string` | `\"en-US\"` | 区域设置。 |\n| labels | `Partial<CommitTrailLabels>` |  | 内置文案的覆盖文本。 |\n| className | `string` |  | 额外类名。 |\n| TrackAuthor.name | `string` |  | 名称。 |\n| TrackAuthor.agent | `boolean` |  | 是否由 Agent 驱动。 |\n| TrackAuthor.color | `string` |  | 颜色。 |\n| TrackAuthor.avatar | `React.ReactNode` |  | 头像。 |\n| TrackCommit.id | `string` |  | id。 |\n| TrackCommit.message | `string` |  | 消息。 |\n| TrackCommit.author | `TrackAuthor` |  | 作者。 |\n| TrackCommit.coAuthor | `TrackAuthor` |  | 共同作者。 |\n| TrackCommit.time | `number \\| Date \\| string` |  | 时间。 |\n| TrackCommit.tag | `string` |  | 标签。 |\n| TrackCommit.kind | `string` |  | 类型。 |\n| TrackCommit.files | `number` |  | 文件。 |\n| TrackCommit.added | `number` |  | 已添加。 |\n| TrackCommit.removed | `number` |  | 已移除。 |\n| TrackCommit.body | `string` |  | 正文。 |\n| TrackCommit.commits | `TrackCommit[]` |  | 提交。 |\n| TrackCommit.pending | `boolean` |  | 是否等待中。 |\n| CommitTrailLabels.title | `string` |  | 标题文本。 |\n| CommitTrailLabels.empty | `string` |  | 空状态。 |\n| CommitTrailLabels.committing | `string` |  | 提交中。 |\n| CommitTrailLabels.untitled | `string` |  | 无标题。 |\n| CommitTrailLabels.copy | `string` |  | 复制。 |\n| CommitTrailLabels.copied | `string` |  | 已复制。 |\n| CommitTrailLabels.with | `string` |  | 附带。 |\n| CommitTrailLabels.now | `string` |  | 以毫秒计的时钟。 |\n| CommitTrailLabels.switchBranch | `string` |  | 切换分支。 |\n| CommitTrailLabels.file | `string` |  | 文件。 |\n| CommitTrailLabels.branch | `string` |  | 分支。 |\n| CommitTrailLabels.commits | `(n: number) => string` |  | 提交。 |\n| CommitTrailLabels.files | `(n: number) => string` |  | 文件。 |\n| CommitTrailLabels.landed | `(who: string, message: string) => string` |  | 已落地。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: 关闭已打开的面板。\n- ArrowDown: 向下移动选择。\n- ArrowUp: 向上移动选择。\n- Home: 跳到第一项。\n- End: 跳到最后一项。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "status"
+            },
+            {
+              "name": "tooltip"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-cmtc-draw"
+            },
+            {
+              "name": "ui-cmtc-enter"
+            },
+            {
+              "name": "ui-cmtc-menu"
+            },
+            {
+              "name": "ui-cmtc-pop"
+            },
+            {
+              "name": "ui-cmtc-ring"
+            },
+            {
+              "name": "ui-cmtc-rise"
+            },
+            {
+              "name": "ui-cmtc-run"
+            },
+            {
+              "name": "ui-cmtc-shine"
+            },
+            {
+              "name": "ui-cmtc-spin"
+            },
+            {
+              "name": "ui-cmtc-tip"
+            },
+            {
+              "name": "ui-cmtc-tip-below"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-delay",
+              "detail": "calc(var(--ui-cmtc-i) * 35ms)"
+            },
+            {
+              "name": "animation-name",
+              "detail": "ui-cmtc-tip-below"
+            },
+            {
+              "name": "ui-cmtc-draw",
+              "detail": "360ms 120ms var(--ui-cmtc-ease) both"
+            },
+            {
+              "name": "ui-cmtc-enter",
+              "detail": "520ms var(--ui-cmtc-ease) both"
+            },
+            {
+              "name": "ui-cmtc-menu",
+              "detail": "180ms var(--ui-cmtc-ease) both"
+            },
+            {
+              "name": "ui-cmtc-pop",
+              "detail": "320ms var(--ui-cmtc-ease) both"
+            },
+            {
+              "name": "ui-cmtc-pop",
+              "detail": "380ms var(--ui-cmtc-ease) both"
+            },
+            {
+              "name": "ui-cmtc-ring",
+              "detail": "var(--ui-cmtc-loop) ease-out infinite"
+            },
+            {
+              "name": "ui-cmtc-rise",
+              "detail": "520ms var(--ui-cmtc-ease) both"
+            },
+            {
+              "name": "ui-cmtc-run",
+              "detail": "var(--ui-cmtc-loop) linear infinite"
+            },
+            {
+              "name": "ui-cmtc-shine",
+              "detail": "1300ms linear infinite"
+            },
+            {
+              "name": "ui-cmtc-spin",
+              "detail": "900ms linear infinite"
+            },
+            {
+              "name": "ui-cmtc-tip",
+              "detail": "140ms var(--ui-cmtc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "400ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "360ms var(--ui-cmtc-ease)"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "420ms var(--ui-cmtc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "260ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "420ms var(--ui-cmtc-ease)"
+            },
+            {
+              "name": "rotate",
+              "detail": "200ms var(--ui-cmtc-ease)"
+            },
+            {
+              "name": "translate",
+              "detail": "320ms var(--ui-cmtc-ease)"
+            },
+            {
+              "name": "translate",
+              "detail": "360ms var(--ui-cmtc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "background: none"
+            },
+            {
+              "name": "color: var(--ui-cmtc-accent)"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 340px",
+              "detail": "@container (max-width: 340px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover · coarse pointer",
+              "detail": "@media (hover: none) and (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "slug": "agent-state-machine",
+  "related": ["agent-sequence", "agent-metro-map", "agent-router", "agent-handoff"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 展示 Agent 此刻在做什么，以及它能处的每个状态——画成人们从 UML 就认识的图\n- 看一次运行怎么走的：走过哪些路径、回环了几次、时间花在哪\n- 运行在等人时，由人就地批准，就在 Agent 等待的位置"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 每条消息与工具调用按顺序——用 Agent Sequence\n- 多个 Agent 互相交接工作——用 Handoff Swimlanes\n- 每步在时间轴上花了多久——用 Trace Waterfall"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  AgentStateMachine,\n  type MachineState,\n  type MachineTransition,\n} from \"@danzatsu/agent-ui-blocks/agent-state-machine\";\n\nconst STATES: MachineState[] = [\n  {\n    id: \"plan\",\n    label: \"Planning\",\n    color: \"#8b5cf6\",\n    col: 0,\n    row: 0,\n    description: \"Works out the next step from the task.\",\n  },\n  {\n    id: \"tool\",\n    label: \"Calling tool\",\n    color: \"#0ea5e9\",\n    col: 1,\n    row: 0,\n    description: \"Runs search_code against billing.\",\n  },\n  {\n    id: \"read\",\n    label: \"Reading results\",\n    color: \"#14b8a6\",\n    col: 2,\n    row: 0,\n    description: \"Decides whether the result is enough.\",\n  },\n  {\n    id: \"tests\",\n    label: \"Running tests\",\n    color: \"#84cc16\",\n    col: 3,\n    row: 0,\n    description: \"Runs the billing tests.\",\n  },\n  {\n    id: \"write\",\n    label: \"Writing answer\",\n    color: \"#ec4899\",\n    col: 4,\n    row: 0,\n    description: \"Drafts the fix for the pull request.\",\n  },\n  { id: \"done\", label: \"Done\", kind: \"final\", color: \"#1fa855\", col: 5, row: 0 },\n];\n\nconst TRANSITIONS: MachineTransition[] = [\n  { from: \"plan\", to: \"tool\", label: \"needs data\" },\n  { from: \"tool\", to: \"read\", label: \"tool result\" },\n  { from: \"read\", to: \"tests\", label: \"code changed\" },\n  { from: \"tests\", to: \"write\", label: \"all green\" },\n  { from: \"write\", to: \"done\", label: \"sent\" },\n];\n\nconst FLOW: Array<[string, number]> = [\n  [\"plan\", 1400],\n  [\"tool\", 1800],\n  [\"read\", 1400],\n  [\"tests\", 1800],\n  [\"write\", 1600],\n  [\"done\", 2600],\n];\n\nexport default function Example() {\n  const [step, setStep] = useState(0);\n\n  useEffect(() => {\n    const timer = window.setTimeout(\n      () => setStep((value) => (value + 1) % FLOW.length),\n      FLOW[step]?.[1] ?? 1000,\n    );\n    return () => window.clearTimeout(timer);\n  }, [step]);\n\n  const prefix = FLOW.slice(0, step + 1).map(([id]) => id);\n  const states: MachineState[] = STATES.map((base) =>\n    Object.assign({}, base, {\n      visits: prefix.filter((id) => id === base.id).length,\n      time: prefix.includes(base.id) ? 3000 : undefined,\n    }),\n  );\n  const transitions: MachineTransition[] = TRANSITIONS.map((transition) =>\n    Object.assign({}, transition, {\n      count: prefix\n        .slice(1)\n        .filter((id, index) => prefix[index] === transition.from && id === transition.to).length,\n    }),\n  );\n\n  return (\n    <AgentStateMachine\n      agent={{ id: \"atlas\", name: \"Atlas\", model: \"Claude Opus 5.5\" }}\n      states={states}\n      transitions={transitions}\n      current={prefix[prefix.length - 1]}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| states | `MachineState[]` |  | 状态。 |\n| transitions | `MachineTransition[]` |  | 过渡。 |\n| current | `string` |  | 当前。 |\n| agent | `MachineAgent` |  | Agent。 |\n| onApprove | `(state: MachineState) => void` |  | 批准 的处理函数。 |\n| onReject | `(state: MachineState) => void` |  | 拒绝 的处理函数。 |\n| onSelect | `( selection: { state: MachineState } \\| { transition: MachineTransition } \\| null, ) => void` |  | 选择 的处理函数。 |\n| renderTime | `(ms: number) => string` |  | 格式化时间。 |\n| title | `string` |  | 标题文本。 |\n| className | `string` |  | 额外类名。 |\n| MachineTool.name | `string` |  | 名称。 |\n| MachineTool.logo | `ReactNode` |  | 标识。 |\n| MachineTool.what | `string` |  | 内容。 |\n| MachineState.id | `string` |  | id。 |\n| MachineState.label | `string` |  | 标签。 |\n| MachineState.kind | `MachineStateKind` |  | 类型。 |\n| MachineState.description | `string` |  | 说明。 |\n| MachineState.color | `string` |  | 颜色。 |\n| MachineState.tools | `MachineTool[]` |  | 工具。 |\n| MachineState.time | `number` |  | 时间。 |\n| MachineState.visits | `number` |  | 访问次数。 |\n| MachineState.col | `number` |  | 列。 |\n| MachineState.row | `number` |  | 行。 |\n| MachineTransition.id | `string` |  | id。 |\n| MachineTransition.from | `string` |  | 起点。 |\n| MachineTransition.to | `string` |  | 目标。 |\n| MachineTransition.label | `string` |  | 标签。 |\n| MachineTransition.count | `number` |  | 数量。 |\n| MachineTransition.detail | `string` |  | 细节。 |\n| MachineAgent.id | `string` |  | id。 |\n| MachineAgent.name | `string` |  | 名称。 |\n| MachineAgent.model | `string` |  | 模型。 |\n| MachineAgent.logo | `ReactNode` |  | 标识。 |\n| Node.state | `MachineState` |  | 状态。 |\n| Node.col | `number` |  | 列。 |\n| Node.row | `number` |  | 行。 |\n| Node.x | `number` |  | x。 |\n| Node.y | `number` |  | y。 |\n| DiagramEdge.transition | `MachineTransition` |  | 过渡。 |\n| DiagramEdge.id | `string` |  | id。 |\n| DiagramEdge.kind | `EdgeKind` |  | 类型。 |\n| DiagramEdge.d | `string` |  | d。 |\n| DiagramEdge.head | `string` |  | 头部。 |\n| DiagramEdge.dot | `[number, number]` |  | 圆点。 |\n| DiagramEdge.chip | `[number, number]` |  | 徽标。 |\n| DiagramEdge.count | `number` |  | 数量。 |\n| Diagram.nodes | `Map<string, Node>` |  | 节点。 |\n| Diagram.order | `Node[]` |  | 顺序。 |\n| Diagram.edges | `DiagramEdge[]` |  | 边。 |\n| Diagram.width | `number` |  | 宽度。 |\n| Diagram.height | `number` |  | 高度。 |\n| Diagram.fit | `number` |  | 适配。 |\n| Diagram.first | `Node` |  | 第一个。 |\n| CardProps.anchor | `HTMLElement` |  | 锚点。 |\n| CardProps.bounds | `RefObject<HTMLElement \\| null>` |  | 边界。 |\n| CardProps.label | `string` |  | 标签。 |\n| CardProps.focusIn | `boolean` |  | 是否聚焦进入。 |\n| CardProps.onClose | `(focus?: boolean) => void` |  | 关闭 的处理函数。 |\n| CardProps.children | `ReactNode` |  | 内部内容。 |\n| OpenItem.kind | `\"state\" \\| \"edge\"` |  | 类型。 |\n| OpenItem.id | `string` |  | id。 |\n| OpenItem.el | `HTMLElement` |  | 元素。 |\n| OpenItem.kb | `boolean` |  | 是否有键盘。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: 关闭已打开的面板。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Close"
+            },
+            {
+              "name": "Leaves to"
+            },
+            {
+              "name": "Tools"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-asmc-ask"
+            },
+            {
+              "name": "ui-asmc-chip"
+            },
+            {
+              "name": "ui-asmc-draw"
+            },
+            {
+              "name": "ui-asmc-fade"
+            },
+            {
+              "name": "ui-asmc-in"
+            },
+            {
+              "name": "ui-asmc-pixel"
+            },
+            {
+              "name": "ui-asmc-pop"
+            },
+            {
+              "name": "ui-asmc-pop-up"
+            },
+            {
+              "name": "ui-asmc-pulse"
+            },
+            {
+              "name": "ui-asmc-sheen"
+            },
+            {
+              "name": "ui-asmc-tick"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-name",
+              "detail": "ui-asmc-pop-up"
+            },
+            {
+              "name": "ui-asmc-ask",
+              "detail": "2s ease-in-out infinite"
+            },
+            {
+              "name": "ui-asmc-chip",
+              "detail": "300ms var(--ui-asmc-ease) 700ms backwards"
+            },
+            {
+              "name": "ui-asmc-draw",
+              "detail": "560ms var(--ui-asmc-ease) calc(140ms + var(--ui-asmc-i, 0) * 50ms) backwards"
+            },
+            {
+              "name": "ui-asmc-fade",
+              "detail": "240ms ease calc(560ms + var(--ui-asmc-i, 0) * 50ms) backwards"
+            },
+            {
+              "name": "ui-asmc-in",
+              "detail": "360ms var(--ui-asmc-ease) calc(60ms + var(--ui-asmc-i, 0) * 60ms) backwards"
+            },
+            {
+              "name": "ui-asmc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-asmc-pop",
+              "detail": "180ms var(--ui-asmc-ease) both"
+            },
+            {
+              "name": "ui-asmc-pulse",
+              "detail": "1.6s ease-in-out infinite"
+            },
+            {
+              "name": "ui-asmc-sheen",
+              "detail": "1.8s ease-in-out infinite"
+            },
+            {
+              "name": "ui-asmc-tick",
+              "detail": "420ms var(--ui-asmc-ease)"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "280ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "280ms ease"
+            },
+            {
+              "name": "stroke",
+              "detail": "280ms ease"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

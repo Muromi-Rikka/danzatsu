@@ -1,0 +1,214 @@
+{
+  "slug": "scheduled-runs",
+  "related": ["rate-limit-planner", "handoff-swimlanes", "agent-timing", "agent-lanes"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Agent 按每个会话的用量限额运行——编码 Agent、API 配额、限流工具——而一周的工作要排进去\n- 展示排队的任务会在何时运行，以及哪些需要不止一个会话\n- 一个积压队列自动排进日历，旁边还有手工预订的运行"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 任务从一个 Agent 交到另一个——用 Agent Handoff\n- 有 worker 空闲就立刻跑、不分会话的队列——用 Agent Queue\n- 单次运行的时间与金钱成本——用 Trace Waterfall"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { ScheduledRuns, type ScheduledTask } from \"@danzatsu/agent-ui-blocks/scheduled-runs\";\n\nconst TASKS: ScheduledTask[] = [\n  {\n    id: \"react-19\",\n    title: \"Upgrade to React 19\",\n    usage: 30,\n    agent: \"Claude Code\",\n    logo: \"github\",\n    detail: \"Bump every package and fix the breaking changes\",\n    at: { day: 0, session: 0 },\n    stats: [\n      { label: \"48 files changed\", value: \"48\", glyph: \"file\" },\n      { label: \"1 pull request\", value: \"1\", glyph: \"pr\" },\n    ],\n  },\n  {\n    id: \"metrics\",\n    title: \"Q4 metrics report\",\n    usage: 40,\n    agent: \"Claude Code\",\n    logo: \"drive\",\n    detail: \"Signups, activation and churn with a summary for the board\",\n    at: { day: 0, session: 1 },\n    stats: [{ label: \"6 sheets\", value: \"6\", glyph: \"file\" }],\n  },\n  {\n    id: \"triage\",\n    title: \"Triage 120 open issues\",\n    usage: 25,\n    agent: \"Codex\",\n    logo: \"linear\",\n    detail: \"Label, size and route every issue older than 30 days\",\n    at: { day: 1, session: 0 },\n    stats: [{ label: \"120 issues\", value: \"120\", glyph: \"issue\" }],\n  },\n  {\n    id: \"oauth\",\n    title: \"Migrate auth to OAuth 2.1\",\n    usage: 60,\n    agent: \"Claude Code\",\n    logo: \"github\",\n    detail: \"Move every login to PKCE and keep the old tokens working\",\n    stats: [{ label: \"63 files changed\", value: \"63\", glyph: \"file\" }],\n  },\n  {\n    id: \"flaky\",\n    title: \"Fix the flaky checkout suite\",\n    usage: 35,\n    agent: \"Claude Code\",\n    logo: \"github\",\n    detail: \"Find why 12 tests fail one run in twenty\",\n    stats: [{ label: \"12 flaky tests\", value: \"12\", glyph: \"check\" }],\n  },\n  {\n    id: \"support\",\n    title: \"Support themes for October\",\n    usage: 45,\n    agent: \"Gemini CLI\",\n    logo: \"slack\",\n    detail: \"Cluster 480 tickets into themes, with quotes for each\",\n    stats: [{ label: \"480 tickets\", value: \"480\", glyph: \"comment\" }],\n  },\n];\n\nconst AGENTS = [\n  { name: \"Claude Code\", logo: \"claude\" },\n  { name: \"Codex\", logo: \"openai\" },\n  { name: \"Gemini CLI\", logo: \"gemini\" },\n];\n\n/** `autoRun` places the stacked tasks one by one; `loop` replays the plan. */\nexport default function Example() {\n  return (\n    <ScheduledRuns\n      tasks={TASKS}\n      days={[\"Mon\", \"Tue\", \"Wed\"]}\n      sessions={[\"07:00\", \"12:00\", \"17:00\"]}\n      now={{ day: 0, session: 0 }}\n      agents={AGENTS}\n      note=\"5-hour sessions\"\n      autoRun\n      loop\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| tasks | `ScheduledTask[]` |  | 任务。 |\n| days | `(string \\| { name: string; date?: string })[]` |  | 天数。 |\n| sessions | `string[]` |  | 会话。 |\n| now | `SessionSlot` |  | 以毫秒计的时钟。 |\n| limit | `number` | `100` | 上限。 |\n| minPiece | `number` | `15` | 最小片段。 |\n| agents | `ScheduledAgent[]` |  | Agent。 |\n| defaultMode | `\"auto\" \\| \"manual\"` | `\"auto\"` | 初始模式。 |\n| autoRun | `boolean \\| number` | `false` | 自动运行。 |\n| loop | `boolean` | `false` | 是否循环。 |\n| title | `string` | `\"This week\"` | 标题文本。 |\n| note | `string` |  | 备注。 |\n| onScheduled | `(parts: ScheduledPart[]) => void` |  | 预约 的处理函数。 |\n| onPlace | `(task: ScheduledTask, parts: ScheduledPart[]) => void` |  | 放置 的处理函数。 |\n| onMove | `(part: ScheduledPart, to: SessionSlot) => void` |  | 移动 的处理函数。 |\n| className | `string` |  | 额外类名。 |\n| SessionSlot.day | `number` |  | 天。 |\n| SessionSlot.session | `number` |  | 会话。 |\n| ScheduledStat.label | `string` |  | 标签。 |\n| ScheduledStat.value | `string \\| number` |  | 值。 |\n| ScheduledStat.glyph | `ScheduledGlyph` |  | 字形。 |\n| ScheduledTask.id | `string` |  | id。 |\n| ScheduledTask.title | `string` |  | 标题文本。 |\n| ScheduledTask.usage | `number` |  | 用量。 |\n| ScheduledTask.agent | `string` |  | Agent。 |\n| ScheduledTask.detail | `string` |  | 细节。 |\n| ScheduledTask.logo | `ReactNode` |  | 标识。 |\n| ScheduledTask.at | `SessionSlot` |  | 时间点。 |\n| ScheduledTask.stats | `readonly ScheduledStat[]` |  | 统计。 |\n| ScheduledPart.task | `ScheduledTask` |  | 任务。 |\n| ScheduledPart.day | `number` |  | 天。 |\n| ScheduledPart.session | `number` |  | 会话。 |\n| ScheduledPart.usage | `number` |  | 用量。 |\n| ScheduledPart.part | `number` |  | 部分。 |\n| ScheduledPart.parts | `number` |  | 部分。 |\n| ScheduledAgent.name | `string` |  | 名称。 |\n| ScheduledAgent.logo | `ReactNode` |  | 标识。 |\n| WeekPlan.parts | `ScheduledPart[]` |  | 部分。 |\n| WeekPlan.stack | `ScheduledTask[]` |  | 堆叠。 |\n| CellState.used | `number[]` |  | 已使用。 |\n| CellState.count | `number[]` |  | 数量。 |\n| Piece.cell | `number` |  | 单元格。 |\n| Piece.usage | `number` |  | 用量。 |\n| Part.key | `string` |  | 键。 |\n| Part.task | `ScheduledTask` |  | 任务。 |\n| Part.cell | `number` |  | 单元格。 |\n| Part.usage | `number` |  | 用量。 |\n| Part.part | `number` |  | 部分。 |\n| Part.parts | `number` |  | 部分。 |\n| Part.booked | `boolean` |  | 是否已预约。 |\n| Part.manual | `boolean` |  | 是否手动。 |\n| Flight.id | `string` |  | id。 |\n| Flight.key | `string` |  | 键。 |\n| Flight.rest | `Part[]` |  | 其余。 |\n| DragState.of | `Target` |  | 的。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: 关闭已打开的面板。\n- ArrowRight: 向右移动选择。\n- ArrowLeft: 向左移动选择。\n- ArrowDown: 向下移动选择。\n- ArrowUp: 向上移动选择。\n- Enter: 激活当前聚焦的元素。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "button"
+            },
+            {
+              "name": "columnheader"
+            },
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "grid"
+            },
+            {
+              "name": "gridcell"
+            },
+            {
+              "name": "group"
+            },
+            {
+              "name": "radio"
+            },
+            {
+              "name": "radiogroup"
+            },
+            {
+              "name": "row"
+            },
+            {
+              "name": "rowheader"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Scheduling"
+            },
+            {
+              "name": "Show one agent's tasks"
+            },
+            {
+              "name": "To schedule"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-srn-drop"
+            },
+            {
+              "name": "ui-srn-pop"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-srn-drop",
+              "detail": "460ms var(--ui-srn-ease) both"
+            },
+            {
+              "name": "ui-srn-pop",
+              "detail": "140ms ease both"
+            },
+            {
+              "name": "ui-srn-pop",
+              "detail": "180ms var(--ui-srn-ease) both"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "420ms var(--ui-srn-ease) 140ms"
+            },
+            {
+              "name": "margin",
+              "detail": "380ms var(--ui-srn-ease)"
+            },
+            {
+              "name": "margin-left",
+              "detail": "380ms var(--ui-srn-ease)"
+            },
+            {
+              "name": "max-width",
+              "detail": "380ms var(--ui-srn-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "300ms ease 300ms"
+            },
+            {
+              "name": "transform",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "visibility",
+              "detail": "0s linear 160ms"
+            },
+            {
+              "name": "width",
+              "detail": "520ms var(--ui-srn-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 640px",
+              "detail": "@container ui-srn (max-width: 640px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

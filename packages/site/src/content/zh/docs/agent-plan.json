@@ -1,0 +1,267 @@
+{
+  "slug": "agent-plan",
+  "related": ["agent-steering", "away-summary", "response-stream", "run-controls"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Agent 即将连续做几件事，人们应先同意计划\n- 长或贵的运行，顺序错了或多一步都会浪费真实时间\n- 执行中的同一份计划：哪步在跑、每步花了多久、在哪失败"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 只需要一个是或否的动作——用 Approval Card\n- 没有可编辑步骤的模型推理——用 Thinking State\n- 用户自己的上手清单——一个进度列表更轻"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport { AgentPlan, type PlanStatus, type PlanStep } from \"@danzatsu/agent-ui-blocks/agent-plan\";\n\nconst BASE: PlanStep[] = [\n  {\n    id: \"revenue\",\n    title: \"Pull Q3 revenue and ARR\",\n    detail: \"Monthly revenue, ARR and net retention\",\n    tool: \"stripe.query\",\n  },\n  {\n    id: \"launches\",\n    title: \"Summarize product launches\",\n    detail: \"Shipped projects and adoption\",\n    tool: \"linear.search\",\n  },\n  {\n    id: \"slides\",\n    title: \"Build the KPI slides\",\n    detail: \"Six charts in the board template\",\n    tool: \"slides.create\",\n  },\n  {\n    id: \"memo\",\n    title: \"Draft the board memo\",\n    detail: \"One page, wins, risks and asks\",\n    tool: \"docs.write\",\n  },\n];\n\nconst STEP_MS = 1300;\n\nexport default function Example() {\n  const [steps, setSteps] = useState<PlanStep[]>(() =>\n    BASE.map((step, index) => ({ ...step, status: index === 0 ? \"active\" : \"pending\" })),\n  );\n  const [status, setStatus] = useState<PlanStatus>(\"running\");\n\n  useEffect(() => {\n    const timers: number[] = [];\n    BASE.forEach((_, index) => {\n      timers.push(\n        window.setTimeout(\n          () => {\n            setSteps((current) =>\n              current.map((step, at) =>\n                at === index\n                  ? { ...step, status: \"done\", duration: STEP_MS }\n                  : at === index + 1\n                    ? { ...step, status: \"active\" }\n                    : step,\n              ),\n            );\n            if (index === BASE.length - 1) setStatus(\"done\");\n          },\n          (index + 1) * STEP_MS,\n        ),\n      );\n    });\n    return () => {\n      for (const timer of timers) window.clearTimeout(timer);\n    };\n  }, []);\n\n  return (\n    <div style={{ width: \"100%\", maxWidth: 520 }}>\n      <AgentPlan\n        title=\"Prepare the Q3 board update\"\n        estimate=\"~2 min\"\n        steps={steps}\n        status={status}\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| steps | `PlanStep[]` |  | 步骤。 |\n| defaultSteps | `PlanStep[]` |  | 初始步骤。 |\n| status | `PlanStatus` | `\"draft\"` | 状态。 |\n| onChange | `(steps: PlanStep[]) => void` |  | 变更 的处理函数。 |\n| onRun | `(steps: PlanStep[]) => void` |  | 运行 的处理函数。 |\n| onCancel | `() => void` |  | 取消 的处理函数。 |\n| onRetry | `(stepId: string) => void` |  | 重试 的处理函数。 |\n| title | `string` |  | 标题文本。 |\n| estimate | `string` |  | 预估。 |\n| className | `string` |  | 额外类名。 |\n| PlanStep.id | `string` |  | id。 |\n| PlanStep.title | `string` |  | 标题文本。 |\n| PlanStep.detail | `string` |  | 细节。 |\n| PlanStep.tool | `string` |  | 工具。 |\n| PlanStep.status | `PlanStepStatus` |  | 状态。 |\n| PlanStep.duration | `number` |  | 时长。 |\n| PlanStep.error | `string` |  | 错误。 |\n| DragInfo.from | `number` |  | 起点。 |\n| DragInfo.target | `number` |  | 目标。 |\n| DragInfo.startY | `number` |  | 起始 y。 |\n| DragInfo.slot | `number` |  | 插槽。 |\n| DragInfo.steps | `PlanStep[]` |  | 步骤。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- ArrowUp: 向上移动选择。\n- ArrowDown: 向下移动选择。\n- Enter: 激活当前聚焦的元素。\n- Escape: 关闭已打开的面板。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Add a step at the end"
+            },
+            {
+              "name": "Step title"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-plc-draw"
+            },
+            {
+              "name": "ui-plc-enter"
+            },
+            {
+              "name": "ui-plc-fade"
+            },
+            {
+              "name": "ui-plc-pop"
+            },
+            {
+              "name": "ui-plc-ray"
+            },
+            {
+              "name": "ui-plc-sweep"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-plc-draw",
+              "detail": "420ms var(--ui-plc-ease) 80ms forwards"
+            },
+            {
+              "name": "ui-plc-enter",
+              "detail": "380ms var(--ui-plc-ease) both"
+            },
+            {
+              "name": "ui-plc-fade",
+              "detail": "300ms ease both"
+            },
+            {
+              "name": "ui-plc-fade",
+              "detail": "320ms var(--ui-plc-ease) both"
+            },
+            {
+              "name": "ui-plc-fade",
+              "detail": "360ms var(--ui-plc-ease) both"
+            },
+            {
+              "name": "ui-plc-pop",
+              "detail": "360ms var(--ui-plc-ease) both"
+            },
+            {
+              "name": "ui-plc-ray",
+              "detail": "800ms linear infinite"
+            },
+            {
+              "name": "ui-plc-sweep",
+              "detail": "1.6s linear infinite"
+            },
+            {
+              "name": "none !important"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "320ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "320ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "320ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "420ms var(--ui-plc-ease)"
+            },
+            {
+              "name": "height",
+              "detail": "260ms var(--ui-plc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "260ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "padding",
+              "detail": "420ms var(--ui-plc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "160ms var(--ui-plc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "420ms var(--ui-plc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "560ms var(--ui-plc-ease)"
+            },
+            {
+              "name": "transition-delay",
+              "detail": "240ms"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation-delay: 0ms !important"
+            },
+            {
+              "name": "animation-duration: 1ms !important"
+            },
+            {
+              "name": "animation-iteration-count: 1 !important"
+            },
+            {
+              "name": "opacity: 0.6"
+            },
+            {
+              "name": "shimmer: :after { display: none"
+            },
+            {
+              "name": "stroke-dashoffset: 0"
+            },
+            {
+              "name": "transition-delay: 0ms !important"
+            },
+            {
+              "name": "transition-duration: 1ms !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 340px",
+              "detail": "@container (max-width: 340px)"
+            },
+            {
+              "name": "≤ 400px",
+              "detail": "@container (max-width: 400px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            },
+            {
+              "name": "no hover",
+              "detail": "@media (hover: none)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

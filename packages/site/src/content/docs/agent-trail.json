@@ -1,0 +1,228 @@
+{
+  "slug": "agent-trail",
+  "related": ["agent-plan", "agent-steering", "away-summary", "response-stream"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Where an agent is in a task while it runs: done, current and next\n- A chat answer, side panel or task card should show the steps without a full trace\n- A plan with an approval step – merging, sending, paying – so the stop is visible before it arrives"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Reviewing or editing a plan before it runs – use Agent Plan\n- Timing and cost of every call – use Trace Waterfall or Cost Waterfall\n- The decision itself when a step waits – use Approval Card or Decision Card"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport { AgentTrail, type TrackStep } from \"@danzatsu/agent-ui-blocks/agent-trail\";\n\nfunction Mark() {\n  return (\n    <svg viewBox=\"0 0 16 16\" aria-hidden=\"true\">\n      <circle cx=\"8\" cy=\"8\" r=\"4.5\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.2\" />\n    </svg>\n  );\n}\n\nconst BASE: Array<Omit<TrackStep, \"state\">> = [\n  { id: \"read\", title: \"Read the bug report\", tool: { name: \"Linear\", logo: <Mark /> } },\n  { id: \"repro\", title: \"Reproduce the crash\", tool: { name: \"Vercel\", logo: <Mark /> } },\n  {\n    id: \"patch\",\n    title: \"Patch the checkout form\",\n    tool: { name: \"GitHub\", logo: <Mark /> },\n    substeps: [\n      { title: \"Found the empty-cart case\", detail: \"cart.ts:142\" },\n      { title: \"Added a guard and 2 tests\", detail: \"+18 −3\" },\n    ],\n  },\n  { id: \"notes\", title: \"Write the release note\", tool: { name: \"Notion\", logo: <Mark /> } },\n  { id: \"pr\", title: \"Open a pull request\", gate: true, tool: { name: \"GitHub\", logo: <Mark /> } },\n];\n\nexport default function Example() {\n  const [steps, setSteps] = useState<TrackStep[]>(() =>\n    BASE.map((step, index) =>\n      index === 0\n        ? { ...step, state: \"running\", status: \"Starting\", startedAt: Date.now() }\n        : { ...step, state: \"pending\" },\n    ),\n  );\n\n  useEffect(() => {\n    let index = 0;\n    let timer = 0;\n    const advance = () => {\n      index += 1;\n      if (index >= BASE.length) {\n        setSteps((current) =>\n          current.map((step) =>\n            step.state === \"done\" ? step : { ...step, state: \"done\", duration: 1200 },\n          ),\n        );\n        return;\n      }\n      const startedAt = Date.now();\n      setSteps((current) =>\n        current.map((step, at) =>\n          at < index\n            ? { ...step, state: \"done\", duration: 1200 }\n            : at === index\n              ? { ...step, state: \"running\", status: \"Working\", startedAt }\n              : step,\n        ),\n      );\n      timer = window.setTimeout(advance, 1300);\n    };\n    timer = window.setTimeout(advance, 1200);\n    return () => window.clearTimeout(timer);\n  }, []);\n\n  return (\n    <div style={{ width: \"100%\", maxWidth: 460 }}>\n      <AgentTrail title=\"Fix the checkout crash\" steps={steps} />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| steps | `TrackStep[]` |  | The steps. |\n| title | `string` |  | Heading text. |\n| agent | `{ name: string; logo?: ReactNode }` |  | The agent. |\n| expanded | `string[]` |  | The expanded. |\n| onExpandedChange | `(ids: string[]) => void` |  | Handler for expanded change. |\n| onApprove | `(step: TrackStep) => void` |  | Handler for approve. |\n| onDecline | `(step: TrackStep) => void` |  | Handler for decline. |\n| now | `number` |  | Clock in milliseconds. |\n| labels | `Partial<AgentTrailLabels>` |  | Text overrides for the built-in strings. |\n| className | `string` |  | Extra class names. |\n| TrackSubstep.id | `string` |  | The id. |\n| TrackSubstep.title | `string` |  | Heading text. |\n| TrackSubstep.state | `\"done\" \\| \"running\" \\| \"pending\"` |  | The state. |\n| TrackSubstep.detail | `string` |  | The detail. |\n| TrackStep.id | `string` |  | The id. |\n| TrackStep.title | `string` |  | Heading text. |\n| TrackStep.state | `TrackStepState` |  | The state. |\n| TrackStep.duration | `number \\| string` |  | The duration. |\n| TrackStep.status | `string` |  | The status. |\n| TrackStep.startedAt | `number` |  | The started at. |\n| TrackStep.gate | `boolean` |  | Whether gate. |\n| TrackStep.tool | `{ logo: ReactNode; name: string }` |  | The tool. |\n| TrackStep.substeps | `TrackSubstep[]` |  | The substeps. |\n| TrackStep.ask | `string` |  | The ask. |\n| AgentTrailLabels.title | `string` |  | Heading text. |\n| AgentTrailLabels.running | `string` |  | The running. |\n| AgentTrailLabels.approval | `string` |  | The approval. |\n| AgentTrailLabels.waiting | `string` |  | The waiting. |\n| AgentTrailLabels.failed | `string` |  | The failed. |\n| AgentTrailLabels.declined | `string` |  | The declined. |\n| AgentTrailLabels.done | `string` |  | The done. |\n| AgentTrailLabels.pending | `string` |  | The pending. |\n| AgentTrailLabels.empty | `string` |  | The empty. |\n| AgentTrailLabels.untitled | `string` |  | The untitled. |\n| AgentTrailLabels.earlier | `string` |  | The earlier. |\n| AgentTrailLabels.more | `string` |  | The more. |\n| AgentTrailLabels.fewer | `string` |  | The fewer. |\n| AgentTrailLabels.approve | `string` |  | The approve. |\n| AgentTrailLabels.decline | `string` |  | The decline. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-expanded=\"true\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-atrc-draw"
+            },
+            {
+              "name": "ui-atrc-in"
+            },
+            {
+              "name": "ui-atrc-pop"
+            },
+            {
+              "name": "ui-atrc-ring"
+            },
+            {
+              "name": "ui-atrc-run"
+            },
+            {
+              "name": "ui-atrc-shine"
+            },
+            {
+              "name": "ui-atrc-spin"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-atrc-draw",
+              "detail": "360ms 120ms var(--ui-atrc-ease) both"
+            },
+            {
+              "name": "ui-atrc-in",
+              "detail": "260ms var(--ui-atrc-ease) both"
+            },
+            {
+              "name": "ui-atrc-pop",
+              "detail": "380ms var(--ui-atrc-ease) both"
+            },
+            {
+              "name": "ui-atrc-ring",
+              "detail": "var(--ui-atrc-loop) ease-out infinite"
+            },
+            {
+              "name": "ui-atrc-run",
+              "detail": "var(--ui-atrc-loop) linear infinite"
+            },
+            {
+              "name": "ui-atrc-shine",
+              "detail": "1300ms linear infinite"
+            },
+            {
+              "name": "ui-atrc-spin",
+              "detail": "900ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "400ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "360ms var(--ui-atrc-ease)"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "420ms var(--ui-atrc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "260ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "420ms var(--ui-atrc-ease)"
+            },
+            {
+              "name": "rotate",
+              "detail": "200ms var(--ui-atrc-ease)"
+            },
+            {
+              "name": "translate",
+              "detail": "320ms var(--ui-atrc-ease)"
+            },
+            {
+              "name": "translate",
+              "detail": "360ms var(--ui-atrc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "background: none"
+            },
+            {
+              "name": "color: var(--ui-atrc-accent)"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover · coarse pointer",
+              "detail": "@media (hover: none) and (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

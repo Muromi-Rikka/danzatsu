@@ -1,0 +1,12 @@
+---
+import { AGENT_COMPONENTS } from "@danzatsu/agent-ui-core/manifest";
+import ComparePage from "../../../astro/ComparePage.astro";
+
+export function getStaticPaths() {
+  return AGENT_COMPONENTS.map((entry) => ({ params: { slug: entry.slug } }));
+}
+
+const { slug } = Astro.params;
+---
+
+<ComparePage slug={slug} locale="zh" />

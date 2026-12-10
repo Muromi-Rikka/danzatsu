@@ -1,0 +1,297 @@
+{
+  "slug": "agent-queue",
+  "related": ["agent-recap", "approval-card", "approval-gates", "permission-request"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A job queue in an agent product – how many tasks wait, which worker runs what, and how fast the backlog moves\n- Watching backpressure live: a provider rate-limits, the workers pause, the queue builds up and drains again\n- An ops view next to your agents where people can pause the queue, add or remove workers, or move a job to the front"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Several agents side by side over time – use Agent Lanes\n- Handing work to a specific agent by hand – use Delegate Board\n- A list of background tasks with their results – use Agent Inbox\n- Where the time and money of one run go – use Trace Waterfall"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  AgentQueue,\n  type QueueJob,\n  type QueueWorker,\n  type QueueRateLimit,\n} from \"@danzatsu/agent-ui-blocks/agent-queue\";\n\nconst NOW = Date.now();\n\nconst WORKERS: QueueWorker[] = [\n  { id: \"w1\", name: \"DeepSeek V4\", detail: \"Worker 1\" },\n  { id: \"w2\", name: \"GPT-6 Sol\", detail: \"Worker 2\" },\n  { id: \"w3\", name: \"Gemini 3.8 Flash\", detail: \"Worker 3\" },\n];\n\nconst JOBS: QueueJob[] = [\n  {\n    id: \"embed-5\",\n    name: \"Embed 240 docs · 5/5\",\n    kind: \"tool\",\n    status: \"running\",\n    worker: \"w2\",\n    enqueuedAt: NOW - 3_000,\n    startedAt: NOW - 800,\n    progress: 0.59,\n  },\n  {\n    id: \"roadmap\",\n    name: \"Update roadmap page\",\n    kind: \"tool\",\n    status: \"running\",\n    worker: \"w1\",\n    enqueuedAt: NOW - 3_500,\n    startedAt: NOW - 500,\n    progress: 0.47,\n  },\n  {\n    id: \"open-pr\",\n    name: \"Open PR #500\",\n    kind: \"tool\",\n    status: \"queued\",\n    enqueuedAt: NOW - 2_000,\n  },\n  {\n    id: \"score-lead\",\n    name: \"Score lead – Tailspin\",\n    kind: \"llm\",\n    status: \"queued\",\n    enqueuedAt: NOW - 1_500,\n  },\n  {\n    id: \"draft-reply\",\n    name: \"Draft reply – Acme VIP\",\n    kind: \"llm\",\n    status: \"done\",\n    enqueuedAt: NOW - 9_000,\n    startedAt: NOW - 7_000,\n    endedAt: NOW - 5_400,\n  },\n];\n\nconst LIMIT: QueueRateLimit = {\n  from: NOW - 6_000,\n  until: NOW + 8_000,\n  label: \"429 from the model API\",\n};\n\nexport default function Example() {\n  return (\n    <AgentQueue\n      jobs={JOBS}\n      workers={WORKERS}\n      now={NOW}\n      rateLimits={[LIMIT]}\n      window={96_000}\n      totals={{ done: 132, failed: 3 }}\n      backpressure={12}\n      name=\"agent-jobs\"\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| jobs | `QueueJob[]` |  | The jobs. |\n| workers | `QueueWorker[]` |  | The workers. |\n| now | `number` |  | Clock in milliseconds. |\n| rateLimits | `QueueRateLimit[]` |  | The rate limits. |\n| paused | `boolean` | `false` | Whether paused. |\n| onPausedChange | `(paused: boolean) => void` |  | Handler for paused change. |\n| onConcurrencyChange | `(workers: number) => void` |  | Handler for concurrency change. |\n| minConcurrency | `number` | `1` | The min concurrency. |\n| maxConcurrency | `number` | `8` | The max concurrency. |\n| backpressure | `number` |  | The backpressure. |\n| window | `number` | `120_000` | The window. |\n| totals | `QueueTotals` |  | The totals. |\n| openId | `string \\| null` |  | The open id. |\n| defaultOpenId | `string \\| null` | `null` | Initial open id. |\n| onOpenChange | `(id: string \\| null, job?: QueueJob) => void` |  | Handler for open change. |\n| onPromote | `(job: QueueJob) => void` |  | Handler for promote. |\n| onCancel | `(job: QueueJob) => void` |  | Handler for cancel. |\n| title | `string` | `\"Queue\"` | Heading text. |\n| name | `string` |  | The name. |\n| className | `string` |  | Extra class names. |\n| QueueJob.id | `string` |  | The id. |\n| QueueJob.name | `string` |  | The name. |\n| QueueJob.kind | `QueueKind` |  | The kind. |\n| QueueJob.status | `QueueStatus` |  | The status. |\n| QueueJob.enqueuedAt | `number` |  | The enqueued at. |\n| QueueJob.priority | `QueuePriority` |  | The priority. |\n| QueueJob.startedAt | `number` |  | The started at. |\n| QueueJob.endedAt | `number` |  | The ended at. |\n| QueueJob.worker | `string` |  | The worker. |\n| QueueJob.progress | `number` |  | The progress. |\n| QueueJob.estimate | `number` |  | The estimate. |\n| QueueJob.attempt | `number` |  | The attempt. |\n| QueueJob.maxAttempts | `number` |  | The max attempts. |\n| QueueJob.detail | `string` |  | The detail. |\n| QueueJob.icon | `ReactNode` |  | The icon. |\n| QueueJob.error | `string` |  | The error. |\n| QueueWorker.id | `string` |  | The id. |\n| QueueWorker.name | `string` |  | The name. |\n| QueueWorker.detail | `string` |  | The detail. |\n| QueueWorker.icon | `ReactNode` |  | The icon. |\n| QueueRateLimit.from | `number` |  | The from. |\n| QueueRateLimit.until | `number` |  | The until. |\n| QueueRateLimit.label | `string` |  | The label. |\n| QueueTotals.done | `number` |  | The done. |\n| QueueTotals.failed | `number` |  | The failed. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "group"
+            },
+            {
+              "name": "img"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"dialog\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Close the job card"
+            },
+            {
+              "name": "One worker less"
+            },
+            {
+              "name": "One worker more"
+            },
+            {
+              "name": "Workers"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-agqc-calm"
+            },
+            {
+              "name": "ui-agqc-drop"
+            },
+            {
+              "name": "ui-agqc-flow"
+            },
+            {
+              "name": "ui-agqc-glow"
+            },
+            {
+              "name": "ui-agqc-grow"
+            },
+            {
+              "name": "ui-agqc-hit"
+            },
+            {
+              "name": "ui-agqc-open"
+            },
+            {
+              "name": "ui-agqc-ping"
+            },
+            {
+              "name": "ui-agqc-pop"
+            },
+            {
+              "name": "ui-agqc-pulse"
+            },
+            {
+              "name": "ui-agqc-shake"
+            },
+            {
+              "name": "ui-agqc-slot"
+            },
+            {
+              "name": "ui-agqc-sweep"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-agqc-calm",
+              "detail": "300ms var(--ui-agqc-ease) both"
+            },
+            {
+              "name": "ui-agqc-drop",
+              "detail": "520ms var(--ui-agqc-ease) backwards"
+            },
+            {
+              "name": "ui-agqc-glow",
+              "detail": "1100ms ease-in-out infinite alternate"
+            },
+            {
+              "name": "ui-agqc-grow",
+              "detail": "560ms var(--ui-agqc-ease) backwards"
+            },
+            {
+              "name": "ui-agqc-hit",
+              "detail": "700ms ease-out 380ms"
+            },
+            {
+              "name": "ui-agqc-open",
+              "detail": "200ms var(--ui-agqc-ease) both"
+            },
+            {
+              "name": "ui-agqc-ping",
+              "detail": "1600ms ease-out infinite"
+            },
+            {
+              "name": "ui-agqc-pulse",
+              "detail": "1400ms ease-in-out infinite"
+            },
+            {
+              "name": "ui-agqc-shake",
+              "detail": "420ms ease"
+            },
+            {
+              "name": "ui-agqc-slot",
+              "detail": "420ms var(--ui-agqc-ease) both"
+            },
+            {
+              "name": "ui-agqc-sweep",
+              "detail": "1500ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "320ms ease"
+            },
+            {
+              "name": "border-radius",
+              "detail": "480ms ease"
+            },
+            {
+              "name": "border-radius",
+              "detail": "560ms var(--ui-agqc-ease)"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "320ms ease"
+            },
+            {
+              "name": "clip-path",
+              "detail": "260ms linear"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "360ms var(--ui-agqc-ease)"
+            },
+            {
+              "name": "height",
+              "detail": "480ms var(--ui-agqc-ease)"
+            },
+            {
+              "name": "height",
+              "detail": "560ms var(--ui-agqc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "120ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease 160ms"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease 220ms"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "300ms var(--ui-agqc-ease)"
+            },
+            {
+              "name": "translate",
+              "detail": "480ms var(--ui-agqc-ease)"
+            },
+            {
+              "name": "translate",
+              "detail": "560ms var(--ui-agqc-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "480ms var(--ui-agqc-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "560ms var(--ui-agqc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 440px",
+              "detail": "@container ui-agqc (max-width: 440px)"
+            },
+            {
+              "name": "≤ 560px",
+              "detail": "@container ui-agqc (max-width: 560px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

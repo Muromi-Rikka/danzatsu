@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 100,
+  "semi": true,
+  "singleQuote": false,
+  "trailingComma": "all",
+  "ignorePatterns": [
+    "apps/gallery/src/astro/generated/**",
+    "**/dist/**",
+    "**/node_modules/**",
+    "**/*.astro",
+    ".reference",
+    ".playwright-mcp",
+    ".claude/skills/**",
+    ".impeccable/**",
+    "packages/agent-ui-blocks-angular/src/review-center/review-center.ts",
+    "packages/agent-ui-blocks-angular/src/handoff-swimlanes/handoff-swimlanes.ts"
+  ]
+}

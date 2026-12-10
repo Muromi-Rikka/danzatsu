@@ -1,0 +1,176 @@
+{
+  "slug": "response-stream",
+  "related": ["run-controls", "agent-monitor", "agent-inbox", "tool-call-card"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- An agent chat where the answer shows every state: writing, stopped, failed, done\n- People should stop an answer, resume from the exact word or retry after an error without starting over\n- Messages sent while it writes: a steer bends the answer now, a queued one becomes the next answer"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The whole composer with model, mode and permissions – use Chat Composer\n- Only the thinking before an answer – use Thinking State"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport { ResponseStream, type ResponseStatus } from \"@danzatsu/agent-ui-blocks/response-stream\";\n\nconst FIRST =\n  \"Roll the new billing page out in three steps. First, ship it behind a flag to the internal team for a week and watch the error rate and the time to first payment.\";\nconst REST =\n  \" Then open it to 10 % of new sign-ups, keeping the old page as the fallback, and compare conversion day by day. I'll draft the rollout checklist next.\";\nconst FULL = FIRST + REST;\nconst WORDS = FULL.match(/\\S+\\s*/g) ?? [];\nconst START = (FIRST.match(/\\S+\\s*/g) ?? []).length;\nconst ERROR = \"Rate limit – the model is busy. Retrying picks up from here.\";\n\nexport default function Example() {\n  const [words, setWords] = useState(START);\n  const [status, setStatus] = useState<ResponseStatus>(\"failed\");\n\n  useEffect(() => {\n    if (status !== \"streaming\") return undefined;\n    const timer = window.setTimeout(() => {\n      const next = Math.min(WORDS.length, words + 2);\n      setWords(next);\n      if (next >= WORDS.length) setStatus(\"done\");\n    }, 70);\n    return () => window.clearTimeout(timer);\n  }, [status, words]);\n\n  return (\n    <div style={{ width: \"100%\", maxWidth: 560 }}>\n      <ResponseStream\n        text={WORDS.slice(0, words).join(\"\")}\n        status={status}\n        error={status === \"failed\" ? ERROR : undefined}\n        agent={{ id: \"atlas\", name: \"Atlas\" }}\n        meta={{ tokens: 182, ms: 6400 }}\n        onRetry={() => setStatus(\"streaming\")}\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| text | `string` |  | The text. |\n| status | `ResponseStatus` |  | The status. |\n| error | `string` |  | The error. |\n| steer | `ResponseSteer[]` |  | The steer. |\n| bends | `ResponseBend[]` |  | The bends. |\n| agent | `{ id: string; name: string; color?: string }` |  | The agent. |\n| meta | `{ tokens?: number; ms?: number }` |  | The meta. |\n| onStop | `() => void` |  | Handler for stop. |\n| onContinue | `() => void` |  | Handler for continue. |\n| onRetry | `() => void` |  | Handler for retry. |\n| onDismiss | `() => void` |  | Handler for dismiss. |\n| onRemoveSteer | `(id: string) => void` |  | Handler for remove steer. |\n| onCopy | `(text: string) => void` |  | Handler for copy. |\n| onRegenerate | `() => void` |  | Handler for regenerate. |\n| escToStop | `boolean` | `true` | Whether esc to stop. |\n| className | `string` |  | Extra class names. |\n| ResponseSteer.id | `string` |  | The id. |\n| ResponseSteer.text | `string` |  | The text. |\n| ResponseSteer.kind | `\"steer\" \\| \"queued\"` |  | The kind. |\n| ResponseBend.at | `number` |  | The at. |\n| ResponseBend.text | `string` |  | The text. |\n| Word.w | `string` |  | The w. |\n| Word.n | `number` |  | The n. |\n| PlacedBend.at | `number` |  | The at. |\n| PlacedBend.text | `string` |  | The text. |\n| Group.start | `number` |  | The start. |\n| Group.text | `string` |  | The text. |\n| Group.bend | `PlacedBend` |  | The bend. |\n| Group.blocks | `Block[]` |  | The blocks. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "separator"
+            },
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Regenerate answer"
+            },
+            {
+              "name": "Sent while it writes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-rstrc-breathe"
+            },
+            {
+              "name": "ui-rstrc-chip"
+            },
+            {
+              "name": "ui-rstrc-pixel"
+            },
+            {
+              "name": "ui-rstrc-shine"
+            },
+            {
+              "name": "ui-rstrc-word"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-rstrc-breathe",
+              "detail": "1.1s ease-in-out infinite"
+            },
+            {
+              "name": "ui-rstrc-chip",
+              "detail": "260ms var(--ui-rstrc-ease) both"
+            },
+            {
+              "name": "ui-rstrc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-rstrc-shine",
+              "detail": "1.8s linear infinite"
+            },
+            {
+              "name": "ui-rstrc-word",
+              "detail": "180ms ease-out both"
+            },
+            {
+              "name": "ui-rstrc-word",
+              "detail": "220ms ease-out both"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "filter",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "240ms var(--ui-rstrc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none"
+            },
+            {
+              "name": "transition: none"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 360px",
+              "detail": "@container (max-width: 360px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

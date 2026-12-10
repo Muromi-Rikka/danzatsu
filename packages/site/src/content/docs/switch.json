@@ -1,0 +1,45 @@
+{
+  "slug": "switch",
+  "related": ["table", "tabs", "textarea", "toast"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- An on or off setting that applies immediately, with no save step\n- Turning notifications, streaming or permissions on and off\n- A row shows the label and the current state together"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The value only applies after a save – use Checkbox\n- Three or more states – use Radio Group or Select\n- It sets a formatting or mode state in a toolbar – use Toggle"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Switch } from \"@danzatsu/agent-ui/switch\";\n\nexport default function Example() {\n  return (\n    <div style={{ display: \"grid\", gap: 12, width: 320 }}>\n      <div\n        style={{\n          display: \"flex\",\n          alignItems: \"center\",\n          justifyContent: \"space-between\",\n          gap: 12,\n        }}\n      >\n        <span>Notify me when a run finishes</span>\n        <Switch defaultCheckedaria-label=\"Notify me when a run finishes\" />\n      </div>\n      <div\n        style={{\n          display: \"flex\",\n          alignItems: \"center\",\n          justifyContent: \"space-between\",\n          gap: 12,\n        }}\n      >\n        <span>Stream intermediate output</span>\n        <Switch aria-label=\"Stream intermediate output\" />\n      </div>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| size | `SwitchSize` | `\"default\"` | The size. |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |\n| children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

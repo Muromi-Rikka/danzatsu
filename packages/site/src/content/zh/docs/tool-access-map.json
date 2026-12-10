@@ -1,0 +1,249 @@
+{
+  "slug": "tool-access-map",
+  "related": ["reasoning-summary", "agent-ledger", "commit-trail", "repo-map"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 一眼看出这次运行里 Agent 能触达哪些工具、实际用了哪些，以及此刻在调哪个\n- 调试一次工具调用：读它的输入输出，再用相同或改过的输入单独重放\n- 多个 Agent 各有自己的工具集——用顶部标签切换"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 谁启动了谁——用 Agent Tree\n- 把 Agent 互调与工具调用看成一张网络——用 Agent Graph\n- 聊天里一次调用及其参数与结果——用 Tool Call Card"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { ToolAccessMap, type MapAgent } from \"@danzatsu/agent-ui-blocks/tool-access-map\";\n\nconst Mark = ({ color }: { color: string }) => (\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <circle cx=\"12\" cy=\"12\" r=\"9\" fill={color} />\n  </svg>\n);\n\nconst AGENTS: MapAgent[] = [\n  {\n    id: \"research\",\n    name: \"Researcher\",\n    model: \"DeepSeek V4\",\n    avatar: <Mark color=\"#D97757\" />,\n    status: \"running\",\n    task: \"Compare the pricing of five competitors\",\n    tools: [\n      {\n        id: \"web\",\n        name: \"Web search\",\n        description: \"Search API\",\n        calls: [\n          {\n            id: \"r1\",\n            status: \"done\",\n            input: { query: \"linear pricing per seat\" },\n            output: { results: 8, top: \"linear.app/pricing\" },\n            at: 41_000,\n            duration: 880,\n          },\n          {\n            id: \"r2\",\n            status: \"done\",\n            input: { query: \"notion plans 2026\" },\n            output: { results: 6, top: \"notion.com/pricing\" },\n            at: 63_000,\n            duration: 920,\n          },\n        ],\n      },\n      {\n        id: \"notion\",\n        name: \"Notion\",\n        description: \"Launch workspace\",\n        calls: [\n          {\n            id: \"r3\",\n            status: \"done\",\n            input: { query: \"Competitor pricing\" },\n            output: { pages: [\"Pricing teardown\", \"Q3 win/loss\"] },\n            at: 88_000,\n            duration: 610,\n          },\n        ],\n      },\n      {\n        id: \"db\",\n        name: \"Database\",\n        description: \"Postgres replica\",\n        calls: [\n          {\n            id: \"r4\",\n            status: \"failed\",\n            input: { sql: \"select plan, count(*) from accounts group by plan\" },\n            error: \"permission denied for table accounts\",\n            at: 151_000,\n            duration: 340,\n          },\n        ],\n      },\n    ],\n  },\n  {\n    id: \"coder\",\n    name: \"Coder\",\n    model: \"GPT-6 Sol\",\n    avatar: <Mark color=\"#10A37F\" />,\n    status: \"running\",\n    task: \"Build the pricing page and wire up checkout\",\n    tools: [\n      {\n        id: \"github\",\n        name: \"GitHub\",\n        description: \"acme/web\",\n        calls: [\n          {\n            id: \"c1\",\n            status: \"done\",\n            input: { branch: \"pricing-page\", from: \"main\" },\n            output: { ref: \"refs/heads/pricing-page\" },\n            at: 52_000,\n            duration: 450,\n          },\n          {\n            id: \"c2\",\n            status: \"done\",\n            input: { path: \"app/pricing/page.tsx\", lines: 184 },\n            output: { sha: \"4b1e09a\" },\n            at: 140_000,\n            duration: 520,\n          },\n        ],\n      },\n      {\n        id: \"terminal\",\n        name: \"Terminal\",\n        description: \"Sandbox shell\",\n        calls: [\n          {\n            id: \"c3\",\n            status: \"failed\",\n            input: { cmd: \"npm test -- checkout\" },\n            error: \"2 of 14 tests failed – coupon codes aren't applied\",\n            at: 182_000,\n            duration: 21_400,\n          },\n        ],\n      },\n    ],\n  },\n  {\n    id: \"writer\",\n    name: \"Writer\",\n    model: \"DeepSeek V4\",\n    avatar: <Mark color=\"#7c3aed\" />,\n    status: \"waiting\",\n    task: \"Write the copy for the three plans\",\n    tools: [\n      {\n        id: \"notion\",\n        name: \"Notion\",\n        description: \"Launch workspace\",\n        calls: [{ id: \"w1\", status: \"waiting\", input: { page: \"Plan names\" }, at: 76_000 }],\n      },\n      {\n        id: \"slack\",\n        name: \"Slack\",\n        description: \"#launch, #pricing\",\n        calls: [\n          {\n            id: \"w2\",\n            status: \"done\",\n            input: {\n              channel: \"#launch\",\n              text: \"Formal or friendly plan names? Both drafts are in Notion.\",\n            },\n            output: { ok: true, ts: \"1730.4211\" },\n            at: 133_000,\n            duration: 390,\n          },\n        ],\n      },\n    ],\n  },\n];\n\nexport default function Example() {\n  return <ToolAccessMap agents={AGENTS} />;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| agents | `MapAgent[]` |  | Agent。 |\n| tools | `AccessTool[]` |  | 工具。 |\n| agent | `string` |  | Agent。 |\n| defaultAgent | `string` |  | 初始Agent。 |\n| onAgentChange | `(id: string) => void` |  | Agent 变更 的处理函数。 |\n| onReplay | `(call: ToolCall, input: unknown, tool: AccessTool, agent: MapAgent) => void` |  | 重放 的处理函数。 |\n| renderTime | `(ms: number) => string` |  | 格式化时间。 |\n| title | `string` | `\"Tool access\"` | 标题文本。 |\n| className | `string` |  | 额外类名。 |\n| AccessTool.id | `string` |  | id。 |\n| AccessTool.name | `string` |  | 名称。 |\n| AccessTool.icon | `ReactNode` |  | 图标。 |\n| AccessTool.description | `string` |  | 说明。 |\n| AgentTool.id | `string` |  | id。 |\n| AgentTool.name | `string` |  | 名称。 |\n| AgentTool.icon | `ReactNode` |  | 图标。 |\n| AgentTool.description | `string` |  | 说明。 |\n| AgentTool.calls | `ToolCall[]` |  | 调用。 |\n| MapAgent.id | `string` |  | id。 |\n| MapAgent.name | `string` |  | 名称。 |\n| MapAgent.model | `string` |  | 模型。 |\n| MapAgent.avatar | `ReactNode` |  | 头像。 |\n| MapAgent.status | `MapAgentStatus` |  | 状态。 |\n| MapAgent.task | `string` |  | 任务。 |\n| MapAgent.tools | `AgentTool[]` |  | 工具。 |\n| ToolCall.id | `string` |  | id。 |\n| ToolCall.status | `ToolCallStatus` |  | 状态。 |\n| ToolCall.input | `unknown` |  | 输入。 |\n| ToolCall.output | `unknown` |  | 输出。 |\n| ToolCall.error | `string` |  | 错误。 |\n| ToolCall.at | `number` |  | 时间点。 |\n| ToolCall.duration | `number` |  | 时长。 |\n| ToolCall.replay | `boolean` |  | 是否重放。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: 关闭已打开的面板。\n- ArrowDown: 向下移动选择。\n- ArrowUp: 向上移动选择。\n- Home: 跳到第一项。\n- End: 跳到最后一项。\n- Enter: 激活当前聚焦的元素。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "tabpanel"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Agents"
+            },
+            {
+              "name": "Back to the map"
+            },
+            {
+              "name": "Calls"
+            },
+            {
+              "name": "Input to replay with"
+            },
+            {
+              "name": "Tools"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-tamc-fade"
+            },
+            {
+              "name": "ui-tamc-glint"
+            },
+            {
+              "name": "ui-tamc-grow"
+            },
+            {
+              "name": "ui-tamc-in"
+            },
+            {
+              "name": "ui-tamc-move"
+            },
+            {
+              "name": "ui-tamc-shine"
+            },
+            {
+              "name": "ui-tamc-spin"
+            },
+            {
+              "name": "ui-tamc-swap"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-tamc-fade",
+              "detail": "180ms both"
+            },
+            {
+              "name": "ui-tamc-fade",
+              "detail": "200ms both"
+            },
+            {
+              "name": "ui-tamc-fade",
+              "detail": "220ms 120ms both"
+            },
+            {
+              "name": "ui-tamc-fade",
+              "detail": "300ms both"
+            },
+            {
+              "name": "ui-tamc-glint",
+              "detail": "1300ms 460ms linear infinite both"
+            },
+            {
+              "name": "ui-tamc-grow",
+              "detail": "460ms calc(var(--ui-tamc-k) * 45ms) var(--ui-tamc-ease) both"
+            },
+            {
+              "name": "ui-tamc-in",
+              "detail": "300ms var(--ui-tamc-ease) both"
+            },
+            {
+              "name": "ui-tamc-move",
+              "detail": "440ms calc(140ms + var(--ui-tamc-k) * 45ms) var(--ui-tamc-ease) both"
+            },
+            {
+              "name": "ui-tamc-shine",
+              "detail": "1000ms linear infinite"
+            },
+            {
+              "name": "ui-tamc-spin",
+              "detail": "900ms linear infinite"
+            },
+            {
+              "name": "ui-tamc-swap",
+              "detail": "340ms var(--ui-tamc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "320ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "320ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "filter",
+              "detail": "320ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "260ms var(--ui-tamc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "320ms ease"
+            },
+            {
+              "name": "stroke",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "stroke",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "200ms var(--ui-tamc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "background: var(--ui-tamc-well)"
+            },
+            {
+              "name": "color: var(--ui-tamc-muted)"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "slug": "label",
+  "related": ["menubar", "navigation-menu", "pagination", "popover"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 每个表单控件都需要可见的名称，点击名称即聚焦字段\n- 必填或可选的说明应跟名称放在一起\n- 禁用字段的名称也应同样变淡"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 这段文字是标题而不是控件名称 – 用标题元素\n- 用提示气泡解释控件 – 用 Tooltip\n- 占位符已经命名搜索框 – 加标签更好，但不是必需"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Label } from \"@danzatsu/agent-ui/label\";\n\nexport default function Example() {\n  return <Label htmlFor=\"run-name\">Run name</Label>;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |"
+    }
+  ]
+}

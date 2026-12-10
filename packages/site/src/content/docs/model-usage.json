@@ -1,0 +1,182 @@
+{
+  "slug": "model-usage",
+  "related": ["cited-answer", "model-picker", "ai-answer", "prompt-library"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Showing how much each AI company's models were used in a period – tokens, cost or requests – and how that splits across their models\n- A usage or billing page for a team that runs several providers side by side\n- Showing what the usage went into – search, analyze, code, test – across every model, or for one company"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Usage over time, day by day – use a time-series chart\n- Plan limits and credits left – use your own quota page\n- Where one run's money went, step by step – use Cost Waterfall"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  ModelUsage,\n  type UsageCompany,\n  type UsageModel,\n} from \"@danzatsu/agent-ui-blocks/model-usage\";\n\nconst ClaudeMark = () => (\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <path d=\"M12 2 22 20H2Z\" fill=\"#d97757\" />\n  </svg>\n);\n\nconst OpenAIMark = () => (\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.6\" />\n    <circle cx=\"12\" cy=\"12\" r=\"3.2\" fill=\"currentColor\" />\n  </svg>\n);\n\nconst usage = (tokens: number, rate: number) => ({\n  tokens,\n  cost: (tokens / 1e6) * rate,\n  requests: Math.round(tokens / 2600),\n});\n\nconst model = (\n  id: string,\n  name: string,\n  tokens: number,\n  rate: number,\n  shares: Record<string, number>,\n): UsageModel => ({\n  id,\n  name,\n  usage: usage(tokens, rate),\n  tasks: Object.fromEntries(\n    Object.entries(shares).map(([kind, share]) => [kind, usage(Math.round(tokens * share), rate)]),\n  ),\n});\n\nconst COMPANIES: UsageCompany[] = [\n  {\n    id: \"anthropic\",\n    name: \"Anthropic\",\n    logo: <ClaudeMark />,\n    models: [\n      model(\"opus\", \"Claude Opus 5.5\", 1_240_000, 15, {\n        analyze: 0.3,\n        code: 0.4,\n        test: 0.15,\n        search: 0.15,\n      }),\n      model(\"sonnet\", \"Claude Sonnet 5.5\", 2_180_000, 3, {\n        code: 0.5,\n        test: 0.2,\n        search: 0.2,\n        analyze: 0.1,\n      }),\n    ],\n  },\n  {\n    id: \"openai\",\n    name: \"OpenAI\",\n    logo: <OpenAIMark />,\n    models: [\n      model(\"gpt\", \"GPT-5.5\", 1_520_000, 10, { code: 0.35, analyze: 0.35, search: 0.3 }),\n      model(\"mini\", \"GPT-5.5 mini\", 930_000, 0.6, { search: 0.7, test: 0.3 }),\n    ],\n  },\n  {\n    id: \"deepseek\",\n    name: \"DeepSeek\",\n    color: \"#4D6BFE\",\n    models: [\n      model(\"ds4\", \"DeepSeek V4\", 860_000, 12, {\n        analyze: 0.4,\n        code: 0.35,\n        test: 0.15,\n        search: 0.1,\n      }),\n      model(\"dsflash\", \"DeepSeek V4 Flash\", 1_240_000, 3, {\n        code: 0.3,\n        test: 0.3,\n        search: 0.4,\n      }),\n    ],\n  },\n  {\n    id: \"moonshot\",\n    name: \"Moonshot\",\n    color: \"#16161A\",\n    models: [\n      model(\"k3\", \"Kimi K3\", 640_000, 12, { analyze: 0.45, search: 0.35, code: 0.2 }),\n      model(\"k25\", \"Kimi K2.5\", 480_000, 4, { code: 0.4, test: 0.3, analyze: 0.3 }),\n    ],\n  },\n];\n\nexport default function Example() {\n  return (\n    <div style={{ display: \"grid\", width: \"100%\", maxWidth: 680 }}>\n      <ModelUsage companies={COMPANIES} metrics={[\"tokens\", \"cost\", \"requests\"]} title=\"November\" />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| companies | `UsageCompany[]` |  | The companies. |\n| metrics | `UsageMetric[]` | `[\"tokens\", \"cost\", \"requests\"]` | The metrics. |\n| defaultMetric | `UsageMetric` |  | Initial metric. |\n| title | `string` | `\"This week\"` | Heading text. |\n| previous | `Partial<Record<UsageMetric, number>>` |  | The previous. |\n| since | `string` | `\"last week\"` | The since. |\n| kinds | `Record<string, UsageKind>` |  | The kinds. |\n| className | `string` |  | Extra class names. |\n| UsageModel.id | `string` |  | The id. |\n| UsageModel.name | `string` |  | The name. |\n| UsageModel.usage | `Partial<Record<UsageMetric, number>>` |  | The usage. |\n| UsageModel.tasks | `Record<string, Partial<Record<UsageMetric, number>>>` |  | The tasks. |\n| UsageCompany.id | `string` |  | The id. |\n| UsageCompany.name | `string` |  | The name. |\n| UsageCompany.color | `string` |  | The color. |\n| UsageCompany.logo | `ReactNode` |  | The logo. |\n| UsageCompany.models | `UsageModel[]` |  | The models. |\n| UsageKind.label | `string` |  | The label. |\n| UsageKind.color | `string` |  | The color. |\n| UsageKind.icon | `ReactNode` |  | The icon. |\n| RollProps.text | `string` |  | The text. |\n| RollItem.text | `string` |  | The text. |\n| RollItem.k | `number` |  | The k. |\n| RollItem.out | `boolean` |  | Whether out. |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "tooltip"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Measure"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-muc-rise"
+            },
+            {
+              "name": "ui-muc-roll-in"
+            },
+            {
+              "name": "ui-muc-roll-out"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-delay",
+              "detail": "inherit"
+            },
+            {
+              "name": "ui-muc-rise",
+              "detail": "760ms var(--ui-muc-ease) both"
+            },
+            {
+              "name": "ui-muc-roll-in",
+              "detail": "520ms var(--ui-muc-morph) both"
+            },
+            {
+              "name": "ui-muc-roll-out",
+              "detail": "520ms var(--ui-muc-morph) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "bottom",
+              "detail": "760ms var(--ui-muc-morph)"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "flex-basis",
+              "detail": "760ms var(--ui-muc-morph)"
+            },
+            {
+              "name": "height",
+              "detail": "760ms var(--ui-muc-morph)"
+            },
+            {
+              "name": "left",
+              "detail": "220ms var(--ui-muc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "180ms var(--ui-muc-ease)"
+            },
+            {
+              "name": "visibility",
+              "detail": "0s"
+            },
+            {
+              "name": "visibility",
+              "detail": "0s 180ms"
+            },
+            {
+              "name": "width",
+              "detail": "760ms var(--ui-muc-morph)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 420px",
+              "detail": "@container (max-width: 420px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

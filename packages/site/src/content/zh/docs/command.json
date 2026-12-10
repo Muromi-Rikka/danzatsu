@@ -1,0 +1,44 @@
+{
+  "slug": "command",
+  "related": ["context-menu", "date-picker", "dialog", "drawer"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 用户按名称执行操作，类似命令面板\n- 搜索框需要过滤分组操作及其快捷键\n- 结果需要空状态与键盘高亮"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 清单会把选择保存为值 – 用 Select 或 Combobox\n- 操作是始终可见的按钮 – 用 Button"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Command,\n  CommandEmpty,\n  CommandGroup,\n  CommandInput,\n  CommandItem,\n  CommandList,\n  CommandShortcut,\n} from \"@danzatsu/agent-ui/command\";\n\nexport default function Example() {\n  return (\n    <Command>\n      <CommandInput aria-label=\"Command search\" placeholder=\"Type a command or search\" />\n      <CommandList>\n        <CommandGroup>\n          <CommandItem value=\"install\">\n            Install dependencies\n            <CommandShortcut>⌘I</CommandShortcut>\n          </CommandItem>\n          <CommandItem value=\"build\">\n            Build the project\n            <CommandShortcut>⌘B</CommandShortcut>\n          </CommandItem>\n        </CommandGroup>\n        <CommandEmpty>No commands found.</CommandEmpty>\n      </CommandList>\n    </Command>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| children | `ReactNode` |  | 命令列表的内容。 |\n| CommandInputProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| CommandInputProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| CommandListProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| CommandListProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| CommandListProps.children | `ReactNode` |  | 分组、选项与空状态。 |\n| CommandEmptyProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| CommandEmptyProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| CommandEmptyProps.children | `ReactNode` |  | 没有匹配命令时显示的内容。 |\n| CommandGroupProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| CommandGroupProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| CommandGroupProps.children | `ReactNode` |  | 同一分组内的命令。 |\n| CommandItemProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| CommandItemProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| CommandItemProps.children | `ReactNode` |  | 命令显示的文字与快捷键。 |\n| CommandShortcutProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| CommandShortcutProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| CommandShortcutProps.children | `ReactNode` |  | 快捷键文字。 |\n| CommandSeparatorProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| CommandSeparatorProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| CommandDialogProps.title | `string` |  | 对话框的标题。 |\n| CommandDialogProps.description | `string` |  | 对话框的说明文字。 |\n| CommandDialogProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| CommandDialogProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| CommandDialogProps.showCloseButton | `boolean` |  | 是否显示右上角的关闭按钮。 |\n| CommandDialogProps.children | `ReactNode` |  | 命令面板的内容。 |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Close"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

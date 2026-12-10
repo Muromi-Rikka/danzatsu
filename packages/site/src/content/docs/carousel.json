@@ -1,0 +1,23 @@
+{
+  "slug": "carousel",
+  "related": ["checkbox", "collapsible", "combobox", "command"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A few slides share one frame and page with arrows or keys\n- A run's steps are shown one at a time\n- Vertical space is tighter than horizontal"
+    },
+    {
+      "title": "When not to use",
+      "body": "- All items must be visible at once – use a grid\n- The content is a long feed – use a scroll list"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Carousel,\n  CarouselContent,\n  CarouselItem,\n  CarouselNext,\n  CarouselPrevious,\n} from \"@danzatsu/agent-ui/carousel\";\n\nconst SLIDES = [\"Plan\", \"Act\", \"Review\"];\n\nexport default function Example() {\n  return (\n    <Carousel aria-label=\"Agent run steps\" slidesPerPage={1} style={{ width: 320 }}>\n      <CarouselContent>\n        {SLIDES.map((slide, index) => (\n          <CarouselItem key={slide}>\n            <div\n              style={{\n                display: \"flex\",\n                alignItems: \"center\",\n                justifyContent: \"center\",\n                height: 160,\n                border: \"1px solid var(--dz-border, #e5e5e5)\",\n                borderRadius: 12,\n              }}\n            >\n              {index + 1}. {slide}\n            </div>\n          </CarouselItem>\n        ))}\n      </CarouselContent>\n      <CarouselPrevious />\n      <CarouselNext />\n    </Carousel>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |\n| children | `ReactNode` |  | Content inside. |\n| CarouselContentProps.unstyled | `boolean` |  | Whether unstyled. |\n| CarouselContentProps.className | `string` |  | Extra class names. |\n| CarouselContentProps.children | `ReactNode` |  | Content inside. |\n| CarouselItemProps.unstyled | `boolean` |  | Whether unstyled. |\n| CarouselItemProps.className | `string` |  | Extra class names. |\n| CarouselItemProps.children | `ReactNode` |  | Content inside. |\n| CarouselPreviousProps.unstyled | `boolean` |  | Whether unstyled. |\n| CarouselPreviousProps.className | `string` |  | Extra class names. |\n| CarouselPreviousProps.children | `ReactNode` |  | Content inside. |\n| CarouselNextProps.unstyled | `boolean` |  | Whether unstyled. |\n| CarouselNextProps.className | `string` |  | Extra class names. |\n| CarouselNextProps.children | `ReactNode` |  | Content inside. |"
+    }
+  ]
+}

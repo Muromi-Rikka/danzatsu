@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "useDefineForClassFields": false,
+    "strict": true,
+    "customConditions": ["@danzatsu/source"]
+  },
+  "include": ["src", "examples", "pages", "vitest.config.ts"]
+}

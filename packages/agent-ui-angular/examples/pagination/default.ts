@@ -1,0 +1,52 @@
+import { ChangeDetectionStrategy, Component } from "@angular/core";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@danzatsu/agent-ui-angular/pagination";
+
+@Component({
+  selector: "dz-example",
+  imports: [
+    Pagination,
+    PaginationContent,
+    PaginationItem,
+    PaginationPrevious,
+    PaginationLink,
+    PaginationNext,
+    PaginationEllipsis,
+  ],
+  template: `
+    <dz-pagination [page]="2" [pageCount]="5" ariaLabel="Runs">
+      <dz-pagination-content>
+        <dz-pagination-item>
+          <dz-pagination-previous />
+        </dz-pagination-item>
+        <dz-pagination-item>
+          <dz-pagination-link [page]="1" />
+        </dz-pagination-item>
+        <dz-pagination-item>
+          <dz-pagination-link [page]="2" [isActive]="true" />
+        </dz-pagination-item>
+        <dz-pagination-item>
+          <dz-pagination-link [page]="3" />
+        </dz-pagination-item>
+        <dz-pagination-item>
+          <dz-pagination-ellipsis />
+        </dz-pagination-item>
+        <dz-pagination-item>
+          <dz-pagination-link [page]="5" />
+        </dz-pagination-item>
+        <dz-pagination-item>
+          <dz-pagination-next />
+        </dz-pagination-item>
+      </dz-pagination-content>
+    </dz-pagination>
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export default class Example {}

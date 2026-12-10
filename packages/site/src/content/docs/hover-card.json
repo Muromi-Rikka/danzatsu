@@ -1,0 +1,41 @@
+{
+  "slug": "hover-card",
+  "related": ["input", "input-otp", "label", "menubar"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A person or entity needs a compact profile preview on hover\n- The preview contains a name, role and one or two details\n- The trigger stays usable while the card is open"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The panel must stay open by click – use Popover\n- The text is a single hint – use Tooltip\n- The user must act before continuing – use Dialog"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { HoverCard, HoverCardContent, HoverCardTrigger } from \"@danzatsu/agent-ui/hover-card\";\n\nexport default function Example() {\n  return (\n    <HoverCard>\n      <HoverCardTrigger>@mira</HoverCardTrigger>\n      <HoverCardContent>\n        <strong>Mira Chen</strong>\n        <p style={{ margin: \"4px 0 0\", opacity: 0.7 }}>\n          Reviewing agent runs for the platform team.\n        </p>\n      </HoverCardContent>\n    </HoverCard>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "opacity",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

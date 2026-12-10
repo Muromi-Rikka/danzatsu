@@ -1,0 +1,41 @@
+{
+  "slug": "textarea",
+  "related": ["toast", "toggle", "toggle-group", "tooltip"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Multi-line instructions, notes or a prompt\n- The field should grow with the text or scroll past a maximum height\n- A form needs a long answer next to a label"
+    },
+    {
+      "title": "When not to use",
+      "body": "- One line is enough – use Input\n- A rich editor with formatting – Textarea holds plain text\n- A single value from a list – use Select"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Textarea } from \"@danzatsu/agent-ui/textarea\";\n\nexport default function Example() {\n  return (\n    <Textarea\n      aria-label=\"Task instructions\"\n      placeholder=\"What should the agent do next?\"\n      rows={4}\n      style={{ maxWidth: 360 }}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "color",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

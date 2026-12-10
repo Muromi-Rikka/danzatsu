@@ -1,0 +1,158 @@
+{
+  "slug": "agent-lanes",
+  "related": ["trace-waterfall", "cost-waterfall", "diff-timeline", "plan-vs-actual"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 一队 Agent 并行工作，人们想一眼看出谁在做什么、从何时开始\n- 多 Agent 流水线，工作从一个 Agent 交到下一个（研究 → 写作 → 审核）\n- Agent 控制室：不用逐个打开运行，就能发现哪个在等决定、哪个失败了"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 按状态分组的后台任务列表——用 Agent Inbox\n- 一次单运行的步骤——用 Agent Plan 或 Agent Steering\n- 在日历上安排未来的工作——泳道展示最近半小时，不是下周"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { AgentLanes, type LaneAgent, type LaneTask } from \"@danzatsu/agent-ui-blocks/agent-lanes\";\n\nconst MINUTE = 60_000;\nconst NOW = 18 * MINUTE;\n\nconst AGENTS: LaneAgent[] = [\n  { id: \"research\", name: \"Researcher\", model: \"Claude Opus 5.5\" },\n  { id: \"writer\", name: \"Writer\", model: \"DeepSeek V4\" },\n  { id: \"ops\", name: \"Ops\", model: \"Gemini 3.8 Flash\" },\n];\n\nconst BASE: LaneTask[] = [\n  {\n    id: \"r1\",\n    agentId: \"research\",\n    title: \"Competitor pricing\",\n    status: \"done\",\n    start: 0,\n    end: 12 * MINUTE,\n    relayTo: \"w1\",\n    summary: [\"Read 9 pricing pages\", \"Per-seat wins, two have a free tier\"],\n  },\n  {\n    id: \"w1\",\n    agentId: \"writer\",\n    title: \"Draft pricing page\",\n    status: \"running\",\n    start: 12 * MINUTE,\n    summary: [\"Outlined the page\", \"Writing the plan copy\"],\n  },\n  {\n    id: \"o1\",\n    agentId: \"ops\",\n    title: \"Rotate API keys\",\n    status: \"waiting\",\n    start: 6 * MINUTE,\n    ask: \"Rotate the production Stripe and OpenAI keys? Jobs reconnect in ~30 s.\",\n  },\n];\n\nexport default function Example() {\n  const [tasks, setTasks] = useState<LaneTask[]>(BASE);\n\n  return (\n    <AgentLanes\n      agents={AGENTS}\n      tasks={tasks}\n      now={NOW}\n      onApprove={(task) =>\n        setTasks((current) =>\n          current.map((item): LaneTask =>\n            item.id === task.id ? { ...item, status: \"running\" } : item,\n          ),\n        )\n      }\n      onReject={(task) =>\n        setTasks((current) =>\n          current.map((item): LaneTask =>\n            item.id === task.id ? { ...item, status: \"failed\", end: NOW } : item,\n          ),\n        )\n      }\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| agents | `LaneAgent[]` |  | Agent。 |\n| tasks | `LaneTask[]` |  | 任务。 |\n| span | `number` |  | 跨度。 |\n| now | `number` |  | 以毫秒计的时钟。 |\n| onApprove | `(task: LaneTask) => void` |  | 批准 的处理函数。 |\n| onReject | `(task: LaneTask) => void` |  | 拒绝 的处理函数。 |\n| onOpen | `(task: LaneTask) => void` |  | 展开 的处理函数。 |\n| title | `string` | `\"Agents\"` | 标题文本。 |\n| highlight | `string` |  | 高亮。 |\n| className | `string` |  | 额外类名。 |\n| LaneAgent.id | `string` |  | id。 |\n| LaneAgent.name | `string` |  | 名称。 |\n| LaneAgent.model | `string` |  | 模型。 |\n| LaneAgent.avatar | `ReactNode` |  | 头像。 |\n| LaneTask.id | `string` |  | id。 |\n| LaneTask.agentId | `string` |  | Agent id。 |\n| LaneTask.title | `string` |  | 标题文本。 |\n| LaneTask.status | `LaneTaskStatus` |  | 状态。 |\n| LaneTask.start | `LaneTime` |  | 开始。 |\n| LaneTask.end | `LaneTime` |  | 结束。 |\n| LaneTask.relayTo | `string` |  | 中继到。 |\n| LaneTask.ask | `string` |  | 询问。 |\n| LaneTask.summary | `string[]` |  | 摘要。 |\n| LaneTask.tools | `ReactNode[]` |  | 工具。 |\n| LaneOverride.status | `LaneTaskStatus` |  | 状态。 |\n| LaneOverride.end | `number` |  | 结束。 |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "tooltip"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-alc-flow"
+            },
+            {
+              "name": "ui-alc-in"
+            },
+            {
+              "name": "ui-alc-in-up"
+            },
+            {
+              "name": "ui-alc-pulse"
+            },
+            {
+              "name": "ui-alc-shimmer"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-name",
+              "detail": "ui-alc-in-up"
+            },
+            {
+              "name": "ui-alc-flow",
+              "detail": "900ms linear infinite"
+            },
+            {
+              "name": "ui-alc-in",
+              "detail": "180ms ease both"
+            },
+            {
+              "name": "ui-alc-pulse",
+              "detail": "1600ms ease-in-out infinite"
+            },
+            {
+              "name": "ui-alc-shimmer",
+              "detail": "2200ms ease-in-out infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "grid-template-columns",
+              "detail": "320ms ease"
+            },
+            {
+              "name": "margin-left",
+              "detail": "320ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "260ms ease 80ms"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 520px",
+              "detail": "@container (max-width: 520px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

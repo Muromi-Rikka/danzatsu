@@ -1,0 +1,177 @@
+{
+  "slug": "parallel-attempts",
+  "related": [
+    "guardrail-funnel",
+    "deep-research-progress",
+    "collaboration-stream",
+    "voice-session"
+  ],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Agent 同时用几种方式试同一任务——不同模型、提示或思路——最好的结果胜出\n- Best-of-N 运行：想看它们赛跑、比较分数，并由你决定用哪个\n- 代码修复、草稿或计划，并行尝试便宜、打分也容易"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 一次运行的时间去了哪——用 Trace Waterfall\n- 许多小任务分给 worker——用 Fan Out Grid\n- Agent 无法独自做的一个决定——用 Decision Tree"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { ParallelAttempts, type Attempt } from \"@danzatsu/agent-ui-blocks/parallel-attempts\";\n\nconst ICON = (\n  <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.4\" />\n  </svg>\n);\n\nconst ATTEMPTS: Attempt[] = [\n  {\n    id: \"a\",\n    name: \"Claude Opus 5.5\",\n    approach: \"Read the test, patch the timer mock\",\n    icon: ICON,\n    status: \"done\",\n    score: 94,\n    note: \"Passes 20/20, tightest diff\",\n    took: 74_000,\n    cost: 0.021,\n  },\n  {\n    id: \"b\",\n    name: \"GPT-6 Sol\",\n    approach: \"Rewrite the suite around fake timers\",\n    icon: ICON,\n    status: \"done\",\n    score: 88,\n    note: \"Passes 20/20, larger diff\",\n    took: 61_000,\n    cost: 0.014,\n  },\n  {\n    id: \"c\",\n    name: \"Gemini 3.8 Pro\",\n    approach: \"Retry the flaky assertion\",\n    icon: ICON,\n    status: \"failed\",\n    note: \"Still flaky on CI\",\n    took: 22_000,\n    cost: 0.004,\n  },\n];\n\nexport default function Example() {\n  const [picked, setPicked] = useState<string | null>(\"a\");\n  return (\n    <div style={{ width: 620, maxWidth: \"100%\" }}>\n      <ParallelAttempts\n        attempts={ATTEMPTS}\n        picked={picked}\n        onPick={(attempt) => setPicked(attempt.id)}\n        title=\"Best of 3\"\n        task=\"Fix the flaky checkout test\"\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| attempts | `Attempt[]` |  | 尝试。 |\n| task | `string` |  | 任务。 |\n| picked | `string \\| null` |  | 已选择。 |\n| onPick | `(attempt: Attempt) => void` |  | 选择 的处理函数。 |\n| renderCost | `(amount: number) => string` |  | 格式化成本。 |\n| title | `string` | `\"Best of N\"` | 标题文本。 |\n| className | `string` |  | 额外类名。 |\n| Attempt.id | `string` |  | id。 |\n| Attempt.name | `string` |  | 名称。 |\n| Attempt.approach | `string` |  | 方式。 |\n| Attempt.model | `string` |  | 模型。 |\n| Attempt.icon | `React.ReactNode` |  | 图标。 |\n| Attempt.status | `AttemptStatus` |  | 状态。 |\n| Attempt.progress | `number` |  | 进度。 |\n| Attempt.step | `string` |  | 步骤。 |\n| Attempt.score | `number` |  | 分数。 |\n| Attempt.note | `string` |  | 备注。 |\n| Attempt.took | `number` |  | 耗时。 |\n| Attempt.cost | `number` |  | 成本。 |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "radio"
+            },
+            {
+              "name": "radiogroup"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-pac-fade"
+            },
+            {
+              "name": "ui-pac-glow"
+            },
+            {
+              "name": "ui-pac-in"
+            },
+            {
+              "name": "ui-pac-pop"
+            },
+            {
+              "name": "ui-pac-sweep"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-pac-fade",
+              "detail": "320ms ease both"
+            },
+            {
+              "name": "ui-pac-glow",
+              "detail": "1100ms ease-in-out infinite alternate"
+            },
+            {
+              "name": "ui-pac-in",
+              "detail": "420ms var(--ui-pac-ease) calc(min(var(--i, 0), 12) * 70ms) backwards"
+            },
+            {
+              "name": "ui-pac-pop",
+              "detail": "420ms var(--ui-pac-ease) both"
+            },
+            {
+              "name": "ui-pac-sweep",
+              "detail": "1500ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "400ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "500ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "400ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "320ms ease"
+            },
+            {
+              "name": "width",
+              "detail": "600ms var(--ui-pac-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 560px",
+              "detail": "@container ui-pac (max-width: 560px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover",
+              "detail": "@media (hover: none)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

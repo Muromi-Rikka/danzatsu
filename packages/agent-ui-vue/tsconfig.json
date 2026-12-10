@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "customConditions": ["@danzatsu/source"],
+    "types": ["vite/client"]
+  },
+  "include": ["src", "examples", "pages", "vitest.config.ts", "tsdown.config.ts"]
+}

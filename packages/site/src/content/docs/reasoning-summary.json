@@ -1,0 +1,189 @@
+{
+  "slug": "reasoning-summary",
+  "related": ["agent-ledger", "commit-trail", "repo-map", "agent-findings"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Showing how long an agent thought about one answer, and what it spent that time on – searching, analyzing, coding, testing\n- Showing which models took part in one answer, how hard each one thought, what it did and what it cost\n- A small card above or below an answer that says where it came from, with the steps and sources one click away"
+    },
+    {
+      "title": "When not to use",
+      "body": "- A live \"thinking…\" line while the answer streams – use Thinking State\n- Every span of a run with its nesting and timing – use Trace Waterfall\n- Where a run's money went, step by step – use Cost Waterfall"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport {\n  ReasoningSummary,\n  type ReasonModel,\n  type ReasonStep,\n} from \"@danzatsu/agent-ui-blocks/reasoning-summary\";\n\nconst Mark = ({ color }: { color: string }) => (\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <circle cx=\"12\" cy=\"12\" r=\"8\" fill={color} />\n  </svg>\n);\n\nconst STEPS: ReasonStep[] = [\n  { id: \"s1\", kind: \"search\", label: \"Searched the docs for rate limits\", model: \"opus\", ms: 1800 },\n  {\n    id: \"s2\",\n    kind: \"search\",\n    label: \"Searched GitHub issues for 429 errors\",\n    model: \"qwen\",\n    ms: 1500,\n  },\n  {\n    id: \"s3\",\n    kind: \"analyze\",\n    label: \"Compared the limits across three plans\",\n    model: \"kimi\",\n    ms: 2200,\n  },\n  { id: \"s4\", kind: \"code\", label: \"Wrote a retry with backoff\", model: \"gpt\", ms: 1600 },\n  { id: \"s5\", kind: \"test\", label: \"Ran it against the sandbox\", model: \"gpt\", ms: 2600 },\n  { id: \"s6\", kind: \"test\", label: \"Checked it stays under the limit\", model: \"gpt\", ms: 1100 },\n];\n\nconst MODELS: ReasonModel[] = [\n  {\n    id: \"opus\",\n    name: \"Claude Opus 5.5\",\n    logo: <Mark color=\"#D97757\" />,\n    effort: \"medium\",\n    role: \"Researching\",\n    provider: \"Anthropic\",\n    tokens: { input: 18_400, output: 2100 },\n    cost: 0.06,\n    note: \"Picked for long docs and issue threads\",\n  },\n  {\n    id: \"qwen\",\n    name: \"Qwen 4 Max\",\n    logo: <Mark color=\"#623AE7\" />,\n    effort: \"medium\",\n    role: \"Researching\",\n    provider: \"Alibaba Cloud\",\n    tokens: { input: 12_800, output: 1_600 },\n    cost: 0.04,\n    note: \"Reads the issue threads in Chinese and English\",\n  },\n  {\n    id: \"kimi\",\n    name: \"Kimi K3\",\n    logo: <Mark color=\"#16161A\" />,\n    effort: \"high\",\n    role: \"Analyzing\",\n    provider: \"Moonshot\",\n    tokens: { input: 9_600, output: 1_200 },\n    cost: 0.03,\n    note: \"Picked for comparing numbers across sources\",\n  },\n  {\n    id: \"gpt\",\n    name: \"GPT-5.5\",\n    logo: <Mark color=\"#10A37F\" />,\n    effort: \"max\",\n    role: \"Solving\",\n    provider: \"OpenAI\",\n    tokens: { input: 24_100, output: 3900 },\n    cost: 0.09,\n    note: \"Picked for writing and running code\",\n  },\n];\n\nexport default function Example() {\n  const [visible, setVisible] = useState(2);\n\n  useEffect(() => {\n    const timer = window.setInterval(\n      () => setVisible((value) => (value >= STEPS.length ? 2 : value + 1)),\n      2400,\n    );\n    return () => window.clearInterval(timer);\n  }, []);\n\n  const shown = STEPS.slice(0, visible).map((step, index) => {\n    const next: ReasonStep = { id: step.id, kind: step.kind, label: step.label };\n    if (step.model !== undefined) next.model = step.model;\n    if (index === visible - 1) next.running = true;\n    else if (step.ms !== undefined) next.ms = step.ms;\n    return next;\n  });\n\n  return <ReasoningSummary running estimate={11_000} steps={shown} models={MODELS} />;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| steps | `ReasonStep[]` |  | The steps. |\n| models | `ReasonModel[]` |  | The models. |\n| sources | `ReasonSource[]` |  | The sources. |\n| sourceCount | `number` |  | The source count. |\n| running | `boolean` | `false` | Whether running. |\n| estimate | `number` |  | The estimate. |\n| kinds | `Record<string, ReasonKind>` |  | The kinds. |\n| agent | `{ id: string; color?: string }` |  | The agent. |\n| defaultOpen | `boolean` | `false` | Initial open. |\n| className | `string` |  | Extra class names. |\n| ReasonStep.id | `string` |  | The id. |\n| ReasonStep.kind | `string` |  | The kind. |\n| ReasonStep.label | `string` |  | The label. |\n| ReasonStep.model | `string` |  | The model. |\n| ReasonStep.ms | `number` |  | The ms. |\n| ReasonStep.running | `boolean` |  | Whether running. |\n| ReasonModel.id | `string` |  | The id. |\n| ReasonModel.name | `string` |  | The name. |\n| ReasonModel.logo | `React.ReactNode` |  | The logo. |\n| ReasonModel.effort | `ReasonEffort` |  | The effort. |\n| ReasonModel.role | `string` |  | The role. |\n| ReasonModel.provider | `string` |  | The provider. |\n| ReasonModel.tokens | `{ input?: number; output?: number }` |  | The tokens. |\n| ReasonModel.cost | `number` |  | The cost. |\n| ReasonModel.note | `string` |  | The note. |\n| ReasonSource.id | `string` |  | The id. |\n| ReasonSource.name | `string` |  | The name. |\n| ReasonSource.detail | `string` |  | The detail. |\n| ReasonSource.href | `string` |  | The href. |\n| ReasonSource.logo | `React.ReactNode` |  | The logo. |\n| ReasonKind.label | `string` |  | The label. |\n| ReasonKind.color | `string` |  | The color. |\n| ReasonKind.icon | `React.ReactNode` |  | The icon. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel.\n- ArrowRight: Moves selection right.\n- ArrowLeft: Moves selection left.\n- ArrowDown: Moves selection down.\n- ArrowUp: Moves selection up.\n- Home: Jumps to the first item.\n- End: Jumps to the last item."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "img"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Models"
+            },
+            {
+              "name": "Reasoning summary"
+            },
+            {
+              "name": "Sources"
+            },
+            {
+              "name": "Steps"
+            },
+            {
+              "name": "Time per kind"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-rsc-glow"
+            },
+            {
+              "name": "ui-rsc-grow"
+            },
+            {
+              "name": "ui-rsc-in"
+            },
+            {
+              "name": "ui-rsc-pixel"
+            },
+            {
+              "name": "ui-rsc-shine"
+            },
+            {
+              "name": "ui-rsc-sweep"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-rsc-glow",
+              "detail": "1.6s ease-in-out infinite alternate"
+            },
+            {
+              "name": "ui-rsc-grow",
+              "detail": "700ms var(--ui-rsc-ease) both"
+            },
+            {
+              "name": "ui-rsc-in",
+              "detail": "360ms var(--ui-rsc-ease) both"
+            },
+            {
+              "name": "ui-rsc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-rsc-shine",
+              "detail": "2s linear infinite"
+            },
+            {
+              "name": "ui-rsc-sweep",
+              "detail": "2.4s linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "grid-template-rows",
+              "detail": "320ms var(--ui-rsc-ease)"
+            },
+            {
+              "name": "height",
+              "detail": "360ms var(--ui-rsc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "-webkit-text-fill-color: currentColor"
+            },
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "background: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 340px",
+              "detail": "@container (max-width: 340px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+---
+import SiteLayout from "@danzatsu/site/astro/SiteLayout";
+import SiteIsland from "@danzatsu/site/astro/SiteIsland";
+import { designSystemKeys, designSystemTitle } from "@danzatsu/site/routes";
+
+export function getStaticPaths() {
+  return designSystemKeys("en").map((key) => ({
+    params: { page: key },
+    props: { title: designSystemTitle("en", key) },
+  }));
+}
+
+const { title } = Astro.props as { title: string };
+---
+
+<SiteLayout locale="en" title={title}>
+  <SiteIsland client:only="react" locale="en" />
+</SiteLayout>

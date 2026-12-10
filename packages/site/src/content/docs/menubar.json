@@ -1,0 +1,41 @@
+{
+  "slug": "menubar",
+  "related": ["navigation-menu", "pagination", "popover", "progress"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- An app needs a persistent strip of menus like File, Edit and View\n- Keyboard users should move between menus with arrow keys\n- Commands are grouped by scope rather than by the current row"
+    },
+    {
+      "title": "When not to use",
+      "body": "- A single row exposes its own actions – use DropdownMenu\n- The actions depend on what was right-clicked – use ContextMenu\n- The choices are visible as tabs – use Tabs"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Menubar,\n  MenubarContent,\n  MenubarItem,\n  MenubarMenu,\n  MenubarSeparator,\n  MenubarShortcut,\n  MenubarTrigger,\n} from \"@danzatsu/agent-ui/menubar\";\n\nexport default function Example() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>\n            New run\n            <MenubarShortcut>⌘N</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>Open…</MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>Export trace</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>Undo</MenubarItem>\n          <MenubarItem>Redo</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |\n| children | `ReactNode` |  | Content inside. |\n| MenubarPortalProps.container | `ComponentProps<typeof UIMenuContent>[\"container\"]` |  | The container. |\n| MenubarPortalProps.children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "opacity",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

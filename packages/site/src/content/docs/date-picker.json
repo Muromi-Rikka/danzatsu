@@ -1,0 +1,23 @@
+{
+  "slug": "date-picker",
+  "related": ["dialog", "drawer", "dropdown-menu", "field"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A date is typed or picked from a popup calendar\n- A start and end date are chosen as one range\n- The form needs a compact field instead of a full calendar"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The calendar should always be visible – use Calendar\n- Only a relative time like the last 7 days is needed – use presets or Select"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { DatePicker } from \"@danzatsu/agent-ui/date-picker\";\n\nexport default function Example() {\n  return (\n    <DatePicker\n      mode=\"single\"\n      defaultValue=\"2026-10-16\"\n      defaultMonth=\"2026-10\"\n      today=\"2026-10-16\"\n      aria-label=\"Run date\"\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |\n| children | `ReactNode` |  | Content inside. |"
+    }
+  ]
+}

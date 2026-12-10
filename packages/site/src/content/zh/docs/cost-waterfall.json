@@ -1,0 +1,255 @@
+{
+  "slug": "cost-waterfall",
+  "related": ["diff-timeline", "plan-vs-actual", "scheduled-runs", "rate-limit-planner"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 展示一次 Agent 运行花了多少、哪些步骤花掉的——放在聊天旁、运行日志里或账单页上\n- 找出最贵的一步：条形逐步累加到总额，最长的那几条就是钱去的地方\n- 实时运行：新步骤出现、总额随 Agent 工作而上升"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 每步何时运行、花了多久——用 Trace Waterfall\n- 一眼看出谁启动了谁——用 Agent Tree\n- 按天或按周看预算或配额——用 Model Usage"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { CostWaterfall, type CostStep } from \"@danzatsu/agent-ui-blocks/cost-waterfall\";\n\nconst STEPS: CostStep[] = [\n  {\n    id: \"plan\",\n    name: \"Plan the report\",\n    kind: \"llm\",\n    status: \"done\",\n    model: \"Claude Opus 5.5\",\n    tokensIn: 4_120,\n    tokensOut: 960,\n    cost: 0.0447,\n    duration: 1_200,\n    input: \"Compare what LLM APIs cost in 2026\",\n    output: \"1. Research  2. Write  3. Review  4. Save\",\n  },\n  {\n    id: \"research\",\n    name: \"Researcher\",\n    kind: \"agent\",\n    status: \"done\",\n    model: \"Gemini 3.8 Flash\",\n    cost: 0.035,\n    duration: 3_400,\n    input: \"Find current API prices and discounts\",\n    output: \"Prices for 14 models, batch and cache discounts\",\n    children: [\n      {\n        id: \"s1\",\n        name: \"web_search\",\n        kind: \"tool\",\n        status: \"done\",\n        detail: \"API prices 2026\",\n        tokensIn: 1_200,\n        tokensOut: 400,\n        cost: 0.01,\n        duration: 500,\n        input: \"LLM API pricing per million tokens 2026\",\n        output: \"10 results – 5 official pricing pages\",\n      },\n      {\n        id: \"sum\",\n        name: \"Summarize sources\",\n        kind: \"llm\",\n        status: \"done\",\n        model: \"Gemini 3.8 Flash\",\n        tokensIn: 38_400,\n        tokensOut: 1_250,\n        cost: 0.018,\n        duration: 1_450,\n        input: \"Nine pricing pages and docs\",\n        output: \"14 models in a table – cache reads cost 10%\",\n      },\n    ],\n  },\n  {\n    id: \"write\",\n    name: \"Write the report\",\n    kind: \"llm\",\n    status: \"done\",\n    model: \"Claude Opus 5.5\",\n    tokensIn: 21_800,\n    tokensOut: 5_600,\n    cost: 0.251,\n    duration: 3_000,\n    input: \"Write 1,500 words from this research table\",\n    output: \"A typical agent run of 120k tokens costs $0.04–$0.90\",\n  },\n  {\n    id: \"review\",\n    name: \"Reviewer\",\n    kind: \"agent\",\n    status: \"failed\",\n    model: \"Llama 5 8B\",\n    cost: 0.012,\n    duration: 1_300,\n    input: \"Check every number and link in the report\",\n    output: \"2 dead links – numbers match the sources\",\n    children: [\n      {\n        id: \"links\",\n        name: \"check_links\",\n        kind: \"tool\",\n        status: \"failed\",\n        detail: \"31 links\",\n        tokensIn: 800,\n        tokensOut: 200,\n        error: \"2 of 31 links return 404\",\n      },\n    ],\n  },\n  {\n    id: \"fix\",\n    name: \"Apply review\",\n    kind: \"llm\",\n    status: \"done\",\n    model: \"DeepSeek V4\",\n    tokensIn: 24_500,\n    tokensOut: 1_900,\n    cost: 0.107,\n    duration: 1_100,\n    input: \"Replace the two dead links\",\n    output: \"2 links replaced – report ready\",\n  },\n  {\n    id: \"save\",\n    name: \"Save report\",\n    kind: \"tool\",\n    status: \"done\",\n    detail: \"Notion\",\n    tokensIn: 600,\n    tokensOut: 150,\n    cost: 0,\n    duration: 350,\n    input: \"Research / LLM pricing 2026\",\n    output: \"Page created – 1,540 words\",\n  },\n];\n\n/** The waterfall opens on the tokens view; the switch still flips it to dollars. */\nexport default function Example() {\n  return <CostWaterfall steps={STEPS} task=\"Report on LLM API prices\" defaultMode=\"tokens\" />;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| steps | `CostStep[]` |  | 步骤。 |\n| task | `string` |  | 任务。 |\n| status | `CostStepStatus` |  | 状态。 |\n| mode | `CostMode` |  | 模式。 |\n| defaultMode | `CostMode` | `\"cost\"` | 初始模式。 |\n| onModeChange | `(mode: CostMode) => void` |  | 模式变更 的处理函数。 |\n| collapsed | `string[]` |  | 已收起。 |\n| defaultCollapsed | `string[]` |  | 初始收起状态。 |\n| onCollapsedChange | `(collapsed: string[]) => void` |  | 收起状态变更 的处理函数。 |\n| openId | `string \\| null` |  | 展开 id。 |\n| defaultOpenId | `string \\| null` | `null` | 初始展开 id。 |\n| onOpenChange | `(id: string \\| null, step?: CostStep) => void` |  | 展开变更 的处理函数。 |\n| maxHeight | `number` |  | 最大高度。 |\n| renderCost | `(amount: number) => string` |  | 格式化成本。 |\n| title | `string` | `\"Run cost\"` | 标题文本。 |\n| className | `string` |  | 额外类名。 |\n| CostStep.id | `string` |  | id。 |\n| CostStep.name | `string` |  | 名称。 |\n| CostStep.kind | `CostStepKind` |  | 类型。 |\n| CostStep.status | `CostStepStatus` |  | 状态。 |\n| CostStep.model | `string` |  | 模型。 |\n| CostStep.detail | `string` |  | 细节。 |\n| CostStep.icon | `ReactNode` |  | 图标。 |\n| CostStep.tokensIn | `number` |  | 输入 token。 |\n| CostStep.tokensOut | `number` |  | 输出 token。 |\n| CostStep.cost | `number` |  | 成本。 |\n| CostStep.duration | `number` |  | 时长。 |\n| CostStep.input | `string` |  | 输入。 |\n| CostStep.output | `string` |  | 输出。 |\n| CostStep.error | `string` |  | 错误。 |\n| CostStep.children | `CostStep[]` |  | 内部内容。 |\n| Row.step | `CostStep` |  | 步骤。 |\n| Row.depth | `number` |  | 深度。 |\n| Row.parentId | `string \\| undefined` |  | 父级 id。 |\n| Row.hidden | `boolean` |  | 是否隐藏。 |\n| Row.start | `number` |  | 开始。 |\n| Row.size | `number` |  | 尺寸。 |\n| Row.split | `number` |  | 分割。 |\n| Row.credit | `boolean` |  | 是否显示额度。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: 关闭已打开的面板。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "region"
+            },
+            {
+              "name": "tree"
+            },
+            {
+              "name": "treeitem"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Measure by"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-cwfc-fade"
+            },
+            {
+              "name": "ui-cwfc-glow"
+            },
+            {
+              "name": "ui-cwfc-grow"
+            },
+            {
+              "name": "ui-cwfc-open"
+            },
+            {
+              "name": "ui-cwfc-pop"
+            },
+            {
+              "name": "ui-cwfc-pulse"
+            },
+            {
+              "name": "ui-cwfc-row"
+            },
+            {
+              "name": "ui-cwfc-shine"
+            },
+            {
+              "name": "ui-cwfc-shut"
+            },
+            {
+              "name": "ui-cwfc-spin"
+            },
+            {
+              "name": "ui-cwfc-sweep"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-cwfc-fade",
+              "detail": "420ms ease both"
+            },
+            {
+              "name": "ui-cwfc-glow",
+              "detail": "1100ms ease-in-out infinite alternate"
+            },
+            {
+              "name": "ui-cwfc-grow",
+              "detail": "560ms var(--ui-cwfc-ease) calc(var(--ui-cwfc-delay, 0ms) + 60ms) backwards"
+            },
+            {
+              "name": "ui-cwfc-open",
+              "detail": "300ms var(--ui-cwfc-ease) both"
+            },
+            {
+              "name": "ui-cwfc-pop",
+              "detail": "220ms var(--ui-cwfc-ease) both"
+            },
+            {
+              "name": "ui-cwfc-pop",
+              "detail": "260ms var(--ui-cwfc-ease) both"
+            },
+            {
+              "name": "ui-cwfc-pulse",
+              "detail": "1400ms ease-in-out infinite"
+            },
+            {
+              "name": "ui-cwfc-row",
+              "detail": "420ms var(--ui-cwfc-ease) var(--ui-cwfc-delay, 0ms) backwards"
+            },
+            {
+              "name": "ui-cwfc-shine",
+              "detail": "1100ms linear infinite"
+            },
+            {
+              "name": "ui-cwfc-shut",
+              "detail": "220ms var(--ui-cwfc-ease) both"
+            },
+            {
+              "name": "ui-cwfc-spin",
+              "detail": "900ms linear infinite"
+            },
+            {
+              "name": "ui-cwfc-sweep",
+              "detail": "1500ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "360ms var(--ui-cwfc-ease)"
+            },
+            {
+              "name": "left",
+              "detail": "560ms var(--ui-cwfc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "260ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "240ms var(--ui-cwfc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "320ms var(--ui-cwfc-ease)"
+            },
+            {
+              "name": "width",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "width",
+              "detail": "560ms var(--ui-cwfc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 520px",
+              "detail": "@container ui-cwfc (max-width: 520px)"
+            },
+            {
+              "name": "≤ 720px",
+              "detail": "@container ui-cwfc (max-width: 720px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

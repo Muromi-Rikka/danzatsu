@@ -1,0 +1,178 @@
+{
+  "slug": "context-compaction",
+  "related": ["memory-graph", "memory-panel", "token-flow", "tool-access-map"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Showing what fills an agent's context during a long run – and what happens when it compacts\n- Making auto-compaction visible: which entries went into the summary and how much it saved\n- A side panel next to an agent chat or a coding agent's log"
+    },
+    {
+      "title": "When not to use",
+      "body": "- What fills the context by category, with files and tools to remove – use Context Window\n- How a run's tokens and cost add up step by step – use Cost Waterfall\n- What an agent remembers across runs – use Memory Panel"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useEffect, useState } from \"react\";\nimport { ContextCompaction, type ContextEntry } from \"@danzatsu/agent-ui-blocks/context-compaction\";\n\nconst LIMIT = 200_000;\n\nconst GitHubMark = () => (\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"#24292f\" />\n    <path d=\"M7.5 8.5l4 3 4-3\" stroke=\"#fff\" strokeWidth=\"1.5\" fill=\"none\" />\n  </svg>\n);\n\nconst LinearMark = () => (\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <path d=\"M3 14l7 7L21 3\" stroke=\"#5E6AD2\" strokeWidth=\"3\" fill=\"none\" />\n  </svg>\n);\n\nconst VercelMark = () => (\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <path d=\"M12 3l10 18H2z\" fill=\"#111\" />\n  </svg>\n);\n\nconst OPENING: ContextEntry[] = [\n  { id: \"sys\", kind: \"system\", label: \"System prompt\", tokens: 3200 },\n  {\n    id: \"tools\",\n    kind: \"tools\",\n    label: \"14 tools\",\n    tokens: 9800,\n    apps: [\n      { name: \"github\", icon: <GitHubMark /> },\n      { name: \"linear\", icon: <LinearMark /> },\n      { name: \"vercel\", icon: <VercelMark /> },\n    ],\n    total: 14,\n  },\n];\n\nconst ENTERED: ContextEntry[] = [\n  {\n    id: \"u1\",\n    kind: \"user\",\n    label: \"The cart total is off by a cent – can you fix it?\",\n    tokens: 400,\n  },\n  { id: \"a1\", kind: \"assistant\", label: \"Looking at how the cart adds up\", tokens: 600 },\n  { id: \"t1\", kind: \"tool\", label: \"search_code · cart total\", tokens: 6200 },\n  { id: \"f1\", kind: \"file\", label: \"src/cart/cart.ts\", tokens: 18_400 },\n  { id: \"t2\", kind: \"tool\", label: \"read_file · pricing.ts\", tokens: 14_100 },\n  {\n    id: \"a2\",\n    kind: \"assistant\",\n    label: \"Rounding happens per line, not on the total\",\n    tokens: 1200,\n  },\n  { id: \"f2\", kind: \"file\", label: \"src/cart/cart.test.ts\", tokens: 22_600 },\n  { id: \"t3\", kind: \"tool\", label: \"run_tests · 48 tests, 2 failed\", tokens: 26_300 },\n  { id: \"a3\", kind: \"assistant\", label: \"Both failures are on the discount path\", tokens: 900 },\n  { id: \"f3\", kind: \"file\", label: \"src/cart/discounts.ts\", tokens: 19_800 },\n  { id: \"t4\", kind: \"tool\", label: \"edit_file · cart.ts\", tokens: 8700 },\n  { id: \"t5\", kind: \"tool\", label: \"run_tests · 48 tests passed\", tokens: 27_400 },\n  { id: \"a4\", kind: \"assistant\", label: \"All 48 pass – rounding moved to the total\", tokens: 1100 },\n];\n\nconst TAIL: ContextEntry[] = [\n  { id: \"u2\", kind: \"user\", label: \"Nice. Round the tax line the same way?\", tokens: 300 },\n  { id: \"a5\", kind: \"assistant\", label: \"On it – the tax sits in its own file\", tokens: 700 },\n  { id: \"f4\", kind: \"file\", label: \"src/cart/tax.ts\", tokens: 12_200 },\n];\n\nconst ALL = [...OPENING, ...ENTERED];\n\nfunction merge(entries: ContextEntry[], ids: string[]): ContextEntry[] {\n  const replaced = entries.filter((entry) => ids.includes(entry.id));\n  const at = entries.findIndex((entry) => ids.includes(entry.id));\n  if (at < 0 || replaced.length === 0) return entries;\n  const before = replaced.reduce((sum, entry) => sum + entry.tokens, 0);\n  const summary: ContextEntry = {\n    id: `sum-${replaced[0]?.id ?? at}`,\n    kind: \"summary\",\n    label: \"Summary – bug found and fixed, all tests pass\",\n    tokens: Math.max(1200, Math.round(before * 0.03)),\n    before,\n    count: replaced.length,\n    replaces: ids,\n  };\n  return [\n    ...entries.slice(0, at).filter((entry) => !ids.includes(entry.id)),\n    summary,\n    ...entries.slice(at).filter((entry) => !ids.includes(entry.id)),\n  ];\n}\n\nexport default function Example() {\n  const [entries, setEntries] = useState<ContextEntry[]>(ALL);\n  const [compacting, setCompacting] = useState<string[]>([]);\n  const [stage, setStage] = useState<\"fresh\" | \"merged\" | \"tail\">(\"fresh\");\n\n  const startCompacting = () => {\n    if (compacting.length > 0) return;\n    const ids = entries\n      .filter((entry) => ![\"system\", \"tools\", \"summary\"].includes(entry.kind))\n      .map((entry) => entry.id);\n    if (ids.length > 0) setCompacting(ids);\n  };\n\n  useEffect(() => {\n    if (compacting.length === 0) return undefined;\n    const timer = window.setTimeout(() => {\n      setEntries((list) => merge(list, compacting));\n      setCompacting([]);\n      setStage(\"merged\");\n    }, 1600);\n    return () => window.clearTimeout(timer);\n  }, [compacting]);\n\n  useEffect(() => {\n    if (stage === \"fresh\") {\n      const timer = window.setTimeout(() => {\n        const ids = entries\n          .filter((entry) => ![\"system\", \"tools\", \"summary\"].includes(entry.kind))\n          .map((entry) => entry.id);\n        if (ids.length > 0) setCompacting(ids);\n      }, 900);\n      return () => window.clearTimeout(timer);\n    }\n    if (stage === \"merged\") {\n      const timer = window.setTimeout(() => {\n        setEntries((list) =>\n          list.some((entry) => entry.id === TAIL[0]?.id) ? list : [...list, ...TAIL],\n        );\n        setStage(\"tail\");\n      }, 700);\n      return () => window.clearTimeout(timer);\n    }\n    const timer = window.setTimeout(() => {\n      setEntries(ALL);\n      setStage(\"fresh\");\n    }, 3600);\n    return () => window.clearTimeout(timer);\n  }, [stage, entries]);\n\n  return (\n    <ContextCompaction\n      entries={entries}\n      limit={LIMIT}\n      threshold={0.8}\n      compacting={compacting}\n      title=\"Fix the cart total\"\n      model=\"Qwen 4 Pro\"\n      onCompact={startCompacting}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| entries | `ContextEntry[]` |  | The entries. |\n| limit | `number` |  | The limit. |\n| threshold | `number` | `0.8` | The threshold. |\n| compacting | `string[]` |  | The compacting. |\n| title | `string` | `\"Context\"` | Heading text. |\n| model | `string` |  | The model. |\n| onCompact | `() => void` |  | Handler for compact. |\n| rows | `number` | `7` | The rows. |\n| className | `string` |  | Extra class names. |\n| ContextApp.name | `string` |  | The name. |\n| ContextApp.path | `string` |  | The path. |\n| ContextApp.icon | `ReactNode` |  | The icon. |\n| ContextApp.color | `string` |  | The color. |\n| ContextApp.tile | `string` |  | The tile. |\n| ContextEntry.id | `string` |  | The id. |\n| ContextEntry.kind | `ContextEntryKind` |  | The kind. |\n| ContextEntry.label | `string` |  | The label. |\n| ContextEntry.tokens | `number` |  | The tokens. |\n| ContextEntry.replaces | `string[]` |  | The replaces. |\n| ContextEntry.before | `number` |  | The before. |\n| ContextEntry.count | `number` |  | The count. |\n| ContextEntry.apps | `ContextApp[]` |  | The apps. |\n| ContextEntry.total | `number` |  | The total. |\n| FoldRow.entry | `ContextEntry` |  | The entry. |\n| FoldRow.slot | `number` |  | The slot. |\n| Fold.id | `string` |  | The id. |\n| Fold.slot | `number` |  | The slot. |\n| Fold.before | `number` |  | The before. |\n| Fold.rows | `FoldRow[]` |  | The rows. |\n| Fold.started | `number` |  | The started. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- ArrowDown: Moves selection down.\n- ArrowUp: Moves selection up.\n- Home: Jumps to the first item.\n- End: Jumps to the last item.\n- Escape: Closes the open panel.\n- Enter: Activates the focused element."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "meter"
+            },
+            {
+              "name": "status"
+            },
+            {
+              "name": "tooltip"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Context used"
+            },
+            {
+              "name": "Entries in the context"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-cpxc-card"
+            },
+            {
+              "name": "ui-cpxc-fade"
+            },
+            {
+              "name": "ui-cpxc-grow"
+            },
+            {
+              "name": "ui-cpxc-in"
+            },
+            {
+              "name": "ui-cpxc-pixel"
+            },
+            {
+              "name": "ui-cpxc-sheen"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-cpxc-card",
+              "detail": "160ms var(--ui-cpxc-ease) both"
+            },
+            {
+              "name": "ui-cpxc-fade",
+              "detail": "240ms ease both"
+            },
+            {
+              "name": "ui-cpxc-grow",
+              "detail": "700ms var(--ui-cpxc-ease) both"
+            },
+            {
+              "name": "ui-cpxc-in",
+              "detail": "320ms var(--ui-cpxc-ease) both"
+            },
+            {
+              "name": "ui-cpxc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-cpxc-sheen",
+              "detail": "1.3s ease-in-out infinite"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "filter",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 420px",
+              "detail": "@container ui-cpxc (max-width: 420px)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+/* The stream's tab strip and message rows bleed 8px left/right to keep their
+   8px inner padding optically aligned with the body. The card frame has no such
+   bleed, so the demo clips it instead of widening the component. */
+.cs-demo {
+  overflow: hidden;
+}

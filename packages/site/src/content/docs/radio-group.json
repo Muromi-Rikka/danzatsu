@@ -1,0 +1,45 @@
+{
+  "slug": "radio-group",
+  "related": ["resizable", "scroll-area", "select", "separator"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Mutually exclusive choices that should stay visible at once\n- Two to five options, such as an approval policy or a plan\n- The group is the only selection in its section"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Many options that would crowd the page – use Select\n- The answer is only yes or no – use Checkbox or Switch\n- Several independent selections are allowed – use Checkbox"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { RadioGroup, RadioGroupItem } from \"@danzatsu/agent-ui/radio-group\";\n\nexport default function Example() {\n  return (\n    <RadioGroup\n      defaultValue=\"ask\"\n      aria-label=\"Tool approvals\"\n      style={{ display: \"grid\", gap: 12, width: 320 }}\n    >\n      <div style={{ display: \"flex\", alignItems: \"center\", gap: 10 }}>\n        <RadioGroupItem value=\"auto\" aria-label=\"Auto-approve reads\" />\n        <span>Auto-approve reads</span>\n      </div>\n      <div style={{ display: \"flex\", alignItems: \"center\", gap: 10 }}>\n        <RadioGroupItem value=\"ask\" aria-label=\"Ask before every write\" />\n        <span>Ask before every write</span>\n      </div>\n      <div style={{ display: \"flex\", alignItems: \"center\", gap: 10 }}>\n        <RadioGroupItem value=\"deny\" aria-label=\"Deny writes\" />\n        <span>Deny writes</span>\n      </div>\n    </RadioGroup>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |\n| children | `ReactNode` |  | Content inside. |\n| RadioGroupItemProps.unstyled | `boolean` |  | Whether unstyled. |\n| RadioGroupItemProps.className | `string` |  | Extra class names. |\n| RadioGroupItemProps.indicatorClassName | `string` |  | The indicator class name. |\n| RadioGroupItemProps.children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "border-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "color",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

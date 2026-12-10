@@ -1,0 +1,201 @@
+{
+  "slug": "cited-answer",
+  "related": ["model-picker", "ai-answer", "prompt-library", "chat-composer"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Search, research and support answers where people need to check which sentence comes from which source before they trust it\n- A finished answer from your RAG pipeline that already knows the passage behind each claim – the preview shows exactly that passage\n- Next to AI Answer: use this one once the answer is done and the point is checking it, not watching it stream"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Answers that are still streaming, with follow-ups and feedback – use AI Answer\n- Casual chat without sources – a plain message is lighter\n- Long reports with dozens of sources – the tray is made for a handful of chips"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  CitedAnswer,\n  type CitedSegment,\n  type CitedSource,\n} from \"@danzatsu/agent-ui-blocks/cited-answer\";\n\nconst SOURCES: CitedSource[] = [\n  {\n    id: \"caching\",\n    site: \"Tokenwise\",\n    title: \"Prompt caching, explained: what gets stored and for how long\",\n    url: \"https://tokenwise.dev/blog/prompt-caching\",\n    date: \"Sep 18, 2026\",\n    quote:\n      \"A cached prefix is read instead of recomputed. On prompts over 10,000 tokens this cut time to first token by up to 80% in our tests.\",\n    highlight: [\"read instead of recomputed\", \"cut time to first token by up to 80%\"],\n  },\n  {\n    id: \"prompts\",\n    site: \"Latency Notes\",\n    title: \"Designing cache-friendly prompts\",\n    url: \"https://latencynotes.io/cache-friendly-prompts\",\n    date: \"Aug 2, 2026\",\n    quote:\n      \"Keep the stable part – system prompt, tool definitions, long documents – at the very start, and put anything that changes per request after it.\",\n    highlight: [\"at the very start\", \"anything that changes per request after it\"],\n  },\n  {\n    id: \"semantic\",\n    site: \"Inference Weekly\",\n    title: \"Semantic caching for LLM apps in production\",\n    url: \"https://inferenceweekly.com/semantic-caching\",\n    date: \"Jul 24, 2026\",\n    quote:\n      \"For FAQ-style traffic, the semantic cache answered 31% of requests without calling the model at all, at a median of 40 ms.\",\n    highlight: [\"31% of requests\", \"median of 40 ms\"],\n  },\n];\n\nconst SEGMENTS: CitedSegment[] = [\n  {\n    text: \"The biggest win is prompt caching: the provider reuses the processed start of your prompt, so a long system prompt isn't recomputed on every call.\",\n    cite: [\"caching\"],\n  },\n  {\n    text: \" On prompts over 10K tokens that can cut time to first token by up to 80%.\",\n    cite: [\"caching\"],\n  },\n  {\n    text: \" It only works while that start stays identical, so put the system prompt, tools and long documents first and anything that changes per request last.\",\n    cite: [\"prompts\", \"caching\"],\n  },\n  {\n    text: \"For repeated questions, add a semantic cache in front of the model: close matches get a stored answer in about 40 ms,\",\n    cite: [\"semantic\"],\n    paragraph: true,\n  },\n  {\n    text: \" which covered nearly a third of FAQ-style traffic in one production setup.\",\n    cite: [\"semantic\"],\n  },\n];\n\nexport default function Example() {\n  const [opened, setOpened] = useState<string | null>(null);\n  const [followUps, setFollowUps] = useState(0);\n\n  return (\n    <div style={{ display: \"grid\", gap: 10, width: \"100%\", maxWidth: 680 }}>\n      <CitedAnswer\n        segments={SEGMENTS}\n        sources={SOURCES}\n        pagesRead={12}\n        onOpenSource={(source) => setOpened(source.site)}\n        action={{ label: \"Follow up\", onClick: () => setFollowUps((value) => value + 1) }}\n      />\n      <p>\n        {opened ? `Source opened: ${opened}.` : \"Citations are mapped from your model's blocks.\"}\n        {followUps > 0 ? ` Follow-up queued ${followUps}×.` : \"\"}\n      </p>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| segments | `CitedSegment[]` |  | The segments. |\n| sources | `CitedSource[]` |  | The sources. |\n| pagesRead | `number` |  | The pages read. |\n| defaultOpen | `string` |  | Initial open. |\n| onOpenSource | `(source: CitedSource) => void` |  | Handler for open source. |\n| onPreviewChange | `(id: string \\| null) => void` |  | Handler for preview change. |\n| action | `CitedAction` |  | The action. |\n| className | `string` |  | Extra class names. |\n| CitedSource.id | `string` |  | The id. |\n| CitedSource.site | `string` |  | The site. |\n| CitedSource.title | `string` |  | Heading text. |\n| CitedSource.url | `string` |  | The url. |\n| CitedSource.date | `string` |  | The date. |\n| CitedSource.quote | `string` |  | The quote. |\n| CitedSource.highlight | `string[]` |  | The highlight. |\n| CitedSource.icon | `ReactNode` |  | The icon. |\n| CitedSegment.text | `string` |  | The text. |\n| CitedSegment.cite | `string[]` |  | The cite. |\n| CitedSegment.paragraph | `boolean` |  | Whether paragraph. |\n| CitedAction.label | `string` |  | The label. |\n| CitedAction.onClick | `() => void` |  | Handler for click. |\n| SwapProps.id | `string` |  | The id. |\n| SwapProps.tone | `string` |  | The tone. |\n| SwapProps.children | `ReactNode` |  | Content inside. |\n| SwapOut.id | `string` |  | The id. |\n| SwapOut.tone | `string` |  | The tone. |\n| SwapOut.node | `ReactNode` |  | The node. |\n| Api.setHot | `(hot: { source: string; segment?: number } \\| null) => void` |  | The set hot. |\n| Api.toggle | `(id: string) => void` |  | The toggle. |\n| MarkerProps.seg | `CitedSegment` |  | The seg. |\n| MarkerProps.index | `number` |  | The index. |\n| MarkerProps.marks | `Array<{ id: string; n: number; label: string }>` |  | The marks. |\n| MarkerProps.state | `\"hl\" \\| \"dim\"` |  | The state. |\n| MarkerProps.lit | `string` |  | The lit. |\n| MarkerProps.openHere | `string \\| null` |  | The open here. |\n| MarkerProps.previewId | `string` |  | The preview id. |\n| MarkerProps.api | `React.RefObject<Api>` |  | The api. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "list"
+            },
+            {
+              "name": "listitem"
+            },
+            {
+              "name": "region"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Answer with sources"
+            },
+            {
+              "name": "Close source"
+            },
+            {
+              "name": "Copy quote"
+            },
+            {
+              "name": "Sources"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-cac-swap-in"
+            },
+            {
+              "name": "ui-cac-swap-out"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-cac-swap-in",
+              "detail": "280ms ease both"
+            },
+            {
+              "name": "ui-cac-swap-in",
+              "detail": "320ms ease both"
+            },
+            {
+              "name": "ui-cac-swap-out",
+              "detail": "220ms ease both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "420ms var(--ui-cac-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "320ms ease 80ms"
+            },
+            {
+              "name": "transform",
+              "detail": "220ms var(--ui-cac-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 280px",
+              "detail": "@container (max-width: 280px)"
+            },
+            {
+              "name": "≤ 360px",
+              "detail": "@container (max-width: 360px)"
+            },
+            {
+              "name": "≤ 400px",
+              "detail": "@container (max-width: 400px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

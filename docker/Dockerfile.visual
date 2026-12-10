@@ -1,0 +1,30 @@
+# The only pixel environment: the Playwright image decides font rasterisation, and CI runs
+# the same tag. Bun is copied in so the workspace scripts run here unchanged.
+FROM oven/bun:1.4.5 AS bun
+
+FROM mcr.microsoft.com/playwright:v1.65.1-noble
+
+ARG PLAYWRIGHT_VERSION=1.65.1
+ENV PLAYWRIGHT_VERSION=${PLAYWRIGHT_VERSION}
+
+COPY --from=bun /usr/local/bin/bun /usr/local/bin/bun
+RUN ln -s /usr/local/bin/bun /usr/local/bin/bunx && bun --version
+
+WORKDIR /work
+
+# Only the manifests: the source tree is bind-mounted at run time, and the install lands in
+# a named volume so `docker compose run` never reinstalls into the Windows bind mount.
+COPY package.json bun.lock ./
+COPY apps/gallery/package.json apps/gallery/
+COPY apps/website/package.json apps/website/
+COPY packages/agent-ui-core/package.json packages/agent-ui-core/
+COPY packages/agent-ui/package.json packages/agent-ui/
+COPY packages/agent-ui-blocks/package.json packages/agent-ui-blocks/
+COPY packages/agent-ui-solid/package.json packages/agent-ui-solid/
+COPY packages/agent-ui-blocks-solid/package.json packages/agent-ui-blocks-solid/
+COPY packages/agent-ui-angular/package.json packages/agent-ui-angular/
+COPY packages/agent-ui-blocks-angular/package.json packages/agent-ui-blocks-angular/
+COPY packages/agent-ui-vue/package.json packages/agent-ui-vue/
+COPY packages/agent-ui-blocks-vue/package.json packages/agent-ui-blocks-vue/
+COPY packages/site/package.json packages/site/
+RUN --mount=type=cache,target=/root/.bun/install/cache bun install --frozen-lockfile

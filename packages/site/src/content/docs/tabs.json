@@ -1,0 +1,49 @@
+{
+  "slug": "tabs",
+  "related": ["textarea", "toast", "toggle", "toggle-group"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Sections of the same object trade places without leaving the page\n- Two to five short labels share one panel area\n- The line variant fits a page heading"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Sections must stay open together – use Accordion\n- There are more than five or six destinations – use NavigationMenu"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Tabs, TabsContent, TabsList, TabsTrigger } from \"@danzatsu/agent-ui/tabs\";\n\nexport default function Example() {\n  return (\n    <Tabs defaultValue=\"overview\">\n      <TabsList aria-label=\"Project sections\">\n        <TabsTrigger value=\"overview\">Overview</TabsTrigger>\n        <TabsTrigger value=\"activity\">Activity</TabsTrigger>\n        <TabsTrigger value=\"settings\">Settings</TabsTrigger>\n      </TabsList>\n      <TabsContent value=\"overview\">The agent reads the repository and plans its run.</TabsContent>\n      <TabsContent value=\"activity\">Twelve tool calls, two retries and one approval.</TabsContent>\n      <TabsContent value=\"settings\">Model, budget and approval gates for this project.</TabsContent>\n    </Tabs>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |\n| children | `ReactNode` |  | Content inside. |\n| TabsListProps.variant | `TabsListVariant` |  | The variant. |\n| TabsListProps.unstyled | `boolean` |  | Whether unstyled. |\n| TabsListProps.className | `string` |  | Extra class names. |\n| TabsListProps.children | `ReactNode` |  | Content inside. |\n| TabsTriggerProps.unstyled | `boolean` |  | Whether unstyled. |\n| TabsTriggerProps.className | `string` |  | Extra class names. |\n| TabsTriggerProps.children | `ReactNode` |  | Content inside. |\n| TabsContentProps.unstyled | `boolean` |  | Whether unstyled. |\n| TabsContentProps.className | `string` |  | Extra class names. |\n| TabsContentProps.children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "slug": "navigation-menu",
+  "related": ["pagination", "popover", "progress", "radio-group"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A site header needs dropdown destinations in a shared viewport\n- Links are grouped by product area and open on hover\n- The current page is marked among the top-level links"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The destinations are actions, not pages – use DropdownMenu\n- The list is short and flat – use Breadcrumb or plain links"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n  NavigationMenuViewport,\n} from \"@danzatsu/agent-ui/navigation-menu\";\n\nexport default function Example() {\n  return (\n    <NavigationMenu aria-label=\"Main\">\n      <NavigationMenuList>\n        <NavigationMenuItem value=\"product\">\n          <NavigationMenuTrigger>Product</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <NavigationMenuLink href=\"/agents\">Agents</NavigationMenuLink>\n            <NavigationMenuLink href=\"/runs\">Runs</NavigationMenuLink>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n        <NavigationMenuItem value=\"docs\">\n          <NavigationMenuLink href=\"/docs\">Docs</NavigationMenuLink>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport />\n    </NavigationMenu>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |\n| children | `ReactNode` |  | Content inside. |\n| NavigationMenuListProps.unstyled | `boolean` |  | Whether unstyled. |\n| NavigationMenuListProps.className | `string` |  | Extra class names. |\n| NavigationMenuListProps.children | `ReactNode` |  | Content inside. |\n| NavigationMenuItemProps.unstyled | `boolean` |  | Whether unstyled. |\n| NavigationMenuItemProps.className | `string` |  | Extra class names. |\n| NavigationMenuItemProps.children | `ReactNode` |  | Content inside. |\n| NavigationMenuTriggerProps.unstyled | `boolean` |  | Whether unstyled. |\n| NavigationMenuTriggerProps.className | `string` |  | Extra class names. |\n| NavigationMenuTriggerProps.children | `ReactNode` |  | Content inside. |\n| NavigationMenuContentProps.unstyled | `boolean` |  | Whether unstyled. |\n| NavigationMenuContentProps.className | `string` |  | Extra class names. |\n| NavigationMenuContentProps.children | `ReactNode` |  | Content inside. |\n| NavigationMenuLinkProps.unstyled | `boolean` |  | Whether unstyled. |\n| NavigationMenuLinkProps.className | `string` |  | Extra class names. |\n| NavigationMenuLinkProps.children | `ReactNode` |  | Content inside. |\n| NavigationMenuIndicatorProps.unstyled | `boolean` |  | Whether unstyled. |\n| NavigationMenuIndicatorProps.className | `string` |  | Extra class names. |\n| NavigationMenuViewportProps.unstyled | `boolean` |  | Whether unstyled. |\n| NavigationMenuViewportProps.className | `string` |  | Extra class names. |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "200ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

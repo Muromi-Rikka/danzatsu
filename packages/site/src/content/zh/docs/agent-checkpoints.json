@@ -1,0 +1,173 @@
+{
+  "slug": "agent-checkpoints",
+  "related": ["agent-tree", "agent-fleet", "agent-crew", "agent-org-chart"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 长的 Agent 运行，走错一步不该毁掉整次——回到上一个好检查点再试\n- 让人看到什么都没丢：被倒回的尝试仍以淡出状态可见，也能再回去\n- 编码 Agent、研究 Agent，任何一步步保存状态的运行"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 计划里尚未发生的步骤——用 Agent Plan\n- 每步相对计划花了多久——用 Plan vs Actual\n- 多个 Agent 同时工作——用 Agent Fleet"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { AgentCheckpoints, type Checkpoint } from \"@danzatsu/agent-ui-blocks/agent-checkpoints\";\n\nconst HISTORY: Checkpoint[] = [\n  {\n    id: \"c1\",\n    title: \"Read the brief\",\n    status: \"done\",\n    at: 9_000,\n    cost: 0.02,\n  },\n  {\n    id: \"c2\",\n    parent: \"c1\",\n    title: \"Scaffolded the pricing page\",\n    files: 4,\n    status: \"done\",\n    at: 30_000,\n    cost: 0.06,\n  },\n  {\n    id: \"c3\",\n    parent: \"c2\",\n    title: \"Wrote the plan copy\",\n    files: 1,\n    status: \"done\",\n    at: 47_000,\n    cost: 0.05,\n  },\n  {\n    id: \"c4\",\n    parent: \"c3\",\n    title: \"Built the pricing table\",\n    files: 3,\n    status: \"done\",\n    at: 81_000,\n    cost: 0.11,\n  },\n  {\n    id: \"c5\",\n    parent: \"c4\",\n    title: \"Added the checkout\",\n    files: 5,\n    status: \"failed\",\n    at: 122_000,\n    cost: 0.14,\n  },\n];\n\nexport default function Example() {\n  return <AgentCheckpoints task=\"Ship the pricing page\" checkpoints={HISTORY} head=\"c5\" />;\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| checkpoints | `Checkpoint[]` |  | 检查点。 |\n| head | `string` |  | 头部。 |\n| onRewind | `(checkpoint: Checkpoint) => void` |  | 回退 的处理函数。 |\n| task | `string` |  | 任务。 |\n| renderTime | `(ms: number) => string` |  | 格式化时间。 |\n| renderCost | `(amount: number) => string` |  | 格式化成本。 |\n| title | `string` | `\"Checkpoints\"` | 标题文本。 |\n| className | `string` |  | 额外类名。 |\n| Checkpoint.id | `string` |  | id。 |\n| Checkpoint.title | `string` |  | 标题文本。 |\n| Checkpoint.icon | `ReactNode` |  | 图标。 |\n| Checkpoint.parent | `string` |  | 父级。 |\n| Checkpoint.status | `CheckpointStatus` |  | 状态。 |\n| Checkpoint.at | `number` |  | 时间点。 |\n| Checkpoint.files | `number` |  | 文件。 |\n| Checkpoint.cost | `number` |  | 成本。 |\n| LaneMap.lanes | `Map<string, number>` |  | 轨道。 |\n| LaneMap.laneCount | `number` |  | 轨道数量。 |\n| LayoutNode.cp | `Checkpoint` |  | cp。 |\n| LayoutNode.row | `number` |  | 行。 |\n| LayoutNode.lane | `number` |  | 轨道。 |\n| LayoutNode.from | `number` |  | 起点。 |\n| LayoutNode.fromLane | `number` |  | 起始轨道。 |\n| LayoutNode.attempt | `number` |  | 尝试。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- ArrowDown: 向下移动选择。\n- ArrowUp: 向上移动选择。\n- Home: 跳到第一项。\n- End: 跳到最后一项。\n- Enter: 激活当前聚焦的元素。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-ackc-draw"
+            },
+            {
+              "name": "ui-ackc-glint"
+            },
+            {
+              "name": "ui-ackc-pop"
+            },
+            {
+              "name": "ui-ackc-rise"
+            },
+            {
+              "name": "ui-ackc-shine"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-duration",
+              "detail": "380ms"
+            },
+            {
+              "name": "ui-ackc-draw",
+              "detail": "220ms var(--ui-ackc-ease) both"
+            },
+            {
+              "name": "ui-ackc-glint",
+              "detail": "700ms 120ms ease-in-out both"
+            },
+            {
+              "name": "ui-ackc-pop",
+              "detail": "180ms var(--ui-ackc-ease) both"
+            },
+            {
+              "name": "ui-ackc-rise",
+              "detail": "180ms var(--ui-ackc-ease) both"
+            },
+            {
+              "name": "ui-ackc-shine",
+              "detail": "800ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "fill",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "height",
+              "detail": "220ms var(--ui-ackc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "150ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "padding-left",
+              "detail": "240ms var(--ui-ackc-ease)"
+            },
+            {
+              "name": "stroke",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "150ms ease"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "background: none"
+            },
+            {
+              "name": "color: var(--ui-ackc-ink)"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 420px",
+              "detail": "@container ui-ackc (max-width: 420px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover",
+              "detail": "@media (hover: none)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

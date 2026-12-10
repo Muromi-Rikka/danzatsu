@@ -1,0 +1,41 @@
+{
+  "slug": "input",
+  "related": ["input-otp", "label", "menubar", "navigation-menu"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 单行文本：搜索词、名称或筛选条件\n- 表单字段需要原生的粘贴、自动填充和键盘行为\n- 字段需要清除按钮，或需要与标签和表单联动"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 多行文本 – 用 Textarea\n- 固定的若干选项 – 用 Select 或 Radio Group\n- 带格式的富文本 – 普通输入框承载不了"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Input } from \"@danzatsu/agent-ui/input\";\n\nexport default function Example() {\n  return (\n    <Input\n      aria-label=\"Search runs\"\n      placeholder=\"Search runs by name or agent\"\n      style={{ maxWidth: 320 }}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "color",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

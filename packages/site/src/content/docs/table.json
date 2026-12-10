@@ -1,0 +1,37 @@
+{
+  "slug": "table",
+  "related": ["tabs", "textarea", "toast", "toggle"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Rows of comparable records need aligned columns and a header\n- A footer totals or summarizes the rows\n- Dense data should scroll inside its own container"
+    },
+    {
+      "title": "When not to use",
+      "body": "- Two or three values – a definition list or a card reads better\n- A tree or hierarchy – use a tree component\n- Editable cells with complex controls – a grid is a different job"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Table,\n  TableBody,\n  TableCell,\n  TableHead,\n  TableHeader,\n  TableRow,\n} from \"@danzatsu/agent-ui/table\";\n\nconst ROWS = [\n  [\"Migrate users table\", \"Claude Opus 5.5\", \"Waiting\"],\n  [\"Clean up CRM contacts\", \"Llama 5 8B\", \"Failed\"],\n  [\"Review PR #482\", \"DeepSeek V4\", \"Running\"],\n  [\"Weekly metrics digest\", \"Llama 5 8B\", \"Done\"],\n];\n\nexport default function Example() {\n  return (\n    <Table>\n      <TableHeader>\n        <TableRow>\n          <TableHead>Task</TableHead>\n          <TableHead>Agent</TableHead>\n          <TableHead>Status</TableHead>\n        </TableRow>\n      </TableHeader>\n      <TableBody>\n        {ROWS.map(([task, agent, status]) => (\n          <TableRow key={task}>\n            <TableCell>{task}</TableCell>\n            <TableCell>{agent}</TableCell>\n            <TableCell>{status}</TableCell>\n          </TableRow>\n        ))}\n      </TableBody>\n    </Table>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

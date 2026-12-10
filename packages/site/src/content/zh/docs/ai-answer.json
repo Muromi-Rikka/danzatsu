@@ -1,0 +1,263 @@
+{
+  "slug": "ai-answer",
+  "related": ["prompt-library", "chat-composer", "code-block", "message-actions"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 助手搜索了你的文档、网页或已连接工具，答案应展示每条断言的来源\n- 研究、客服或知识库产品，人们行动前需要核对来源"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 没有来源的闲聊——普通消息气泡更轻\n- 长文档或代码——答案是为几段文字与列表设计的"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { AiAnswer, type AnswerSource } from \"@danzatsu/agent-ui-blocks/ai-answer\";\n\nconst Tile = ({ bg, letter }: { bg: string; letter: string }) => (\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <rect width=\"24\" height=\"24\" fill={bg} />\n    <text\n      x=\"12\"\n      y=\"16.5\"\n      textAnchor=\"middle\"\n      fontFamily=\"Inter, sans-serif\"\n      fontSize=\"11\"\n      fontWeight=\"700\"\n      fill={bg === \"#fff\" ? \"#111\" : \"rgba(255,255,255,0.95)\"}\n    >\n      {letter}\n    </text>\n  </svg>\n);\n\nconst SOURCES: AnswerSource[] = [\n  {\n    name: \"Notion\",\n    title: \"Offsite plan – shortlist and budget\",\n    href: \"https://www.notion.so\",\n    icon: <Tile bg=\"#fff\" letter=\"N\" />,\n    snippet: \"Shortlist: Alfama, Baixa, LX Factory. Budget €4,500 for three nights, 12 people.\",\n  },\n  {\n    name: \"Slack\",\n    title: \"#team-offsite – who can make which dates\",\n    href: \"https://slack.com\",\n    icon: <Tile bg=\"#4a154b\" letter=\"S\" />,\n    snippet: \"14–16 May works for everyone. Jonas can only fly in on the 15th.\",\n  },\n  {\n    name: \"Wikipedia\",\n    title: \"Alfama – the oldest district of Lisbon\",\n    href: \"https://en.wikipedia.org/wiki/Alfama\",\n    icon: <Tile bg=\"#111\" letter=\"W\" />,\n    snippet: \"Alfama is the oldest district of Lisbon, between the castle and the Tejo.\",\n  },\n  {\n    name: \"Airbnb\",\n    title: \"Two linked houses in Alfama, sleeps 14\",\n    href: \"https://www.airbnb.com\",\n    icon: <Tile bg=\"#fff\" letter=\"A\" />,\n    snippet: \"€2,880 for 3 nights · 7 bedrooms · rooftop terrace.\",\n  },\n];\n\nconst ANSWER = `**Alfama** is the best fit for the 12-person offsite: walkable, quiet in the mornings and inside the budget you set [1][3].\n\n- **Dates:** 14–16 May works for everyone, Jonas joins on day two [2].\n- **Stay:** two linked houses in Alfama come to €2,880 for three nights, about 20% less than the hotel [1][4].\n- **Flights:** direct flights from Berlin and Munich land before 10:30, so day one can start after lunch.\n\nBook the houses this week – only one May weekend is still free.`;\n\nexport default function Example() {\n  const [streaming, setStreaming] = useState(true);\n  const [round, setRound] = useState(0);\n\n  return (\n    <div style={{ display: \"grid\", gap: 10, width: \"100%\", maxWidth: 640 }}>\n      <AiAnswer\n        key={round}\n        question=\"Where should we hold the team offsite in Lisbon?\"\n        sources={SOURCES}\n        answer={ANSWER}\n        streaming={streaming}\n        onStop={() => setStreaming(false)}\n      />\n      {!streaming ? (\n        <button\n          type=\"button\"\n          style={{ width: \"fit-content\" }}\n          onClick={() => {\n            setRound((value) => value + 1);\n            setStreaming(true);\n          }}\n        >\n          Stream it again\n        </button>\n      ) : null}\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| question | `string` |  | 问题。 |\n| sources | `AnswerSource[]` |  | 来源。 |\n| answer | `string` |  | 回答。 |\n| streaming | `boolean` | `false` | 是否流式。 |\n| animate | `boolean` | `true` | 是否有动画。 |\n| speed | `number` | `38` | 速度。 |\n| followUps | `string[]` | `[]` | 后续追问。 |\n| onFollowUp | `(question: string) => void` |  | 后续追问 的处理函数。 |\n| onRegenerate | `() => void` |  | 重新生成 的处理函数。 |\n| onStop | `() => void` |  | 停止 的处理函数。 |\n| onFeedback | `(kind: \"up\" \\| \"down\", reason?: string) => void` |  | 反馈 的处理函数。 |\n| feedbackReasons | `string[]` | `[\"Not accurate\", \"Wrong source\", \"Too long\", \"Out of date\"]` | 反馈原因。 |\n| onCopy | `(text: string) => void` |  | 复制 的处理函数。 |\n| framed | `boolean` | `false` | 是否带框。 |\n| className | `string` |  | 额外类名。 |\n| AnswerSource.name | `string` |  | 名称。 |\n| AnswerSource.title | `string` |  | 标题文本。 |\n| AnswerSource.href | `string` |  | href。 |\n| AnswerSource.icon | `ReactNode` |  | 图标。 |\n| AnswerSource.snippet | `string` |  | 代码片段。 |\n| CiteToken.i | `number` |  | i。 |\n| CiteToken.kind | `\"cite\"` |  | 类型。 |\n| CiteToken.ids | `number[]` |  | id 列表。 |\n| WordToken.i | `number` |  | i。 |\n| WordToken.kind | `\"word\"` |  | 类型。 |\n| WordToken.text | `string` |  | 文本。 |\n| WordToken.bold | `boolean` |  | 是否加粗。 |\n| GlyphProps.d | `string` |  | d。 |\n| GlyphProps.solid | `boolean` |  | 是否实心。 |\n| GlyphProps.className | `string` |  | 额外类名。 |\n| DrawerState.ids | `number[]` |  | id 列表。 |\n| DrawerState.left | `number` |  | 左侧。 |\n| DrawerState.top | `number` |  | 顶部。 |\n| DrawerState.width | `number` |  | 宽度。 |\n| ChipApi.open | `(ids: number[], anchor: HTMLElement) => void` |  | 展开状态。 |\n| ChipApi.close | `() => void` |  | 关闭。 |\n| ChipApi.toggle | `(ids: number[], anchor: HTMLElement) => void` |  | 切换。 |\n| ChipApi.dismiss | `() => void` |  | 关闭。 |\n| BlockPieceProps.block | `AnswerBlock` |  | 块。 |\n| BlockPieceProps.shown | `number` |  | 已显示。 |\n| BlockPieceProps.caret | `boolean` |  | 是否有光标。 |\n| BlockPieceProps.lit | `string` |  | 点亮。 |\n| BlockPieceProps.drawerIds | `number[] \\| null` |  | 抽屉 id 列表。 |\n| BlockPieceProps.drawerId | `string` |  | 抽屉 id。 |\n| BlockPieceProps.sources | `AnswerSource[]` |  | 来源。 |\n| BlockPieceProps.chip | `ChipApi` |  | 徽标。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: 关闭已打开的面板。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "list"
+            },
+            {
+              "name": "listitem"
+            },
+            {
+              "name": "tooltip"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Bad answer"
+            },
+            {
+              "name": "Good answer"
+            },
+            {
+              "name": "Regenerate"
+            },
+            {
+              "name": "Sources"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-ansc-breathe"
+            },
+            {
+              "name": "ui-ansc-card"
+            },
+            {
+              "name": "ui-ansc-chip"
+            },
+            {
+              "name": "ui-ansc-fade"
+            },
+            {
+              "name": "ui-ansc-pop"
+            },
+            {
+              "name": "ui-ansc-pulse"
+            },
+            {
+              "name": "ui-ansc-sweep"
+            },
+            {
+              "name": "ui-ansc-twinkle"
+            },
+            {
+              "name": "ui-ansc-word"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-delay",
+              "detail": "120ms"
+            },
+            {
+              "name": "animation-delay",
+              "detail": "40ms"
+            },
+            {
+              "name": "animation-delay",
+              "detail": "80ms"
+            },
+            {
+              "name": "ui-ansc-breathe",
+              "detail": "1.4s ease-in-out infinite"
+            },
+            {
+              "name": "ui-ansc-card",
+              "detail": "460ms var(--ui-ansc-ease) both"
+            },
+            {
+              "name": "ui-ansc-chip",
+              "detail": "260ms var(--ui-ansc-ease) both"
+            },
+            {
+              "name": "ui-ansc-chip",
+              "detail": "380ms var(--ui-ansc-ease) both"
+            },
+            {
+              "name": "ui-ansc-fade",
+              "detail": "260ms var(--ui-ansc-ease) both"
+            },
+            {
+              "name": "ui-ansc-fade",
+              "detail": "320ms var(--ui-ansc-ease) both"
+            },
+            {
+              "name": "ui-ansc-fade",
+              "detail": "380ms var(--ui-ansc-ease) both"
+            },
+            {
+              "name": "ui-ansc-pop",
+              "detail": "200ms var(--ui-ansc-ease) both"
+            },
+            {
+              "name": "ui-ansc-pulse",
+              "detail": "1s ease-in-out infinite"
+            },
+            {
+              "name": "ui-ansc-sweep",
+              "detail": "1.6s linear infinite"
+            },
+            {
+              "name": "ui-ansc-twinkle",
+              "detail": "1.4s ease-in-out infinite"
+            },
+            {
+              "name": "ui-ansc-word",
+              "detail": "420ms var(--ui-ansc-ease) both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "320ms var(--ui-ansc-ease)"
+            },
+            {
+              "name": "height",
+              "detail": "360ms var(--ui-ansc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "220ms var(--ui-ansc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "300ms var(--ui-ansc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 330px",
+              "detail": "@container (max-width: 330px)"
+            },
+            {
+              "name": "≤ 480px",
+              "detail": "@container (max-width: 480px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover · coarse pointer",
+              "detail": "@media (hover: none) and (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

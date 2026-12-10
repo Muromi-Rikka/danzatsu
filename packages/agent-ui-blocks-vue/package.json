@@ -1,0 +1,73 @@
+{
+  "name": "@danzatsu/agent-ui-blocks-vue",
+  "version": "0.1.0",
+  "description": "Vue 3 composite components for AI products: 81 agent-UI blocks, one subpath each.",
+  "keywords": [
+    "agent",
+    "ai",
+    "blocks",
+    "components",
+    "ui",
+    "vue",
+    "vue-3"
+  ],
+  "license": "MIT",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    "./manifest": {
+      "@danzatsu/source": "./src/manifest.ts",
+      "types": "./dist/manifest.d.ts",
+      "default": "./dist/manifest.js"
+    },
+    "./marks": {
+      "@danzatsu/source": "./src/lib/model-marks.ts",
+      "types": "./dist/lib/model-marks.d.ts",
+      "default": "./dist/lib/model-marks.js"
+    },
+    "./*": {
+      "@danzatsu/source": "./src/*/index.ts",
+      "types": "./dist/*/index.d.ts",
+      "default": "./dist/*/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "pack": "bun pm pack",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@danzatsu/agent-ui-core": "workspace:*",
+    "@danzatsu/agent-ui-vue": "workspace:*",
+    "@shikijs/langs": "4.6.0",
+    "@shikijs/themes": "4.6.0",
+    "@shikijs/transformers": "4.6.0",
+    "@ui-sdk/core": "0.1.0-beta.23",
+    "@ui-sdk/vue": "0.1.0-beta.23",
+    "shiki": "4.6.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/core": "0.18.5",
+    "@testing-library/jest-dom": "catalog:",
+    "@testing-library/user-event": "catalog:",
+    "@testing-library/vue": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
+    "jsdom": "catalog:",
+    "publint": "0.3.25",
+    "tsdown": "0.23.7",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "vue": "catalog:"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.47"
+  }
+}

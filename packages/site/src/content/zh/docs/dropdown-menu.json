@@ -1,0 +1,41 @@
+{
+  "slug": "dropdown-menu",
+  "related": ["field", "hover-card", "input", "input-otp"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 行或卡片需要把一组操作收在一个触发按钮后\n- 选项包含可勾选的开关、单选或破坏性操作\n- 用户选完一项后菜单应自动关闭"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 选项很少且应始终可见 – 用 ToggleGroup 或 Button\n- 菜单属于整个文档的命令栏 – 用 Menubar\n- 操作作用于右键区域 – 用 ContextMenu"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  DropdownMenu,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuItem,\n  DropdownMenuLabel,\n  DropdownMenuSeparator,\n  DropdownMenuShortcut,\n  DropdownMenuTrigger,\n} from \"@danzatsu/agent-ui/dropdown-menu\";\n\nexport default function Example() {\n  return (\n    <DropdownMenu>\n      <DropdownMenuTrigger>Actions</DropdownMenuTrigger>\n      <DropdownMenuContent>\n        <DropdownMenuLabel>Run 142</DropdownMenuLabel>\n        <DropdownMenuGroup>\n          <DropdownMenuItem>\n            Rerun\n            <DropdownMenuShortcut>R</DropdownMenuShortcut>\n          </DropdownMenuItem>\n          <DropdownMenuItem>Copy run ID</DropdownMenuItem>\n          <DropdownMenuItem>Open trace</DropdownMenuItem>\n        </DropdownMenuGroup>\n        <DropdownMenuSeparator />\n        <DropdownMenuItem>Archive</DropdownMenuItem>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| children | `ReactNode` |  | 下拉菜单的触发器与菜单内容。 |\n| DropdownMenuPortalProps.container | `ComponentProps<typeof UIMenuContent>[\"container\"]` |  | 把菜单弹层渲染到该元素内，而不是就地渲染。 |\n| DropdownMenuPortalProps.children | `ReactNode` |  | 由该容器默认值作用域包裹的触发器与内容。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "opacity",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

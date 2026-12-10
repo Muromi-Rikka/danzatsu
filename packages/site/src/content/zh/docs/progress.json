@@ -1,0 +1,68 @@
+{
+  "slug": "progress",
+  "related": ["radio-group", "resizable", "scroll-area", "select"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 可以衡量完成度的长任务，例如上传或索引\n- 耗时较久、需要让人看到仍在推进的工作\n- 时长未知，用不确定动画如实表达"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 瞬间完成的任务 – 不需要进度条\n- 需要从进度条上取消或重试 – 搭配 Button\n- 精确数字比动态更重要 – 直接显示文本"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Progress, ProgressIndicator, ProgressTrack } from \"@danzatsu/agent-ui/progress\";\n\nexport default function Example() {\n  return (\n    <div style={{ width: 340 }}>\n      <Progress value={42} max={100} aria-label=\"Indexing documents\">\n        <ProgressTrack>\n          <ProgressIndicator />\n        </ProgressTrack>\n      </Progress>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| children | `ReactNode` |  | 渲染在进度条内的轨道。 |\n| ProgressTrackProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| ProgressTrackProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| ProgressTrackProps.children | `ReactNode` |  | 轨道内的进度指示条与数值。 |\n| ProgressIndicatorProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| ProgressIndicatorProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| ProgressIndicatorProps.children | `ReactNode` |  | 指示条内的自定义内容。 |\n| ProgressValueProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| ProgressValueProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| ProgressValueProps.children | `ReactNode` |  | 覆盖默认的百分比文本。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-progress-sweep"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-progress-sweep",
+              "detail": "1800ms var(--ui-ease) infinite alternate"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "width",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none"
+            },
+            {
+              "name": "opacity: 0.6"
+            },
+            {
+              "name": "width: 100%"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

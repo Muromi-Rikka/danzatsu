@@ -1,0 +1,258 @@
+{
+  "slug": "model-picker",
+  "related": ["ai-answer", "prompt-library", "chat-composer", "code-block"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 聊天输入区工具栏里的模型切换——人们决定快、省或强的位置\n- 产品只有几个在速度、质量与价格上有差异的模型，还有随模型走的设置：思考、投入、联网搜索\n- 人应在发送前看到选择花多少——托盘显示首 token 时间与价格"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 来自多个提供方的几十个模型——用可搜索的下拉框，让人打字找\n- 列出每个参数的设置页——这个菜单只放人们在消息之间会改的两三样\n- 普通二选一——一个双按钮开关更省"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { ModelPicker, type PickerModel } from \"@danzatsu/agent-ui-blocks/model-picker\";\n\nconst MODELS: PickerModel[] = [\n  {\n    id: \"opus\",\n    name: \"Claude Opus 5.5\",\n    description: \"Hardest problems\",\n    speed: 2,\n    quality: 5,\n    cost: 5,\n    latencyMs: 2100,\n    pricePerM: 25,\n  },\n  {\n    id: \"sonnet\",\n    name: \"Claude Sonnet 5.5\",\n    description: \"Everyday work\",\n    speed: 4,\n    quality: 4,\n    cost: 3,\n    latencyMs: 900,\n    pricePerM: 15,\n  },\n  {\n    id: \"haiku\",\n    name: \"Claude Haiku 5.5\",\n    description: \"Quick and light\",\n    speed: 5,\n    quality: 3,\n    cost: 1,\n    latencyMs: 400,\n    pricePerM: 4,\n  },\n  {\n    id: \"gpt\",\n    name: \"GPT-6 Sol\",\n    description: \"Balanced default\",\n    speed: 4,\n    quality: 5,\n    cost: 4,\n    latencyMs: 1100,\n    pricePerM: 14,\n  },\n  {\n    id: \"flash\",\n    name: \"Gemini 3.8 Flash\",\n    description: \"Quick lookups\",\n    speed: 5,\n    quality: 3,\n    cost: 1,\n    latencyMs: 380,\n    pricePerM: 1,\n  },\n  {\n    id: \"grok\",\n    name: \"Grok 5\",\n    description: \"Contrarian takes\",\n    speed: 3,\n    quality: 4,\n    cost: 2,\n    latencyMs: 1300,\n    pricePerM: 7,\n  },\n  {\n    id: \"deepseek\",\n    name: \"DeepSeek V4\",\n    description: \"Long reasoning\",\n    speed: 3,\n    quality: 5,\n    cost: 4,\n    latencyMs: 1400,\n    pricePerM: 12,\n  },\n  {\n    id: \"qwen\",\n    name: \"Qwen 4 Max\",\n    description: \"Multilingual work\",\n    speed: 3,\n    quality: 4,\n    cost: 3,\n    latencyMs: 1600,\n    pricePerM: 11,\n  },\n  {\n    id: \"kimi\",\n    name: \"Kimi K3\",\n    description: \"Long context\",\n    speed: 3,\n    quality: 4,\n    cost: 3,\n    latencyMs: 1500,\n    pricePerM: 12,\n  },\n  {\n    id: \"llama\",\n    name: \"Llama 5 405B\",\n    description: \"Self-hosted\",\n    speed: 4,\n    quality: 4,\n    cost: 1,\n    latencyMs: 850,\n    pricePerM: 2,\n  },\n  {\n    id: \"mistral\",\n    name: \"Mistral Large 3\",\n    description: \"EU-hosted\",\n    speed: 4,\n    quality: 4,\n    cost: 3,\n    latencyMs: 1000,\n    pricePerM: 9,\n  },\n  {\n    id: \"glm\",\n    name: \"GLM-5\",\n    description: \"Cheap reasoning\",\n    speed: 4,\n    quality: 4,\n    cost: 2,\n    latencyMs: 950,\n    pricePerM: 5,\n  },\n];\n\ninterface Settings {\n  model: string;\n  thinking: boolean;\n  effort: \"low\" | \"medium\" | \"high\";\n  web: boolean;\n}\n\nexport default function Example() {\n  const [settings, setSettings] = useState<Settings>({\n    model: \"sonnet\",\n    thinking: false,\n    effort: \"medium\",\n    web: true,\n  });\n\n  const active = MODELS.find((model) => model.id === settings.model);\n\n  return (\n    <div style={{ display: \"grid\", gap: 10, width: \"100%\", maxWidth: 420 }}>\n      <div style={{ display: \"grid\", gap: 8 }}>\n        <p style={{ display: \"block\" }}>Ask anything…</p>\n        <ModelPicker\n          models={MODELS}\n          value={settings.model}\n          onChange={(model) => setSettings((s) => ({ ...s, model }))}\n          thinking={settings.thinking}\n          onThinkingChange={(thinking) => setSettings((s) => ({ ...s, thinking }))}\n          effort={settings.effort}\n          onEffortChange={(effort) => setSettings((s) => ({ ...s, effort }))}\n          webSearch={settings.web}\n          onWebSearchChange={(web) => setSettings((s) => ({ ...s, web }))}\n        />\n      </div>\n      <p>\n        {active?.name ?? settings.model} · thinking {settings.thinking ? \"on\" : \"off\"} · effort{\" \"}\n        {settings.effort} · web {settings.web ? \"on\" : \"off\"}\n      </p>\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| models | `PickerModel[]` |  | 模型。 |\n| value | `string` |  | 值。 |\n| defaultValue | `string` |  | 初始值。 |\n| onChange | `(id: string) => void` |  | 变更 的处理函数。 |\n| thinking | `boolean` |  | 是否思考。 |\n| defaultThinking | `boolean` | `false` | 初始思考。 |\n| onThinkingChange | `(on: boolean) => void` |  | 思考变更 的处理函数。 |\n| webSearch | `boolean` |  | 是否网络搜索。 |\n| defaultWebSearch | `boolean` | `false` | 初始网络搜索。 |\n| onWebSearchChange | `(on: boolean) => void` |  | 网络搜索变更 的处理函数。 |\n| effort | `PickerEffort` |  | 投入。 |\n| defaultEffort | `PickerEffort` | `\"medium\"` | 初始投入。 |\n| onEffortChange | `(effort: PickerEffort) => void` |  | 投入变更 的处理函数。 |\n| open | `boolean` |  | 是否打开。 |\n| defaultOpen | `boolean` | `false` | 初始展开状态。 |\n| onOpenChange | `(open: boolean) => void` |  | 展开变更 的处理函数。 |\n| align | `\"start\" \\| \"end\"` | `\"start\"` | 对齐。 |\n| side | `\"bottom\" \\| \"top\"` | `\"bottom\"` | 方向。 |\n| className | `string` |  | 额外类名。 |\n| PickerModel.id | `string` |  | id。 |\n| PickerModel.name | `string` |  | 名称。 |\n| PickerModel.description | `string` |  | 说明。 |\n| PickerModel.icon | `ReactNode` |  | 图标。 |\n| PickerModel.speed | `number` |  | 速度。 |\n| PickerModel.quality | `number` |  | 质量。 |\n| PickerModel.cost | `number` |  | 成本。 |\n| PickerModel.latencyMs | `number` |  | 延迟（毫秒）。 |\n| PickerModel.pricePerM | `number` |  | 每百万价格。 |\n| Numbers.latency | `number` |  | 延迟。 |\n| Numbers.price | `number` |  | 价格。 |\n| SwapProps.id | `string` |  | id。 |\n| SwapProps.children | `ReactNode` |  | 内部内容。 |\n| OptionRowProps.model | `PickerModel` |  | 模型。 |\n| OptionRowProps.index | `number` |  | 索引。 |\n| OptionRowProps.optionId | `string` |  | 选项 id。 |\n| OptionRowProps.selected | `boolean` |  | 是否已选择。 |\n| OptionRowProps.active | `boolean` |  | 是否活跃。 |\n| OptionRowProps.lit | `boolean` |  | 是否点亮。 |\n| OptionRowProps.onPoint | `(index: number) => void` |  | 指向 的处理函数。 |\n| OptionRowProps.onPick | `(index: number) => void` |  | 选择 的处理函数。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- ArrowDown: 向下移动选择。\n- ArrowUp: 向上移动选择。\n- Home: 跳到第一项。\n- End: 跳到最后一项。\n- Enter: 激活当前聚焦的元素。\n- ArrowRight: 向右移动选择。\n- ArrowLeft: 向左移动选择。\n- Escape: 关闭已打开的面板。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "dialog"
+            },
+            {
+              "name": "listbox"
+            },
+            {
+              "name": "option"
+            },
+            {
+              "name": "radio"
+            },
+            {
+              "name": "radiogroup"
+            },
+            {
+              "name": "switch"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"dialog\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Model"
+            },
+            {
+              "name": "Model settings"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-mdpc-fill"
+            },
+            {
+              "name": "ui-mdpc-pop"
+            },
+            {
+              "name": "ui-mdpc-swap-in"
+            },
+            {
+              "name": "ui-mdpc-swap-out"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-delay",
+              "detail": "calc(var(--c) * 70ms + var(--s) * 45ms)"
+            },
+            {
+              "name": "ui-mdpc-fill",
+              "detail": "360ms var(--ui-mdpc-ease) both"
+            },
+            {
+              "name": "ui-mdpc-pop",
+              "detail": "320ms var(--ui-mdpc-ease) both"
+            },
+            {
+              "name": "ui-mdpc-swap-in",
+              "detail": "320ms ease both"
+            },
+            {
+              "name": "ui-mdpc-swap-out",
+              "detail": "220ms ease both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "180ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "90ms ease-out"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "grid-template-columns",
+              "detail": "360ms var(--ui-mdpc-ease)"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "420ms var(--ui-mdpc-ease)"
+            },
+            {
+              "name": "margin",
+              "detail": "360ms var(--ui-mdpc-ease)"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "280ms ease 80ms"
+            },
+            {
+              "name": "opacity",
+              "detail": "320ms ease 100ms"
+            },
+            {
+              "name": "transform",
+              "detail": "220ms var(--ui-mdpc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "260ms var(--ui-mdpc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "280ms var(--ui-mdpc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "300ms var(--ui-mdpc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "320ms var(--ui-mdpc-ease)"
+            },
+            {
+              "name": "transition-delay",
+              "detail": "calc(var(--c) * 70ms + var(--s) * 45ms)"
+            },
+            {
+              "name": "visibility",
+              "detail": "0s"
+            },
+            {
+              "name": "visibility",
+              "detail": "0s linear 220ms"
+            },
+            {
+              "name": "width",
+              "detail": "220ms var(--ui-mdpc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 300px",
+              "detail": "@container (max-width: 300px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "slug": "flow-builder",
+  "related": ["fallback-chain", "fan-out-grid", "model-router", "parallel-attempts"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Automation and agent products where people put together what happens after a trigger – onboarding, routing, follow-ups\n- A flow that branches on a condition, built and tested in place, inside a settings page, a side panel or a dialog"
+    },
+    {
+      "title": "When not to use",
+      "body": "- A free-form graph where anything connects to anything – this is a top-down flow with forks; use a canvas library\n- Reviewing an agent's own plan before it runs – Agent Plan is made for that\n- Watching runs that already happened – Trace Waterfall and Agent Sequence show those"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  FlowBuilder,\n  type FlowStep,\n  type FlowTemplate,\n} from \"@danzatsu/agent-ui-blocks/flow-builder\";\n\nconst START: FlowStep[] = [\n  { id: \"t\", kind: \"trigger\", icon: \"schedule\", title: \"Every Monday\", detail: \"9:00\" },\n];\n\nconst TEMPLATES: FlowTemplate[] = [\n  { kind: \"agent\", title: \"Summarize the week\", detail: \"Agent\" },\n  { kind: \"action\", icon: \"slack\", title: \"Post to #team\", detail: \"Slack\" },\n  { kind: \"branch\", title: \"Anything urgent?\", paths: [\"Urgent\", \"Quiet week\"] },\n];\n\nexport default function Example() {\n  const [steps, setSteps] = useState<FlowStep[]>(START);\n  return (\n    <div style={{ width: 560, maxWidth: \"100%\" }}>\n      <FlowBuilder\n        name=\"Weekly digest\"\n        steps={steps}\n        templates={TEMPLATES}\n        onStepsChange={setSteps}\n      />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| name | `string` | `\"Untitled workflow\"` | The name. |\n| steps | `FlowStep[]` |  | The steps. |\n| defaultSteps | `FlowStep[]` |  | Initial steps. |\n| onStepsChange | `(steps: FlowStep[]) => void` |  | Handler for steps change. |\n| templates | `FlowTemplate[]` |  | The templates. |\n| triggers | `FlowTemplate[]` |  | The triggers. |\n| status | `Record<string, FlowStatus>` |  | The status. |\n| selected | `string \\| null` |  | The selected. |\n| defaultSelected | `string \\| null` | `null` | Initial selected. |\n| onSelect | `(id: string \\| null) => void` |  | Handler for select. |\n| onRun | `() => void` |  | Handler for run. |\n| onStop | `() => void` |  | Handler for stop. |\n| height | `number` | `420` | The height. |\n| className | `string` |  | Extra class names. |\n| FlowPath.id | `string` |  | The id. |\n| FlowPath.title | `string` |  | Heading text. |\n| FlowPath.steps | `FlowStep[]` |  | The steps. |\n| FlowStep.id | `string` |  | The id. |\n| FlowStep.kind | `FlowKind` |  | The kind. |\n| FlowStep.title | `string` |  | Heading text. |\n| FlowStep.detail | `string` |  | The detail. |\n| FlowStep.note | `string` |  | The note. |\n| FlowStep.icon | `string` |  | The icon. |\n| FlowStep.paths | `FlowPath[]` |  | The paths. |\n| FlowTemplate.kind | `FlowKind` |  | The kind. |\n| FlowTemplate.title | `string` |  | Heading text. |\n| FlowTemplate.detail | `string` |  | The detail. |\n| FlowTemplate.icon | `string` |  | The icon. |\n| FlowTemplate.paths | `string[]` |  | The paths. |\n| Stamp.start | `number` |  | The start. |\n| Stamp.end | `number` |  | The end. |\n| MenuState.pathId | `string \\| null` |  | The path id. |\n| MenuState.afterId | `string \\| null` |  | The after id. |\n| MenuState.triggers | `boolean` |  | Whether triggers. |\n| MenuState.label | `string` |  | The label. |\n| MenuState.left | `number` |  | The left. |\n| MenuState.top | `number` |  | The top. |\n| MenuState.up | `boolean` |  | Whether up. |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- ArrowUp: Moves selection up.\n- ArrowDown: Moves selection down.\n- Home: Jumps to the first item.\n- End: Jumps to the last item.\n- Escape: Closes the open panel."
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "menu"
+            },
+            {
+              "name": "menuitem"
+            },
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-haspopup=\"menu\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-flbc-draw"
+            },
+            {
+              "name": "ui-flbc-fade"
+            },
+            {
+              "name": "ui-flbc-gf-color"
+            },
+            {
+              "name": "ui-flbc-gf-light"
+            },
+            {
+              "name": "ui-flbc-got"
+            },
+            {
+              "name": "ui-flbc-in"
+            },
+            {
+              "name": "ui-flbc-menu"
+            },
+            {
+              "name": "ui-flbc-pixel"
+            },
+            {
+              "name": "ui-flbc-pop"
+            },
+            {
+              "name": "ui-flbc-run"
+            },
+            {
+              "name": "ui-flbc-shine"
+            },
+            {
+              "name": "ui-flbc-sweep"
+            },
+            {
+              "name": "ui-flbc-tag"
+            },
+            {
+              "name": "ui-flbc-turn"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-flbc-draw",
+              "detail": "300ms var(--ui-flbc-ease) calc(var(--ui-flbc-i, 0) * 45ms + 120ms) both"
+            },
+            {
+              "name": "ui-flbc-draw",
+              "detail": "420ms var(--ui-flbc-ease) calc(var(--ui-flbc-i, 0) * 45ms + 120ms) both"
+            },
+            {
+              "name": "ui-flbc-fade",
+              "detail": "200ms ease both"
+            },
+            {
+              "name": "ui-flbc-fade",
+              "detail": "240ms ease both"
+            },
+            {
+              "name": "ui-flbc-gf-color",
+              "detail": "950ms ease-in-out both"
+            },
+            {
+              "name": "ui-flbc-gf-light",
+              "detail": "950ms ease-in-out both"
+            },
+            {
+              "name": "ui-flbc-got",
+              "detail": "950ms cubic-bezier(0.22, 1, 0.36, 1) both"
+            },
+            {
+              "name": "ui-flbc-in",
+              "detail": "420ms var(--ui-flbc-ease) calc(var(--ui-flbc-i, 0) * 45ms) both"
+            },
+            {
+              "name": "ui-flbc-menu",
+              "detail": "180ms var(--ui-flbc-ease) both"
+            },
+            {
+              "name": "ui-flbc-pixel",
+              "detail": "1.2s ease-in-out infinite both"
+            },
+            {
+              "name": "ui-flbc-pop",
+              "detail": "220ms var(--ui-flbc-ease) both"
+            },
+            {
+              "name": "ui-flbc-pop",
+              "detail": "300ms var(--ui-flbc-ease) 200ms both"
+            },
+            {
+              "name": "ui-flbc-pop",
+              "detail": "300ms var(--ui-flbc-ease) calc(var(--ui-flbc-i, 0) * 45ms + 200ms) both"
+            },
+            {
+              "name": "ui-flbc-pop",
+              "detail": "300ms var(--ui-flbc-ease) calc(var(--ui-flbc-i, 0) * 45ms + 80ms) both"
+            },
+            {
+              "name": "ui-flbc-run",
+              "detail": "1s cubic-bezier(0.45, 0, 0.55, 1) infinite"
+            },
+            {
+              "name": "ui-flbc-shine",
+              "detail": "2s linear infinite"
+            },
+            {
+              "name": "ui-flbc-sweep",
+              "detail": "1.1s ease-in-out infinite"
+            },
+            {
+              "name": "ui-flbc-tag",
+              "detail": "320ms var(--ui-flbc-ease) both"
+            },
+            {
+              "name": "ui-flbc-turn",
+              "detail": "700ms linear infinite"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "120ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "border-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "240ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "160ms var(--ui-flbc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "200ms var(--ui-flbc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "600ms var(--ui-flbc-ease)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "display: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 480px",
+              "detail": "@container ui-flbc (max-width: 480px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover · coarse pointer",
+              "detail": "@media (hover: none) and (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

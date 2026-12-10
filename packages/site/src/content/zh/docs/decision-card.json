@@ -1,0 +1,310 @@
+{
+  "slug": "decision-card",
+  "related": ["review-center", "inline-diff", "judge-bracket", "delegate-board"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 聊天里的 Agent 继续之前需要你给一个答案：选哪项、批不批、哪个变体\n- 多个任务同时等你：一张卡片带分页器，就在你输入的位置\n- 想用键盘作答，而不离开聊天"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 跨 Agent 的许多待决事项按列表处理——用 Agent Inbox\n- 批准工具调用、文件改动或消息，带 diff 或参数——用 Approval Gates\n- 边运行边调整——用 Agent Steering"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport {\n  DecisionCard,\n  type Decision,\n  type DecisionAnswer,\n} from \"@danzatsu/agent-ui-blocks/decision-card\";\n\nconst APPROVAL: Decision = {\n  id: \"weekly\",\n  kind: \"approval\",\n  task: \"Weekly update\",\n  question: \"Send the weekly update to Northwind?\",\n  facts: [\n    { label: \"To\", value: \"Dana Reyes, Northwind\" },\n    { label: \"Subject\", value: \"Week 45: ingest is live\" },\n    {\n      label: \"Body\",\n      value: \"Ingest runs on staging and took Tuesday's spike without losing an event…\",\n    },\n  ],\n};\n\nfunction lineFor(answer: DecisionAnswer): string {\n  if (answer === \"approve\") return \"Approved – sending now.\";\n  if (answer === \"decline\") return \"Declined – nothing was sent.\";\n  return \"Your own answer was sent.\";\n}\n\nexport default function Example() {\n  const [line, setLine] = useState(\"One decision waits on you.\");\n\n  return (\n    <div style={{ display: \"grid\", gap: 12 }}>\n      <span>{line}</span>\n      <DecisionCard decisions={[APPROVAL]} onDecide={(_id, answer) => setLine(lineFor(answer))} />\n    </div>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| decisions | `Decision[]` |  | 决定。 |\n| onDecide | `(id: string, answer: DecisionAnswer) => void` |  | 决定 的处理函数。 |\n| onLater | `(id: string) => void` |  | 稍后 的处理函数。 |\n| defaultFolded | `boolean` | `false` | 初始折叠状态。 |\n| reveal | `number` |  | 显示。 |\n| labels | `Partial<DecisionCardLabels>` |  | 内置文案的覆盖文本。 |\n| className | `string` |  | 额外类名。 |\n| DecisionOption.id | `string` |  | id。 |\n| DecisionOption.title | `string` |  | 标题文本。 |\n| DecisionOption.summary | `string` |  | 摘要。 |\n| DecisionOption.recommended | `boolean` |  | 是否推荐。 |\n| DecisionOption.preview | `ReactNode` |  | 预览。 |\n| DecisionOption.blocks | `string[]` |  | 块。 |\n| DecisionFact.label | `string` |  | 标签。 |\n| DecisionFact.value | `string` |  | 值。 |\n| Decision.id | `string` |  | id。 |\n| Decision.question | `string` |  | 问题。 |\n| Decision.task | `string` |  | 任务。 |\n| Decision.kind | `DecisionKind` |  | 类型。 |\n| Decision.options | `DecisionOption[]` |  | 选项。 |\n| Decision.facts | `DecisionFact[]` |  | 事实。 |\n| DecisionCardLabels.attention | `string` |  | 需关注。 |\n| DecisionCardLabels.later | `string` |  | 稍后。 |\n| DecisionCardLabels.show | `string` |  | 显示。 |\n| DecisionCardLabels.recommended | `string` |  | 推荐。 |\n| DecisionCardLabels.approve | `string` |  | 批准。 |\n| DecisionCardLabels.decline | `string` |  | 拒绝。 |\n| DecisionCardLabels.own | `string` |  | 自身。 |\n| DecisionCardLabels.send | `string` |  | 发送。 |\n| DecisionCardLabels.answered | `string` |  | 已回答。 |\n| DecisionCardLabels.allDone | `string` |  | 全部完成。 |\n| DecisionCardLabels.waiting | `(count: number) => string` |  | 等待中。 |\n| DecisionCardLabels.of | `(index: number, count: number) => string` |  | 的。 |\n| Row.id | `string` |  | id。 |\n| Row.title | `string` |  | 标题文本。 |\n| Row.summary | `string` |  | 摘要。 |\n| Row.recommended | `boolean` |  | 是否推荐。 |\n| Row.preview | `ReactNode` |  | 预览。 |\n| Row.blocks | `string[]` |  | 块。 |\n| Row.answer | `DecisionAnswer` |  | 回答。 |"
+    },
+    {
+      "title": "Keyboard",
+      "body": "- Escape: 关闭已打开的面板。\n- ArrowUp: 向上移动选择。\n- Home: 跳到第一项。\n- End: 跳到最后一项。\n- ArrowLeft: 向左移动选择。\n- ArrowRight: 向右移动选择。\n- ArrowDown: 向下移动选择。\n- Enter: 激活当前聚焦的元素。"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "roles",
+          "items": [
+            {
+              "name": "group"
+            },
+            {
+              "name": "listbox"
+            },
+            {
+              "name": "option"
+            },
+            {
+              "name": "status"
+            }
+          ]
+        },
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-atomic=\"true\""
+            },
+            {
+              "name": "aria-hidden=\"true\""
+            },
+            {
+              "name": "aria-keyshortcuts=\"Escape\""
+            },
+            {
+              "name": "aria-live=\"polite\""
+            },
+            {
+              "name": "aria-orientation=\"horizontal\""
+            },
+            {
+              "name": "aria-orientation=\"vertical\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "Next decision"
+            },
+            {
+              "name": "Previous decision"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-ccc-logo-in"
+            },
+            {
+              "name": "ui-ccc-model-in"
+            },
+            {
+              "name": "ui-dcc-clip"
+            },
+            {
+              "name": "ui-dcc-in"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "animation-duration",
+              "detail": "200ms"
+            },
+            {
+              "name": "ui-ccc-logo-in",
+              "detail": "520ms cubic-bezier(0.25, 1, 0.5, 1) both"
+            },
+            {
+              "name": "ui-ccc-model-in",
+              "detail": "460ms cubic-bezier(0.25, 1, 0.5, 1) both"
+            },
+            {
+              "name": "ui-dcc-clip",
+              "detail": "420ms both"
+            },
+            {
+              "name": "ui-dcc-in",
+              "detail": "260ms ease both"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "120ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "400ms ease"
+            },
+            {
+              "name": "box-shadow",
+              "detail": "120ms ease"
+            },
+            {
+              "name": "clip-path",
+              "detail": "260ms cubic-bezier(0.4, 0, 0.2, 1)"
+            },
+            {
+              "name": "clip-path",
+              "detail": "var(--morph)"
+            },
+            {
+              "name": "color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "160ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "grid-template-rows",
+              "detail": "420ms var(--ui-dcc-ease)"
+            },
+            {
+              "name": "height",
+              "detail": "110ms ease-out"
+            },
+            {
+              "name": "height",
+              "detail": "190ms cubic-bezier(0.25, 1, 0.3, 1)"
+            },
+            {
+              "name": "height",
+              "detail": "260ms var(--ui-ccc-ease)"
+            },
+            {
+              "name": "none",
+              "detail": "!important"
+            },
+            {
+              "name": "opacity",
+              "detail": "120ms ease-in"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "160ms ease-out"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease-out"
+            },
+            {
+              "name": "opacity",
+              "detail": "220ms ease-out 100ms"
+            },
+            {
+              "name": "opacity",
+              "detail": "260ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "160ms var(--ui-ccc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "180ms var(--ui-dcc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "190ms cubic-bezier(0.25, 1, 0.3, 1)"
+            },
+            {
+              "name": "transform",
+              "detail": "220ms var(--ui-ccc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "260ms var(--ui-ccc-ease-pop)"
+            },
+            {
+              "name": "transform",
+              "detail": "320ms var(--ui-ccc-ease)"
+            },
+            {
+              "name": "transform",
+              "detail": "360ms var(--ui-ccc-ease) 60ms"
+            },
+            {
+              "name": "visibility",
+              "detail": "0s linear 0s"
+            },
+            {
+              "name": "visibility",
+              "detail": "0s linear 300ms"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition-delay: 0ms !important"
+            },
+            {
+              "name": "transition-duration: 1ms !important"
+            },
+            {
+              "name": "transition: none"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 400px",
+              "detail": "@container (max-width: 400px)"
+            },
+            {
+              "name": "≤ 420px",
+              "detail": "@container ui-dcc (max-width: 420px)"
+            },
+            {
+              "name": "≤ 560px",
+              "detail": "@container ui-dcc (max-width: 560px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "coarse pointer",
+              "detail": "@media (pointer: coarse)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

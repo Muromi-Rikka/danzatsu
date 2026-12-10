@@ -1,0 +1,23 @@
+{
+  "slug": "carousel",
+  "related": ["checkbox", "collapsible", "combobox", "command"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 几张幻灯片共用一个框架，用箭头或按键翻页\n- 一次展示运行中的一个步骤\n- 纵向空间比横向更紧张"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 所有条目必须同时可见 – 用网格\n- 内容是长信息流 – 用滚动列表"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Carousel,\n  CarouselContent,\n  CarouselItem,\n  CarouselNext,\n  CarouselPrevious,\n} from \"@danzatsu/agent-ui/carousel\";\n\nconst SLIDES = [\"Plan\", \"Act\", \"Review\"];\n\nexport default function Example() {\n  return (\n    <Carousel aria-label=\"Agent run steps\" slidesPerPage={1} style={{ width: 320 }}>\n      <CarouselContent>\n        {SLIDES.map((slide, index) => (\n          <CarouselItem key={slide}>\n            <div\n              style={{\n                display: \"flex\",\n                alignItems: \"center\",\n                justifyContent: \"center\",\n                height: 160,\n                border: \"1px solid var(--dz-border, #e5e5e5)\",\n                borderRadius: 12,\n              }}\n            >\n              {index + 1}. {slide}\n            </div>\n          </CarouselItem>\n        ))}\n      </CarouselContent>\n      <CarouselPrevious />\n      <CarouselNext />\n    </Carousel>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| children | `ReactNode` |  | 幻灯片轨道与控制按钮。 |\n| CarouselContentProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| CarouselContentProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| CarouselContentProps.children | `ReactNode` |  | 各张幻灯片。 |\n| CarouselItemProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| CarouselItemProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| CarouselItemProps.children | `ReactNode` |  | 该幻灯片的内容。 |\n| CarouselPreviousProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| CarouselPreviousProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| CarouselPreviousProps.children | `ReactNode` |  | 按钮内容；省略时显示内置箭头。 |\n| CarouselNextProps.unstyled | `boolean` |  | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| CarouselNextProps.className | `string` |  | 与基础类合并的类名，永远不会被替换。 |\n| CarouselNextProps.children | `ReactNode` |  | 按钮内容；省略时显示内置箭头。 |"
+    }
+  ]
+}

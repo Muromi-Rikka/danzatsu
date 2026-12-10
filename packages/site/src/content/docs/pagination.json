@@ -1,0 +1,41 @@
+{
+  "slug": "pagination",
+  "related": ["popover", "progress", "radio-group", "resizable"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- A long result set is split into pages the reader can jump between\n- Previous, next and a few page numbers are enough\n- The current page should be marked for assistive technology"
+    },
+    {
+      "title": "When not to use",
+      "body": "- The list loads continuously – use infinite scroll with a load-more button\n- There are only two or three items – show them all"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport {\n  Pagination,\n  PaginationContent,\n  PaginationEllipsis,\n  PaginationItem,\n  PaginationLink,\n  PaginationNext,\n  PaginationPrevious,\n} from \"@danzatsu/agent-ui/pagination\";\n\nexport default function Example() {\n  return (\n    <Pagination page={2} pageCount={5} aria-label=\"Runs\">\n      <PaginationContent>\n        <PaginationItem>\n          <PaginationPrevious />\n        </PaginationItem>\n        <PaginationItem>\n          <PaginationLink page={1} />\n        </PaginationItem>\n        <PaginationItem>\n          <PaginationLink page={2} isActive />\n        </PaginationItem>\n        <PaginationItem>\n          <PaginationLink page={3} />\n        </PaginationItem>\n        <PaginationItem>\n          <PaginationEllipsis />\n        </PaginationItem>\n        <PaginationItem>\n          <PaginationLink page={5} />\n        </PaginationItem>\n        <PaginationItem>\n          <PaginationNext />\n        </PaginationItem>\n      </PaginationContent>\n    </Pagination>\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| Name | Type | Default | Description |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | Whether unstyled. |\n| className | `string` |  | Extra class names. |\n| children | `ReactNode` |  | Content inside. |\n| PaginationContentProps.unstyled | `boolean` |  | Whether unstyled. |\n| PaginationContentProps.className | `string` |  | Extra class names. |\n| PaginationContentProps.children | `ReactNode` |  | Content inside. |\n| PaginationItemProps.unstyled | `boolean` |  | Whether unstyled. |\n| PaginationItemProps.className | `string` |  | Extra class names. |\n| PaginationItemProps.children | `ReactNode` |  | Content inside. |\n| PaginationLinkProps.isActive | `boolean` |  | Whether is active. |\n| PaginationLinkProps.unstyled | `boolean` |  | Whether unstyled. |\n| PaginationLinkProps.className | `string` |  | Extra class names. |\n| PaginationLinkProps.children | `ReactNode` |  | Content inside. |\n| PaginationPreviousProps.unstyled | `boolean` |  | Whether unstyled. |\n| PaginationPreviousProps.className | `string` |  | Extra class names. |\n| PaginationPreviousProps.children | `ReactNode` |  | Content inside. |\n| PaginationNextProps.unstyled | `boolean` |  | Whether unstyled. |\n| PaginationNextProps.className | `string` |  | Extra class names. |\n| PaginationNextProps.children | `ReactNode` |  | Content inside. |\n| PaginationEllipsisProps.unstyled | `boolean` |  | Whether unstyled. |\n| PaginationEllipsisProps.className | `string` |  | Extra class names. |\n| PaginationEllipsisProps.children | `ReactNode` |  | Content inside. |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "color",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "slug": "textarea",
+  "related": ["toast", "toggle", "toggle-group", "tooltip"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- 多行指令、笔记或提示词\n- 字段应随文字增长，或在超过最大高度后滚动\n- 表单需要标签旁的一段长回答"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 一行就够 – 用 Input\n- 带格式的富文本编辑器 – Textarea 只承载纯文本\n- 从列表里选一个值 – 用 Select"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { Textarea } from \"@danzatsu/agent-ui/textarea\";\n\nexport default function Example() {\n  return (\n    <Textarea\n      aria-label=\"Task instructions\"\n      placeholder=\"What should the agent do next?\"\n      rows={4}\n      style={{ maxWidth: 360 }}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| unstyled | `boolean` | `false` | 为 true 时不加任何 ui-* 类，只保留调用方传入的类。 |\n| className | `string` |  | 与基础类合并的类名，永远不会被替换。 |"
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "box-shadow",
+              "detail": "150ms var(--ui-ease)"
+            },
+            {
+              "name": "color",
+              "detail": "150ms var(--ui-ease)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

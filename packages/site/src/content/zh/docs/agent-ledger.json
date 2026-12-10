@@ -1,0 +1,158 @@
+{
+  "slug": "agent-ledger",
+  "related": ["commit-trail", "repo-map", "agent-findings", "context-window"],
+  "requirements": ["React 19"],
+  "sections": [
+    {
+      "title": "When to use",
+      "body": "- Agent 在真实系统里工作——代码、支付、CRM、文档、聊天——人需要看到它改了什么并能撤回\n- 运行旁的审计轨迹，每次改动都有前后对照\n- 任何需要诚实说明撤销后果的地方：撤销会连带什么，什么无法撤回"
+    },
+    {
+      "title": "When not to use",
+      "body": "- 改动发生前先批准——用 Approval Card 或 Review Center\n- 一次运行的时间去了哪——用 Trace Waterfall\n- Agent 无法独自做的一个决定——用 Decision Tree"
+    },
+    {
+      "title": "Usage",
+      "body": "```tsx\nimport { useState } from \"react\";\nimport { AgentLedger, type RecordEntry } from \"@danzatsu/agent-ui-blocks/agent-ledger\";\n\nconst SECOND = 1000;\nconst BASE = Date.now();\n\nconst ENTRIES: RecordEntry[] = [\n  {\n    id: \"pr\",\n    action: \"Merged PR #482\",\n    target: \"Pricing page v2\",\n    system: \"GitHub\",\n    at: BASE - 11 * SECOND,\n    change: [\"pricing-v2\", \"main\"],\n  },\n  {\n    id: \"deploy\",\n    action: \"Deployed\",\n    target: \"danzatsu.dev\",\n    system: \"Vercel\",\n    at: BASE - 9 * SECOND,\n    change: [\"#481\", \"#483 in production\"],\n    dependsOn: [\"pr\"],\n  },\n  {\n    id: \"price\",\n    action: \"Changed price\",\n    target: \"Pro plan\",\n    system: \"Stripe\",\n    at: BASE - 7 * SECOND,\n    change: [\"$29 / month\", \"$34 / month\"],\n  },\n  {\n    id: \"coupon\",\n    action: \"Created coupon\",\n    target: \"LAUNCH20\",\n    system: \"Stripe\",\n    at: BASE - 5 * SECOND,\n    detail: \"20% off the first year · ends in 7 days\",\n  },\n  {\n    id: \"faq\",\n    action: \"Updated page\",\n    target: \"Pricing FAQ\",\n    system: \"Notion\",\n    at: BASE - 3 * SECOND,\n    change: [\"3 answers\", \"3 answers rewritten\"],\n  },\n  {\n    id: \"deals\",\n    action: \"Updated 212 deals\",\n    target: \"Renewals in Q4\",\n    system: \"HubSpot\",\n    at: BASE - 1 * SECOND,\n    change: [\"$29 per seat\", \"$34 per seat\"],\n    dependsOn: [\"price\"],\n  },\n];\n\nexport default function Example() {\n  const [reverted, setReverted] = useState<string[]>([]);\n\n  return (\n    <AgentLedger\n      entries={ENTRIES}\n      agent=\"Launch agent\"\n      now={BASE}\n      reverted={reverted}\n      onUndo={(ids) =>\n        setReverted((current) => [...current, ...ids.filter((id) => !current.includes(id))])\n      }\n      onRedo={(ids) => setReverted((current) => current.filter((id) => !ids.includes(id)))}\n    />\n  );\n}\n```"
+    },
+    {
+      "title": "Props",
+      "body": "| 名称 | 类型 | 默认值 | 说明 |\n| --- | --- | --- | --- |\n| entries | `RecordEntry[]` |  | 条目。 |\n| agent | `string` |  | Agent。 |\n| now | `number` |  | 以毫秒计的时钟。 |\n| reverted | `string[]` |  | 已回退。 |\n| defaultReverted | `string[]` |  | 初始回退状态。 |\n| onUndo | `(ids: string[]) => void` |  | 撤销 的处理函数。 |\n| onRedo | `(ids: string[]) => void` |  | 重做 的处理函数。 |\n| focusEntry | `string \\| null` |  | 聚焦条目。 |\n| title | `string` | `\"Ledger\"` | 标题文本。 |\n| className | `string` |  | 额外类名。 |\n| RecordEntry.id | `string` |  | id。 |\n| RecordEntry.action | `string` |  | 动作。 |\n| RecordEntry.target | `string` |  | 目标。 |\n| RecordEntry.system | `string` |  | 系统。 |\n| RecordEntry.icon | `React.ReactNode` |  | 图标。 |\n| RecordEntry.at | `number` |  | 时间点。 |\n| RecordEntry.change | `[string, string]` |  | 变更。 |\n| RecordEntry.detail | `string` |  | 细节。 |\n| RecordEntry.reversible | `boolean` |  | 是否可逆。 |\n| RecordEntry.dependsOn | `string[]` |  | 依赖项。 |"
+    },
+    {
+      "title": "Accessibility",
+      "groups": [
+        {
+          "key": "attributes",
+          "items": [
+            {
+              "name": "aria-hidden=\"true\""
+            }
+          ]
+        },
+        {
+          "key": "labels",
+          "items": [
+            {
+              "name": "to"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Motion",
+      "groups": [
+        {
+          "key": "keyframes",
+          "items": [
+            {
+              "name": "ui-ldgc-fade"
+            },
+            {
+              "name": "ui-ldgc-grow"
+            },
+            {
+              "name": "ui-ldgc-in"
+            }
+          ]
+        },
+        {
+          "key": "animations",
+          "items": [
+            {
+              "name": "ui-ldgc-fade",
+              "detail": "160ms ease both"
+            },
+            {
+              "name": "ui-ldgc-fade",
+              "detail": "240ms ease both"
+            },
+            {
+              "name": "ui-ldgc-grow",
+              "detail": "520ms var(--ui-ldgc-ease) backwards"
+            },
+            {
+              "name": "ui-ldgc-in",
+              "detail": "420ms var(--ui-ldgc-ease) 140ms backwards"
+            },
+            {
+              "name": "none"
+            }
+          ]
+        },
+        {
+          "key": "transitions",
+          "items": [
+            {
+              "name": "background-color",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "background-color",
+              "detail": "200ms ease"
+            },
+            {
+              "name": "color",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "filter",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "140ms ease"
+            },
+            {
+              "name": "opacity",
+              "detail": "300ms ease"
+            },
+            {
+              "name": "transform",
+              "detail": "380ms var(--ui-ldgc-ease) calc(var(--o, 0) * 110ms)"
+            },
+            {
+              "name": "transition-delay",
+              "detail": "calc(var(--o, 0) * 110ms)"
+            }
+          ]
+        },
+        {
+          "key": "reduced",
+          "items": [
+            {
+              "name": "animation: none !important"
+            },
+            {
+              "name": "transition: none !important"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Responsive",
+      "groups": [
+        {
+          "key": "container",
+          "items": [
+            {
+              "name": "≤ 480px",
+              "detail": "@container ui-ldgc (max-width: 480px)"
+            }
+          ]
+        },
+        {
+          "key": "input",
+          "items": [
+            {
+              "name": "no hover",
+              "detail": "@media (hover: none)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
