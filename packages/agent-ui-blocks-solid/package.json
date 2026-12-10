@@ -12,7 +12,16 @@
     "solidjs",
     "ui"
   ],
+  "homepage": "https://github.com/Muromi-Rikka/danzatsu#readme",
+  "bugs": {
+    "url": "https://github.com/Muromi-Rikka/danzatsu/issues"
+  },
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Muromi-Rikka/danzatsu.git",
+    "directory": "packages/agent-ui-blocks-solid"
+  },
   "files": [
     "dist"
   ],

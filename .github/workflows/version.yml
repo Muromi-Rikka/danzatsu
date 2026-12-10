@@ -51,3 +51,21 @@ jobs:
         uses: changesets/action/version@v2
         with:
           pr-base-branch: master
+
+  tag:
+    needs: select-mode
+    if: needs.select-mode.outputs.mode == 'publish'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun scripts/release-tag.mjs
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}

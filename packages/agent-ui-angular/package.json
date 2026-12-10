@@ -2,7 +2,16 @@
   "name": "@danzatsu/agent-ui-angular",
   "version": "0.1.0",
   "description": "Angular 22 base components for AI products: 47 primitives, one subpath each.",
+  "homepage": "https://github.com/Muromi-Rikka/danzatsu#readme",
+  "bugs": {
+    "url": "https://github.com/Muromi-Rikka/danzatsu/issues"
+  },
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Muromi-Rikka/danzatsu.git",
+    "directory": "packages/agent-ui-angular"
+  },
   "files": [
     "dist"
   ],

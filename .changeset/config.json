@@ -6,7 +6,19 @@
   "baseBranch": "master",
   "updateInternalDependencies": "patch",
   "ignore": [],
-  "fixed": [],
+  "fixed": [
+    [
+      "@danzatsu/agent-ui-core",
+      "@danzatsu/agent-ui",
+      "@danzatsu/agent-ui-blocks",
+      "@danzatsu/agent-ui-solid",
+      "@danzatsu/agent-ui-blocks-solid",
+      "@danzatsu/agent-ui-angular",
+      "@danzatsu/agent-ui-blocks-angular",
+      "@danzatsu/agent-ui-vue",
+      "@danzatsu/agent-ui-blocks-vue"
+    ]
+  ],
   "linked": [],
   "format": "auto",
   "stagedPublishing": false
