@@ -1,5 +1,11 @@
 # @danzatsu/agent-ui-core
 
+## 0.1.3
+
+### Patch Changes
+
+- fe9f6fd: Automate releases from pushed tags.
+
 ## 0.1.2
 
 ### Patch Changes
