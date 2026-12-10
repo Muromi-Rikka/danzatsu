@@ -1,6 +1,6 @@
 {
   "name": "@danzatsu/agent-ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "React 19 base components for AI products: 47 primitives, one subpath each.",
   "keywords": [
     "agent",

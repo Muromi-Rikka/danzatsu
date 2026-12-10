@@ -1,0 +1,8 @@
+# @danzatsu/agent-ui-solid
+
+## 0.1.1
+
+### Patch Changes
+
+- Updated dependencies
+  - @danzatsu/agent-ui-core@0.1.1

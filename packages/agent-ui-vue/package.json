@@ -1,6 +1,6 @@
 {
   "name": "@danzatsu/agent-ui-vue",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Vue 3 base components for AI products: 47 primitives, one subpath each.",
   "keywords": [
     "agent",
