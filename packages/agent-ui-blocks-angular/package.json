@@ -1,6 +1,6 @@
 {
   "name": "@danzatsu/agent-ui-blocks-angular",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Angular 22 composite components for agent UIs: 81 agent-UI blocks, one subpath each.",
   "homepage": "https://github.com/Muromi-Rikka/danzatsu#readme",
   "bugs": {

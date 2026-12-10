@@ -1,5 +1,11 @@
 # @danzatsu/agent-ui-core
 
+## 0.1.2
+
+### Patch Changes
+
+- 3288afb: Exercise the release pipeline.
+
 ## 0.1.1
 
 ### Patch Changes
