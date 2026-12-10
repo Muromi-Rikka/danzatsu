@@ -1,6 +1,6 @@
 {
   "name": "@danzatsu/agent-ui-solid",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Solid 2 base components for AI products: 47 primitives, one subpath each.",
   "keywords": [
     "agent",
